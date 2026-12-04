@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Attributes · Quick Reference · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+</head>
+<body data-root=".." data-page="quick-reference/attributes.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Quick Reference</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Attributes</span>
+      </nav>
+      <h1 class="page-title">Attributes</h1>
+      <article class="attr-page">
+        <div class="attr-prose">
+          <p>Every Operator is built on nine attributes. Seven are rolled when you create your Operator. Two more, Vitality and Education, are worked out from the others. Attributes tell you how good you are at a kind of thing; skills tell you what you have trained to do. Almost every check in PARSEC uses one of each.</p>
+          <h3>In short</h3>
+          <ul>
+            <li>Roll seven numbers, assign them to your seven rolled attributes in any order, then apply your Origin's modifiers.</li>
+            <li>Work out Vitality and Education from the results.</li>
+            <li>Each attribute score gives a <strong>Modifier Percent (MP)</strong>, a bonus or penalty you add to checks that use that attribute.</li>
+            <li>A score is never capped. A high score keeps paying off, and a low one keeps hurting.</li>
+          </ul>
+        </div>
+        <h2>The nine attributes</h2>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-nine-wrap">
+          <table class="attr-table attr-table--wide attr-nine">
+            <colgroup>
+              <col class="attr-col-name">
+              <col class="attr-col-short">
+              <col class="attr-col-text">
+              <col class="attr-col-text">
+              <col class="attr-col-text">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-name">Attribute</th>
+                <th scope="col" class="attr-col-short">Short</th>
+                <th scope="col">What it is</th>
+                <th scope="col">What it does</th>
+                <th scope="col">In play</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-name">Physical Strength</th>
+                <td class="attr-col-short">STR</td>
+                <td>Raw muscle power, lifting capacity, endurance in high gravity, and brute-force fighting ability.</td>
+                <td>Powers heavy melee, grapples and throws, brute-force repair, and the heaviest and hardest-drawn ranged weapons.</td>
+                <td>A Forge-Born rigger muscles a jammed cargo hatch open with Athletics (Strength) while the crew waits.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Manual Dexterity</th>
+                <td class="attr-col-short">DEX</td>
+                <td>Hand-eye coordination, precise manipulation, and careful handling of tools and weapons.</td>
+                <td>Governs aimed ranged weapons, blades, small craft and vehicle handling, and fine craftwork.</td>
+                <td>A Venusian pilot threads a cutter between two cloud-city hulls using Pilot (Small Craft).</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Physical Agility</th>
+                <td class="attr-col-short">AGI</td>
+                <td>Nimbleness, reflexes, balance, acrobatic grace, and precise movement in zero or variable gravity.</td>
+                <td>Governs zero-g movement, dodging and escaping, and wearing a vacc suit well.</td>
+                <td>A Vaacci scavenger pushes off a tumbling wreck and lands on the far hull with Athletics (Agility).</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Physical Vitality</th>
+                <td class="attr-col-short">VIT</td>
+                <td><em>Derived.</em> Endurance, resistance to injury and environmental extremes, and recovery from trauma or radiation.</td>
+                <td>Takes physical damage first. Once VIT reaches 0, damage goes on to STR and AGI. Also drives long-haul physical effort.</td>
+                <td>A Helium Skimmer keeps hauling in a pressure dive long after a Helios Core executive would have collapsed.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Intellect</th>
+                <td class="attr-col-short">INT</td>
+                <td>Cognitive prowess, pattern recognition, technical ingenuity, and strategic calculation.</td>
+                <td>The attribute for <strong>immediate</strong> thinking: checks rolled in the moment, under pressure, or on something new.</td>
+                <td>A Lunarite technician diagnoses a failing coolant loop with Electronics while alarms sound.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Discipline</th>
+                <td class="attr-col-short">DIS</td>
+                <td>Focus, resilience, and methodical execution. Mental resilience and morale.</td>
+                <td>Resists mental strain, including the Blue. Takes mental damage first. Sets how well you manage your earnings each term and how many Background skills you pick.</td>
+                <td>A Blue Choir navigator holds her focus through a long transit and resists the Blue with a Discipline check.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Charisma</th>
+                <td class="attr-col-short">CHR</td>
+                <td>Social influence, persuasion, leadership presence, deception, and diplomatic finesse, whatever station you were born into.</td>
+                <td>Governs live persuasion, deception, seduction, performing, and handling animals.</td>
+                <td>A Venusian entertainer talks a dock official into waiving a fee with Persuasion (Deception).</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Social Standing</th>
+                <td class="attr-col-short">SOC</td>
+                <td>Faction reputation, influence, perceived authority, and access to elite networks across Sol.</td>
+                <td>Sets which careers will take you (each career rung has a minimum SOC), how many Allies and Enemies you start with, and how people with power treat you. Some negotiation skills also use it.</td>
+                <td>A True Human advocate needs enough SOC to pass a background check before a court will hear her.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Education</th>
+                <td class="attr-col-short">EDU</td>
+                <td><em>Derived.</em> Acquired knowledge, academic proficiency, theoretical expertise, and scholarly mastery.</td>
+                <td>The attribute for <strong>planned</strong> work: research, preparation, design, and anything you can look up or take time over.</td>
+                <td>A Lunarite scientist works up a survey plan for Europa over several days, taking time instead of rolling.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose">
+          <h3>Two worked-out attributes</h3>
+          <ul>
+            <li><strong>Vitality (VIT)</strong> = the rounded average of STR and AGI, plus your Origin's VIT modifier. Your Origin's VIT modifier is permanent, and so is any VIT gained or lost to an event. When STR or AGI changes, work VIT out again and keep those permanent adjustments.</li>
+          </ul>
+          <p><em>Example:</em> A Helium Skimmer with STR 62 and AGI 55 has a base of 59 (58.5 rounds up). With the Skimmer's +20 VIT, her Vitality is 79. If a career event later costs her 6 VIT, she has 73, and the loss stays even if her STR changes.</p>
+          <ul>
+            <li><strong>Education (EDU)</strong> = the rounded average of INT, DIS and CHR. Your Origin's modifiers apply to those three attributes before you average them.</li>
+          </ul>
+          <p><em>Example:</em> A Lunarite with INT 80, DIS 60 and CHR 40 has EDU (80 + 60 + 40) ÷ 3 = 60.</p>
+          <p><strong>INT or EDU?</strong> The rule of thumb is: <em>INT is immediate, EDU is planned.</em> If you are rolling in the moment, under pressure, or facing something new or poorly documented, the check uses INT. If you take your time, use training or documentation, prepare, or design, it uses EDU. Skills with their own attribute, such as CHR for a live argument or DEX and AGI for physical skills, keep it. Your Administrator may override this when the situation calls for it.</p>
+        </div>
+        <h2>How scores and modifiers work</h2>
+        <div class="attr-prose">
+          <h3>Scores</h3>
+          <p>Attribute scores usually run from about 20 to 100 after rolling. Origin modifiers can push a score as low as −1 or as high as 120. Nothing caps a score. Events can lift or cut a score during creation and in play, and Social Standing may rise above 100.</p>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>The Stat Modifier Table</h3>
+          <p>Look up your score on this table to find its modifiers.</p>
+        </div>
+        <div class="attr-split">
+        <div class="attr-table-wrap attr-table-wrap--auto" id="attr-mod-wrap">
+          <table class="attr-table attr-table--compact attr-mod">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Score</th>
+                <th scope="col" class="attr-col-nowrap">MP (check modifier)</th>
+                <th scope="col" class="attr-col-nowrap">MN (modifier count)</th>
+                <th scope="col" class="attr-col-nowrap">Allies at start</th>
+                <th scope="col" class="attr-col-nowrap">Enemies at start</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">−5 or less</th>
+                <td class="attr-col-nowrap">−50</td>
+                <td class="attr-col-nowrap">−7</td>
+                <td class="attr-col-nowrap">2</td>
+                <td class="attr-col-nowrap">3</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">−4 to 5</th>
+                <td class="attr-col-nowrap">−40</td>
+                <td class="attr-col-nowrap">−6</td>
+                <td class="attr-col-nowrap">1</td>
+                <td class="attr-col-nowrap">3</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">6 to 15</th>
+                <td class="attr-col-nowrap">−30</td>
+                <td class="attr-col-nowrap">−5</td>
+                <td class="attr-col-nowrap">1</td>
+                <td class="attr-col-nowrap">2</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">16 to 25</th>
+                <td class="attr-col-nowrap">−20</td>
+                <td class="attr-col-nowrap">−4</td>
+                <td class="attr-col-nowrap">1</td>
+                <td class="attr-col-nowrap">2</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">26 to 35</th>
+                <td class="attr-col-nowrap">−15</td>
+                <td class="attr-col-nowrap">−3</td>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">1</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">36 to 45</th>
+                <td class="attr-col-nowrap">−10</td>
+                <td class="attr-col-nowrap">−2</td>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">1</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">46 to 55</th>
+                <td class="attr-col-nowrap">−5</td>
+                <td class="attr-col-nowrap">−1</td>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr class="attr-row-mid">
+                <th scope="row" class="attr-col-nowrap"><strong>56 to 65</strong></th>
+                <td class="attr-col-nowrap"><strong>0</strong></td>
+                <td class="attr-col-nowrap"><strong>0</strong></td>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">66 to 75</th>
+                <td class="attr-col-nowrap">+5</td>
+                <td class="attr-col-nowrap">+1</td>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">76 to 85</th>
+                <td class="attr-col-nowrap">+10</td>
+                <td class="attr-col-nowrap">+2</td>
+                <td class="attr-col-nowrap">1</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">86 to 95</th>
+                <td class="attr-col-nowrap">+15</td>
+                <td class="attr-col-nowrap">+3</td>
+                <td class="attr-col-nowrap">1</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">96 to 105</th>
+                <td class="attr-col-nowrap">+20</td>
+                <td class="attr-col-nowrap">+4</td>
+                <td class="attr-col-nowrap">2</td>
+                <td class="attr-col-nowrap">1</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">106 to 115</th>
+                <td class="attr-col-nowrap">+25</td>
+                <td class="attr-col-nowrap">+5</td>
+                <td class="attr-col-nowrap">2</td>
+                <td class="attr-col-nowrap">1</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">116 to 125</th>
+                <td class="attr-col-nowrap">+30</td>
+                <td class="attr-col-nowrap">+6</td>
+                <td class="attr-col-nowrap">3</td>
+                <td class="attr-col-nowrap">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="attr-beside">
+          <p>A score above 125 is read as the top row.</p>
+          <ul>
+            <li><strong>MP</strong> is added to any check that uses that attribute.</li>
+            <li><strong>MN</strong> is the score's modifier count, a small number that rules scaling with a score can use. Each MN step is worth one step on the crit scale below.</li>
+            <li><strong>Allies and Enemies</strong> are contacts you gain at creation, read from your Social Standing row. You and your Administrator decide who they are.</li>
+          </ul>
+          </div>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Making a check</h3>
+          <p class="attr-formula"><strong>Check = 1d100 + skill bonus + the attribute's MP, against a Difficulty (DC).</strong> Meet or beat the DC to succeed.</p>
+          <p>Each rank in a discipline adds +10 to checks with that discipline. If you have no training in the skill, you suffer its untrained (non-proficiency) penalty instead. The Administrator sets the DC:</p>
+        </div>
+        <div class="attr-split">
+        <div class="attr-table-wrap attr-table-wrap--auto" id="attr-dc-wrap">
+          <table class="attr-table attr-table--compact attr-dc">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-num">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Difficulty</th>
+                <th scope="col" class="attr-col-num">DC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Routine</th>
+                <td class="attr-col-num">25</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Easy</th>
+                <td class="attr-col-num">40</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Average</th>
+                <td class="attr-col-num">55</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Difficult</th>
+                <td class="attr-col-num">70</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Very Difficult</th>
+                <td class="attr-col-num">85</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Formidable</th>
+                <td class="attr-col-num">100</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Near-Impossible</th>
+                <td class="attr-col-num">120</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="attr-beside">
+          <p>A natural roll of 01 to 05 always fails, and a natural 96 to 100 always succeeds.</p>
+          <p><strong>Taking 50.</strong> For long tasks with no time pressure, such as work done over days or weeks, you do not roll. You use 50 in place of the die: 50 + skill + attribute MP against the DC.</p>
+          </div>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>How well you succeeded</h3>
+          <p>The margin is your total minus the DC. Look it up on this table.</p>
+        </div>
+        <div class="attr-split">
+        <div class="attr-table-wrap attr-table-wrap--auto" id="attr-margin-wrap">
+          <table class="attr-table attr-table--compact attr-margin">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Margin (either direction)</th>
+                <th scope="col" class="attr-col-nowrap">AP (assist bonus)</th>
+                <th scope="col" class="attr-col-nowrap">MN (crit or fumble steps)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">0 to 5</th>
+                <td class="attr-col-nowrap">0</td>
+                <td class="attr-col-nowrap">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">6 to 15</th>
+                <td class="attr-col-nowrap">±5</td>
+                <td class="attr-col-nowrap">±1</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">16 to 25</th>
+                <td class="attr-col-nowrap">±10</td>
+                <td class="attr-col-nowrap">±2</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">26 to 35</th>
+                <td class="attr-col-nowrap">±15</td>
+                <td class="attr-col-nowrap">±3</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">36 to 45</th>
+                <td class="attr-col-nowrap">±20</td>
+                <td class="attr-col-nowrap">±4</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">46 to 55</th>
+                <td class="attr-col-nowrap">±25</td>
+                <td class="attr-col-nowrap">±5</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">56 to 65</th>
+                <td class="attr-col-nowrap">±30</td>
+                <td class="attr-col-nowrap">±6</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">66 to 75</th>
+                <td class="attr-col-nowrap">±40</td>
+                <td class="attr-col-nowrap">±6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="attr-beside">
+          <p>For a negative margin, the AP and MN carry a minus sign. A margin past 75 uses the last row.</p>
+          <ul>
+            <li><strong>Crit (MN).</strong> Each MN is +1 damage die on an attack, or 10% less time on a skill task.</li>
+            <li><strong>Assist (AP).</strong> When one Operator helps another, the helper rolls first, and the AP on their margin is a bonus (or penalty) to the main roller's check. Total assists on one attack are capped at +30.</li>
+          </ul>
+          </div>
+        </div>
+        <div class="attr-prose">
+          <p><strong>Example, an immediate check.</strong> A Helios Core technician has INT 80 (MP +10) and Electronics (Computers) 2 (+20). A rushed intrusion is Difficult, DC 70. She rolls 52: 52 + 20 + 10 = 82. The margin is 12, which is MN 1, so she finishes in 10% less time. If a teammate had been assisting, her margin would have given them +5.</p>
+          <p><strong>Example, a planned check.</strong> An Operator with EDU 75 (MP +5) and Engineering (Power) 2 (+20) plans a reactor cold start against a Difficult task. She takes 50: 50 + 20 + 5 = 75 against DC 70. It succeeds.</p>
+          <h3>Careers use the same table</h3>
+          <p>When you apply for a career rung, your application result is looked up on the Stat Modifier Table. A result of 6 or higher gets you hired. A result of 86 or higher gets you hired and promoted.</p>
+        </div>
+        <h2>Which skills use which attribute</h2>
+        <div class="attr-prose attr-prose--single">
+          <p>Every skill names the attribute it uses. Many skills split between INT and EDU under the rule above. This table lists the main links.</p>
+        </div>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-skills-wrap">
+          <table class="attr-table attr-table--wide attr-skills">
+            <colgroup>
+              <col class="attr-col-short">
+              <col class="attr-col-text">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-short">Attribute</th>
+                <th scope="col">Skills and disciplines that use it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>STR</strong></th>
+                <td>Athletics (Strength); Melee (Blunt); Melee (Unarmed) grapples and throws; Ranged Combat (Archaic); Ranged Combat (Heavy); Mechanic (Hull &amp; Frame) when the work is brute force</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>DEX</strong></th>
+                <td>Ranged Combat (the general skill, and Energy and Projectile); Melee (Blade); Melee (Unarmed) strikes; Drive (general, 4-Wheel, Tracked, Hover); Pilot (general, Atmospheric, Small Craft); Gunnery (Beam Weapons, Point Defense); Artistry (Craft, Visual, Music)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>AGI</strong></th>
+                <td>Athletics (Agility); Athletics (Zero-G); Drive (2-Wheel); Melee (Chain, Zero-G); Melee (Unarmed) escapes; Artistry (Dance); Vacc Suit (all)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>VIT</strong></th>
+                <td>Athletics (Vitality)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>INT</strong></th>
+                <td>The immediate (rolled) side of most technical and thinking skills: Electronics, Engineering, Mechanic, Medic, Demolition, Navigation, Investigation, Linguistics, Administration, Recon; Pilot (Capital); Gunnery (Capital, Dart Guidance, Kinetic); Ranged Combat (Launcher); Psionics; Artistry (Immersive, Writing)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>DIS</strong></th>
+                <td>Survival (all disciplines); resisting the Blue; your term earnings roll; your number of Background skill picks</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>CHR</strong></th>
+                <td>Persuasion (Deception, Seduce, and Broker and Command when you lead or bargain); Advocacy (live argument, and Advocacy (CRC)); Artistry (Entertaining); Beastcraft; Gambling</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>SOC</strong></th>
+                <td>Persuasion (Diplomat, and Broker and Command when your standing carries the weight); Profession when you trade on your name; career entry</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-short"><strong>EDU</strong></th>
+                <td>The planned (take-50) side of the same technical skills, and the passive scores that come from them (50 + skill + EDU MP); Academics and Science; Advocacy (case preparation); Profession</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Ranged Combat at a glance</h3>
+          <p>Ranged Combat is a general skill with five disciplines. Each has its own untrained penalty and its own attribute.</p>
+        </div>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-ranged-wrap">
+          <table class="attr-table attr-table--wide attr-ranged">
+            <colgroup>
+              <col class="attr-col-text">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+              <col class="attr-col-short">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Skill</th>
+                <th scope="col" class="attr-col-nowrap">Grade</th>
+                <th scope="col" class="attr-col-nowrap">Untrained penalty</th>
+                <th scope="col" class="attr-col-short">Attribute</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ranged Combat (general skill)</td>
+                <td class="attr-col-nowrap">Average</td>
+                <td class="attr-col-nowrap">−20</td>
+                <td class="attr-col-short">DEX</td>
+              </tr>
+              <tr>
+                <td>Archaic (bows, crossbows, slings, black powder)</td>
+                <td class="attr-col-nowrap">Complex</td>
+                <td class="attr-col-nowrap">−30</td>
+                <td class="attr-col-short">STR</td>
+              </tr>
+              <tr>
+                <td>Energy</td>
+                <td class="attr-col-nowrap">Average</td>
+                <td class="attr-col-nowrap">−20</td>
+                <td class="attr-col-short">DEX</td>
+              </tr>
+              <tr>
+                <td>Projectile</td>
+                <td class="attr-col-nowrap">Simple</td>
+                <td class="attr-col-nowrap">−10</td>
+                <td class="attr-col-short">DEX</td>
+              </tr>
+              <tr>
+                <td>Launcher</td>
+                <td class="attr-col-nowrap">Complex</td>
+                <td class="attr-col-nowrap">−30</td>
+                <td class="attr-col-short">INT</td>
+              </tr>
+              <tr>
+                <td>Heavy</td>
+                <td class="attr-col-nowrap">Complex</td>
+                <td class="attr-col-nowrap">−30</td>
+                <td class="attr-col-short">STR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose">
+          <p>The grades read Simple −10, Average −20, Complex −30, Advanced −40 and Arduous −50.</p>
+        </div>
+        <h2>How attributes are made at creation</h2>
+        <div class="attr-prose">
+          <ol class="attr-steps">
+            <li><strong>Vision.</strong> Decide what your Operator wants to be: a soldier, a spy, a miner. Your vision influences your Origin, your attribute choices, your skills and your career.</li>
+            <li><strong>Origin.</strong> Choose one of the eight Origins. Each adds modifiers to your attributes.</li>
+            <li><strong>Roll the attributes.</strong> Roll <strong>3d10 × 3 + 10</strong> seven times. Each result falls between 19 and 100. Assign the seven results freely to STR, DEX, AGI, INT, DIS, CHR and SOC. Then apply your Origin's modifiers, and work out VIT and EDU.</li>
+            <li><strong>Roll the Background Event.</strong> Roll a straight d100 on your Origin's event table. Your Social Standing does not change this roll.</li>
+            <li><strong>Choose clan allegiance and notable location.</strong> Operators with low Social Standing are steered toward less reputable clans. This is advice, not a restriction.</li>
+            <li><strong>Choose Background skills.</strong> You pick <strong>3 + your DIS MN</strong> skills, one rank each, with a minimum of 1.</li>
+          </ol>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Where to put your best rolls</h3>
+          <p>Each vision has a recommended order, from highest to lowest. These are recommendations, not requirements.</p>
+        </div>
+        <div class="attr-split">
+        <div class="attr-table-wrap attr-table-wrap--auto" id="attr-vision-wrap">
+          <table class="attr-table attr-table--compact attr-vision">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-nowrap">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Vision</th>
+                <th scope="col" class="attr-col-nowrap">Recommended order</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Technical / Systems</th>
+                <td class="attr-col-nowrap">INT, DIS, CHR, AGI, DEX, STR, SOC</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Command &amp; Bridge</th>
+                <td class="attr-col-nowrap">CHR, INT, DIS, SOC, DEX, AGI, STR</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Exploration &amp; Field</th>
+                <td class="attr-col-nowrap">INT, DIS, AGI, STR, DEX, CHR, SOC</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Combat &amp; Security</th>
+                <td class="attr-col-nowrap">DEX, AGI, STR, INT, DIS, CHR, SOC</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Medical &amp; Support</th>
+                <td class="attr-col-nowrap">INT, DIS, CHR, DEX, AGI, STR, SOC</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Economic / Gray-area</th>
+                <td class="attr-col-nowrap">CHR, INT, SOC, DIS, DEX, AGI, STR</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Warp / Blue specialist</th>
+                <td class="attr-col-nowrap">INT, DIS, CHR, AGI, DEX, STR, SOC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="attr-beside">
+          <p>EDU is the average of INT, DIS and CHR, so those three matter most to an Operator who relies on education.</p>
+          </div>
+        </div>
+        <div class="attr-prose">
+          <h3>The Redo Rule: three strikes and it's done</h3>
+          <p>Dice don't always fall the way you want. Each Operator has <strong>three redos</strong> in total. Spend one on a stat roll and you reroll it and choose which result to keep, normally the better. A redo never makes things worse; the only cost is the redo. You can spend more than one redo on the same roll. Redos also work on events and, if you save one, on a bad roll after the game starts. If you use one, build a narrative in which the failure happened and the redo is how it was averted.</p>
+          <p><strong>Example.</strong> A Forge-Born rolls 38 and wants it for DIS. She spends a redo and rolls 71. She keeps 71. With the Forge-Born's +20, her Discipline is 91, which is MP +15 and MN 3.</p>
+        </div>
+        <h2>Raising and lowering attributes</h2>
+        <div class="attr-prose">
+          <h3>Limits</h3>
+          <ul>
+            <li><strong>No cap.</strong> There is no maximum on a score, however you got it. Social Standing may climb above 100.</li>
+            <li><strong>Floor.</strong> Scores below the table's bottom row all use the bottom row.</li>
+          </ul>
+          <h3>What changes an attribute</h3>
+          <p>Attributes currently change only through events, injury and healing. There are no rules yet for raising them, but such rules may be added later, for example through activities, chrome, nanites or other means. Training goes into skills. Attributes change in three ways:</p>
+          <ul>
+            <li><strong>Events.</strong> Background and career events can add or cost points. Most are Social Standing, and some are Vitality, Agility, Intellect or Discipline. A gain or loss of VIT or EDU is permanent and stays through recalculation.</li>
+            <li><strong>Injury and strain.</strong> Physical damage hits Vitality first, then Strength and Agility. Mental damage hits Discipline first, then Intellect or Charisma.</li>
+            <li><strong>Healing.</strong> Lasting losses can be repaired.</li>
+          </ul>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Healing lasting losses</h3>
+          <p>Ordinary wounds heal over time with Medic care, for free. Lasting attribute losses, such as a VIT drop from a career event, are repaired by nanite treatment. Nanites restore up to <strong>90%</strong> of what you lost.</p>
+        </div>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-heal-wrap">
+          <table class="attr-table attr-table--wide attr-heal">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-text">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Detail</th>
+                <th scope="col">Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Covers</th>
+                <td>STR, DEX, AGI, VIT, INT, DIS and CHR. <strong>Social Standing losses cannot be bought back.</strong></td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Price</th>
+                <td>1,000 scrip per point.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Skilled price</th>
+                <td>330 scrip per point when a skilled Operator, someone with Medic (Doctor) 3 or higher, performs it. Engineering (Biomedical) can assist. No roll is needed.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Where</th>
+                <td>A medbay or clinic with a nanite suite, such as a ship's medbay or a habitat or station clinic. Not a field kit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Who</th>
+                <td>Someone else must perform it. You cannot treat yourself.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">When</th>
+                <td>At the end of a term, or any later term, or in play. Pay from that term's earnings or savings. You may go into debt.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Rounding</th>
+                <td>The healed amount rounds <strong>down</strong>, and the permanent part rounds <strong>up</strong>. Each loss is worked out on its own.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">The other 10%</th>
+                <td>Permanent. It is recorded as an <strong>Old Injury</strong>, which your Administrator may bring back later as a complication.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">The Blue</th>
+                <td>Discipline damage from the Blue heals free with rest, though a quarter of it stays on your psychosis total. Paid healing covers other mental losses.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose">
+          <p><strong>Example.</strong> An Operator loses 6 VIT to a serious injury. Nanite treatment restores 5 points and leaves 1 as an Old Injury. At the standard price that is 5,000 scrip. With a skilled Operator doing the work it is 1,650 scrip, and her VIT goes from 46 to 51.</p>
+          <p>There are no aging checks at present. Your Operator starts at 18 and adds 2 years for each career term.</p>
+        </div>
+        <h2>Origin Modifiers</h2>
+        <div class="attr-prose">
+          <p>Each Origin adjusts four of your attributes: a <strong>+20</strong>, a <strong>+10</strong>, a <strong>−10</strong> and a <strong>−20</strong>. Origins are tendencies, not destiny. You are not obliged to stay loyal to the Origin you were born into, and a Venusian may live in a palace in the Calyx ring while a Forge-Born dives for helium over Jupiter. Apply the modifiers after you assign your rolls.</p>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Origin modifiers at a glance</h3>
+        </div>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-glance-wrap">
+          <table class="attr-table attr-table--wide attr-glance">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-text">
+              <col class="attr-col-short">
+              <col class="attr-col-short">
+              <col class="attr-col-short">
+              <col class="attr-col-short">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Origin</th>
+                <th scope="col">Peoples</th>
+                <th scope="col" class="attr-col-short">Raised (+20)</th>
+                <th scope="col" class="attr-col-short">Raised (+10)</th>
+                <th scope="col" class="attr-col-short">Lowered (−10)</th>
+                <th scope="col" class="attr-col-short">Lowered (−20)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Helios Core</th>
+                <td>HCL executives and researchers</td>
+                <td class="attr-col-short">INT</td>
+                <td class="attr-col-short">CHR</td>
+                <td class="attr-col-short">AGI</td>
+                <td class="attr-col-short">VIT</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Helium Skimmer</th>
+                <td>HCL gas-giant divers</td>
+                <td class="attr-col-short">VIT</td>
+                <td class="attr-col-short">STR</td>
+                <td class="attr-col-short">AGI</td>
+                <td class="attr-col-short">INT</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Kuiper Exile</th>
+                <td>Outcasts of the distant ice</td>
+                <td class="attr-col-short">VIT</td>
+                <td class="attr-col-short">DIS</td>
+                <td class="attr-col-short">STR</td>
+                <td class="attr-col-short">SOC</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Lunarite</th>
+                <td>IPC scientists and diplomats</td>
+                <td class="attr-col-short">INT</td>
+                <td class="attr-col-short">DIS</td>
+                <td class="attr-col-short">VIT</td>
+                <td class="attr-col-short">STR</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Forge-Born</th>
+                <td>Mars, IPC soldiers and machinists</td>
+                <td class="attr-col-short">DIS</td>
+                <td class="attr-col-short">STR</td>
+                <td class="attr-col-short">DEX</td>
+                <td class="attr-col-short">AGI</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Venusian</th>
+                <td>Cloud-city artists and pilots, IPC</td>
+                <td class="attr-col-short">CHR</td>
+                <td class="attr-col-short">DEX</td>
+                <td class="attr-col-short">STR</td>
+                <td class="attr-col-short">DIS</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Vaacci</th>
+                <td>Belt clans, CRC</td>
+                <td class="attr-col-short">AGI</td>
+                <td class="attr-col-short">DIS</td>
+                <td class="attr-col-short">STR</td>
+                <td class="attr-col-short">VIT</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">True Human (OEA)</th>
+                <td>Heirs of Old Earth</td>
+                <td class="attr-col-short">none</td>
+                <td class="attr-col-short">none</td>
+                <td class="attr-col-short">none</td>
+                <td class="attr-col-short">none</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>Every attribute, every Origin</h3>
+        </div>
+        <div class="attr-split">
+        <div class="attr-table-wrap attr-table-wrap--auto" id="attr-grid-wrap">
+          <table class="attr-table attr-table--compact attr-grid">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+              <col class="attr-col-num">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Origin</th>
+                <th scope="col" class="attr-col-num">STR</th>
+                <th scope="col" class="attr-col-num">DEX</th>
+                <th scope="col" class="attr-col-num">AGI</th>
+                <th scope="col" class="attr-col-num">VIT</th>
+                <th scope="col" class="attr-col-num">INT</th>
+                <th scope="col" class="attr-col-num">DIS</th>
+                <th scope="col" class="attr-col-num">CHR</th>
+                <th scope="col" class="attr-col-num">SOC</th>
+                <th scope="col" class="attr-col-num">Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Helios Core</th>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Helium Skimmer</th>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Kuiper Exile</th>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Lunarite</th>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Forge-Born</th>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Venusian</th>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">Vaacci</th>
+                <td class="attr-col-num attr-neg">−10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+20</td>
+                <td class="attr-col-num attr-neg">−20</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num attr-pos">+10</td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">0</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap">True Human (OEA)</th>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num"></td>
+                <td class="attr-col-num">none</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+          <div class="attr-beside">
+          <p>Every Origin's modifiers cancel out, so no Origin is stronger overall, and True Human has no modifiers at all. A blank cell means no modifier. Origin modifiers apply to the rolled attributes. A VIT modifier applies to VIT after it is worked out, and stays with you permanently.</p>
+          </div>
+        </div>
+        <div class="attr-prose attr-prose--single">
+          <h3>What each Origin means in play</h3>
+        </div>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="attr-inplay-wrap">
+          <table class="attr-table attr-table--wide attr-inplay">
+            <colgroup>
+              <col class="attr-col-nowrap">
+              <col class="attr-col-text">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-nowrap">Origin</th>
+                <th scope="col">In play</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Helios Core</strong></th>
+                <td>Sharp and persuasive, but physically soft. Strong in INT-based checks and in boardrooms, with a weak VIT and AGI. Traits: radiation resistance and zero-g tolerance. Weakness: poor vision in the dark.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Helium Skimmer</strong></th>
+                <td>Tough and strong, bred for pressure. High VIT and STR, but dull on immediate thinking. Traits: radiation resistance, dense-atmosphere tolerance and high-g tolerance. Weakness: zero-g.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Kuiper Exile</strong></th>
+                <td>Hardy and steady, but with little standing. High VIT and DIS, low SOC, and fewer doors open to you at career entry. Traits: radiation resistance and zero-g tolerance. Weakness: gravity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Lunarite</strong></th>
+                <td>Methodical geniuses, weak in a gravity well. High INT and DIS, low STR and VIT. Traits: radiation resistance and zero-g tolerance. Weakness: gravity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Forge-Born</strong></th>
+                <td>Disciplined and strong, but clumsy and slow. High DIS and STR, low AGI and DEX. Traits: thin-atmosphere and cold tolerance. Preferred professions: Marines, Machinists and Engineers.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Venusian</strong></th>
+                <td>Passionate and charming, less steady. High CHR and DEX, low DIS and STR. Venusian culture prizes passion over discipline, and a Venusian's term earnings and Blue resistance feel that. Traits: heat, high-pressure and acidity tolerance. Weakness: cold.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>Vaacci</strong></th>
+                <td>Agile and disciplined, but frail. High AGI and DIS, low VIT and STR. Traits: radiation resistance and a resistance to the Blue. Weakness: gravity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-nowrap"><strong>True Human (OEA)</strong></th>
+                <td>Unmodified. Average in every attribute. Trait: True Human. Weakness: radiation and zero-g. True Humans cannot join the Blue Choir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="attr-prose">
+          <p>Traits and weaknesses have no fixed numbers. They shape the story, and your Administrator decides when they matter.</p>
+          <p><strong>Example.</strong> A Venusian rolls 70 and assigns it to CHR, then rolls 66 and assigns it to DIS. The Venusian modifiers make her Charisma 90 (MP +15, MN 3) and her Discipline 46 (MP −5, MN −1). She is a persuasive pilot who spends her pay faster than she saves it.</p>
+        </div>
+        <h2>A short example of creation</h2>
+        <div class="attr-prose">
+          <p>A player wants a Forge-Born machinist (vision: Combat &amp; Security). She rolls seven numbers and spreads them out following the Combat &amp; Security order: DEX, AGI, STR, INT, DIS, CHR, SOC. The Forge-Born modifiers then take effect: +20 DIS, +10 STR, −10 DEX and −20 AGI. She works out Vitality from her new STR and AGI, and Education from her INT, DIS and CHR. Her high DIS gives her extra Background skill picks and a stronger term earnings roll. Her low AGI tells her to avoid zero-g acrobatics until she has trained for it.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
