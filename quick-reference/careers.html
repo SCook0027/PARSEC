@@ -7,6 +7,23 @@
   <title>Careers · Quick Reference · PARSEC</title>
   <link rel="icon" href="../assets/parsec-logo.jpg">
   <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+    .cr-jump{margin-top:1.2em;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:1em;font-size:13px}
+    .cr-jump .cr-jump-label{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+    .cr-jump a{padding:3px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg-card);color:var(--cyan);text-decoration:none;font-weight:600}
+    .cr-jump a:hover,.cr-jump a:focus{border-color:var(--cyan);box-shadow:var(--shadow-cyan)}
+    .attr-page h2 .cr-count{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:.5em}
+    .cr-table tr.cr-career th{background:var(--bg-raised);color:var(--cyan);font-size:13px;font-weight:600;padding:8px 10px;border-top:1px solid var(--line-strong);scroll-margin-top:calc(var(--header-h) + 8px)}
+    .cr-table tr.cr-career .cr-cname{color:var(--gold);font-size:15px;font-weight:700;margin-right:.4em}
+    .cr-table tr.cr-career .cr-nogr{color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+    .cr-table tr.cr-career .cr-blurb{display:block;margin-top:3px;color:var(--text);font-weight:400;line-height:1.4}
+    .cr-table{table-layout:fixed;min-width:980px}
+    .cr-table th.cr-num,.cr-table td.cr-num{text-align:center;font-variant-numeric:tabular-nums}
+    .cr-table td.cr-grp{color:var(--muted)}
+    .cr-table td.cr-pre strong{color:var(--text)}
+    .cr-table .cr-origin{color:var(--gold);font-size:12px}
+    .attr-page h2[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
+  </style>
 </head>
 <body data-root=".." data-page="quick-reference/careers.html">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -30,11 +47,2328 @@
         <span aria-current="page">Careers</span>
       </nav>
       <h1 class="page-title">Careers</h1>
-      <section class="prep-panel" aria-labelledby="prep-title">
-        <p class="prep-kicker">Page in preparation</p>
-        <h2 id="prep-title">This entry is being prepared</h2>
-        <p>The PARSEC family page for <strong>Careers</strong> will be published here. The title, menu and place in the family are already set. Until the entry is written, use the menu to reach the rest of the family.</p>
-      </section>
+      <article class="attr-page">
+        <div class="attr-prose">
+<p>A Career is a two-year term of work, service, or study. Each Career is a ladder of Disciplines that mark the path from novice to master. Entry is never automatic: employers, services, and institutions weigh what you already know against what the post demands. This page lists every Career Discipline with the figures you need to plan an application: the minimum <strong>SOC</strong>, the <strong>SPQ</strong>, the <strong>Cap</strong>, the base <strong>Pay</strong>, and the prerequisite skills.</p>
+<p><strong>Applying.</strong> SOC is the minimum Social standing needed to pass the background check. The first skill listed is the Primary skill and must be within 2 ranks of what is required, and you must hold every listed prerequisite skill at rank 1 or higher. Your Operator Qualification (OQ) is the sum of your ranks in the prerequisite skills. SPQ, the Skill Point Qualification, is the total the Discipline asks for. OQ divided by SPQ is your Operator Admission Modifier (OAM), which cannot exceed 2. Roll 1d100 × OAM and subtract the Discipline's Career Difficulty to get your Career Application Result. A result of 6 or more hires you; anything lower fails, and you spend the term as a Drifter.</p>
+<p>If you pass the gate but fall short on ranks, you can still be taken on, but your term's event roll takes −5 for each rank you are short, to a maximum of −20. If your OQ is above the SPQ, the event roll gets +5 for each point of surplus, to a maximum of +20, and any shortfall cancels that bonus. Skills and how ranks count toward a prerequisite are covered on the <a href="skills.html">Skills</a> page.</p>
+<p><strong>Cap.</strong> The Career Skill Cap is the highest rank any single skill may reach while you serve in that Discipline. You may raise any skill you qualify for up to the Cap; choosing skills that suit the work is recommended but not required.</p>
+<p><strong>Promotion and grade tracks.</strong> From your second term in a Discipline, a hired Operator is promoted when 1d100 × OAM, plus any carried event modifier, reaches 86 or more; Career Difficulty does not count against a promotion. A promotion event on the career's event table can also move you up a rung at once if you meet that rung's prerequisites. Each promotion raises your tier in the Discipline by one and gives 1 skill point. Every tier above 1 adds 10% of the Discipline's base Pay, and the tiers add (tier 3 is +20%). Moving to a different Discipline starts you at tier 1 there, and the old tier is kept if you return.</p>
+<p>Most careers also have a grade track. A core Discipline has Grades 1 to 4 and beyond, and a few senior posts are gated: they need Grade 4 in a named lower Discipline, shown in the Prerequisites column as "Grade 4 in …". The figures in the table are each Discipline's starting figures. Seven careers have no grade track and are listed as ordinary Disciplines: Academic Student, Artist, Athlete (Professional), Convict, Thief, Fugitive, and Drifter.</p>
+<p><strong>Events and pay.</strong> After you are hired, roll 1d100 plus your Modifier Percent (MP) on the career's event table; a natural 01–05 is always 01–05. The event's modifier carries into your next application. Pay is in thousands of scrip per two-year term, so Pay 60 is 60,000 scrip. A negative Pay is a debt, as with Academic Student at −25. The base Pay is adjusted for your tier and for the event result, and any debt is paid off from it before your account starts to grow.</p>
+<p><strong>Mustering out.</strong> At the end of each term you may continue in the Discipline, apply for a new Discipline or Career, or retire. After two or more successful terms of military service (Navy, Marine, Legionnaire, Merchant Marine, or Intelligence Operative), outstanding University Education debt is cancelled. Other muster-out benefits have not been written yet.</p>
+<h3>In short</h3>
+<ul>
+  <li>A term is two years. A Career is a ladder of Disciplines, and each Discipline lists its own SOC, SPQ, Cap, Pay, and prerequisites.</li>
+  <li>You need the SOC, the Primary skill within 2 ranks, and every prerequisite at rank 1 or more. A Career Application Result of 6 or more hires you; a failed application becomes a Drifter term.</li>
+  <li>The Cap limits any one skill while you serve. Promotions add tiers, and each tier above 1 adds 10% to base Pay.</li>
+  <li>Careers are grouped as Civilian, Criminal, Military, and Origin Specific. Use the links below to jump to a group.</li>
+</ul>
+        </div>
+        <nav class="cr-jump" aria-label="Jump to a group of careers">
+          <span class="cr-jump-label">Jump to</span>
+          <a href="#group-civilian">Civilian</a> <a href="#group-criminal">Criminal</a> <a href="#group-military">Military</a> <a href="#group-origin">Origin Specific</a>
+        </nav>
+        <h2 id="group-civilian">Civilian <span class="cr-count">19 careers · 150 disciplines</span></h2>
+        <div class="attr-table-wrap attr-table-wrap--wide">
+          <table class="attr-table attr-table--wide cr-table">
+            <colgroup>
+              <col style="width:13%"><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:7%"><col style="width:27%"><col style="width:29%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cr-name">Discipline</th>
+                <th scope="col" class="cr-grp">Group</th>
+                <th scope="col" class="cr-num">SOC</th>
+                <th scope="col" class="cr-num">SPQ</th>
+                <th scope="col" class="cr-num">Cap</th>
+                <th scope="col" class="cr-num">Pay</th>
+                <th scope="col">Prerequisites</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cr-career" id="career-academic-student"><th colspan="8" scope="colgroup"><span class="cr-cname">Academic Student</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">Academic Student is the formal path of structured education and accelerated skill development. The Operator advances through successive Disciplines—Associate, Graduate, Master, and Doctoral—each representing a higher tier of university study.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Associate</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">−25</td>
+                <td class="cr-pre"><strong>Academics 1</strong></td>
+                <td class="cr-desc">The Operator has completed foundational academic training and demonstrated competence in research methods, structured writing, and instructional presentation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Graduate</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">−25</td>
+                <td class="cr-pre"><strong>Academics (any) 2</strong></td>
+                <td class="cr-desc">The Operator has advanced beyond foundational training and now produces original research under limited supervision.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Masters</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">−25</td>
+                <td class="cr-pre"><strong>Academics (any) 3</strong></td>
+                <td class="cr-desc">The Operator has achieved a high level of independent scholarly competence.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Doctoral</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">−25</td>
+                <td class="cr-pre"><strong>Academics (any) 4</strong></td>
+                <td class="cr-desc">The Operator has reached the highest formal tier of academic training. Doctoral students conceive and direct original research of significant scope, often producing work that advances or challenges existing understanding within their discipline.</td>
+              </tr>
+              <tr class="cr-career" id="career-academic"><th colspan="8" scope="colgroup"><span class="cr-cname">Academic</span><span class="cr-blurb">Working within the University System: teachers, researchers, and institutional contributors.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Administrator</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">−25</td>
+                <td class="cr-pre"><strong>Academics (any) 2</strong>, Administration 2</td>
+                <td class="cr-desc">The Operator has moved from pure scholarship into the management of academic institutions and research programs.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Administrative Director</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Academics (any) 3</strong>, Administration 3, Persuasion (any) 1</td>
+                <td class="cr-desc">The Operator holds senior authority over academic institutions or major research directorates.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Associate Professor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Academics 5</strong>, Academics (any) 3, Administration 3, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Operator has earned recognized standing as an independent scholar and instructor within an academic institution.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Professor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Academics 6</strong>, Academics (any) 4, Administration 4, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Operator holds full professorial rank and is recognized as a senior authority within their academic field.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Department Head</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Academics 8</strong>, Grade 4 in Academic Professor, Academics (any) 5, Administration 5, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator holds formal leadership over an academic department or equivalent research division.</td>
+              </tr>
+              <tr class="cr-career" id="career-artist"><th colspan="8" scope="colgroup"><span class="cr-cname">Artist</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">The Artist Career encompasses the creatives who turn skill and vision into finished works of art.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Starving</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">5</td>
+                <td class="cr-pre"><strong>Artistry (any) 2</strong></td>
+                <td class="cr-desc">The Operator lives at the edge of the artistic world, producing work with little recognition or reliable income. Sales, performances, and patronage are sporadic at best, often barely covering basic needs.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Freelance</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Artistry (any) 3</strong>, Persuasion (Seduce) 1, Electronics (Computers) 1</td>
+                <td class="cr-desc">The Operator works independently, securing modest commissions, local performances, or small-scale sales without long-term institutional support.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Working</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Artistry (any) 4</strong>, Persuasion (Seduce) 2, Electronics (Computers) 2</td>
+                <td class="cr-desc">The Operator has achieved a stable foothold in the artistic economy through regular commissions, recurring performances, or consistent sales. Earnings are reliable enough to support a modest but secure living without constant financial crisis.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Renowned</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Artistry (any) 7</strong>, Persuasion (Seduce) 2, Electronics (Computers) 2, Persuasion (Broker) 1</td>
+                <td class="cr-desc">The Operator has achieved wide recognition across a region, major habitat, or specialized artistic circuit. Demand for their work is strong and consistent, bringing solid earnings and access to better materials, venues, and collaborators.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Celebrity</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">75</td>
+                <td class="cr-pre"><strong>Artistry (any) 9</strong>, Persuasion (Seduce) 2, Electronics (Computers) 2, Persuasion (Broker) 1</td>
+                <td class="cr-desc">The Operator has attained broad fame across the Sol system. Their name is widely recognized, major patrons compete for new works, and earnings are substantial.</td>
+              </tr>
+              <tr class="cr-career" id="career-athlete-professional"><th colspan="8" scope="colgroup"><span class="cr-cname">Athlete (Professional)</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">Professional sports across the Sol system are far more than the competitors who enter the arena, the ring, or the field.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Crimson Brawler</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Athletics (Crimson Brawl) 4</strong>, Athletics 6, Melee (Blunt) 4</td>
+                <td class="cr-desc">The Operator is a trained competitor in the high-stakes athletic contests of the Forge-Born.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Team Captain</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">75</td>
+                <td class="cr-num">17</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">150</td>
+                <td class="cr-pre"><strong>Athletics (Crimson Brawl) 5</strong>, Athletics 6, Melee (Blunt) 4, Persuasion (Command) 2, Recon (Tactical Sight)</td>
+                <td class="cr-desc">The Operator leads a competitive Crimson Brawl team both on and off the field. Captains coordinate strategy, assign roles during matches, and maintain discipline among highly aggressive athletes.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Plasma Torch</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Athletics (Plasma Torch) 4</strong>, Pilot (Small Craft) 6, (Pilot (Zero-G Maneuver) or Gunnery (Beam Weapons)) 4</td>
+                <td class="cr-desc">The Operator competes in the high-risk zero-g contests of the Helios Corporate League.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Vacblade Duelist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Athletics (Vacblade Duel) 4</strong>, Melee (Blade) 6, Melee (Zero-G) 4</td>
+                <td class="cr-desc">The Operator is a trained combatant in the zero-g Vacblade arenas of the Crowned Republic of Ceres.</td>
+              </tr>
+              <tr class="cr-career" id="career-clinician"><th colspan="8" scope="colgroup"><span class="cr-cname">Clinician</span><span class="cr-blurb">The ordinary licensed medical practitioner of the Sol system: clinics, hospital wards, habitat infirmaries and contract work.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Clerk</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Medic (First Aid) 1</strong>, Administration (employer&#x27;s polity) 1</td>
+                <td class="cr-desc">Clinic intake, records, and scheduling, under a practitioner. Enough first aid to stabilize until a Nurse or Doctor takes over.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">EMT</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Medic (First Aid) 3</strong>, Medic (Triage) 1, Medic (Nurse) 1, Athletics 1</td>
+                <td class="cr-desc">Field-response entry work, like Nurse and Doctor&#x27;s Assistant.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Triage</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Medic (Triage) 3</strong>, Medic (First Aid) 3, Medic (Nurse) 1, Athletics 1</td>
+                <td class="cr-desc">The senior emergency role.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Nurse</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Medic (Nurse) 4</strong>, Medic (First Aid) 3, Medic (Triage) 3</td>
+                <td class="cr-desc">Bedside and ward nursing: monitoring, supportive care, first aid, and triage support, usually under a Charge Nurse or Doctor.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Charge Nurse</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Medic (Nurse) 5</strong>, Medic (Triage) 3, Persuasion (Command) 2, Science (Medical) 2</td>
+                <td class="cr-desc">The specialist nurse. Runs a ward or clinic floor, sets nursing priorities, and commands the nursing staff. Terminal on the nursing track.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Doctor&#x27;s Assistant</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Medic (Doctor) 5</strong>, Medic (Nurse) 5, Medic (First Aid) 3, Science (Medical) 2</td>
+                <td class="cr-desc">Supports a Doctor&#x27;s treatment plans: history, basic diagnosis under supervision, and nursing-level care.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Doctor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">55</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">85</td>
+                <td class="cr-pre"><strong>Medic (Doctor) 6</strong>, Medic (Nurse) 5, Medic (First Aid) 3, Science (Medical) 2</td>
+                <td class="cr-desc">Licensed general practitioner. Diagnoses, writes treatment plans, and leads a clinic or ward&#x27;s medical decisions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Surgeon</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Medic (Surgeon) 8</strong>, Grade 4 in Clinician Doctor, Medic (Doctor) 6, Medic (Nurse) 4</td>
+                <td class="cr-desc">Operative repair of trauma and internal damage, on top of a Doctor&#x27;s competence. The top of the doctor track.</td>
+              </tr>
+              <tr class="cr-career" id="career-corporate"><th colspan="8" scope="colgroup"><span class="cr-cname">Corporate</span><span class="cr-blurb">The Corporate Career is the path of economic management, deal-making, and institutional leadership.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">FNG</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Academics (Economics) 2</strong>, Administration 2, Electronics 1</td>
+                <td class="cr-desc">The Operator is a newly placed corporate functionary at the lowest rung of the organizational hierarchy. Work consists of routine tasks performed under close supervision while learning the company’s systems, culture, and unwritten rules.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Broker</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Academics (Economics) 3</strong>, Administration 3, Persuasion (Broker) 2</td>
+                <td class="cr-desc">The Operator specializes in arranging deals, contracts, and exchanges of value on behalf of the organization.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Executive</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">75</td>
+                <td class="cr-pre"><strong>Academics (Economics) 4</strong>, Administration 3, Advocacy (any) 3, Persuasion (Broker) 2</td>
+                <td class="cr-desc">The Operator holds genuine managerial authority within the organization, overseeing projects, budgets, teams, or operational units.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Seat Aspirant</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">80</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Academics (Economics) 5</strong>, Grade 4 in Corporate Executive, Administration 3, Advocacy (any) 3, Persuasion (Broker) 2, Persuasion (any) 2</td>
+                <td class="cr-desc">The Operator is actively competing for a permanent seat on a corporate board or executive council within the Helios Corporate League.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">CEO</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">100</td>
+                <td class="cr-num">19</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">150</td>
+                <td class="cr-pre"><strong>Academics (Economics) 6</strong>, Advocacy (any) 5, Administration 3, Persuasion (Command) 3, Persuasion (Broker) 2</td>
+                <td class="cr-desc">The Operator holds executive authority over a major Helios Corporate League corporation or subsidiary. CEOs set strategic direction, control capital allocation, and answer directly to the broader League hierarchy or the Chairman’s office.</td>
+              </tr>
+              <tr class="cr-career" id="career-councilor"><th colspan="8" scope="colgroup"><span class="cr-cname">Councilor</span><span class="cr-blurb">The Councilor is the professional advocate who represents clients across the legal systems of the Sol system.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Paralegal</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Advocacy (any) 4</strong>, Administration (any) 2, Electronics (Computers) 2</td>
+                <td class="cr-desc">The Operator works in support of licensed advocates, handling the detailed preparation that makes legal practice possible.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Public Defender</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">70</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Advocacy (any) 6</strong>, Administration 2, Electronics (Computers) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator represents clients who cannot afford private counsel, primarily in criminal matters before the courts of the Sol system. Caseloads are heavy, resources are limited, and institutional pressure is constant.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Junior Partner</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">80</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">90</td>
+                <td class="cr-pre"><strong>Advocacy (any) 8</strong>, Administration 2, Electronics (Computers) 2, Persuasion (Broker) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator has earned a junior partnership within a major legal or advocacy firm operating under Concord, League, or independent authority.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Partner</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">90</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">120</td>
+                <td class="cr-pre"><strong>Advocacy (any) 10</strong>, Grade 4 in Counselor Junior Partner, Persuasion (Command) 5, Persuasion (Broker) 5</td>
+                <td class="cr-desc">The Operator holds full partnership in a major advocacy or legal firm operating under Concord, League, or independent authority.</td>
+              </tr>
+              <tr class="cr-career" id="career-cutter"><th colspan="8" scope="colgroup"><span class="cr-cname">Cutter</span><span class="cr-blurb">The Cutter is the indispensable workhorse of the Sol system. These versatile vessels move people, goods, and resources between habitats, planets, and the deep black.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Deck Swab</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">1</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Vacc Suit 1</strong></td>
+                <td class="cr-desc">The Deck Swab is the lowest rank on a cutter and performs the constant, dirty work required to keep a small independent ship functional.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Deck Laborer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 1</strong>, Athletics 1, Vacc Suit 2</td>
+                <td class="cr-desc">The Deck Laborer handles heavier and more technical deck work than a Swab. Tasks include basic mechanical support, cargo handling, emergency patching, and assisting with routine maintenance under supervision.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Able Hand</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Mechanic (Environmental) 2</strong>, Mechanic (Hull &amp; Frame) 2, Vacc Suit 1</td>
+                <td class="cr-desc">The Able Hand is a fully functional crew member capable of independent work across most deck and support tasks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Boarder</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Ranged Combat 3</strong>, Melee (Zero-G) 2, Recon (Tactical Sight) 1, Athletics (Vitality) 1, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Security Boarder is the cutter’s primary combat and security specialist, trained for boarding actions, close defense, and the rapid resolution of internal or external threats.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Copilot</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Electronics (Comms &amp; Sensors) 3</strong>, Pilot (Small Craft) 2, Navigation (System) 1, Navigation (Orbital) 1</td>
+                <td class="cr-desc">The Copilot supports the primary Pilot in all flight operations and is expected to assume full control when required.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Junior Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Engineering (Propulsion) 2</strong>, Mechanic (Propulsion) 2, Engineering (Power) 1, Engineering (Warp) 1</td>
+                <td class="cr-desc">The Junior Engineer works under the senior engineering staff and is responsible for propulsion support, power distribution, and basic warp-system maintenance. The rank requires solid theoretical knowledge combined with practical hands-on skill.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Junior Techie</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 2</strong>, Electronics (Hardware) 2, Electronics (Comms &amp; Sensors) 1, Electronics (Robotics) 1</td>
+                <td class="cr-desc">The Junior Techie handles computer systems, hardware maintenance, communications, and basic robotics support. The role focuses on keeping the ship’s electronic backbone functional under the constraints of limited parts and constant vibration.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Pilot</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Pilot (Small Craft) 5</strong>, Electronics (Comms &amp; Sensors) 3, Navigation (System) 3, Navigation (Orbital) 3</td>
+                <td class="cr-desc">The Pilot is responsible for the safe and effective movement of the cutter in all regimes of flight. This includes system transit, orbital operations, docking, evasion, and any high-risk maneuvers the ship is called upon to perform.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Engineering (Propulsion) 5</strong>, Engineering (Power) 3, Mechanic (Propulsion) 2, Engineering (Warp) 2</td>
+                <td class="cr-desc">The Engineer holds primary responsibility for the cutter’s propulsion, power, and warp systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Junior Medic</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Medic (First Aid) 2</strong>, Medic (Doctor) 2, Medic (Triage) 1, Athletics 1</td>
+                <td class="cr-desc">The Junior Medic works under the ship&#x27;s Medic and handles first aid, basic treatment, and triage support under the constrained conditions of independent operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Medic</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Medic (First Aid) 5</strong>, Medic (Doctor) 3, Medic (Triage) 1, Athletics 1</td>
+                <td class="cr-desc">The Medic is responsible for the health and survival of the crew under the constrained conditions of independent operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Techie</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 5</strong>, Electronics (Hardware) 3, Electronics (Comms &amp; Sensors) 2, Electronics (Robotics) 2</td>
+                <td class="cr-desc">The Techie holds primary responsibility for the cutter’s electronic, computational, and communications systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Captain</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 4</strong>, Grade 4 in Cutter Pilot or Engineer, Advocacy (TOC) 3, Advocacy (any) 3, Administration (any) 3</td>
+                <td class="cr-desc">The Captain holds final authority over an independent cutter and its crew.</td>
+              </tr>
+              <tr class="cr-career" id="career-drifter"><th colspan="8" scope="colgroup"><span class="cr-cname">Drifter</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">The term an Operator spends when an application fails: a ward of the state, housed and minimally provisioned.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Drifter</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">2 × highest skill rank (max 10)</td>
+                <td class="cr-pre">None (follows a failed application)</td>
+                <td class="cr-desc">Not a career of choice. It is what happens when an Operator applies for a formal Discipline and is rejected.</td>
+              </tr>
+              <tr class="cr-career" id="career-engineer"><th colspan="8" scope="colgroup"><span class="cr-cname">Engineer</span><span class="cr-blurb">Engineering is the discipline of designing the complex, integrated systems that make long-term human presence in space possible.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Engineering (Habitat) 3</strong>, Engineering (Structural) 3, Engineering (Power) 1, Academics (Science) 1</td>
+                <td class="cr-desc">The Habitat Technician supports the construction, installation, and basic maintenance of habitat systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Systems Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Engineering (Habitat) 4</strong>, Engineering (Structural) 3, Engineering (Power) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Habitat Systems Engineer designs and integrates major subsystems within habitats. Responsibilities include coordinating structural, environmental, power, and control elements into functional living platforms.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Engineering (Habitat) 5</strong>, Engineering (Structural) 3, Engineering (Power) 2, Science (Material) 1, Academics (Science) 1</td>
+                <td class="cr-desc">The Habitat Specialist leads complex habitat projects under real operational and environmental constraints.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Architect</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Engineering (Habitat) 8</strong>, Grade 4 in Engineer Habitat Specialist, Engineering (Structural) 4, Engineering (Power) 3, Science (Material) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Habitat Architect conceives and oversees complete designs for long-term living platforms.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Starship Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 4</strong>, Engineering (Propulsion) 3, Engineering (Power) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Starship Technician supports the construction, installation, and basic integration of starship systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Starship Systems Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 4</strong>, Engineering (Propulsion) 3, Engineering (Power) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Starship Systems Engineer designs and integrates major subsystems within vessels. Responsibilities include coordinating structure, propulsion, power, and mission systems into coherent, functional platforms.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Starship Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 5</strong>, Engineering (Propulsion) 3, Engineering (Power) 2, Engineering (Warp) 1, Academics (Science) 1</td>
+                <td class="cr-desc">The Starship Specialist leads complex vessel design projects under real performance, mass, and operational constraints.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Starship Architect</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 8</strong>, Grade 4 in Engineer Starship Specialist, Engineering (Propulsion) 4, Engineering (Power) 3, Engineering (Warp) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Starship Architect conceives and oversees complete designs for vessels intended for long-term operation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Power Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Engineering (Power) 3</strong>, Electronics (Hardware) 3, Engineering (Structural) 1, Academics (Science) 1</td>
+                <td class="cr-desc">The Power Technician supports the construction, installation, and basic maintenance of power generation and distribution systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Power Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Engineering (Power) 4</strong>, Electronics (Hardware) 3, Engineering (Structural) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Power Engineer designs and integrates major power generation, distribution, and control systems. Responsibilities include coordinating reactors, converters, cabling, and safety interlocks into reliable, high-capacity networks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Power Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Engineering (Power) 5</strong>, Electronics (Hardware) 3, Engineering (Structural) 2, Science (Physics) 1, Academics (Science) 1</td>
+                <td class="cr-desc">The Power Specialist leads complex power and electrical projects under real operational and safety constraints.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Power Architect</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Engineering (Power) 8</strong>, Grade 4 in Engineer Power Specialist, Electronics (Hardware) 4, Engineering (Structural) 3, Science (Physics) 2, Academics (Science) 1</td>
+                <td class="cr-desc">The Power Architect conceives and oversees complete designs for high-capacity power systems intended for long-term operation.</td>
+              </tr>
+              <tr class="cr-career" id="career-governance"><th colspan="8" scope="colgroup"><span class="cr-cname">Governance</span><span class="cr-blurb">Government careers range from bureaucrats to civil servants to administrators to seat holders.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Registrar</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 2</strong>, Advocacy (employer&#x27;s polity) 2, Investigation (Records) 1</td>
+                <td class="cr-desc">Keeps the government&#x27;s records, licenses, and filings, under an Official.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Official</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 3</strong>, Advocacy (employer&#x27;s polity) 3, Persuasion (Diplomat) 2</td>
+                <td class="cr-desc">The working civil servant who applies the rules and represents the office.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Commissioner</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">75</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 5</strong>, Advocacy (employer&#x27;s polity) 3, Persuasion (Diplomat) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">Appointed head of a bureau or commission; sets priorities and commands staff.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Delegate</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">80</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 6</strong>, Advocacy (employer&#x27;s polity) 4, Persuasion (Diplomat) 3, Persuasion (Command) 2</td>
+                <td class="cr-desc">Holds a governing or legislative seat.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Committee Chair</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">100</td>
+                <td class="cr-num">19</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">150</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 7</strong>, Grade 4 in Governance Delegate, Advocacy (employer&#x27;s polity) 5, Persuasion (Diplomat) 4, Persuasion (Command) 3</td>
+                <td class="cr-desc">A Delegate who leads a committee of the chamber, setting its agenda and reporting its work.</td>
+              </tr>
+              <tr class="cr-career" id="career-habitat-operations"><th colspan="8" scope="colgroup"><span class="cr-cname">Habitat Operations</span><span class="cr-blurb">The career path that keeps a habitat in orbit, spinning, able to support life, and sustained.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Hand</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Mechanic (Environmental) 1</strong>, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The bottom of the duty roster. Hands change filters, clear drains, haul stores and suit up for the outside jobs nobody else wants. Every habitat hires them from its own residents.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Life Support Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (Environmental) 2</strong>, Engineering (Habitat) 1, Survival (Vacuum) 1, Medic (First Aid) 1</td>
+                <td class="cr-desc">Keeps the air, water and heat inside tolerance. Life Support Technicians service scrubbers, recyclers and pressure regulators, answer the alarms, and are first in when a section goes bad.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Environmental Systems Chief</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">55</td>
+                <td class="cr-pre"><strong>Engineering (Habitat) 4</strong>, Mechanic (Environmental) 4, Engineering (Power) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">Owns the habitat&#x27;s life-support plant. The Chief plans the load (how many bodies the air can carry), schedules the overhauls and decides which section gets power when power is short.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Ring Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (Hull &amp; Frame) 2</strong>, Vacc Suit (Standard Work Suit) 2, Mechanic (Power Systems) 1, Mechanic (Machinery) 1</td>
+                <td class="cr-desc">Works the spin. Ring Technicians inspect bearings, drive motors, seals and plating, patch the frame and walk the outer hull in work suits.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Ring Chief</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">55</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 4</strong>, Mechanic (Hull &amp; Frame) 4, Engineering (Habitat) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">Answers for the habitat&#x27;s frame and spin. The Ring Chief tracks hull stress, signs off on every spin-up and spin-down, and decides when the frame can&#x27;t take a push.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Station-Keeping Rating</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Pilot (Capital) 2</strong>, Navigation (Orbital) 2, Electronics (Comms &amp; Sensors) 1, Mechanic (Propulsion) 1</td>
+                <td class="cr-desc">Thruster watch. Station-Keeping Ratings fire the scheduled burns that hold the habitat in its orbit, track debris and traffic and keep the docking lanes clear.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Orbit-Keeping Officer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Pilot (Capital) 4</strong>, Navigation (Orbital) 4, Electronics (Comms &amp; Sensors) 3, Engineering (Propulsion) 2</td>
+                <td class="cr-desc">Plans the habitat&#x27;s orbit for years ahead: decay, boosts, collision avoidance and the propellant budget. When a big hull drifts toward something, the Orbit-Keeping Officer moves it.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Stores Clerk</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 2</strong>, Academics (Economics) 1, Persuasion (Broker) 1</td>
+                <td class="cr-desc">Counts everything. Stores Clerks keep the inventory of food, water, spares and propellant, file the import paperwork and know exactly how many days the habitat could last if the ships stopped coming.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Cycle Technician</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (Environmental) 2</strong>, Science (Biology) 2, Mechanic (Machinery) 1</td>
+                <td class="cr-desc">Closes the loop. Cycle Technicians run the water and waste recyclers and tend the food bays: algae vats, hydroponic racks, the soil decks of the bigger habitats.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Sustainment Officer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 3</strong>, Mechanic (Environmental) 3, Science (Biology) 3, Academics (Economics) 2, Persuasion (Broker) 2</td>
+                <td class="cr-desc">The habitat&#x27;s quartermaster. The Sustainment Officer balances what the habitat grows and recycles against what it must import, negotiates supply contracts and sets the ration when the numbers go wrong.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Operations Chief</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">45</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 4</strong>, Grade 4 in Habitat Operations Environmental Systems Chief or Ring Chief or Orbit-Keeping Officer or Sustainment Officer or Port Coordinator, Engineering (Habitat) 4, Administration (employer&#x27;s polity) 3, (Engineering (Structural) 3 or Navigation (Orbital) 3 or Science (Biology) 3), Mechanic (Environmental) 2</td>
+                <td class="cr-desc">Second in command. The Operations Chief runs the habitat day to day across every section and stands in for the Director. They handle the duty roster, the inspections and the polity&#x27;s paperwork.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Habitat Director</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">55</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">85</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 6</strong>, Engineering (Habitat) 5, Administration (employer&#x27;s polity) 4, Persuasion (Diplomat) 3, Academics (Economics) 2</td>
+                <td class="cr-desc">Runs the habitat. The Director answers to the owning polity, corporation or clan for every life aboard, and to the residents for every ration cut. Authority is broad, but every decision is a political one.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Dock Hand</th>
+                <td class="cr-grp">Civilian · Port track</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 2</strong>, Vacc Suit (Heavy Duty Exosuit) 1, Athletics (Strength) 1</td>
+                <td class="cr-desc">Works the docking bays: mates collars, runs the loaders, moves containers and baggage in exosuits and keeps the bay machinery turning.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Traffic Rating</th>
+                <td class="cr-grp">Civilian · Port track</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Navigation (Orbital) 2</strong>, Electronics (Comms &amp; Sensors) 2, Pilot (Small Craft) 1</td>
+                <td class="cr-desc">Port control watchstander. Traffic Ratings assign approach lanes and berths, talk ships in, and take a tug out when a hull needs a nudge.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Port Coordinator</th>
+                <td class="cr-grp">Civilian · Port track</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 3</strong>, Persuasion (Broker) 3, Navigation (Orbital) 2, Mechanic (Machinery) 2, Electronics (Comms &amp; Sensors) 1, Engineering (Habitat) 1</td>
+                <td class="cr-desc">Runs the arrivals. The Port Coordinator schedules berths, clears passengers and cargo through the habitat&#x27;s documentation checks, sets port fees with the ship&#x27;s purser or clerk and decides what moves first when the bays are full.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Harbormaster</th>
+                <td class="cr-grp">Civilian · Port track</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Administration (employer&#x27;s polity) 4</strong>, Grade 4 in Habitat Operations Port Coordinator, Navigation (Orbital) 4, Electronics (Comms &amp; Sensors) 3, Persuasion (Command) 2, Persuasion (Broker) 2, Engineering (Habitat) 1 (R-355)</td>
+                <td class="cr-desc">Answers for the port. The Harbormaster sets traffic rules, closes the approaches in an emergency, signs every berth and customs clearance, and is the habitat&#x27;s face to every captain who docks.</td>
+              </tr>
+              <tr class="cr-career" id="career-industrial"><th colspan="8" scope="colgroup"><span class="cr-cname">Industrial</span><span class="cr-blurb">The Industrial career exists to extract, process, and build. Its practitioners are the operators who turn raw material into usable product and keep the machinery of production running under real conditions.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Manufacturing Laborer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 1</strong>, Electronics (Robotics) 1</td>
+                <td class="cr-desc">The Manufacturing Laborer is the entry-level position in industrial production.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Manufacturing Worker</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 2</strong>, Electronics (Robotics) 2</td>
+                <td class="cr-desc">The Manufacturing Worker forms the core of the production floor. They operate machinery, manage robotic assists, and carry out the primary assembly and fabrication tasks that turn components into finished or semi-finished goods.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Manufacturing Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 4</strong>, Electronics (Robotics) 3, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Manufacturing Specialist is the senior technical authority on the production floor.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Manufacturing Manager</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 4</strong>, Grade 4 in Industrial Manufacturing Specialist, Electronics (Robotics) 3, Persuasion (Command) 3, Administration (any) 2</td>
+                <td class="cr-desc">The Manufacturing Manager directs the full production effort within a facility or major work section. They assign personnel, set output priorities, and make the decisions that balance throughput, quality, and equipment health.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Mining Laborer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Athletics 1</strong>, Vacc Suit 1</td>
+                <td class="cr-desc">The Mining Laborer is the entry point into industrial extraction.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Mining Worker</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Gunnery (Beam Weapons) 2</strong>, Athletics 1, Vacc Suit (Heavy Duty Exosuit) 1</td>
+                <td class="cr-desc">The Mining Worker forms the backbone of active extraction crews. They operate energy-beam systems, manage collection gear, and handle the day-to-day work of breaking down mined material and recovering both solids and volatiles.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Mining Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Gunnery (Beam Weapons) 3</strong>, Drive (Hover) 2, Vacc Suit (Heavy Duty Exosuit) 2, Athletics 1</td>
+                <td class="cr-desc">The Mining Specialist is the senior technical operator on an extraction crew. They run the most demanding beam operations, fine-tune collection systems for mixed ice and rock, and diagnose problems that would stop less experienced workers.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Mining Manager</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Gunnery (Beam Weapons) 3</strong>, Grade 4 in Industrial Mining Specialist, Drive (Hover) 3, Persuasion (Command) 2, Vacc Suit (Heavy Duty Exosuit) 2, Science (Planetology or Physics) 1, Athletics 1</td>
+                <td class="cr-desc">The Mining Manager directs the full extraction effort on a claim or work site. They assign crews, set production priorities, and make the real-time decisions that balance output against safety and equipment limits.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Refining Laborer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 1</strong>, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Refining Laborer is the entry-level position in industrial processing.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Refining Worker</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 2</strong>, Science (Chemistry) 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Refining Worker forms the core of the processing crew.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Refining Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 3</strong>, Science (Chemistry) 3, Persuasion (Command) 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Refining Specialist is the senior technical operator within a processing facility.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Refining Manager</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Mechanic (Machinery) 3</strong>, Grade 4 in Industrial Refining Specialist, Science (Chemistry) 3, Persuasion (Command) 2, Administration (any) 2, Science (Physics) 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Refining Manager directs the full processing effort within a refinery or major processing section.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Shipwright Laborer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Athletics 1</strong>, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Shipwright Laborer is the entry-level position in vessel construction and repair.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Shipwright Worker</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Mechanic (Hull &amp; Frame) 2</strong>, Mechanic (Power Systems) 1, Athletics 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Shipwright Worker forms the core of the construction and repair crew. They perform the primary structural and systems work on hulls and frames, install or replace sections, and assist with power and utility routing under general direction.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Shipwright Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Mechanic (Hull &amp; Frame) 3</strong>, Mechanic (Power Systems) 2, Pilot (Small Craft) 2, Persuasion (Command) 1, Athletics 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Shipwright Specialist is the senior technical authority on complex construction and repair tasks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Shipwright Manager</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">70</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Mechanic (Hull &amp; Frame) 3</strong>, Mechanic (Power Systems) 3, Pilot (Small Craft) 2, Persuasion (Command) 2, Athletics 1, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">The Shipwright Manager directs the full construction or major repair effort on a vessel. They assign crews, set work priorities, and make the decisions that balance structural integrity, systems integration, and schedule.</td>
+              </tr>
+              <tr class="cr-career" id="career-merchant-marine"><th colspan="8" scope="colgroup"><span class="cr-cname">Merchant Marine</span><span class="cr-blurb">Crews of medium to large freighters that carry commerce and military supply within the Sol system and out to the colonies.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Deckhand</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">1</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Vacc Suit 1</strong></td>
+                <td class="cr-desc">The bottom of a freighter&#x27;s crew. A Deckhand scrubs, hauls stores, clears waste lines and holds a line for whoever needs one. The work is menial but salaried, and freight lines take on unskilled hands every port call.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Cargo Handler</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Vacc Suit (Heavy Duty Exosuit) 2</strong>, Athletics (Strength) 1, Mechanic (Machinery) 1</td>
+                <td class="cr-desc">A freighter is mostly hold. Handlers stow, secure and unload containers, working heavy exosuits and loading machinery in zero-g and under spin. A badly secured load can kill a crew, so the line&#x27;s safety record rides on them.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Able Spacer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Vacc Suit (Heavy Duty Exosuit) 3</strong>, Mechanic (Hull &amp; Frame) 2, Mechanic (Machinery) 2</td>
+                <td class="cr-desc">A rated hand trusted with hull work, cargo rigging and machinery repair without supervision. Able Spacers lead small work parties during loading and stand damage-control watches.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Boatswain</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 3</strong>, Grade 4 in Merchant Marine Able Spacer, Vacc Suit (Heavy Duty Exosuit) 3, Mechanic (Hull &amp; Frame) 3, Administration (any) 2</td>
+                <td class="cr-desc">The senior rating on deck and the master of the holds. The Boatswain runs the deck crew and signs off on the stowage plan with the Purser. They answer for every load secured or lost.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Engine Rating</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Mechanic (Propulsion) 2</strong>, Mechanic (Power Systems) 2, Mechanic (Environmental) 1</td>
+                <td class="cr-desc">The junior hand in the engine spaces. Engine Ratings keep propulsion, power and life support running through the long burns between ports.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Ship&#x27;s Engineer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Engineering (Propulsion) 4</strong>, Engineering (Power) 3, Mechanic (Propulsion) 3, Mechanic (Power Systems) 2</td>
+                <td class="cr-desc">A licensed officer responsible for a freighter&#x27;s drive and power plant. Long hauls under tight margins make the Engineer the reason a ship arrives at all.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Rating</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Ranged Combat (any) 2</strong>, Melee (Zero-G) 1, Recon (Tactical Sight) 1</td>
+                <td class="cr-desc">One of a freighter&#x27;s few armed crew. Security Ratings guard the holds at port, deter boarders and police the crew. Lines keep the detail small: freighters carry cargo, not marines.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Master-at-Arms</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Ranged Combat (any) 3</strong>, Recon (Tactical Sight) 3, Persuasion (Command) 2, Melee (Zero-G) 1</td>
+                <td class="cr-desc">The head of the ship&#x27;s security detail. The Master-at-Arms plans port security, briefs crew on boarding drills and handles the escorts and inspectors that come with military supply runs.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Bridge Rating</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Pilot (Capital) 2</strong>, Electronics (Comms &amp; Sensors) 2, Navigation (System) 1, Navigation (Orbital) 1</td>
+                <td class="cr-desc">Helm and comms watchstander. Bridge Ratings fly the big hull on routine legs under supervision, run traffic comms and keep the plot.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Second Mate</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Pilot (Capital) 4</strong>, Navigation (System) 3, Navigation (Orbital) 3, Electronics (Comms &amp; Sensors) 3</td>
+                <td class="cr-desc">A licensed navigating officer. The Second Mate plots the ship&#x27;s transfers, stands the bridge watch and flies approaches into crowded stations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Cargo Clerk</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Administration (any) 2</strong>, Persuasion (Broker) 1, Academics (Economics) 1</td>
+                <td class="cr-desc">Keeps the manifests, customs filings and freight bills. Cargo Clerks handle the cargo documentation checks at every inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Purser</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Persuasion (Broker) 4</strong>, Administration (any) 3, Advocacy (any) 2, Academics (Economics) 1</td>
+                <td class="cr-desc">The ship&#x27;s commercial officer. The Purser negotiates cargo, port fees and charter terms, files Treaty of Charon trade paperwork and keeps the ship solvent between contracts.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Ship&#x27;s Medic</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Medic (First Aid) 3</strong>, Medic (Triage) 2, Medic (Nurse) 2, Mechanic (Environmental) 1</td>
+                <td class="cr-desc">The only medical care for weeks of transit. Ship&#x27;s Medics treat crush injuries from cargo work, vacuum exposure and illness, and keep life support healthy.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">First Mate</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 4</strong>, Grade 4 in Merchant Marine Second Mate or Ship&#x27;s Engineer, Administration (any) 3, Advocacy (any) 3, Persuasion (Broker) 2</td>
+                <td class="cr-desc">Second in command. The First Mate runs the ship day to day, stands in for the Master and must be qualified to fly or run the engines. They handle crew discipline and the line&#x27;s paperwork.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Master</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">90</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 6</strong>, Grade 1 in Merchant Marine First Mate, Advocacy (any) 4, Administration (any) 3, Persuasion (Broker) 2</td>
+                <td class="cr-desc">The licensed captain of a merchant freighter. The Master answers to the line or charterer for the ship, crew and cargo. Authority under way is absolute, but it is bound by contract, insurance and Treaty of Charon law.</td>
+              </tr>
+              <tr class="cr-career" id="career-miner"><th colspan="8" scope="colgroup"><span class="cr-cname">Miner</span><span class="cr-blurb">A career that ranges from finding claims, through mining them, to running mining operations.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Claim Hand</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Recon (Prospector) 1</strong>, Vacc Suit (Standard Work Suit) 1</td>
+                <td class="cr-desc">Crews for a prospector or a small claim. Hands haul sample cores, set beacons, run the drill sled and learn what a good return looks like.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Prospector</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Recon (Prospector) 2</strong>, Electronics (Comms &amp; Sensors) 2, Science (Planetology) 1, Pilot (Small Craft) 1</td>
+                <td class="cr-desc">Finds the body. Prospectors fly a small craft into lightly charted volume, sweep with sensors, read mineral and ice signs, and decide which rock is worth a claim.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Claim Holder</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Recon (Prospector) 4</strong>, Advocacy (registry&#x27;s polity) 2, Electronics (Comms &amp; Sensors) 2, Science (Planetology) 2, Administration (registry&#x27;s polity) 1</td>
+                <td class="cr-desc">Stakes and files. The Holder marks the body, files a clean, defensible claim with the registry, defends it against counter-filings and claim jumpers, and sells or leases what the crew can&#x27;t work.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Claim Miner</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Demolition (Excavation) 2</strong>, Vacc Suit (Heavy Duty Exosuit) 2, Recon (Prospector) 1, Gunnery (Beam Weapons) 1</td>
+                <td class="cr-desc">Works the face. Claim Miners place the excavation charges, cut ice and rock with mining beams, and bag what comes loose, in heavy exosuits far from any rescue.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Rig Boss</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Demolition (Excavation) 3</strong>, Persuasion (Command) 3, Vacc Suit (Heavy Duty Exosuit) 2, Recon (Prospector) 2, Mechanic (Machinery) 2</td>
+                <td class="cr-desc">Runs the crew on one claim. The Boss sets the blast plan, keeps the rigs running with spares that are months away, and decides when a fractured face is too dangerous to work.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Mine Operator</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">75</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 5</strong>, Grade 4 in Miner Claim Holder or Rig Boss, Recon (Prospector) 4, Persuasion (Broker) 3, Advocacy (any) 3, Administration (any) 3</td>
+                <td class="cr-desc">Owns the operation. The Operator holds one or more claims, hires the crews, contracts haulers and refiners, sells the output, and answers to the registry and the Treaty of Charon for all of it.</td>
+              </tr>
+              <tr class="cr-career" id="career-scientist"><th colspan="8" scope="colgroup"><span class="cr-cname">Scientist</span><span class="cr-blurb">The Scientist operates at the frontier where theory meets the real world.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Research Aide</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Science (any) 4</strong>, Science (any) 2, Academics (Science) 2</td>
+                <td class="cr-desc">The Research Aide is the entry point into applied science.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Field Researcher</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Science (any) 5</strong>, Academics (Science) 3, Science (any) 2, Administration 1</td>
+                <td class="cr-desc">The Field Researcher works independently or as lead on smaller projects, collecting data where laboratory conditions do not exist. They design sampling runs, adapt instruments to local constraints, and decide when a data set is good enough to stand.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Research Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Science (any) 6</strong>, Academics (Science) 3, Science (any) 3, Administration 2, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Research Specialist has moved beyond routine data collection into directed, high-value investigation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Principal Scientist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">100</td>
+                <td class="cr-pre"><strong>Science (any) 8</strong>, Grade 4 in Scientist Research Specialist, Academics (Science) 3, Science (any) 4, Administration 3, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Principal Scientist stands at the point where research becomes institutional.</td>
+              </tr>
+              <tr class="cr-career" id="career-security"><th colspan="8" scope="colgroup"><span class="cr-cname">Security</span><span class="cr-blurb">Civilian security, usable on habitats, stations, colonies and corporate sites.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Guard</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">12</td>
+                <td class="cr-pre"><strong>Recon (Passive Scan) 1</strong>, Melee (Blunt) 1</td>
+                <td class="cr-desc">Stands a door. Guards watch the hatches, the lift lobbies and the corporate stores, carry a stun baton and call it in when something is wrong.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Constable</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Melee (Blunt) 2</strong>, Advocacy (employer&#x27;s polity) 1, Persuasion (Command) 1, Recon (Passive Scan) 1, Ranged Combat (Energy) 1</td>
+                <td class="cr-desc">Walks a beat. Constables know the residents by name, break up fights before they become feuds, make arrests under the polity&#x27;s law and carry a sidearm they are trained never to fire near a hull.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Watch Sergeant</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 4</strong>, Melee (Blunt) 3, Advocacy (employer&#x27;s polity) 2, Recon (Tactical Sight) 2, Medic (First Aid) 1</td>
+                <td class="cr-desc">Runs a shift. The Sergeant sets the beats, leads the line when a ration queue turns into a crowd, and keeps a riot in one corridor from spreading into the next.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Investigator</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Investigation (Interview) 2</strong>, Investigation (Forensics) 2, Recon (Pattern Reading) 1, Advocacy (employer&#x27;s polity) 1</td>
+                <td class="cr-desc">Works the case. Investigators interview witnesses, process scenes and build the file a magistrate will accept.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Senior Investigator</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">55</td>
+                <td class="cr-pre"><strong>Investigation (Interview) 4</strong>, Investigation (Forensics) 3, Recon (Pattern Reading) 2, Investigation (Records) 2, Advocacy (employer&#x27;s polity) 2</td>
+                <td class="cr-desc">Owns the hard cases: killings in the lower decks, embezzlement in the stores, the theft nobody should have been able to commit. Seniors run the evidence room and testify.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Checkpoint Officer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Recon (Passive Scan) 2</strong>, Electronics (Security) 1, Administration (employer&#x27;s polity) 1, Advocacy (employer&#x27;s polity) 1</td>
+                <td class="cr-desc">Holds the gate. Checkpoint Officers screen passengers and crews at the docks and section locks, run the scanners and decide who walks through.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Customs Inspector</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre"><strong>Recon (Passive Scan) 3</strong>, Investigation (Records) 3, Administration (employer&#x27;s polity) 2, Vacc Suit (Standard Work Suit) 2, Advocacy (employer&#x27;s polity) 1</td>
+                <td class="cr-desc">Opens the cargo. Inspectors board docked ships in work suits, check manifests against holds and find what the papers leave out.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Response Officer</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 2</strong>, Ranged Combat (Energy) 2, Vacc Suit (Tactical Boarding Suit) 2, Melee (Zero-G) 2</td>
+                <td class="cr-desc">Goes in when the door must be opened. Response Officers suit up for breached sections, armed standoffs and crews that refuse inspection.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Tactical Team Leader</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 4</strong>, Persuasion (Command) 3, Ranged Combat (Energy) 3, Demolition (Breaching) 2, Persuasion (Diplomat) 2</td>
+                <td class="cr-desc">Leads the team through the hatch. The Leader plans the entry, places the breaching charge so it opens a door and not the hull, and talks to the hostage-taker first.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Chief</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">45</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">65</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 5</strong>, Grade 4 in Security Watch Sergeant or Senior Investigator or Customs Inspector or Tactical Team Leader, Advocacy (employer&#x27;s polity) 3, Administration (employer&#x27;s polity) 3, (Recon (Tactical Sight) 3 or Investigation (Interview) 3 or Recon (Passive Scan) 3), Recon (Pattern Reading) 2</td>
+                <td class="cr-desc">Commands the habitat&#x27;s or site&#x27;s security force: every shift, case, checkpoint and team. The Chief answers to the director for order and to the magistrate for every arrest.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Director of Security</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">55</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 6</strong>, Advocacy (employer&#x27;s polity) 4, Administration (employer&#x27;s polity) 4, Persuasion (Diplomat) 3, Academics (Strategic Planning) 3</td>
+                <td class="cr-desc">Sets security policy for a large habitat, a corporate network or a polity district. The Director decides when to call the Legion, and lives with the call.</td>
+              </tr>
+              <tr class="cr-career" id="career-surveyor"><th colspan="8" scope="colgroup"><span class="cr-cname">Surveyor</span><span class="cr-blurb">The Surveyor is the professional who turns the vast, poorly charted volumes of the outer system into legally recognized and navigable space.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Survey Aid</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Electronics (Comms &amp; Sensors) 2</strong>, Science (Planetology) 1, Advocacy (any) 1</td>
+                <td class="cr-desc">The Survey Aid is the entry-level position in the profession. Assigned to an experienced surveyor or small team, the Aid handles the fundamental work of sensor operation, data logging, and preliminary object tracking.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Field Surveyor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Electronics (Comms &amp; Sensors) 3</strong>, Science (Planetology) 2, Advocacy (any) 2</td>
+                <td class="cr-desc">The Field Surveyor leads small teams aboard cutters and temporary platforms, conducting the core work of locating, tracking, and documenting objects of legal significance.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Licensed Surveyor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Advocacy (any) 4</strong>, Administration (any) 4, Electronics (Comms &amp; Sensors) 3, Science (Planetology) 2, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Licensed Surveyor coordinates multiple field teams and carries formal authority to validate survey results for Registry submission.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Senior Surveyor</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">75</td>
+                <td class="cr-pre"><strong>Advocacy (any) 5</strong>, Grade 4 in Surveyor Licensed Surveyor, Administration (any) 5, Electronics (Comms &amp; Sensors) 3, Science (Planetology) 3, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Senior Surveyor stands at the highest operational level of the profession. They oversee teams of teams, set survey priorities across multiple Domains, and serve as the primary point of contact between field operations and TOC administrators.</td>
+              </tr>
+              <tr class="cr-career" id="career-techie"><th colspan="8" scope="colgroup"><span class="cr-cname">Techie</span><span class="cr-blurb">The Techie career is built on mastery of electrical systems, with primary focus on computers, communications, sensors, robotics, and the hardware that makes them function.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Bench Tech</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Electronics (Hardware) 1</strong>, Electronics (Computers) 1</td>
+                <td class="cr-desc">The Bench Tech performs routine electronic maintenance and component-level repair. Work centers on diagnosing common failures, replacing boards and modules, testing circuits, and restoring basic systems to operational status.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Systems Tech</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Electronics (Hardware) 4</strong>, Electronics (Computers) 2</td>
+                <td class="cr-desc">The Systems Tech maintains and troubleshoots multi-system electronic installations that combine computers, sensors, power distribution, and communications gear.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Hardware Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Electronics (Hardware) 5</strong>, Electronics (Computers) 3, Electronics (Comms &amp; Sensors) 1, Administration (any) 1</td>
+                <td class="cr-desc">The Hardware Specialist designs, fabricates, and integrates custom electronic systems under real-world constraints. Work frequently occurs with limited resources, non-standard components, incomplete documentation, or hostile environments.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Hardware Architect</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">21</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">120</td>
+                <td class="cr-pre"><strong>Electronics (Hardware) 8</strong>, Grade 4 in Techie Hardware Specialist, Electronics (Computers) 4, Electronics (Comms &amp; Sensors) 3, Administration 3, Persuasion (Command) 3</td>
+                <td class="cr-desc">The Hardware Architect conceives and oversees the design of large-scale, high-reliability electronic systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Coder</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 1</strong>, Electronics (Hardware) 1</td>
+                <td class="cr-desc">The Coder writes and maintains basic operational software and scripts that keep systems functioning. Typical work includes simple automation routines, data handling, logging, and control programs that support day-to-day operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Systems Coder</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 4</strong>, Electronics (Hardware) 2</td>
+                <td class="cr-desc">The Systems Coder develops software that integrates sensors, communications, and control systems into coherent operational tools. Work requires understanding both the code and the hardware it drives.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Software Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 5</strong>, Electronics (Hardware) 3, Administration (any) 1</td>
+                <td class="cr-desc">The Software Specialist designs advanced software architectures while remaining within the hard limits imposed by the Treaty of Charon on artificial intelligence.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Software Architect</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">21</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">120</td>
+                <td class="cr-pre"><strong>Electronics (Computers) 8</strong>, Grade 4 in Techie Software Specialist, Electronics (Hardware) 4, Electronics (Comms &amp; Sensors) 3, Administration 3, Persuasion (Command) 3</td>
+                <td class="cr-desc">The Software Architect defines the high-level structure of critical software systems that support entire organizations or vessels.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Droid Tech</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Electronics (Robotics) 1</strong>, Electronics (Hardware) 1</td>
+                <td class="cr-desc">The Droid Tech maintains and repairs basic automated systems and simple robots. Work focuses on mechanical-electrical integration, routine servicing, sensor calibration, and restoring function to standard units according to established procedures.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Automation Tech</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Electronics (Robotics) 4</strong>, Electronics (Hardware) 2</td>
+                <td class="cr-desc">The Automation Tech integrates and tunes multi-unit robotic and automated systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Robotics Specialist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Electronics (Robotics) 5</strong>, Electronics (Hardware) 3, Administration (any) 1</td>
+                <td class="cr-desc">The Robotics Specialist designs specialized robots and semi-autonomous systems for specific operational needs.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Master Robotist</th>
+                <td class="cr-grp">Civilian</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">21</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">120</td>
+                <td class="cr-pre"><strong>Electronics (Robotics) 8</strong>, Grade 4 in Techie Robotics Specialist, Electronics (Hardware) 4, Electronics (Comms &amp; Sensors) 3, Administration 3, Persuasion (Command) 3</td>
+                <td class="cr-desc">The Master Robotist creates advanced autonomous systems and fully automated production environments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="group-criminal">Criminal <span class="cr-count">5 careers · 20 disciplines</span></h2>
+        <div class="attr-table-wrap attr-table-wrap--wide">
+          <table class="attr-table attr-table--wide cr-table">
+            <colgroup>
+              <col style="width:13%"><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:7%"><col style="width:27%"><col style="width:29%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cr-name">Discipline</th>
+                <th scope="col" class="cr-grp">Group</th>
+                <th scope="col" class="cr-num">SOC</th>
+                <th scope="col" class="cr-num">SPQ</th>
+                <th scope="col" class="cr-num">Cap</th>
+                <th scope="col" class="cr-num">Pay</th>
+                <th scope="col">Prerequisites</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cr-career" id="career-convict"><th colspan="8" scope="colgroup"><span class="cr-cname">Convict</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">The Convict Career is never chosen. It begins when an Operator runs afoul of the law and is sentenced to an involuntary term of imprisonment.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Inmate</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">&lt;−10</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">0</td>
+                <td class="cr-pre">—</td>
+                <td class="cr-desc">The Operator occupies the baseline status of the incarcerated population. Daily life consists of assigned labor, strict routine, and the constant need to avoid becoming a target. Protection is scarce, resources are limited, and standing is minimal.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Trustee</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">−10</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">5</td>
+                <td class="cr-pre"><strong>Survival (any) 2</strong>, Melee (Unarmed) 2, Recon (Streetwise) 2, Persuasion (Deception) 1</td>
+                <td class="cr-desc">The Operator has earned a measure of institutional trust and is assigned better work details or limited responsibilities inside the facility.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Shot Caller</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">−10</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Survival (any) 3</strong>, Melee (Unarmed) 3, Recon (Streetwise) 3, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator holds informal influence over a group, block, or faction within the prison. Authority comes from reputation, alliances, or fear rather than official appointment.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fixer</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">−10</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Survival (any) 3</strong>, Recon (Streetwise) 4, Persuasion (Broker) 3, Persuasion (Deception) 2</td>
+                <td class="cr-desc">The Operator is a former convict who has turned street knowledge and underworld contacts into a practical trade. Fixers arrange deals, move restricted goods, and solve problems that official channels cannot touch.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Kingpin</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">−10</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Survival (any) 4</strong>, Recon (Streetwise) 5, Persuasion (Broker) 4, Persuasion (Command) 3</td>
+                <td class="cr-desc">The Operator has risen from convict origins to control a significant underworld network. Kingpins command loyalty through a combination of reputation, calculated violence, and carefully distributed favors.</td>
+              </tr>
+              <tr class="cr-career" id="career-criminal"><th colspan="8" scope="colgroup"><span class="cr-cname">Criminal</span><span class="cr-blurb">The Criminal Career is less about committing the crime than about directing it.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Shadow Runner</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 1</strong>, Persuasion (Deception) 1</td>
+                <td class="cr-desc">The Operator works at the lowest tier of the criminal underworld, taking small and often disposable jobs that more established figures prefer not to touch.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Operator</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 3</strong>, Persuasion (Seduce) 1, Persuasion (Deception) 1</td>
+                <td class="cr-desc">The Operator has moved beyond disposable street work and now handles more demanding field assignments.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fixer</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 5</strong>, Persuasion (Broker) 3, Persuasion (Deception) 2, Persuasion (Seduce) 1</td>
+                <td class="cr-desc">The Operator specializes in making arrangements rather than executing the most dangerous fieldwork.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Underboss</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 6</strong>, Grade 4 in Criminal Fixer, Persuasion (Broker) 4, Persuasion (Deception) 2, Persuasion (Command) 2, Persuasion (Seduce) 1</td>
+                <td class="cr-desc">The Operator holds real authority within a criminal organization, managing crews, overseeing multiple ongoing enterprises, and enforcing discipline on behalf of higher leadership.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Boss</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">22</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">120</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 10</strong>, Persuasion (Broker) 5, Persuasion (Deception) 3, Persuasion (Command) 3, Persuasion (Seduce) 1</td>
+                <td class="cr-desc">The Operator stands at the head of a criminal network, directing major enterprises, setting strategy, and deciding who prospers or disappears.</td>
+              </tr>
+              <tr class="cr-career" id="career-enforcer"><th colspan="8" scope="colgroup"><span class="cr-cname">Enforcer</span><span class="cr-blurb">An Enforcer sells violence for scrip. Criminals, corporations, ship captains, and even governments hire them when force is required and official channels are inconvenient or unavailable. Social Standing carries no weight in this work.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Muscle</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Melee (any) 1</strong>, Ranged Combat (any) 1</td>
+                <td class="cr-desc">The Operator provides the most basic form of hired violence and deterrence.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Operative</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Melee (any) 3</strong>, Ranged Combat (any) 3, Recon (Surveillance) 1</td>
+                <td class="cr-desc">The Operator is a reliable field professional capable of independent or small-team mercenary work. Contracts typically involve direct security, targeted violence, protection details, or the application of force in support of a client’s objectives.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Specialist</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Melee (any) 3</strong>, Ranged Combat (any) 3, Electronics (Computers) 2, Recon (Surveillance) 2</td>
+                <td class="cr-desc">The Operator brings expanded tactical and technical capability to mercenary work. In addition to solid combat skills, the Specialist can support operations with surveillance, basic systems interference, and greater situational awareness.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Team Leader</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Melee (any) 3</strong>, Grade 4 in Enforcer Specialist, Ranged Combat (any) 3, Electronics (Computers) 2, Recon (Surveillance) 2, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator directs other Enforcers during active contracts and bears responsibility for the team’s performance under pressure.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Contractor</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">90</td>
+                <td class="cr-pre"><strong>Melee (any) 6</strong>, Ranged Combat (any) 6, Electronics (Computers) 2, Recon (Surveillance) 4</td>
+                <td class="cr-desc">The Operator represents the highest level of individual effectiveness in the Enforcer career.</td>
+              </tr>
+              <tr class="cr-career" id="career-fugitive"><th colspan="8" scope="colgroup"><span class="cr-cname">Fugitive</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">A Fugitive lives with a permanent mark. Capture means surrender and a return to the convict path, serving whatever sentence the authorities still hold.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">On the Run</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">—</td>
+                <td class="cr-pre">—</td>
+                <td class="cr-desc">A Fugitive lives with a permanent mark. Capture means surrender and a return to the convict path, serving whatever sentence the authorities still hold.</td>
+              </tr>
+              <tr class="cr-career" id="career-thief"><th colspan="8" scope="colgroup"><span class="cr-cname">Thief</span> · <span class="cr-nogr">No grade track</span><span class="cr-blurb">The Thief Career is built on the acquisition of what others own. Operators on this path specialize in locating a mark, studying its defenses, overcoming those defenses, and removing the target without being caught.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Footpad</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 1</strong>, Athletics 1, Persuasion (Deception) 1</td>
+                <td class="cr-desc">The Operator works at the lowest level of professional theft, relying on opportunity rather than elaborate planning. Typical jobs include lifting unattended goods, quick grabs from distracted targets, or simple street robberies.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Burglar</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">40</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 3</strong>, Recon (Surveillance) 2, Electronics (Computers) 2</td>
+                <td class="cr-desc">The Operator moves beyond opportunistic street theft into planned break-ins against secured locations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Infiltrator</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 4</strong>, Recon (Surveillance) 3, Electronics (Computers) 3, Investigation 2</td>
+                <td class="cr-desc">The Operator is a professional specialist in the acquisition of high-value targets. Work begins with careful investigation of the mark and thorough reconnaissance of its defenses.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Master</th>
+                <td class="cr-grp">Criminal</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">16</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Recon (Streetwise) 5</strong>, Recon (Surveillance) 4, Electronics (Computers) 4, Investigation 3</td>
+                <td class="cr-desc">The Operator stands at the highest level of professional acquisition, specializing in targets that others consider untouchable—prototype technology, unique cultural artifacts, or assets protected by the most sophisticated security available.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="group-military">Military <span class="cr-count">5 careers · 35 disciplines</span></h2>
+        <div class="attr-table-wrap attr-table-wrap--wide">
+          <table class="attr-table attr-table--wide cr-table">
+            <colgroup>
+              <col style="width:13%"><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:7%"><col style="width:27%"><col style="width:29%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cr-name">Discipline</th>
+                <th scope="col" class="cr-grp">Group</th>
+                <th scope="col" class="cr-num">SOC</th>
+                <th scope="col" class="cr-num">SPQ</th>
+                <th scope="col" class="cr-num">Cap</th>
+                <th scope="col" class="cr-num">Pay</th>
+                <th scope="col">Prerequisites</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cr-career" id="career-intelligence-operative"><th colspan="8" scope="colgroup"><span class="cr-cname">Intelligence Operative</span><span class="cr-blurb">A career built on a foundation of deception and the skills to flip the allegiances of others.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Asset</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 1</strong>, Recon (Streetwise) 1</td>
+                <td class="cr-desc">Not yet an officer: an informant, courier or cutout run by a handler. Assets carry messages, watch a dock or an office, and report who talks to whom. The service pays little and protects less. Assets who prove useful are brought inside.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Field Agent</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 2</strong>, Recon (Surveillance) 2, Recon (Streetwise) 2</td>
+                <td class="cr-desc">A trained officer working under a light cover: a trade delegate, a station clerk, a freight agent. Field Agents service dead drops, watch targets and keep their story straight under routine checks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Deep Cover Operative</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">55</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 5</strong>, Recon (Streetwise) 3, Recon (Surveillance) 2, Linguistics 2</td>
+                <td class="cr-desc">An officer living a full false life inside a rival polity for years at a time, with no diplomatic protection. The cover must hold in the target&#x27;s own dialect and customs. If it breaks, the service will deny them.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Spotter</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Recon (Pattern Reading) 2</strong>, Persuasion (Broker) 2, Persuasion (Deception) 1</td>
+                <td class="cr-desc">Finds people who can be turned. Spotters read routines and vulnerabilities (debt, grievance, ambition, a secret) and pass names up to a Case Officer. They make the first friendly contact and nothing more.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Case Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 4</strong>, Persuasion (Broker) 3, Science (Behavioral) 2, Investigation (Interview) 2</td>
+                <td class="cr-desc">The recruiter. Case Officers make the pitch, turn the target and then run them as an asset: meetings, payments, reassurance and control. Most of a service&#x27;s intelligence comes through them.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Senior Handler</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 5</strong>, Grade 4 in Intelligence Operative Case Officer, Persuasion (Broker) 4, Science (Behavioral) 3, (Persuasion (Seduce) 3 or Persuasion (Diplomat) 3)</td>
+                <td class="cr-desc">Runs the most valuable assets: officials, officers and members of a rival service itself. Senior Handlers turn people whose loyalty was never for sale, by flattery, intimacy, ideology or a careful lie, and keep them turned.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Analyst</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Investigation (Records) 2</strong>, Recon (Pattern Reading) 2, Administration (employer&#x27;s polity) 1</td>
+                <td class="cr-desc">Reads the take. Analysts sift reports, intercepts and records for patterns and test what assets say against what the files show.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Senior Analyst</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre"><strong>Recon (Pattern Reading) 4</strong>, Investigation (Records) 3, Academics (Strategic Planning) 2, Science (Cryptology) 2</td>
+                <td class="cr-desc">Writes the assessments a polity acts on. Senior Analysts break cipher traffic, forecast a rival&#x27;s moves and flag when an asset&#x27;s reporting has gone too clean, the usual sign of a double.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Counterintelligence Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre"><strong>Investigation (Interview) 3</strong>, Persuasion (Deception) 3, Recon (Surveillance) 2, Electronics (Security) 2</td>
+                <td class="cr-desc">Hunts the other side&#x27;s people inside your own service. Counterintelligence Officers question suspects, run deception against penetrations and, when they catch an enemy agent, try to double them back.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Station Chief</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">45</td>
+                <td class="cr-num">17</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 5</strong>, Grade 4 in Intelligence Operative Deep Cover Operative or Case Officer or Senior Analyst or Counterintelligence Officer, Persuasion (Command) 4, Persuasion (Broker) 3, Administration (employer&#x27;s polity) 3, Recon (Pattern Reading) 2</td>
+                <td class="cr-desc">Commands every officer and asset in one station: a habitat, a moon, a capital. The Station Chief approves recruitments, balances the risk of each operation and answers to headquarters for every burned agent.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Director</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">21</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">90</td>
+                <td class="cr-pre"><strong>Persuasion (Deception) 6</strong>, Persuasion (Command) 5, Persuasion (Diplomat) 4, Administration (employer&#x27;s polity) 4, Academics (Strategic Planning) 2</td>
+                <td class="cr-desc">Heads the service or one of its directorates. The Director sets which polities to penetrate, which rival agents to feed false information, and what the polity&#x27;s leaders are told.</td>
+              </tr>
+              <tr class="cr-career" id="career-legionnaire"><th colspan="8" scope="colgroup"><span class="cr-cname">Legionnaire</span><span class="cr-blurb">Legionnaires form the permanent rapid-response forces stationed inside larger habitats across the Sol system.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Guard</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">1</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre">—</td>
+                <td class="cr-desc">The Operator occupies the entry level of Legion service, focused on fundamental training and basic security duties within a habitat.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Trooper</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 3</strong>, Melee (Blunt) 3, Ranged Combat (Energy) 1, Persuasion (Command) 1</td>
+                <td class="cr-desc">The Operator serves as a frontline member of a habitat Legion force, trained for rapid response to unrest, breaches, and sudden crises.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 4</strong>, Grade 4 in Legionnaire Trooper, Melee (Blunt) 3, Advocacy (any) 3, Persuasion (Command) 2</td>
+                <td class="cr-desc">The Operator holds commissioned authority within a habitat Legion force and directs troopers during crises that exceed ordinary law enforcement.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Engineer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Engineering (Structural) 5</strong>, Engineering (Habitat) 3, Mechanic (Power Systems) 2, Mechanic (Environmental) 2</td>
+                <td class="cr-desc">The Operator serves as a technical specialist within a habitat Legion force, focused on keeping critical systems functional during and after crises.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Warden</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">80</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 4</strong>, Grade 4 in Legionnaire Officer, Advocacy (any) 4, Recon (Tactical Sight) 4, Melee (Blunt) 3, Persuasion (Diplomat) 3</td>
+                <td class="cr-desc">The Operator holds senior command authority within a habitat Legion force and is responsible for directing multi-unit responses to major crises.</td>
+              </tr>
+              <tr class="cr-career" id="career-marine"><th colspan="8" scope="colgroup"><span class="cr-cname">Marine</span><span class="cr-blurb">Marines are the first to mag-lock onto an enemy deck and the last to leave. While they provide security for naval vessels, their primary purpose is assault: boarding and capturing warships, seizing habitats, and pacifying resistant moons or stations.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Recruit</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Ranged Combat (any) 1</strong>, Melee (any) 1, Athletics 1, Melee (Zero-G) 1, Vacc Suit (Tactical Boarding Suit) 1</td>
+                <td class="cr-desc">The Operator enters Marine service at the most basic level, undergoing intensive training in zero-g assault, mag-lock boarding, close-quarters combat, and suppression tactics.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Trooper</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">4</td>
+                <td class="cr-num">15</td>
+                <td class="cr-pre"><strong>Ranged Combat 3</strong>, Vacc Suit (Tactical Boarding Suit) 2, Athletics 1, Melee (Zero-G) 1</td>
+                <td class="cr-desc">The Operator serves as a frontline combat boarder, taking part in hull breaches, corridor clearing, suppression of resistance, and extraction operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Battlefield NCO</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">—</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">25</td>
+                <td class="cr-pre"><strong>Ranged Combat (any) 3</strong>, Grade 4 in Marine Trooper, Recon (Tactical Sight) 3, Vacc Suit (Tactical Boarding Suit) 2, Persuasion (Command) 2, Athletics 1, Melee (Zero-G) 1</td>
+                <td class="cr-desc">The Operator is a veteran combat leader who has risen from Recruit through Trooper and earned acceptance into non-commissioned leadership.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Battlefield Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">14</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 4</strong>, Grade 4 in Marine Trooper, Academics (Strategic Planning) 4, Persuasion (Command) 2, Vacc Suit (Tactical Boarding Suit) 2, Ranged Combat (any) 2</td>
+                <td class="cr-desc">The Operator is a low-ranking commissioned officer responsible for leading Marines directly into battle.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">General Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Academics (Strategic Planning) 6</strong>, Grade 4 in Marine Battlefield Officer, Recon (Tactical Sight) 4, Persuasion (Command) 4, Vacc Suit (Tactical Boarding Suit) 2, Ranged Combat (any) 2</td>
+                <td class="cr-desc">The Operator holds senior battlefield command, ranging from Colonel to full General, and directs Marine forces in active combat operations. Unit sizes under their authority stretch from battalion to full army scale.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Crimson Guard</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">24</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Ranged Combat 6</strong>, Grade 4 in Marine Trooper, Melee (Zero-G) 6, Athletics (Vitality) 3, Recon (Tactical Sight) 2, Persuasion (Command) 2, Vacc Suit (Crimson Plate) (gear, no rank), Ranged Combat (Heavy) 3, Demolition 2<br><span class="cr-origin">Origin: Forge-Born only</span></td>
+                <td class="cr-desc">The Operator serves in the elite Marine force of the Forge-Born, drawn from the best of the Inner Planet Concord’s already formidable Marine ranks.</td>
+              </tr>
+              <tr class="cr-career" id="career-navy-enlisted"><th colspan="8" scope="colgroup"><span class="cr-cname">Navy (Enlisted)</span><span class="cr-blurb">The Navy Career encompasses the professional service of those who crew, maintain, fight, and command the armed vessels of the Sol system’s major powers.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Fleet Swab</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">30</td>
+                <td class="cr-num">1</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre">—</td>
+                <td class="cr-desc">The Operator performs the most basic labor aboard a naval vessel. Duties include scrubbing decks, hauling supplies, cleaning compartments, and carrying out whatever menial tasks the senior crew assigns.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Sentry</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Ranged Combat (Energy) 2</strong>, Melee (Zero-G) 2, Recon (Tactical Sight) 1</td>
+                <td class="cr-desc">The Operator provides internal security aboard a naval vessel. Duties include patrolling corridors, controlling access points, monitoring for unauthorized activity, and responding to disturbances or boarding threats.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fleet Mechanic</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Mechanic (any) 3</strong>, Electronics (any) 3</td>
+                <td class="cr-desc">The Operator keeps a naval vessel’s mechanical and electronic systems functioning during patrols and operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Droid Technician</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Electronics (Robotics) 3</strong>, Electronics (Hardware) 3</td>
+                <td class="cr-desc">The Operator specializes in the maintenance, repair, and operational control of shipboard droids and autonomous systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fleet Gunner</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Gunnery (any) 3</strong>, Mechanic (Weapons) 2, Recon (Tactical Sight) 1</td>
+                <td class="cr-desc">The Operator mans the weapons of a naval vessel, controlling turrets, point-defense systems, and missile batteries during patrols and combat.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fleet Medical Assistant</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">30</td>
+                <td class="cr-pre"><strong>Medic (any) 3</strong>, Medic (Triage) 2, Mechanic (Environmental) 1</td>
+                <td class="cr-desc">The Operator supports the ship’s medical function by stabilizing trauma, assisting with treatment, and helping manage crew health during patrols and combat.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Fleet NCO</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">55</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">9</td>
+                <td class="cr-num">45</td>
+                <td class="cr-pre">Grade 4 in any Navy (Enlisted) specialty, <strong>Persuasion (Command) 4</strong>, Administration (employer&#x27;s polity) 3, Academics (Strategic Planning) 2, Academics (History) 1</td>
+                <td class="cr-desc">Its own Navy (Enlisted) Discipline, entered from Grade 4 in any Navy (Enlisted) specialty. The rank title is Master Chief.</td>
+              </tr>
+              <tr class="cr-career" id="career-navy-officer"><th colspan="8" scope="colgroup"><span class="cr-cname">Navy (Officer)</span><span class="cr-blurb">The Navy Career encompasses the professional service of those who crew, maintain, fight, and command the armed vessels of the Sol system’s major powers.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Bridge Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">13</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>(Pilot (any), Engineering (any), or Electronics (any)) 5</strong>, Electronics (Comms &amp; Sensors) 3, Persuasion (Command) 2, Advocacy (any) 2, Academics (Strategic Planning) 1</td>
+                <td class="cr-desc">The Bridge Officer is the operational heart of any warship, trained to command stations under the intense demands of interstellar combat and fleet operations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Security Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">70</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Recon (Tactical Sight) 4</strong>, Persuasion (Command) 4, Ranged Combat (any) 2, Melee (Zero-G) 2, 5 Terms in Navy</td>
+                <td class="cr-desc">The Operator commands the internal security forces of a naval vessel.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Engineering Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Engineering (any) 5</strong>, Mechanic (any) 3, Electronics (any) 3, Persuasion (Command) 2, Advocacy (any) 1, 5 Terms in Navy</td>
+                <td class="cr-desc">The Operator leads the engineering department of a naval vessel, overseeing all critical technical systems and the personnel who maintain them.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Medical Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Medic (Doctor) 5</strong>, Medic (Surgeon) 3, Science (Biochemistry) 3, Persuasion (Diplomat) 2, Persuasion (Command) 1, 5 Terms in Navy</td>
+                <td class="cr-desc">The Operator holds senior medical authority aboard a naval vessel or within a fleet medical structure.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Science Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Science (Physics) 5</strong>, Science (Planetology) 5, Science (Warp Theory) 3, Persuasion (Command) 1, Advocacy (any) 1</td>
+                <td class="cr-desc">The Operator serves as a scientific authority aboard a naval vessel or within a fleet detachment.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Senior Command Officer</th>
+                <td class="cr-grp">Military</td>
+                <td class="cr-num">70</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Persuasion (Command) 5</strong>, (Pilot (any), Engineering (any), or Electronics (any)) 5, Academics (Strategic Planning) 4, Recon (Tactical Sight) 3, Advocacy (any) 3, 10 Terms in Navy</td>
+                <td class="cr-desc">The Operator holds one of the highest positions of authority aboard a major naval vessel or within a task force. On smaller warships this often means serving as Captain or Executive Officer.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2 id="group-origin">Origin Specific <span class="cr-count">2 careers · 13 disciplines</span></h2>
+        <div class="attr-table-wrap attr-table-wrap--wide">
+          <table class="attr-table attr-table--wide cr-table">
+            <colgroup>
+              <col style="width:13%"><col style="width:9%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:7%"><col style="width:27%"><col style="width:29%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="cr-name">Discipline</th>
+                <th scope="col" class="cr-grp">Group</th>
+                <th scope="col" class="cr-num">SOC</th>
+                <th scope="col" class="cr-num">SPQ</th>
+                <th scope="col" class="cr-num">Cap</th>
+                <th scope="col" class="cr-num">Pay</th>
+                <th scope="col">Prerequisites</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cr-career" id="career-blue-choir"><th colspan="8" scope="colgroup"><span class="cr-cname">Blue Choir</span><span class="cr-blurb">The Blue Choir originated among Vaacci who carried a rare genetic tolerance for the chaotic multi-dimensional medium known as the Blue—the realm ships enter during warp travel.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Neophyte</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">10</td>
+                <td class="cr-pre"><strong>Survival (The Blue) 1</strong>, Vacc Suit 1</td>
+                <td class="cr-desc">The Operator possesses the rare genetic tolerance that allows a human mind to remain functional within the Blue, yet lacks the hard-won experience needed for extended warp transit.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Acolyte</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Survival (The Blue) 3</strong>, (Mechanic (Environmental), Mechanic (Power Systems)) 2, Engineering (Habitat) 2, Vacc Suit 1</td>
+                <td class="cr-desc">The Operator has moved beyond basic tolerance of the Blue and now demonstrates reliable operational competence. Acolytes routinely handle short-hop warps within the Sol system and beacon-guided multi-jump routes between the stars.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Chorister</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">7</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Survival (The Blue) 4</strong>, Navigation (Warpweave) 4, Mechanic (Environmental or Power Systems) 2, Engineering (Habitat) 2, Pilot (Capital) 2, Vacc Suit 1</td>
+                <td class="cr-desc">The Operator is a fully qualified navigator and pilot of the Blue Choir, trusted to guide warp-capable vessels through both short Sol-system hops and longer interstellar routes.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Cantor</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">60</td>
+                <td class="cr-num">15</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Persuasion (Broker) 5</strong>, Administration (any) 8, Survival (The Blue) 2</td>
+                <td class="cr-desc">The Operator serves as a senior administrator and logistics broker for the Blue Choir. Cantors arrange contracts, coordinate the placement of crews across CRC and independent vessels, and manage the political and commercial interface of the order.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Catechesis</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">22</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Survival (The Blue) 5</strong>, Persuasion (Diplomat) 5, Psionics (any) 4, Academics (Art &amp; Culture) 4, Science (Warp Theory) 4</td>
+                <td class="cr-desc">This discipline forms the cultural and spiritual core of the Blue Choir and, increasingly, of Vaacci identity itself.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Harmonist</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">10</td>
+                <td class="cr-num">70</td>
+                <td class="cr-pre"><strong>Survival (The Blue) 5</strong>, Psionics: three different Children at 4 each, Vacc Suit 1, Persuasion (Deception) 2</td>
+                <td class="cr-desc">Officially, no such discipline exists within the Blue Choir.</td>
+              </tr>
+              <tr class="cr-career" id="career-vault-keeper"><th colspan="8" scope="colgroup"><span class="cr-cname">Vault Keeper</span><span class="cr-blurb">A revered academic order and impartial guardians of factual truth. Entry is Lunarite Origin only.</span></th></tr>
+              <tr>
+                <th scope="row" class="cr-name">Vault Attendant</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">20</td>
+                <td class="cr-num">2</td>
+                <td class="cr-num">3</td>
+                <td class="cr-num">20</td>
+                <td class="cr-pre"><strong>Academics (History) 1</strong>, Administration (any) 1<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Junior work in the Grand Archive Vault, also called the Vault Keepers Archives: the heavily secured complex beneath the Selene Arcology, in the deep lunar crust.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Archivist</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Academics (History) 2</strong>, Administration (any) 2, Investigation (Records) 1, Electronics (Computers) 1<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Organizes and maintains the collection. Archivists catalogue holdings, keep the databases in order, and produce a clean, citable record from what the collection already holds.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Provenance Analyst</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">11</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Academics (History) 4</strong>, Investigation (Records) 3, Academics (Art &amp; Culture) 2, Administration (IPC) 2<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Tests whether a record is what it claims to be. Analysts evaluate sources, trace provenance, and resist attempts to revise or politicize the historical record.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Vault Custodian</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">25</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">5</td>
+                <td class="cr-num">35</td>
+                <td class="cr-pre"><strong>Academics (History) 1</strong>, Electronics (Security) 2, Investigation (Records) 2, Administration (any) 1<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Holds the chain of custody and the access controls of the Grand Archive Vault. Custodians log who may see a holding, keep unauthorized or revisionist hands off the collection, and maintain the security systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Vault Warden</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">35</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">50</td>
+                <td class="cr-pre"><strong>Electronics (Security) 3</strong>, Investigation (Records) 3, Academics (History) 2, Administration (IPC) 2, Persuasion (Command) 2<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Senior custody of one wing or shift of the archive. The Warden sets access practice, directs custodians, and is accountable when a holding is mishandled or a minor revisionist attempt is made in historical review.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Master Keeper</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">50</td>
+                <td class="cr-num">18</td>
+                <td class="cr-num">8</td>
+                <td class="cr-num">80</td>
+                <td class="cr-pre"><strong>Academics (History) 5</strong>, Grade 4 in Vault Keeper Provenance Analyst or Vault Warden, Persuasion (Command) 4, Investigation (Records) 3, Administration (any) 3, Electronics (Computers) 3<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Senior authority within the order at the Grand Archive Vault. The Master Keeper sets preservation priorities, answers for the integrity of the collection, and directs the archivists and custodians.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="cr-name">Vault Mediator</th>
+                <td class="cr-grp">Origin Specific</td>
+                <td class="cr-num">40</td>
+                <td class="cr-num">12</td>
+                <td class="cr-num">6</td>
+                <td class="cr-num">60</td>
+                <td class="cr-pre"><strong>Academics (History) 3</strong>, Persuasion (Diplomat) 3, Advocacy (IPC) 2, Advocacy (HCL) 2, Advocacy (OEA) 2<br><span class="cr-origin">Origin: Lunarite only</span></td>
+                <td class="cr-desc">Mediates when conflicts threaten the peace between the three great powers.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
   </main>
   <footer class="site-footer">
