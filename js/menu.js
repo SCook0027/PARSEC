@@ -10,6 +10,10 @@
       items: [
         { href: "quick-reference/history-and-setting.html", label: "History and Setting" },
         { href: "quick-reference/the-hominids-of-sol.html", label: "The Hominids of Sol" },
+        { href: "quick-reference/hcl-origins.html", label: "HCL Origins" },
+        { href: "quick-reference/ipc-origins.html", label: "IPC Origins" },
+        { href: "quick-reference/crc-origin.html", label: "CRC Origin" },
+        { href: "quick-reference/oea-origin.html", label: "OEA Origin" },
         { href: "quick-reference/attributes.html", label: "Attributes" },
         { href: "quick-reference/skills.html", label: "Skills" },
         { href: "quick-reference/careers.html", label: "Careers" }
