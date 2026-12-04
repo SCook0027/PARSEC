@@ -30,11 +30,812 @@
         <span aria-current="page">Skills</span>
       </nav>
       <h1 class="page-title">Skills</h1>
-      <section class="prep-panel" aria-labelledby="prep-title">
-        <p class="prep-kicker">Page in preparation</p>
-        <h2 id="prep-title">This entry is being prepared</h2>
-        <p>The PARSEC family page for <strong>Skills</strong> will be published here. The title, menu and place in the family are already set. Until the entry is written, use the menu to reach the rest of the family.</p>
-      </section>
+      <article class="attr-page">
+        <div class="attr-prose">
+<p>Skills are what you have trained to do. Attributes say how good you are at a kind of thing; a check almost always uses one of each.</p>
+<p>There are three kinds of skill. A <strong>Standalone</strong> skill has no narrower specialties. A <strong>General skill</strong>, also called a Parent, is a broad field that contains <strong>Disciplines</strong>, also called Children. A Discipline is trained in its own right and also improves checks that use its Parent.</p>
+<p>To make a skill check, roll 1d100 and add your skill and the Modifier Percent of the governing attribute. You succeed if the total meets or beats the Difficulty Class set by the Administrator. A natural roll of 01–05 always fails. A natural 96–00 always succeeds. Use the most specific skill that applies.</p>
+<p>Each rank you have trained in a skill or Discipline adds +10 to checks with that skill or Discipline. If you have no ranks, you take a non-proficiency penalty set by the skill's grade: Simple −10, Average −20, Complex −30, Advanced −40, and Arduous or Special −50.</p>
+<p>When you use a Discipline you have not learned, ranks in the Parent add +10 each and ranks in other Disciplines of the same Parent add +5 each, but only to cancel that penalty. The help never turns the penalty into a bonus; the skill contribution cannot go above 0 this way. Once you have learned the Discipline, you use only that Discipline's own ranks. Ranks in any Discipline also add +2 to checks that use the Parent skill itself.</p>
+<p>As a general rule, planned work that can use training, notes, or documentation uses Education; novel, rushed, or poorly documented work uses Intellect, unless that skill's own attribute says otherwise. Ordinary tool and system knowledge is included in the skill. If someone helps, they roll first and their margin can Assist your check. A related skill may give a synergy bonus at the Administrator's discretion.</p>
+<p>You may begin play with no more than 2 ranks in any one skill. Your Origin can grant starting skills at rank 1, at no cost. Background picks — 3, plus your Discipline Modifier Number — each give 1 rank in a Child from the Background Skill Table; those picks cannot be spent on a Parent. After that, careers buy Child ranks only.</p>
+<h3>In short</h3>
+<ul>
+  <li>Roll 1d100 + skill + the attribute's Modifier Percent against a Difficulty Class set by the Administrator.</li>
+  <li>Each trained rank is +10. Untrained use takes a penalty from −10 to −50, set by the skill's grade.</li>
+  <li>An unlearned Discipline can only have its penalty reduced, never turned into a bonus, by its Parent and its sibling Disciplines.</li>
+  <li>Start with at most 2 ranks in any one skill. Background picks and later career training buy Disciplines, not Parents.</li>
+</ul>
+        </div>
+        <h2>Skills and career paths</h2>
+        <div class="attr-prose">
+<p>Careers look at your skill ranks both to let you in and to cap how far you can train while you serve. Every Career Discipline lists prerequisite skills. The first skill on the list is the <strong>Primary skill</strong>: it must be within 2 ranks of the required value, or you cannot apply. You must also have every listed prerequisite at rank 1 or higher.</p>
+<p>Those ranks are totaled as your Operator Qualification and compared with the Skill Point Qualification the post requires. That ratio, which cannot exceed 2, modifies your career application roll.</p>
+<p>How ranks count toward a prerequisite depends on how the line is written. A named Discipline is met by that Discipline plus any ranks you have in its Parent. A Parent or “(Any)” prerequisite is met by your Parent rank plus all of that Parent's Discipline ranks added together. Academics is an exception: an Academics prerequisite is scored as the Academics Parent plus your best Academics Discipline only.</p>
+<p>If you pass the gate but are still short of the listed ranks, you can still be taken on. The shortfall does not stop the application, but it penalizes that term's event roll: −5 for each rank you are short, across all listed prerequisites, up to −20. A surplus in one skill does not cancel a shortfall in another.</p>
+<p>While you serve in a Career Discipline, the Career Skill Cap is the highest rank you may hold in a skill of that Discipline. Later posts generally allow a higher cap. During a term you spend skill points to raise Children you qualify for, up to that cap. Time as an Academic Student can broaden your skills and help you meet later career prerequisites.</p>
+<p>Psionics is a special case. It is a Discipline Skill found among the Vaacci. Untrained use is allowed only at the Administrator's discretion. Beastcraft is part of the skill list but is not used in the starting setting.</p>
+        </div>
+        <h2>The skills</h2>
+        <div class="attr-table-wrap attr-table-wrap--wide" id="skills-table-wrap">
+          <table class="attr-table attr-table--wide">
+            <colgroup>
+              <col class="attr-col-name">
+              <col class="attr-col-short">
+              <col class="attr-col-text">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="attr-col-name">Skill</th>
+                <th scope="col" class="attr-col-short">Group / Attribute</th>
+                <th scope="col">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Academics</th>
+                <td class="attr-col-short">General skill · Average · EDU</td>
+                <td>Academics represents formal education and structured knowledge across intellectual disciplines. It covers the ability to research, analyze, synthesize, and apply information drawn from established bodies of learning.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Academics (Art &amp; Culture)</th>
+                <td class="attr-col-short">Academics · Simple · EDU</td>
+                <td>Academics (Art &amp; Culture) covers the study and appreciation of artistic traditions, cultural expression, performance, and aesthetic movements across human societies. It is used to identify styles, interpret cultural meaning.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Academics (History)</th>
+                <td class="attr-col-short">Academics · Average · EDU</td>
+                <td>Academics (History) encompasses the systematic study of past events, civilizations, political developments, and historical patterns from Old Earth through the present day. It includes the ability to recall significant people, places.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Academics (Science)</th>
+                <td class="attr-col-short">Academics · Complex · EDU</td>
+                <td>Academics (Science) represents advanced theoretical and applied scientific knowledge spanning physics, chemistry, biology, astronomy, and related fields. It enables an operator to understand complex natural laws, evaluate experimental data.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Academics (Strategic Planning)</th>
+                <td class="attr-col-short">Academics · Complex · EDU</td>
+                <td>Academics (Strategy and Tactics) is the formal study of conflict across every scale, from multi-decade campaigns of positioning, logistics, and political attrition to the immediate decisions of a single engagement.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Academics (Economics)</th>
+                <td class="attr-col-short">Academics</td>
+                <td>An Academics discipline used to assist budgets and similar financial work.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Administration</th>
+                <td class="attr-col-short">General skill · Average · INT / EDU</td>
+                <td>Administration covers the practical skill of working through institutional systems, identifying the correct channels, and securing approvals, resources, or compliance within formal structures.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Administration (CRC)</th>
+                <td class="attr-col-short">Administration · Simple · INT / EDU</td>
+                <td>Reflects the informal, reputation-based administration of the Crowned Republic of Ceres and its clans. Progress is secured through personal standing, negotiated favors, and agreed cuts rather than formal paperwork or rigid institutional channels.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Administration (HCL)</th>
+                <td class="attr-col-short">Administration · Average · INT / EDU</td>
+                <td>Focuses on navigating the layered corporate bureaucracy of the Helios Corporate League. Success often depends on understanding internal hierarchies, trading favors.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Administration (IPC)</th>
+                <td class="attr-col-short">Administration · Complex · INT / EDU</td>
+                <td>Covers the exacting, logic-driven administrative systems of the Inner Planet Concord, particularly those shaped by Lunarite standards of precision and institutional continuity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Administration (OEA)</th>
+                <td class="attr-col-short">Administration · Average · INT / EDU</td>
+                <td>Covers navigation of the theocratic and technical bureaucracy of the Ouranos Ecumen Assembly. Success depends on understanding Conclave jurisdictions, doctrinal requirements, purity regulations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Administration (TOC)</th>
+                <td class="attr-col-short">Administration · Average · INT / EDU</td>
+                <td>Governs the administration of Treaty of Charon obligations covering transit rights, mining claims, and regulated trade. Requires knowledge of treaty clauses, inspection protocols.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Advocacy</th>
+                <td class="attr-col-short">General skill · Average · EDU / CHR</td>
+                <td>Advocacy covers the practical skill of navigating criminal and civil legal systems, understanding charges or claims, and working through the formal or informal processes by which disputes and violations are adjudicated.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Advocacy (HCL)</th>
+                <td class="attr-col-short">Advocacy · Average · EDU / CHR</td>
+                <td>Focuses on the corporate criminal and regulatory codes of the Helios Corporate League. Success depends on understanding internal compliance standards, quota-related offenses, and the procedures by which corporate violations are investigated.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Advocacy (IPC)</th>
+                <td class="attr-col-short">Advocacy · Complex · EDU</td>
+                <td>Covers the formal Principles of Rights and Obligations that form the legal foundation of the Inner Planet Concord. Requires precise knowledge of codified rights, multi-branch jurisdictional rules, evidentiary standards.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Advocacy (CRC)</th>
+                <td class="attr-col-short">Advocacy · Simple · CHR</td>
+                <td>Reflects the clan-based justice of the Crowned Republic of Ceres. Outcomes are shaped by reputation, personal standing, and the accepted customs of Vacblade Duels or host-clan adjudication rather than written codes or formal courts.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Advocacy (OEA)</th>
+                <td class="attr-col-short">Advocacy · Average · EDU</td>
+                <td>Covers navigation of the doctrinal and legal systems of the Ouranos Ecumen Assembly. Success depends on understanding purity regulations, Ecumen Creed requirements, Conclave jurisdictions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Advocacy (TOC)</th>
+                <td class="attr-col-short">Advocacy · Average · EDU</td>
+                <td>Governs the defense or prosecution of infractions under the Treaty of Charon. Requires familiarity with treaty clauses governing transit, mining, and trade, as well as the formal processes used to adjudicate violations between signatory powers.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Artistry</th>
+                <td class="attr-col-short">General skill · Average</td>
+                <td>Artistry covers the practical techniques and physical or technical execution required to create artistic works. It focuses on the skilled performance of the craft itself rather than academic analysis or cultural interpretation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Dance)</th>
+                <td class="attr-col-short">Artistry · Average · AGI</td>
+                <td>Covers the physical techniques, body control, timing, and expressive movement required to perform dance. Used to execute choreographed or improvisational routines with precision, endurance, and artistic intent.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Entertaining)</th>
+                <td class="attr-col-short">Artistry · Average · CHR</td>
+                <td>Encompasses the techniques of live artistic presentation, including stage presence, timing, audience engagement, and the coordinated execution of a performance whether theatrical, musical, or mixed-form.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Craft)</th>
+                <td class="attr-col-short">Artistry · Average</td>
+                <td>The practical making of sculpture, jewelry, textiles, glass, and pottery.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Immersive)</th>
+                <td class="attr-col-short">Artistry · Average</td>
+                <td>The making of holographic, virtual-reality, film, and other digital artistic work.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Music)</th>
+                <td class="attr-col-short">Artistry · Average</td>
+                <td>The practical performance and composition of music, including instruments and singing.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Visual)</th>
+                <td class="attr-col-short">Artistry · Average</td>
+                <td>The making of visual art, including painting, drawing, illustration, tattoo, and photography.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Artistry (Writing)</th>
+                <td class="attr-col-short">Artistry · Average</td>
+                <td>The writing of fiction, poetry, scripts, and lyrics.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Athletics</th>
+                <td class="attr-col-short">General skill · Complex</td>
+                <td>Athletics covers the physical conditioning, competitive technique, and mental discipline required to excel in organized sporting contests across the Sol system.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Crimson Brawl)</th>
+                <td class="attr-col-short">Athletics · Complex</td>
+                <td>Crimson Brawl is the traditional team sport of 12 Forge-Born, contested in protective suits under the thin atmosphere and reduced gravity of Mars. The playing field is a long rectangular court.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Plasma Torch)</th>
+                <td class="attr-col-short">Athletics · Complex</td>
+                <td>Plasma Torch is the signature high-stakes sport of the Helios Corporate League. Two competitors’ pilot specialized vehicles inside a large spherical zero-gravity ring. Each craft is essentially a compact fusion reactor mated to a plasma drive.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Vacblade Duel)</th>
+                <td class="attr-col-short">Athletics · Complex</td>
+                <td>Vacblade Duel is both the premier spectator sport and a formal instrument of clan justice within the Crowned Republic of Ceres. Combatants enter a sealed dodecahedron arena under zero gravity and a thin 15 kPa atmosphere.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Agility)</th>
+                <td class="attr-col-short">Athletics · AGI</td>
+                <td>Balance, climbing, jumping, dodging obstacles, and fine body control. Dodging in melee uses this discipline.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Strength)</th>
+                <td class="attr-col-short">Athletics · STR</td>
+                <td>Lifting, carrying, pushing, forcing doors, and other raw physical power.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Vitality)</th>
+                <td class="attr-col-short">Athletics · VIT</td>
+                <td>Endurance, forced marches, holding breath, resisting exhaustion, and heavy labor over time.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Athletics (Zero-G)</th>
+                <td class="attr-col-short">Athletics</td>
+                <td>Tumbling in zero or low gravity; using momentum to twist, turn, stop, and maneuver without gravity; pushing off surfaces accurately. Used by the Drift Wings.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Beastcraft</th>
+                <td class="attr-col-short">Standalone · Complex · CHR</td>
+                <td>Beastcraft is the archaic skill of handling, training, and working with living animals. In an age of automation and engineered organisms it survives mainly in luxury estates, ceremonial settings, and on Old Earth under the OEA.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Demolition</th>
+                <td class="attr-col-short">General skill · Complex · INT / EDU</td>
+                <td>Demolition is the specialized technical skill concerned with the controlled use of explosive materials for structural or tactical purposes. It covers professional assessment of targets.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Demolition (Breaching)</th>
+                <td class="attr-col-short">Demolition · Average · INT / EDU</td>
+                <td>Opening a way through doors, hatches, bulkheads and hulls in a tactical situation: frame and hinge charges, cutting strips for hatches, shaped hull charges for boarding, and managing decompression when a pressure seal is breached.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Demolition (Excavation)</th>
+                <td class="attr-col-short">Demolition · Average · INT / EDU</td>
+                <td>Controlled blasting for mining, tunneling and quarrying: asteroid and moon mining, habitat tunneling, cracking Europan ice, and clearing debris.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Demolition (Ordnance)</th>
+                <td class="attr-col-short">Demolition · Complex · INT / EDU</td>
+                <td>Identifying, disarming and disposing of bombs, mines, booby traps and unexploded munitions, including clearing trapped wrecks during salvage.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Drive</th>
+                <td class="attr-col-short">General skill · Average · DEX</td>
+                <td>Drive covers the operation of ground and near-ground vehicles under normal and adverse conditions. It includes vehicle control, basic systems management, and the ability to handle common hazards of planetary or habitat travel.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Drive (2-Wheel)</th>
+                <td class="attr-col-short">Drive · Average · DEX</td>
+                <td>Focuses on the balance, throttle control, and maneuvering of two-wheeled vehicles such as motorcycles or similar craft. Success depends on precise body positioning, lean control, and rapid response to surface changes or obstacles.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Drive (4-Wheel)</th>
+                <td class="attr-col-short">Drive · Simple · DEX</td>
+                <td>Covers the operation of conventional four-wheeled ground vehicles. Includes steering, acceleration, braking, and basic handling on roads, rough terrain, or within habitat traffic systems under routine conditions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Drive (Tracked)</th>
+                <td class="attr-col-short">Drive · Simple · DEX</td>
+                <td>Governs the control of tracked vehicles such as industrial haulers, military carriers, or specialized low-gravity platforms. Emphasizes throttle management, turning in confined spaces, and maintaining traction on soft or uneven surfaces.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Drive (Hover)</th>
+                <td class="attr-col-short">Drive · Complex · DEX</td>
+                <td>Represents the advanced skill of operating hovercraft and similar ground-effect or low-altitude vehicles. Requires precise management of lift systems, stability under variable loads.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Electronics</th>
+                <td class="attr-col-short">General skill · Average · INT</td>
+                <td>Electronics covers the practical understanding and manipulation of electronic systems, circuits, and devices. It includes diagnosis, basic repair, configuration, and the ability to work with standard electronic components and interfaces.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Electronics (Computers)</th>
+                <td class="attr-col-short">Electronics · Simple · INT / EDU</td>
+                <td>Covers the operation, basic configuration, and troubleshooting of computer systems and software interfaces. Includes routine data handling, system recovery, and interaction with standard computational hardware.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Electronics (Hardware)</th>
+                <td class="attr-col-short">Electronics · Complex · INT</td>
+                <td>Represents advanced work with physical electronic components, circuit design, custom fabrication, and detailed repair of complex devices. Requires precise technical knowledge of component behavior, signal integrity, and system integration.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Electronics (Robotics)</th>
+                <td class="attr-col-short">Electronics · Complex · INT</td>
+                <td>Covers the electronic control systems, sensor-actuator loops, and programming interfaces used in robotic platforms. Used to diagnose, calibrate, or modify the electronic subsystems that govern autonomous or semi-autonomous machines.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Electronics (Comms &amp; Sensors)</th>
+                <td class="attr-col-short">Electronics · Average · INT</td>
+                <td>Runs everything that sends, receives, or detects signals: radios, tight-beam lasers, sensor arrays, and transponders, plus electronic warfare. This discipline merges the former Comms and Sensors disciplines.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Electronics (Security)</th>
+                <td class="attr-col-short">Electronics · Complex · INT</td>
+                <td>Getting through locks, access controls, alarms, and cameras, and building them. There are no open networks, so every hack is hands-on.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Engineering</th>
+                <td class="attr-col-short">General skill · Complex · INT / EDU</td>
+                <td>Engineering covers the design, analysis, construction, and modification of complex technical systems. It represents formal training in applying scientific and technical principles to create or improve functional structures, mechanisms, and processes.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Biomedical)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Focuses on the design and integration of systems that interface with living biology, including medical devices, life-support mechanisms, genetic interfaces, and biomechanical supports.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Chemical)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Covers the design and control of chemical processes, material synthesis, reaction systems, and industrial chemical plants. Used to develop, optimize, or safely manage chemical production and transformation systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Habitat)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Governs the design, construction, and maintenance of pressurized living and working environments in space or hostile planetary conditions. Includes life support integration, structural integrity under vacuum or extreme pressure.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Propulsion)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Represents the design and optimization of thrust and mobility systems for spacecraft, vehicles, and specialized craft. Covers reaction drives, plasma systems, and related propulsion architectures under operational constraints.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Structural)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Focuses on the design and analysis of load-bearing frameworks, pressure vessels, and large-scale constructed systems. Emphasizes material strength, stress distribution, and resilience under extreme environmental or operational forces.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Warp)</th>
+                <td class="attr-col-short">Engineering · Arduous · INT / EDU</td>
+                <td>The most demanding engineering discipline, concerned with the theory, design, and maintenance of warp-capable systems. Requires mastery of exotic energy management, multi-dimensional field interactions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Weapons)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Covers the high-level design and systems integration of armament platforms and related control architectures within formal military or industrial frameworks. Focuses on performance parameters, safety interlocks.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Engineering (Power)</th>
+                <td class="attr-col-short">Engineering · Complex · INT / EDU</td>
+                <td>Reactors and power delivery: distribution, conduits, breakers, storage banks, and backups such as fission starters, solar, and hydro. This discipline replaced the old Electronics (Power) grants.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Gambling</th>
+                <td class="attr-col-short">Standalone · Simple · INT / CHR</td>
+                <td>Gambling is the skill of playing games of chance and skill for stakes. It covers understanding odds, reading opponents, managing risk, and applying both mathematical judgment and practical experience to improve outcomes in common wagering activities.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Gunnery</th>
+                <td class="attr-col-short">General skill · Average · DEX or INT</td>
+                <td>Gunnery covers the operation and effective employment of vehicle- and ship-mounted weapon systems. It includes target acquisition, fire control, weapon selection, and the practical skill of placing accurate fire under combat conditions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Gunnery (Beam Weapons)</th>
+                <td class="attr-col-short">Gunnery · Average · DEX</td>
+                <td>Focuses on the operation of directed-energy weapons such as lasers, particle beams, and related systems. Covers beam management, thermal limits, targeting precision, and sustained or pulsed fire against designated targets.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Gunnery (Capital Weapons)</th>
+                <td class="attr-col-short">Gunnery · Average · INT</td>
+                <td>Governs the use of large-scale ship or installation weapons intended for engagements against capital ships or major structures. Emphasizes coordinated fire control, long-range targeting, and the management of high-yield weapon systems.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Gunnery (Dart Guidance)</th>
+                <td class="attr-col-short">Gunnery · Complex · INT</td>
+                <td>Represents the specialized skill of guiding high-velocity kinetic or smart projectiles to their targets. Requires precise control of mid-course corrections, terminal guidance, and the ability to adapt to defensive countermeasures in real time.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Gunnery (Point Defense)</th>
+                <td class="attr-col-short">Gunnery · Average · DEX</td>
+                <td>Covers the rapid detection, tracking, and engagement of incoming threats such as missiles, drones, or small craft. Focuses on high-speed target prioritization, short-range fire control, and the protection of the host platform.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Gunnery (Kinetic Weapons)</th>
+                <td class="attr-col-short">Gunnery · Average · INT</td>
+                <td>Kinetic mounts (railguns, mass drivers and similar); light and medium kinetic mounts only, capital-class guns use Capital Weapons.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Investigation</th>
+                <td class="attr-col-short">General skill · Complex · INT / EDU</td>
+                <td>Investigation is the systematic skill of gathering, analyzing, and interpreting information to uncover facts, reconstruct events, or identify responsible parties. It covers interviewing techniques, evidence assessment, pattern recognition.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Investigation (Forensics)</th>
+                <td class="attr-col-short">Investigation · Complex · INT / EDU</td>
+                <td>Physical scene and evidence work: searching a room, ship section or claim, trace and residue, non-medical clues on a body, and cleaning a scene as a concealer.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Investigation (Records)</th>
+                <td class="attr-col-short">Investigation · Complex · INT / EDU</td>
+                <td>Paper, financial and data trails, including dossiers and forgery tracing; makes the case review.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Investigation (Interview)</th>
+                <td class="attr-col-short">Investigation · Complex · INT / EDU</td>
+                <td>Witnesses and catching lies; its passive is the score a casual lie must beat.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Linguistics</th>
+                <td class="attr-col-short">Standalone · Complex · INT / EDU</td>
+                <td>Linguistics is the skill of understanding, analyzing, and working with languages and communication systems. It covers grammar, syntax, translation, code-breaking of unfamiliar tongues.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Mechanic</th>
+                <td class="attr-col-short">General skill · Average · INT / EDU</td>
+                <td>Mechanic covers the practical maintenance, repair, and restoration of existing mechanical and technical systems. While engineers design systems and diagnose complex problems, mechanics keep equipment functional through hands-on servicing.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Environmental)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU</td>
+                <td>Focuses on the repair and upkeep of life-support, atmospheric control, thermal regulation, and habitat environmental systems. Includes servicing filters, recyclers, pressure regulators.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Hull &amp; Frame)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU / STR</td>
+                <td>Covers the structural repair of vehicle and habitat frames, plating, seals, and load-bearing elements. Emphasizes restoring physical integrity after damage or wear while preserving original design tolerances and pressure integrity where required.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Machinery)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU</td>
+                <td>Governs the maintenance of general mechanical systems such as gears, actuators, pumps, conveyors, and industrial machinery. Used to keep moving parts operational through lubrication, alignment, component replacement.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Power Systems)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU</td>
+                <td>Focuses on the practical repair and servicing of electrical generation, conversion, and power-distribution systems. Includes generators, converters, wiring harnesses, and energy storage units under normal operating conditions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Propulsion)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU</td>
+                <td>Covers the maintenance and field repair of engines, thrusters, drives, and related propulsion components. Emphasizes keeping thrust systems reliable through routine service, part replacement, and correction of common performance faults.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Weapons)</th>
+                <td class="attr-col-short">Mechanic · Average · INT / EDU</td>
+                <td>Governs the routine maintenance, servicing, and functional restoration of mounted weapon systems within established safety and operational protocols. Focuses on keeping platforms serviceable and ready rather than on design or modification work.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Mechanic (Warp)</th>
+                <td class="attr-col-short">Mechanic · Complex · INT / EDU</td>
+                <td>Hands-on work on warp drives, a very specialized piece of hardware. This is the discipline for dockside recalibration and residue stripping.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Medic</th>
+                <td class="attr-col-short">General skill · Average · INT / EDU</td>
+                <td>Medic covers the practical application of medical knowledge to assess, stabilize, and treat injury or illness. It includes basic diagnostic judgment, treatment prioritization.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (Doctor)</th>
+                <td class="attr-col-short">Medic · Complex · INT / EDU</td>
+                <td>Represents formal medical practice including diagnosis, treatment planning, and ongoing patient management. Covers interpretation of symptoms and test data, selection of appropriate therapies.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (First Aid)</th>
+                <td class="attr-col-short">Medic · Simple · INT / EDU</td>
+                <td>Focuses on immediate, life-preserving interventions at the scene of injury or sudden illness. Includes controlling bleeding, securing airways, stabilizing fractures, and preparing a patient for higher-level care with minimal equipment.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (Nurse)</th>
+                <td class="attr-col-short">Medic · Average · INT / EDU</td>
+                <td>Covers the continuous monitoring, supportive care, and practical treatment of patients under medical direction. Includes administering therapies, managing recovery, maintaining medical records.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (Surgeon)</th>
+                <td class="attr-col-short">Medic · Advanced · INT / EDU</td>
+                <td>Governs operative intervention to repair trauma, correct internal damage, or perform planned surgical procedures. Requires precise anatomical knowledge, steady technical execution.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (Triage)</th>
+                <td class="attr-col-short">Medic · Average · INT / EDU</td>
+                <td>Focuses on the rapid assessment and prioritization of multiple casualties according to severity and survivability. Used to allocate limited medical resources efficiently during mass-casualty or high-tempo situations.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Medic (Xenomedicine)</th>
+                <td class="attr-col-short">Medic · Arduous · INT / EDU</td>
+                <td>The most demanding medical discipline, concerned with the physiology, pathology, and treatment of non-baseline human or non-human biologies. Requires extensive specialized knowledge of divergent biochemistries, anatomies.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Melee</th>
+                <td class="attr-col-short">General skill · Simple · DEX, STR, or AGI</td>
+                <td>Melee covers close-quarters combat using the body or handheld weapons. It includes timing, distance management, basic defensive responses, and the ability to deliver effective strikes under stress.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Melee (Blade)</th>
+                <td class="attr-col-short">Melee · Simple · DEX</td>
+                <td>Focuses on the use of edged weapons such as knives, swords, and similar implements. Covers cutting and thrusting techniques, blade control, and practical defense against armed or unarmed opponents at close range.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Melee (Blunt)</th>
+                <td class="attr-col-short">Melee · Simple · STR</td>
+                <td>Governs combat with impact weapons including clubs, batons, staves, and improvised blunt objects. Emphasizes power generation, targeting, and the ability to disable or control an opponent through force of impact.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Melee (Chain)</th>
+                <td class="attr-col-short">Melee · Average · AGI</td>
+                <td>Covers the specialized use of flexible weapons such as chains, whips, and similar implements. Requires precise control of momentum, range, and recovery while managing the weapon’s unpredictable motion in combat.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Melee (Unarmed)</th>
+                <td class="attr-col-short">Melee · Simple · DEX / STR</td>
+                <td>Represents fighting without weapons, using strikes, grapples, locks, and defensive movements. Includes practical techniques for both offensive and defensive encounters when no weapon is available or appropriate.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Melee (Zero-G)</th>
+                <td class="attr-col-short">Melee · Advanced · AGI</td>
+                <td>The specialized discipline of close combat in microgravity environments. Requires mastery of body orientation, momentum management, surface use, and the unique physics of striking and grappling when weight and conventional footing do not apply.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Navigation</th>
+                <td class="attr-col-short">General skill · Average · INT / EDU</td>
+                <td>Navigation covers the practical determination of position, course, and safe routes through physical or mapped environments. It includes the use of instruments, charts, and observational techniques to reach a destination while avoiding hazards.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Navigation (Labyrinth)</th>
+                <td class="attr-col-short">Navigation · Complex · INT / EDU</td>
+                <td>Focuses on finding and maintaining routes through complex, enclosed, or deliberately confusing interior spaces such as stations, ship interiors, underground complexes, or dense urban structures. Requires strong spatial memory.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Navigation (Orbital)</th>
+                <td class="attr-col-short">Navigation · Simple · INT / EDU</td>
+                <td>Covers routine movement and positioning within planetary orbit or near-space environments. Includes basic orbital mechanics awareness, approach paths, station-keeping, and the use of standard navigational aids for short-range orbital travel.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Navigation (System)</th>
+                <td class="attr-col-short">Navigation · Average · INT / EDU</td>
+                <td>Governs travel and course plotting within a single star system. Covers interplanetary trajectories, transfer windows, relative planetary motion, and the practical use of system charts and navigational beacons.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Navigation (Warpweave)</th>
+                <td class="attr-col-short">Navigation · Arduous · INT / EDU</td>
+                <td>The most demanding navigational discipline, concerned with plotting and maintaining courses through warp space. Requires interpretation of exotic spatial conditions, management of multi-dimensional hazards.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Persuasion</th>
+                <td class="attr-col-short">General skill · Average · CHR / SOC</td>
+                <td>Persuasion covers the ability to influence the attitudes, decisions, or actions of others through reasoned argument, emotional appeal, or social pressure. It includes reading an audience, framing requests effectively.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Persuasion (Broker)</th>
+                <td class="attr-col-short">Persuasion · Average · CHR / SOC</td>
+                <td>Focuses on negotiation and deal-making in commercial or transactional contexts. Used to reach mutually acceptable terms, extract favorable conditions, and close agreements involving goods, services, information, or favors.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Persuasion (Command)</th>
+                <td class="attr-col-short">Persuasion · Average · CHR / SOC</td>
+                <td>Governs the ability to direct others through authority, confidence, and clear instruction. Effective in hierarchical or crisis situations where decisive leadership is required to secure compliance or coordinated action.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Persuasion (Deception)</th>
+                <td class="attr-col-short">Persuasion · Average · CHR</td>
+                <td>Covers the deliberate presentation of false or misleading information to shape another’s beliefs or decisions. Includes fabricating plausible accounts, concealing intent, and maintaining consistency under scrutiny.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Persuasion (Diplomat)</th>
+                <td class="attr-col-short">Persuasion · Average · SOC</td>
+                <td>Represents formal and informal influence in political, inter-factional, or high-stakes social settings. Emphasizes protocol, face-saving, long-term relationship management, and the careful framing of proposals between parties of differing interests.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Persuasion (Seduce)</th>
+                <td class="attr-col-short">Persuasion · Average · CHR</td>
+                <td>Focuses on creating personal attraction, emotional intimacy, or romantic interest as a means of influence. Used to lower defenses, gain trust, or encourage cooperation through affective rather than purely rational appeal.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Pilot</th>
+                <td class="attr-col-short">General skill · Complex · DEX</td>
+                <td>Pilot covers the operation of spacecraft and specialized flight vehicles under a wide range of conditions. It includes attitude control, thrust management, basic systems monitoring.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Pilot (Atmospheric)</th>
+                <td class="attr-col-short">Pilot · Complex · DEX</td>
+                <td>Focuses on flight within planetary atmospheres. Covers aerodynamic control surfaces, weather effects, high-speed atmospheric entry and exit, and the handling characteristics of craft designed for dense or turbulent air.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Pilot (Capital)</th>
+                <td class="attr-col-short">Pilot · Average · INT</td>
+                <td>Governs the operation of large spacecraft and capital ships. Emphasizes coordinated thruster management, slow-response handling, docking procedures, and the practical control of vessels whose mass and inertia dominate all maneuvers.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Pilot (Small Craft)</th>
+                <td class="attr-col-short">Pilot · Average · DEX</td>
+                <td>Covers the piloting of fighters, shuttles, cutters, and other small, responsive spacecraft. Includes rapid and close-quarters maneuvering, and the precise control needed for high-agility flight profiles.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Profession</th>
+                <td class="attr-col-short">General skill · Average · EDU / SOC</td>
+                <td>Profession is the skill of turning practical abilities into reliable income or economic advantage. It covers finding paying work, negotiating compensation, managing clients or contracts, and applying other trained skills in a marketable way.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Psionics</th>
+                <td class="attr-col-short">Discipline Skill · Special · INT</td>
+                <td>Psionics is the rare and poorly understood capacity to perceive and influence reality through the Blue, the chaotic multi-dimensional medium that surrounds and interpenetrates normal space. It is found almost exclusively among the Vaacci.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Blue Empathy)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Blue Empathy is the ability to perceive the emotional state of another being with supernatural clarity. The practitioner senses not only surface feelings but deeper currents of fear, loyalty, deception.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Dream Glimpse)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Dream Glimpse grants limited precognition and clairvoyance. Most commonly it is applied during Warpweave navigation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Echo Read)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Echo Read allows the practitioner to perceive residual impressions left on people or objects by events of strong energetic or emotional significance. Touching a weapon may reveal the moment of its most violent use.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Storm Veil)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Storm Veil is the defensive discipline of Psionics. It allows the practitioner to shield their own mind and the minds of nearby allies from unwanted psychic intrusion, whether that intrusion takes the form of Blue Empathy, Void Whisper.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Surge)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Surge is the aggressive counterpart to Storm Veil. It is the ability to force an intrusion into another mind and expose the target to the raw, disorienting influence of the Blue. Victims typically experience overwhelming sensory chaos.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Psionics (Void Whisper)</th>
+                <td class="attr-col-short">Psionics · Special · INT</td>
+                <td>Void Whisper permits direct mind-to-mind communication. Two individuals who both possess the ability and are familiar with one another can establish a link across interplanetary or even interstellar distances.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Ranged Combat</th>
+                <td class="attr-col-short">General skill · Average · DEX</td>
+                <td>Ranged Combat covers the effective use of projectile and energy weapons at distance. It includes aiming, fire discipline, recoil management, and the ability to engage targets under varying conditions of stress, movement, and cover.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Ranged Combat (Archaic)</th>
+                <td class="attr-col-short">Ranged Combat · Complex · STR</td>
+                <td>The use of bows, crossbows, slings, and black-powder arms at distance, including aiming, fire discipline, and engagement under stress, movement, and cover. Modern chemical firearms are not this discipline; they fall under Projectile.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Ranged Combat (Energy)</th>
+                <td class="attr-col-short">Ranged Combat · Average · DEX</td>
+                <td>The use of energy weapons at distance, including aiming, fire discipline, recoil management, and engagement under stress, movement, and cover.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Ranged Combat (Projectile)</th>
+                <td class="attr-col-short">Ranged Combat · Simple · DEX</td>
+                <td>The use of modern powder (chemical) firearms, gauss weapons, stun probes, and needlers at distance, including aiming, fire discipline, recoil management, and engagement under stress, movement, and cover.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Ranged Combat (Launcher)</th>
+                <td class="attr-col-short">Ranged Combat · Complex · INT</td>
+                <td>Covers the use of grenade launchers, rocket systems, and other indirect or high-explosive projectile weapons. Emphasizes trajectory estimation, safe back-blast management, and the correct employment of area-effect munitions.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Ranged Combat (Heavy)</th>
+                <td class="attr-col-short">Ranged Combat · Complex · STR</td>
+                <td>Governs the operation of heavy support weapons including machine guns, autocannon, and similar high-output systems. Requires management of sustained fire, recoil, ammunition feed, and the physical demands of deploying such weapons effectively.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Recon</th>
+                <td class="attr-col-short">General skill · Average · INT</td>
+                <td>Recon covers the systematic observation and interpretation of environments, people, and activity to gather useful intelligence. It includes remaining unnoticed while collecting information, recognizing significant details.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Passive Scan)</th>
+                <td class="attr-col-short">Recon · Simple · INT</td>
+                <td>Focuses on low-profile observation using available sensors or natural senses without actively emitting signals or drawing attention. Used to detect movement, heat, emissions, or other indicators while remaining electronically and visually quiet.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Pattern Reading)</th>
+                <td class="attr-col-short">Recon · Average · INT</td>
+                <td>Governs the recognition of recurring behaviors, schedules, traffic flows, and operational routines. Allows an operator to predict future activity, identify anomalies, and understand the underlying structure of observed systems or groups.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Prospector)</th>
+                <td class="attr-col-short">Recon · Average · INT</td>
+                <td>Covers the specialized observation and assessment of terrain, resources, and environmental conditions for economic or exploratory value. Includes identifying mineral signs, ice deposits, structural features.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Streetwise)</th>
+                <td class="attr-col-short">Recon · Simple · INT</td>
+                <td>Streetwise represents practical awareness of urban and social environments across cities, stations, and densely populated habitats. It is used to read crowds, recognize local power structures, sense developing trouble.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Surveillance)</th>
+                <td class="attr-col-short">Recon · Average · INT</td>
+                <td>Focuses on the sustained, systematic watching of a specific target, location, or activity over time. Includes maintaining cover, managing observation posts, recording patterns, and avoiding detection while gathering continuous intelligence.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Recon (Tactical Sight)</th>
+                <td class="attr-col-short">Recon · Complex · INT</td>
+                <td>The advanced discipline of reading a live tactical environment in real time. Covers threat assessment, fields of fire, cover and concealment evaluation, movement prediction, and the rapid formation of an accurate combat picture under pressure.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Science</th>
+                <td class="attr-col-short">General skill · Complex · EDU</td>
+                <td>Science is the disciplined study of the natural world through observation, measurement, experimentation, and theoretical analysis. It includes forming testable hypotheses, evaluating evidence, recognizing patterns in data.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Applied)</th>
+                <td class="attr-col-short">Science · Average · EDU</td>
+                <td>Focuses on translating scientific knowledge into practical technical solutions. Covers the evaluation of materials, processes, and systems for real-world performance, reliability, and efficiency.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Behavioral)</th>
+                <td class="attr-col-short">Science · Average · EDU</td>
+                <td>Covers the systematic study of cognition, emotion, motivation, and social interaction in individuals and groups. Includes the analysis of decision-making, group dynamics, and behavioral responses under stress or cultural variation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Biology)</th>
+                <td class="attr-col-short">Science · Complex</td>
+                <td>Represents the comprehensive study of living systems from molecular and cellular levels through complete organisms and populations. Includes genetics, physiology, anatomy, ecology, and comparative biology across baseline humans.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Chemistry)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Governs the composition, structure, properties, and transformations of matter. Covers reaction mechanisms, material analysis, synthesis pathways, and the behavior of substances under extreme temperature, pressure, or radiation.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Cryptology)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Focuses on the mathematical and practical study of secure communication and information concealment. Includes the design and analysis of ciphers, cryptographic protocols, steganography.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Material)</th>
+                <td class="attr-col-short">Science · Complex</td>
+                <td>Governs the structure, properties, and performance of solid materials under operational conditions. Covers crystalline and amorphous structures, stress responses, thermal behavior, radiation effects, and failure modes.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Medical)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Covers the scientific foundations of health, pathology, injury, and therapeutic intervention. Includes disease mechanisms, pharmacology, diagnostic interpretation, and the biological principles that underlie clinical practice.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Physics)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Represents the fundamental study of matter, energy, force, space, and time. Provides the theoretical framework for classical mechanics, electromagnetism, thermodynamics, quantum effects, and high-energy phenomena.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Planetology)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Focuses on the integrated scientific study of planets, moons, asteroids, and similar bodies. Combines geology, atmospheric science, hydrology, surface chemistry, and climate dynamics to model and interpret the conditions of diverse worlds.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Space)</th>
+                <td class="attr-col-short">Science · Complex · EDU</td>
+                <td>Covers astronomy, astrophysics, vacuum physics, orbital mechanics, and the environmental conditions of interplanetary and interstellar space. Includes stellar classification, radiation environments, microgravity effects.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Science (Warp Theory)</th>
+                <td class="attr-col-short">Science · Arduous · EDU</td>
+                <td>The most demanding scientific discipline, concerned with the theoretical structure of warp space and the multi-dimensional medium known as the Blue. Requires mastery of exotic energy states, non-linear causality.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Survival</th>
+                <td class="attr-col-short">General skill · Average · DIS</td>
+                <td>Survival covers the practical ability to remain alive and functional when normal support systems fail. Across most of the Sol system this means improvising with available hardware, conserving resources.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Survival (Frontier)</th>
+                <td class="attr-col-short">Survival · Simple · DIS</td>
+                <td>Applies to harsh but still marginally habitable environments such as glacial Old Earth. Covers finding or creating shelter, locating scarce resources, managing cold and thin atmosphere.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Survival (Hostile)</th>
+                <td class="attr-col-short">Survival · Complex · DIS</td>
+                <td>Governs survival on truly hostile worlds where the surface is unsurvivable without artificial means. Requires locating or constructing sealed shelters, often underground.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Survival (The Blue)</th>
+                <td class="attr-col-short">Survival · Arduous · DIS</td>
+                <td>The specialized discipline of remaining functional while a vessel is immersed in warp space. The Blue exerts a continuous assault on perception and sanity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Survival (Vacuum)</th>
+                <td class="attr-col-short">Survival · Advanced · DIS</td>
+                <td>Covers survival inside a disabled ship or station in zero gravity when life support is failing or absent. Emphasizes emergency sealing, atmosphere management, thermal control, movement in microgravity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Survival (Planetary Ruin)</th>
+                <td class="attr-col-short">Survival · Simple · DIS</td>
+                <td>Specializes in foraging and enduring ruined or post-disaster planetary environments.</td>
+              </tr>
+              <tr class="is-parent">
+                <th scope="row" class="attr-col-name">Vacc Suit</th>
+                <td class="attr-col-short">General skill · Average · AGI</td>
+                <td>Vacc Suit covers the safe donning, operation, and emergency procedures of vacuum-capable protective suits. It includes pressure management, mobility under suit constraints, systems monitoring.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Vacc Suit (Basic Ship Suit)</th>
+                <td class="attr-col-short">Vacc Suit · Simple · AGI</td>
+                <td>Specializes in the use and emergency procedures of standard shipboard vacuum suits. Covers rapid donning, basic life-support checks, short-duration extravehicular activity.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Vacc Suit (Crimson Plate)</th>
+                <td class="attr-col-short">Vacc Suit · Arduous · AGI</td>
+                <td>Specializes in the use and combat application of advanced Crimson Plate armor suits. Requires mastery of the suit’s integrated systems, powered mobility, sensor suite.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Vacc Suit (Heavy Duty Exosuit)</th>
+                <td class="attr-col-short">Vacc Suit · Complex · AGI</td>
+                <td>Specializes in operating heavy-duty industrial and high-risk exosuits. Covers strength-amplifying controls, extended life support, environmental hardening, and the precise handling of the suit during demanding construction.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Vacc Suit (Standard Work Suit)</th>
+                <td class="attr-col-short">Vacc Suit · Average · AGI</td>
+                <td>Specializes in the everyday use and field maintenance of standard work vacuum suits. Includes routine systems checks, mobility for prolonged labor, minor repairs, and reliable performance during ordinary extravehicular or hostile-environment duties.</td>
+              </tr>
+              <tr>
+                <th scope="row" class="attr-col-name">Vacc Suit (Tactical Boarding Suit)</th>
+                <td class="attr-col-short">Vacc Suit · Advanced · AGI</td>
+                <td>Specializes in the use of armored tactical boarding suits in combat conditions. Covers combat movement inside the suit, integration with weapons and sensors, breach procedures.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
   </main>
   <footer class="site-footer">
