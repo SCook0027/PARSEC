@@ -545,6 +545,17 @@ body.nav-open { overflow: hidden; }
   max-width: 62em;
 }
 .prep-panel p + p { margin-top: 8px; }
+.prep-figure {
+  margin: 16px 0 0;
+  max-width: 720px;
+}
+.prep-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
 
 .card li.is-prep a[aria-disabled="true"],
 .nav-dropdown li.is-prep a[aria-disabled="true"] {
