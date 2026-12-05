@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PARSEC Operator Builder v15</title>
+<title>PARSEC Operator Builder v16</title>
 <!-- Offline single-file tool. No network, no CDN, no API keys. Open from file://. -->
 <style>
 :root{
@@ -250,7 +250,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 </style>
 <body class="app">
 <div id="topbar">
-  <b>PARSEC Operator Builder v15</b>
+  <b>PARSEC Operator Builder v16</b>
   <span id="tb-char">unnamed</span>
   <label>Player <input type="text" id="tb-player" placeholder="player name"></label>
   <span>Year <strong id="tb-year">2342</strong></span>
@@ -278,7 +278,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   <main id="sheetpane"></main>
 </div>
 <script>
-/* PARSEC data pack v15 — procedure, skills, background skills, healing and shared tables. */
+/* PARSEC data pack v16 — procedure, skills, background skills, healing and shared tables. */
 window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
 {
   "meta": {
@@ -295,8 +295,9 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
     "v12": "v12 (2026-11-26): items 70-84 and 85. External data pack (parsec-data-v12.js) so careers, rungs, event tables, and origins can be edited without an app rebuild. R-451 Navy Enlisted Events; R-452 event-table mappings; R-453 Power path; R-454 Junior Medic and Medic TOS 2; R-455 Cutter Captain TOS 5; R-456 Clinician; R-457 Governance.",
     "v13": "v13 (2026-11-27): items 86-90; R-458 Drifter Pay; R-459–R-465 Navy (Enlisted) path; Navy (Officer) career-string split only; R-464 titles register; item 88 one Student term per rung; item 89 military service benefit (proposal, C-458 not separately recorded as a ruling); item 90 background-revision confirmation.",
     "v14": "v14 (2026-11-27): data split into per-domain JSON-in-JS files (item 94); R-466 Parent+sum of Children; R-467 event promotion.",
-    "version": "v15",
-    "built": "2026-12-04"
+    "version": "v16",
+    "built": "2026-12-04",
+    "builtAt": "2026-12-05"
   },
   "homePolityByOrigin": {
     "Helios Core": "HCL",
@@ -4194,7 +4195,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
   }
 }
 );
-/* PARSEC data pack v15 — origins, origin life events, origin flavor, origin descriptions and voice defaults. */
+/* PARSEC data pack v16 — origins, origin life events, origin flavor, origin descriptions and voice defaults. */
 window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
 {
   "origins": [
@@ -9136,9 +9137,9 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
       "note": "Accepted origin drafts; still labelled draft in those files' headers pending any remaining Lore polish."
     },
     "Helium Skimmer": {
-      "identity": "- Engineered human variant, manufactured by the HCL from seed stocks in artificial wombs and raised in creches as laborers who dive Jupiter, Saturn, Uranus and Neptune for ³He, deuterium, metallic hydrogen and noble gases (Est., helium-skimmer.md §2, FSI L2537).\n- Bred subservient to the Helios Core yet fearless adrenaline-seekers; the two drives conflict (FSI L2538).\n- Work gas-giant orbits and atmospheres, not ship crews in Hardspace (RS14, RS18). Depend on survival nanites the HCL can withhold (FSI L2539; N1); radiation treatments are a separate annual procedure (RS21). Who makes the nanites (OEA or HCL) is OPEN (N2, C43).\n- Location range: the four gas giants and their moons (FSI L2537; helium-skimmer.md §6-7).\n- Earth analog (Cultural Commissar, credited): **Earth analog (canon HS1):** the Gurkhas — a people raised to serve the imperial power (Helios Core / British Empire), fiercely loyal, proud of their own traditions, serving on terms rather than as equals (`origin-voice.md`; `entries/helium-skimmer.md` L181; `parsec-culture/skimmers.md` L46).",
+      "identity": "- Engineered human variant, manufactured by the HCL from seed stocks in artificial wombs and raised in creches as laborers who dive Jupiter, Saturn, Uranus and Neptune for ³He, deuterium, metallic hydrogen and noble gases (Est., helium-skimmer.md §2, FSI L2537).\n- Bred subservient to the Helios Core yet fearless adrenaline-seekers; the two drives conflict (FSI L2538).\n- Work gas-giant orbits and atmospheres, not ship crews in Hardspace (RS14, RS18). Depend on survival nanites the HCL can withhold (FSI L2539; N1); radiation treatments are a separate annual procedure (RS21). The HCL manufactures the Skimmers' proprietary survival nanites.\n- Location range: the four gas giants and their moons (FSI L2537; helium-skimmer.md §6-7).\n- Earth analog (Cultural Commissar, credited): **Earth analog (canon HS1):** the Gurkhas — a people raised to serve the imperial power (Helios Core / British Empire), fiercely loyal, proud of their own traditions, serving on terms rather than as equals (`origin-voice.md`; `entries/helium-skimmer.md` L181; `parsec-culture/skimmers.md` L46).",
       "namingPatterns": "*Supplied by PARSEC Cultural Commissar (`parsec-culture/chargen-origins/helium-skimmer-culture-sections.md`), copied 2026-11-23; their Proposal labels kept.*\n\n**Canon [HS3]:** full name = first name + creche surname + generation + earned dive call sign, e.g. \"Kiran Icebreaker XII, call sign Hailstone\" (`entries/helium-skimmer.md` L181-182; `parsec-culture/skimmers.md` L50). Generation follows the Helios Cohort/numeral practice ([HC7], [HC13]). Casual use may drop the numeral, as with Helios.\n\n**Canon short clan-surname forms [HS3]:** Diver, Stormrider, Callisto, Harvester, Abyss, Azure, Ringbreaker, Icebreaker. Roman generation numerals. *(Lore: one attested full-creche-name example omitted here for GM-ONLY reasons.)* **Open for Lore/Tully:** when to use the short form vs the full creche name in formal style.\n\n**Proposal first names and call signs** (`parsec-culture/skimmers.md` L51-54; Tully asked to save them; [HS3] later made the *pattern* canon):\n\n- Masculine: Bahadur, Kiran, Dil, Ram, Hari, Prem, Tek, Nar, Jit, Lal\n- Feminine: Sunita, Maya, Pema, Sita, Laxmi, Dolma, Kamala, Gita, Bina, Asha\n- Call signs: Sinker, Redline, Blackout, Crush, Spark, Gyro, Hailstone, Fathom, Burnout, Whiplash\n\nDonors, if ever named in play, should follow Helios usage as **Sire** and **Dam** ([HC1]), not \"parents\"; whether Skimmers use that vocabulary on the record is unstated (`entries/helium-skimmer.md` L180).\n\n**Polity / habitat variants:** each of the eight creches has a home facility (Zeus Spire Citadel, Stormrider Roost, Callisto Lines, Titan Deepwell Station, Ringbreaker Spire, Azure Deep Station, Icebreaker Bastion, Triton Abyss Citadel) ([HS2]; `entries/helium-skimmer.md` L75-84, L93). HCL keeps a separate oversight habitat in the same orbit as a Skimmer facility (FSI L4152; Jovian Oversight Habitat, Uranus Oversight Facility — names Grok).",
-      "internalStructure": "- **Eight creches** (Tully ordered 3 Jupiter, 2 Saturn, 2 Uranus, 1 Neptune; descriptions Grok, Tully-kept) (helium-skimmer.md §6; HS2): Zeus Diver, Io Stormriders, Callisto Rifles (Jupiter); Titan Deep Harvesters, Ringbreaker (Saturn); Azure Deep, Icebreaker (Uranus); Triton Abyss, the sole Neptune creche (R 10-15 S5).\n- Callisto Rifles: \"the most martial of the Skimmers who serve as Marines in the HCL navy\" (Est., FSI L2699; HS4 replaces \"Ganymede Vanguard\").\n- **HCL oversight:** a corporate citadel paired with Skimmer industry for quotas and regulatory oversight (FSI L2538); OSRC oversees the creches (hcl.md §6, Grok text); an HCL oversight habitat shares each Skimmer facility's orbit (FSI L4152).\n- **Politics:** loyalist creches, thrill-seeking independents, secret rebels tied to the IPC and Vaacci (Tully-approved, FSI L2552, L2822); \"some Creche having secretive ties to the IPC and the Vaacci\" (FSI L2540).\n- **Helium Jumpers:** the Skimmer independence movement (R 10-15 S7).\n- **History:** 2257-2270 creches went independent and seized the empty Supreme Director seat; uprising crushed 2270 (S1, S12, TD8). Some creches still want to break the chains (S1).\n\n**Status ranking (Cultural Commissar, credited; Accepted (Tully via PARSEC Commander, Nov 23 2026), item 2):**\n\n**High official / HCL status (Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Zeus Diver Creche** (Jupiter) — largest, most prestigious; loyal to the HCL for status; Zeus Spire Citadel (FSI L2734; Tully: a Skimmer facility, L4152).\n- **Callisto Rifles Creche** [HS2] (Jupiter) — the most martial; serve as Marines in the HCL navy; fiercely loyal (FSI L2699, L2706). Habitat: Callisto Lines [HS2].\n\n**Mid, loyal for equipment (Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Titan Deep Harvesters Creche** (Saturn) — pragmatic industrial specialists; loyal for equipment (FSI L2754). Habitat: Titan Deepwell Station [HS2].\n\n**Neutral / cross-polity (mid; Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Azure Deep Creche** [HS2] (Uranus) — stoic noble-gas specialists; neutral; IPC scientific contacts (FSI L2778). Habitat: Azure Deep Station [HS2].\n\n**Lower official HCL standing; higher independence (Accepted (Tully via PARSEC Commander, Nov 23 2026)).** Dive prestige among Skimmers may still be high:\n\n- **Io Stormriders Creche** (Jupiter) — independent streak; suspected rebels; Vaacci / Blue Choir contacts (FSI L2744). Habitat: Stormrider Roost [HS2].\n- **Ringbreaker Creche** (Saturn) — wilder; ties to independents and Vaacci (FSI L2766).\n- **Icebreaker Creche** (Uranus) — higher independence rate (FSI L2788).\n- **Triton Abyss Creche** (Neptune) — deepest divers; unusual autonomy; rumored Kuiper-independent and Vaacci contacts (FSI L2798; [S5]).\n\nThe **Helium Jumpers** ([S7]) are a movement across creches, not a ninth creche. Some Venusian factions (Descent League, Free Horizon Compact) claim kinship (FSI L3289, L3292, L3441, L3465).",
+      "internalStructure": "- **Eight creches** (Tully ordered 3 Jupiter, 2 Saturn, 2 Uranus, 1 Neptune; descriptions Grok, Tully-kept) (helium-skimmer.md §6; HS2): Zeus Diver, Io Stormriders, Callisto Rifles (Jupiter); Titan Deep Harvesters, Ringbreaker (Saturn); Azure Deep, Icebreaker (Uranus); Triton Abyss, the sole Neptune creche (R 10-15 S5).\n- Callisto Rifles: \"the most martial of the Skimmers who serve as Marines in the HCL navy\" (Est., FSI L2699; HS4 replaces \"Ganymede Vanguard\").\n- **HCL oversight:** a corporate citadel paired with Skimmer industry for quotas and regulatory oversight (FSI L2538); an HCL oversight habitat shares each Skimmer facility's orbit (FSI L4152).\n- **Politics:** loyalist creches, thrill-seeking independents, secret rebels tied to the IPC and Vaacci (Tully-approved, FSI L2552, L2822); \"some Creche having secretive ties to the IPC and the Vaacci\" (FSI L2540).\n- **Helium Jumpers:** the Skimmer independence movement (R 10-15 S7).\n- **History:** 2257-2270 creches went independent and seized the empty Supreme Director seat; uprising crushed 2270 (S1, S12, TD8). Some creches still want to break the chains (S1).\n\n**Status ranking (Cultural Commissar, credited; Accepted (Tully via PARSEC Commander, Nov 23 2026), item 2):**\n\n**High official / HCL status (Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Zeus Diver Creche** (Jupiter) — largest, most prestigious; loyal to the HCL for status; Zeus Spire Citadel (FSI L2734; Tully: a Skimmer facility, L4152).\n- **Callisto Rifles Creche** [HS2] (Jupiter) — the most martial; serve as Marines in the HCL navy; fiercely loyal (FSI L2699, L2706). Habitat: Callisto Lines [HS2].\n\n**Mid, loyal for equipment (Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Titan Deep Harvesters Creche** (Saturn) — pragmatic industrial specialists; loyal for equipment (FSI L2754). Habitat: Titan Deepwell Station [HS2].\n\n**Neutral / cross-polity (mid; Accepted (Tully via PARSEC Commander, Nov 23 2026)):**\n\n- **Azure Deep Creche** [HS2] (Uranus) — stoic noble-gas specialists; neutral; IPC scientific contacts (FSI L2778). Habitat: Azure Deep Station [HS2].\n\n**Lower official HCL standing; higher independence (Accepted (Tully via PARSEC Commander, Nov 23 2026)).** Dive prestige among Skimmers may still be high:\n\n- **Io Stormriders Creche** (Jupiter) — independent streak; suspected rebels; Vaacci / Blue Choir contacts (FSI L2744). Habitat: Stormrider Roost [HS2].\n- **Ringbreaker Creche** (Saturn) — wilder; ties to independents and Vaacci (FSI L2766).\n- **Icebreaker Creche** (Uranus) — higher independence rate (FSI L2788).\n- **Triton Abyss Creche** (Neptune) — deepest divers; unusual autonomy; rumored Kuiper-independent and Vaacci contacts (FSI L2798; [S5]).\n\nThe **Helium Jumpers** ([S7]) are a movement across creches, not a ninth creche. Some Venusian factions (Descent League, Free Horizon Compact) claim kinship (FSI L3289, L3292, L3441, L3465).",
       "roleSuitability": "Mechanics: See `rules-lawyer-mechanics-2026-11-23.md` (PARSEC Rules Lawyer, not edited by Lore), section for this origin, l.210-252, §7.\n- Lore context: divers, refinery labor, HCL Marines (Callisto Rifles) (FSI L2537, L2699).",
       "eventFlavor": [
         {
@@ -9803,7 +9804,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
     },
     "True Human": {
       "identity": "- Baseline humanity on Old Earth, \"True Human,\" governed by the Ouranos Ecumen Assembly (Est., oea.md §2, FSI L2896, L4332). The genome is treated as divine; departure from it is corruption (FSI L2898; Doc-Origins L117).\n- No genetic adaptations: survivalists argue for \"just a little rad-hardening, just a touch of low-g tolerance,\" implying they have neither (FSI L2902). Doc weakness: radiation and zero-G (Doc-Origins L125).\n- Not low-tech: far ahead of the IPC and HCL in biomedical and life sciences; restraint makes their products more reliable (N5). Taught to survive Earth's climate with as little technology as possible (O11).\n- History: Long Winter, magnetosphere collapse, famine and nuclear war; CAS aid in 2122 (O1, O7). The \"nine fireballs\" are the Severance (O13).\n- Location range: Earth's habitable equatorial ribbon (Andean Spine, East African Highlands, Indonesian archipelago) in 27 domed arcologies (FSI L2899; Doc-Origins L113). Earth is \"still a paradise\" relative to other worlds (O8). Off-world: food Pilgrim crews and the Lunar Ouranos Congregation on Luna (O4, O12; R 10-12 #3).\n- Called \"the Garden\" (Doc-Intro, oea.md L195). Law is religious dogma; administration is treated as ritual (oea.md L79; FSI L12433, L12287). Blue voices are demonic, heralds of the Severance (FSI L2898); the Blue Choir is not welcome on Earth, yet Pilgrims feed the unpure off-world (O4, O12). *(Cultural Commissar, credited.)*\n- **Soil Keepers** (Tully's descriptive phrase, per the Commissar); the order is the **Loamwardens** (Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"3: Loamwardens\", 8:09 AM)): masters of cultured soils prized for sustained habitats, fitting the calorie exports, certified farming nanites and seed vaults (CH2, LS4; FSI L4077).\n- **Earth analog (Cultural Commissar, credited; Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"1: Accept\", 8:09 AM)):** Iran's Guardian Council (clerical oversight of a technocratic state, commissars as moral police); the medieval Church (tithes, agricultural/archival monasteries, crusades, heresy trials); Bhutan and the Amish for the survival discipline (O11); Gaia eco-religion with biotech utopianism (N2, N5, N9). **God of Nature = Gaia**, the same deity (Accepted, Tully: \"5: Same deity\", 8:09 AM).",
-      "namingPatterns": "*Supplied by PARSEC Cultural Commissar (`parsec-culture/chargen-origins/true-human-oea-culture-sections.md`), copied 2026-11-23; their Proposals accepted by Tully, Nov 23 2026, 8:09 AM.*\n\nNo canon name table or surname rule; no named OEA people (oea.md L134, O9).\n\n**Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"2: Accept\", 8:09 AM):** traditional **given name + family surname**, not creche names. Registers: Iberian and Brazilian Portuguese, Andean Spanish, East African, Indonesian / Philippine; virtue or devotional given names fit. Official style may add an Order, Conclave or Warden title (Purity Warden, Commissar, Elder). Do not reuse \"Earthwardens\" (rejected; Tully used **Ecumen Vanguard**, FSI L12466, L12479).\n\n**Loamwardens** — the Soil Keeper order name (Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"3: Loamwardens\", 8:09 AM)). \"Soil Keepers\" remains Tully's descriptive phrase.\n\n**Polity / habitat variants (Commissar; Accepted (Tully via PARSEC Commander, Nov 23 2026, item 2)):** formal, creed-heavy names at the Brazilian Stewardship capital and at Ouranos Prime during the Snowball Conclave; harder isolationist register at Andean Purity; more outward-facing in Concord Path and Open Horizon homes. Pilgrim crews and the Lunar Ouranos Congregation may soften titles for IPC ears. No sourced ship prefix (like CGS/HCN); Pilgrims use Gen 1 warp ships (W8, W9).",
+      "namingPatterns": "*Supplied by PARSEC Cultural Commissar (`parsec-culture/chargen-origins/true-human-oea-culture-sections.md`), copied 2026-11-23; their Proposals accepted by Tully, Nov 23 2026, 8:09 AM.*\n\nThe OEA has a name table by arcology register: given name, then family surname. Examples: Esperança Valadares (Brazilian Stewardship), Amaru Quispe (Andean Purity), Harapan Siregar (Indonesian Vigilance), Tumaini Mwangi (East African Highlands), Tesfaye Gebremariam (Ethiopian), Constance Larkfield (Ouranos Prime).\n\n**Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"2: Accept\", 8:09 AM):** traditional **given name + family surname**, not creche names. Registers: Iberian and Brazilian Portuguese, Andean Spanish, East African, Indonesian / Philippine; virtue or devotional given names fit. Official style may add an Order, Conclave or Warden title (Purity Warden, Commissar, Elder). Do not reuse \"Earthwardens\" (rejected; Tully used **Ecumen Vanguard**, FSI L12466, L12479).\n\n**Loamwardens** — the Soil Keeper order name (Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"3: Loamwardens\", 8:09 AM)). \"Soil Keepers\" remains Tully's descriptive phrase.\n\n**Polity / habitat variants (Commissar; Accepted (Tully via PARSEC Commander, Nov 23 2026, item 2)):** formal, creed-heavy names at the Brazilian Stewardship capital and at Ouranos Prime during the Snowball Conclave; harder isolationist register at Andean Purity; more outward-facing in Concord Path and Open Horizon homes. Pilgrim crews and the Lunar Ouranos Congregation may soften titles for IPC ears. No sourced ship prefix (like CGS/HCN); Pilgrims use Gen 1 warp ships (W8, W9).",
       "internalStructure": "- **Theocratic technocracy** under the Ecumen Creed (spelling \"Ecumen\", O6) (FSI L2898, L12433; Doc-Origins L115).\n- **Council of Nine Orders** rules: Purity, Stewardship, Vigilance, Boundary, Biomedicine, Atmosphere, Preservation, Reclamation, Diplomacy (Est., FSI L2900-2901).\n- **Vigilance Order:** the ultimate military and legal authority; elite force the Ecumen Vanguard; Purity Wardens enforce (FSI L12447, L12479).\n- **Factions** (Tully brief, six; names Tully-kept, oea.md §7): Stewardship Conclave (dominant mainstream; runs the OEA nanite industry, N9); Purity Conclave (hardline isolation); Vigilance Order; Concord Path (join the IPC on strict purity terms; several arcologies, O3); Open Horizon Society (most progressive). The sixth, the **Glacier Synod**, is unrecognized and branded heretic for discarding the Creed, under an uneasy truce (O10).\n- Nine Orders vs six factions overlap: unresolved (O5).\n- Dissent ends in \"voluntary Reclamation\" labor; commissars with genome scanners (FSI L2901).\n- Purity Conclave rejects nanites, trade and the Blue Choir (FSI L2956, L2902); mainstream certified nanite therapy is allowed (N3). Open Horizon: controlled genetic adaptation and IPC engagement (FSI L3000).\n\n**Status ranking (Cultural Commissar, credited; Accepted (Tully via PARSEC Commander, Nov 23 2026; Tully: \"4: Accept\", 8:09 AM)):**\n- **High-status:** Council of Nine Orders; Stewardship Conclave (Brazilian Stewardship); Vigilance Order (Indonesian Vigilance; Purity Wardens = Commissars, Enforcers, Ecumen Vanguard, FSI L12479).\n- **Hardline (high ideological standing):** Purity Conclave (Andean Purity).\n- **IPC-sympathetic / more peripheral:** Concord Path (Indonesian and Central American Concord); Open Horizon Society (Philippine Horizon).\n- **Unrecognized / lowest official standing:** Glacier Synod (FSI L2904).",
       "roleSuitability": "Mechanics: See `rules-lawyer-mechanics-2026-11-23.md` (PARSEC Rules Lawyer, not edited by Lore), True Human addendum, l.350-408, §7.\n- Lore context: Purity Warden enforcement, Stewardship agriculture and biomedicine, Pilgrim food crews, Diplomacy Order (FSI L12438; O4; FSI L2900).",
       "eventFlavor": [
@@ -10002,7 +10003,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
   }
 }
 );
-/* PARSEC data pack v15 — polities, allegiance options with bands, allegiance descriptions and name lists. */
+/* PARSEC data pack v16 — polities, allegiance options with bands, allegiance descriptions and name lists. */
 window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
 {
   "polities": [
@@ -11906,7 +11907,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
   }
 }
 );
-/* PARSEC data pack v15 — habitat maps with starting rules and location descriptions. */
+/* PARSEC data pack v16 — habitat maps with starting rules and location descriptions. */
 window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
 {
   "habitatMaps": {
@@ -13515,7 +13516,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
   }
 }
 );
-/* PARSEC data pack v15 — careers, career event tables and grade tracks. */
+/* PARSEC data pack v16 — careers, career event tables and grade tracks. */
 window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
 {
   "careers": {
@@ -22758,6 +22759,110 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
       },
       {
         "career": "Navy (Officer)",
+        "discipline": "Ensign",
+        "title": "Ensign",
+        "spq": {
+          "raw": "6",
+          "value": 6,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cap": {
+          "raw": "6",
+          "value": 6,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cd": {
+          "raw": "10",
+          "value": 10,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "tos": {
+          "raw": "0",
+          "value": 0,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "socMin": {
+          "raw": "50",
+          "value": 50,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "prerequisitesRaw": "Persuasion (Command) 1, Academics (Strategic Planning) 1, Academics (History) 1, Academics (Science) 1, (Pilot (Any), Engineering (Any), Electronics (Any), Recon (Tactical Sight), Medic (Any) or Science (Any)) 2",
+        "prerequisites": [
+          {
+            "kind": "skill",
+            "raw": "Persuasion (Command) 1",
+            "skill": "Persuasion (Command)",
+            "anyChild": false,
+            "ranks": 1,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Academics (Strategic Planning) 1",
+            "skill": "Academics (Strategic Planning)",
+            "anyChild": false,
+            "ranks": 1,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Academics (History) 1",
+            "skill": "Academics (History)",
+            "anyChild": false,
+            "ranks": 1,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Academics (Science) 1",
+            "skill": "Academics (Science)",
+            "anyChild": false,
+            "ranks": 1,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "(Pilot (Any), Engineering (Any), Electronics (Any), Recon (Tactical Sight), Medic (Any) or Science (Any)) 2",
+            "skill": "Pilot, Engineering, Electronics, Recon (Tactical Sight), Medic or Science",
+            "anyChild": false,
+            "ranks": 2,
+            "status": "canon",
+            "anyOfSkills": [
+              "Pilot (Any)",
+              "Engineering (Any)",
+              "Electronics (Any)",
+              "Recon (Tactical Sight)",
+              "Medic (Any)",
+              "Science (Any)"
+            ]
+          }
+        ],
+        "pay": {
+          "raw": "40",
+          "value": 40,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "eventTable": "Military Officer Events",
+        "source": "v16 build",
+        "status": "proposal",
+        "unusedNote": null,
+        "keySkill": null,
+        "keySkillStatus": "tbd",
+        "eventTableSource": "Military Officer Events",
+        "eventTableStatus": "canon",
+        "eventTableRuling": "R-452",
+        "tosNote": "Expected 1-3 terms before a line post; the Administrator decides when the Operator applies.",
+        "officerEntry": true,
+        "recommendedStudentSpend": "Recommended (not required) free Student-term spend: Persuasion (Command) 1, Academics (Strategic Planning) 1, Academics (History) 1, Academics (Science) 1, and one major skill at 1. Ensign itself needs the major at 2, so the second rank comes from a later term."
+      },
+      {
+        "career": "Navy (Officer)",
         "discipline": "Bridge Officer",
         "title": "Bridge Officer",
         "spq": {
@@ -22781,8 +22886,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "tos": {
           "raw": "1",
           "value": 1,
-          "playtest": false,
-          "status": "canon"
+          "playtest": true,
+          "status": "proposal"
         },
         "socMin": {
           "raw": "60",
@@ -22853,7 +22958,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "eventTableStatus": "canon",
         "eventTableRuling": "R-452",
         "eventTableNote": "R-452: Navy Officer Events maps to Military Officer Events. Source label was Navy Officer Events.",
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service.",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign."
       },
       {
         "career": "Navy (Officer)",
@@ -22880,8 +22986,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "tos": {
           "raw": "1",
           "value": 1,
-          "playtest": false,
-          "status": "canon"
+          "playtest": true,
+          "status": "proposal"
         },
         "socMin": {
           "raw": "70",
@@ -22889,7 +22995,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
           "playtest": false,
           "status": "canon"
         },
-        "prerequisitesRaw": "Recon (Tactical Sight) 4, Persuasion (Command) 4, Ranged Combat (Any) 2, Melee (Zero-G) 2, 5 Terms in Navy+H120",
+        "prerequisitesRaw": "Recon (Tactical Sight) 4, Persuasion (Command) 4, Ranged Combat (Any) 2, Melee (Zero-G) 2",
         "prerequisites": [
           {
             "kind": "skill",
@@ -22922,14 +23028,6 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
             "anyChild": false,
             "ranks": 2,
             "status": "canon"
-          },
-          {
-            "kind": "skill",
-            "raw": "5 Terms in Navy+H120",
-            "skill": "5 Terms in Navy+H120",
-            "anyChild": false,
-            "ranks": null,
-            "status": "tbd"
           }
         ],
         "pay": {
@@ -22948,7 +23046,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "prerequisiteNotes": [
           "Corrected names, same ranks: Melee (Zero G) → Melee (Zero-G) (R-435, C-435 A29). Source cell: Recon (Tactical Sight) 4, Persuasion (Command) 4, Ranged Combat (Any) 2, Melee (Zero G) 2, 5 Terms in Navy+H120"
         ],
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service.",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign."
       },
       {
         "career": "Navy (Officer)",
@@ -22975,8 +23074,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "tos": {
           "raw": "1",
           "value": 1,
-          "playtest": false,
-          "status": "canon"
+          "playtest": true,
+          "status": "proposal"
         },
         "socMin": {
           "raw": "60",
@@ -22984,7 +23083,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
           "playtest": false,
           "status": "canon"
         },
-        "prerequisitesRaw": "Engineering (Any) 5, Mechanic (Any) 3, Electronics (Any) 3, Persuasion (Command) 2, Advocacy (any) 1, 5 Terms in Navy",
+        "prerequisitesRaw": "Engineering (Any) 5, Mechanic (Any) 3, Electronics (Any) 3, Persuasion (Command) 2, Advocacy (any) 1",
         "prerequisites": [
           {
             "kind": "skill",
@@ -23025,14 +23124,6 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
             "anyChild": true,
             "ranks": 1,
             "status": "canon"
-          },
-          {
-            "kind": "skill",
-            "raw": "5 Terms in Navy",
-            "skill": "5 Terms in Navy",
-            "anyChild": false,
-            "ranks": null,
-            "status": "tbd"
           }
         ],
         "pay": {
@@ -23055,7 +23146,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "eventTableStatus": "canon",
         "eventTableRuling": "R-452",
         "eventTableNote": "R-452: Navy Officer Events maps to Military Officer Events. Source label was Navy Officer Events.",
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service.",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign."
       },
       {
         "career": "Navy (Officer)",
@@ -23082,8 +23174,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "tos": {
           "raw": "1",
           "value": 1,
-          "playtest": false,
-          "status": "canon"
+          "playtest": true,
+          "status": "proposal"
         },
         "socMin": {
           "raw": "60",
@@ -23091,7 +23183,7 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
           "playtest": false,
           "status": "canon"
         },
-        "prerequisitesRaw": "Medic (Doctor) 5, Medic (Surgeon) 3, Science (Biochemistry) 3, Persuasion (Diplomat) 2, Persuasion (Command) 1, 5 Terms in Navy",
+        "prerequisitesRaw": "Medic (Doctor) 5, Medic (Surgeon) 3, Science (Biochemistry) 3, Persuasion (Diplomat) 2, Persuasion (Command) 1",
         "prerequisites": [
           {
             "kind": "skill",
@@ -23132,14 +23224,6 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
             "anyChild": false,
             "ranks": 1,
             "status": "canon"
-          },
-          {
-            "kind": "skill",
-            "raw": "5 Terms in Navy",
-            "skill": "5 Terms in Navy",
-            "anyChild": false,
-            "ranks": null,
-            "status": "tbd"
           }
         ],
         "pay": {
@@ -23163,7 +23247,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "eventTableStatus": "canon",
         "eventTableRuling": "R-452",
         "eventTableNote": "R-452: Navy Officer Events maps to Military Officer Events. Source label was Navy Officer Events.",
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service.",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign."
       },
       {
         "career": "Navy (Officer)",
@@ -23190,8 +23275,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "tos": {
           "raw": "1",
           "value": 1,
-          "playtest": false,
-          "status": "canon"
+          "playtest": true,
+          "status": "proposal"
         },
         "socMin": {
           "raw": "60",
@@ -23262,7 +23347,8 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "eventTableStatus": "canon",
         "eventTableRuling": "R-452",
         "eventTableNote": "R-452: Navy Officer Events maps to Military Officer Events. Source label was Navy Officer Events.",
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service.",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign."
       },
       {
         "career": "Navy (Officer)",
@@ -23369,7 +23455,316 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
         "eventTableStatus": "canon",
         "eventTableRuling": "R-452",
         "eventTableNote": "R-452: Navy Officer Events maps to Military Officer Events. Source label was Navy Officer Events.",
-        "careerSplitNote": "R-461: enlisted terms do not count toward Navy (Officer) TOS. Other officer numbers, event tables, and 'N Terms in Navy' skill-prereq residue are unchanged in v13. Addendum 2 is not adopted. Ensign and Commanding Officer data are not added (missing ruled numbers). Cutter Captain is deferred."
+        "careerSplitNote": "Navy (Officer) is entered through Ensign. Enlisted terms do not count toward Navy (Officer) terms of service."
+      },
+      {
+        "career": "Navy (Officer)",
+        "discipline": "Fighter Pilot",
+        "title": "Fighter Pilot",
+        "spq": {
+          "raw": "11",
+          "value": 11,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cap": {
+          "raw": "8",
+          "value": 8,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cd": {
+          "raw": "20",
+          "value": 20,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "tos": {
+          "raw": "1",
+          "value": 1,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "socMin": {
+          "raw": "60",
+          "value": 60,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "prerequisitesRaw": "Pilot (Small Craft or Atmospheric) 5, Gunnery (Any) 3, Electronics (Comms & Sensors) 2, Persuasion (Command) 1",
+        "prerequisites": [
+          {
+            "kind": "skill",
+            "raw": "Pilot (Small Craft or Atmospheric) 5",
+            "skill": "Pilot (Small Craft or Atmospheric)",
+            "anyChild": false,
+            "ranks": 5,
+            "status": "canon",
+            "anyOfSkills": [
+              "Pilot (Small Craft)",
+              "Pilot (Atmospheric)"
+            ]
+          },
+          {
+            "kind": "skill",
+            "raw": "Gunnery (Any) 3",
+            "skill": "Gunnery",
+            "anyChild": true,
+            "ranks": 3,
+            "status": "canon",
+            "allowedChildren": [
+              "Dart Guidance",
+              "Kinetic Weapons",
+              "Beam Weapons",
+              "Point Defense"
+            ],
+            "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+          },
+          {
+            "kind": "skill",
+            "raw": "Electronics (Comms & Sensors) 2",
+            "skill": "Electronics (Comms & Sensors)",
+            "anyChild": false,
+            "ranks": 2,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Persuasion (Command) 1",
+            "skill": "Persuasion (Command)",
+            "anyChild": false,
+            "ranks": 1,
+            "status": "canon"
+          }
+        ],
+        "pay": {
+          "raw": "50",
+          "value": 50,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "eventTable": "Military Officer Events",
+        "source": "v16 build",
+        "status": "proposal",
+        "unusedNote": null,
+        "keySkill": null,
+        "keySkillStatus": "tbd",
+        "eventTableSource": "Military Officer Events",
+        "eventTableStatus": "canon",
+        "eventTableRuling": "R-452",
+        "gradeTrack": "navyAviation",
+        "tosNote": "Line post: at least one prior Navy (Officer) term, normally as Ensign.",
+        "basingNote": "Fighters ride docked at ports on host ships. Many medium hulls carry several docking ports, and some keep fighters attached to deal with pirates and other threats."
+      },
+      {
+        "career": "Navy (Officer)",
+        "discipline": "Flight Leader",
+        "title": "Flight Leader",
+        "spq": {
+          "raw": "17",
+          "value": 17,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cap": {
+          "raw": "9",
+          "value": 9,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cd": {
+          "raw": "25",
+          "value": 25,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "tos": {
+          "raw": "5",
+          "value": 5,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "socMin": {
+          "raw": "65",
+          "value": 65,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "prerequisitesRaw": "Pilot (Small Craft or Atmospheric) 5, Grade 4 in Navy (Officer) Fighter Pilot, Gunnery (Any) 4, Electronics (Comms & Sensors) 3, Persuasion (Command) 3, Academics (Strategic Planning) 2",
+        "prerequisites": [
+          {
+            "kind": "skill",
+            "raw": "Pilot (Small Craft or Atmospheric) 5",
+            "skill": "Pilot (Small Craft or Atmospheric)",
+            "anyChild": false,
+            "ranks": 5,
+            "status": "canon",
+            "anyOfSkills": [
+              "Pilot (Small Craft)",
+              "Pilot (Atmospheric)"
+            ]
+          },
+          {
+            "kind": "grade",
+            "career": "Navy (Officer)",
+            "anyOf": [
+              "Fighter Pilot"
+            ],
+            "min": 4,
+            "raw": "Grade 4 in Navy (Officer) Fighter Pilot",
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Gunnery (Any) 4",
+            "skill": "Gunnery",
+            "anyChild": true,
+            "ranks": 4,
+            "status": "canon",
+            "allowedChildren": [
+              "Dart Guidance",
+              "Kinetic Weapons",
+              "Beam Weapons",
+              "Point Defense"
+            ],
+            "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+          },
+          {
+            "kind": "skill",
+            "raw": "Electronics (Comms & Sensors) 3",
+            "skill": "Electronics (Comms & Sensors)",
+            "anyChild": false,
+            "ranks": 3,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Persuasion (Command) 3",
+            "skill": "Persuasion (Command)",
+            "anyChild": false,
+            "ranks": 3,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Academics (Strategic Planning) 2",
+            "skill": "Academics (Strategic Planning)",
+            "anyChild": false,
+            "ranks": 2,
+            "status": "canon"
+          }
+        ],
+        "pay": {
+          "raw": "65",
+          "value": 65,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "eventTable": "Military Officer Events",
+        "source": "v16 build",
+        "status": "proposal",
+        "unusedNote": null,
+        "keySkill": null,
+        "keySkillStatus": "tbd",
+        "eventTableSource": "Military Officer Events",
+        "eventTableStatus": "canon",
+        "eventTableRuling": "R-452",
+        "gradeTrack": "navyAviation"
+      },
+      {
+        "career": "Navy (Officer)",
+        "discipline": "Commander, Air Group (CAG)",
+        "title": "Commander, Air Group (CAG)",
+        "spq": {
+          "raw": "13",
+          "value": 13,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cap": {
+          "raw": "10",
+          "value": 10,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "cd": {
+          "raw": "30",
+          "value": 30,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "tos": {
+          "raw": "5",
+          "value": 5,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "socMin": {
+          "raw": "70",
+          "value": 70,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "prerequisitesRaw": "Persuasion (Command) 4, Grade 4 in Navy (Officer) Flight Leader, Academics (Strategic Planning) 4, Administration (employer's polity) 3, Advocacy (Any) 2",
+        "prerequisites": [
+          {
+            "kind": "skill",
+            "raw": "Persuasion (Command) 4",
+            "skill": "Persuasion (Command)",
+            "anyChild": false,
+            "ranks": 4,
+            "status": "canon"
+          },
+          {
+            "kind": "grade",
+            "career": "Navy (Officer)",
+            "anyOf": [
+              "Flight Leader"
+            ],
+            "min": 4,
+            "raw": "Grade 4 in Navy (Officer) Flight Leader",
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Academics (Strategic Planning) 4",
+            "skill": "Academics (Strategic Planning)",
+            "anyChild": false,
+            "ranks": 4,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Administration (employer's polity) 3",
+            "skill": "Administration (employer's polity)",
+            "anyChild": false,
+            "ranks": 3,
+            "status": "canon"
+          },
+          {
+            "kind": "skill",
+            "raw": "Advocacy (Any) 2",
+            "skill": "Advocacy",
+            "anyChild": true,
+            "ranks": 2,
+            "status": "canon"
+          }
+        ],
+        "pay": {
+          "raw": "85",
+          "value": 85,
+          "playtest": true,
+          "status": "proposal"
+        },
+        "eventTable": "Military Officer Events",
+        "source": "v16 build",
+        "status": "proposal",
+        "unusedNote": null,
+        "keySkill": null,
+        "keySkillStatus": "tbd",
+        "eventTableSource": "Military Officer Events",
+        "eventTableStatus": "canon",
+        "eventTableRuling": "R-452"
       },
       {
         "career": "Scientist",
@@ -52049,11 +52444,521 @@ window.PARSEC_DATA = Object.assign(window.PARSEC_DATA || {},
           }
         }
       }
+    },
+    "navyAviation": {
+      "ruling": "R-543",
+      "unitLabel": "Grade",
+      "socBump": 5,
+      "socBumpGrades": [
+        2,
+        3,
+        4
+      ],
+      "cores": {
+        "Fighter Pilot": {
+          "payBase": 50,
+          "socGate": 60,
+          "socBands": {
+            "2": 65,
+            "3": 70,
+            "4": 75
+          },
+          "spqByGrade": {
+            "1": 11,
+            "2": 13,
+            "3": 15,
+            "4": 17
+          },
+          "capByGrade": {
+            "1": 8,
+            "2": 8,
+            "3": 8,
+            "4": 8
+          },
+          "skillsByGrade": {
+            "1": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 3",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 3,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 2",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 1",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              }
+            ],
+            "2": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 4",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 4,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 2",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 1",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 1",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              }
+            ],
+            "3": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 4",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 4,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 2",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 1",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              }
+            ],
+            "4": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 4",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 4,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 3",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 2",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              }
+            ]
+          },
+          "titles": {
+            "1": null,
+            "2": "Fighter Pilot Grade 2",
+            "3": "Fighter Pilot Grade 3",
+            "4": "Fighter Pilot Grade 4"
+          }
+        },
+        "Flight Leader": {
+          "payBase": 65,
+          "socGate": 65,
+          "socBands": {
+            "2": 70,
+            "3": 75,
+            "4": 80
+          },
+          "spqByGrade": {
+            "1": 17,
+            "2": 19,
+            "3": 20,
+            "4": 21
+          },
+          "capByGrade": {
+            "1": 9,
+            "2": 9,
+            "3": 9,
+            "4": 9
+          },
+          "skillsByGrade": {
+            "1": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 4",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 4,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 3",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Academics (Strategic Planning) 2",
+                "skill": "Academics (Strategic Planning)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              }
+            ],
+            "2": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 4",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 4,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 3",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Academics (Strategic Planning) 3",
+                "skill": "Academics (Strategic Planning)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 1",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              }
+            ],
+            "3": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 5",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 5,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 3",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Academics (Strategic Planning) 3",
+                "skill": "Academics (Strategic Planning)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 1",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 1,
+                "status": "canon"
+              }
+            ],
+            "4": [
+              {
+                "kind": "skill",
+                "raw": "Pilot (Small Craft or Atmospheric) 5",
+                "skill": "Pilot (Small Craft or Atmospheric)",
+                "anyChild": false,
+                "ranks": 5,
+                "status": "canon",
+                "anyOfSkills": [
+                  "Pilot (Small Craft)",
+                  "Pilot (Atmospheric)"
+                ]
+              },
+              {
+                "kind": "skill",
+                "raw": "Gunnery (Any) 5",
+                "skill": "Gunnery",
+                "anyChild": true,
+                "ranks": 5,
+                "status": "canon",
+                "allowedChildren": [
+                  "Dart Guidance",
+                  "Kinetic Weapons",
+                  "Beam Weapons",
+                  "Point Defense"
+                ],
+                "scopeNote": "Gunnery (Any) counts the Gunnery Parent plus Dart Guidance, Kinetic Weapons, Beam Weapons and Point Defense. Capital Weapons does not count."
+              },
+              {
+                "kind": "skill",
+                "raw": "Electronics (Comms & Sensors) 3",
+                "skill": "Electronics (Comms & Sensors)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Persuasion (Command) 3",
+                "skill": "Persuasion (Command)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Academics (Strategic Planning) 3",
+                "skill": "Academics (Strategic Planning)",
+                "anyChild": false,
+                "ranks": 3,
+                "status": "canon"
+              },
+              {
+                "kind": "skill",
+                "raw": "Administration (employer's polity) 2",
+                "skill": "Administration (employer's polity)",
+                "anyChild": false,
+                "ranks": 2,
+                "status": "canon"
+              }
+            ]
+          },
+          "titles": {
+            "1": null,
+            "2": "Flight Leader Grade 2",
+            "3": "Flight Leader Grade 3",
+            "4": "Flight Leader Grade 4"
+          }
+        }
+      }
     }
   }
 }
 );
-/* PARSEC generated titles store v15. Falls back to a v14 localStorage key. */
+/* PARSEC generated titles store v16. Falls back to a v15 localStorage key. */
 window.PARSEC_TITLES = {
   "ruling": "R-464",
   "builderVersion": "v13",
@@ -52094,13 +52999,13 @@ window.PARSEC_TITLES = {
   let DATA = loadBundledData();
   /* v15 item 103: description and voice packs are read from the data files, with an empty fallback if a key is missing. */
   function dataPack(key) { return (DATA && DATA[key]) || {}; }
-  const LS_KEY = "parsec-operator-builder-v15";
-  const LS_KEY_PREV = "parsec-operator-builder-v14";
-  const LS_KEY_PREV2 = "parsec-operator-builder-v13";
-  const LS_KEY_PREV3 = "parsec-operator-builder-v12";
-  const LS_KEY_PREV4 = "parsec-operator-builder-v11";
-  const LS_KEY_PREV5 = "parsec-operator-builder-v10";
-  const BUILDER_VERSION = "v15";
+  const LS_KEY = "parsec-operator-builder-v16";
+  const LS_KEY_PREV = "parsec-operator-builder-v15";
+  const LS_KEY_PREV2 = "parsec-operator-builder-v14";
+  const LS_KEY_PREV3 = "parsec-operator-builder-v13";
+  const LS_KEY_PREV4 = "parsec-operator-builder-v12";
+  const LS_KEY_PREV5 = "parsec-operator-builder-v11";
+  const BUILDER_VERSION = "v16";
   function aliasSkillName(name) {
     if (!name) return name;
     let s = String(name).trim();
@@ -52302,6 +53207,8 @@ window.PARSEC_TITLES = {
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function badge(status) {
     if (!status) return "";
+    /* v16: player-facing text carries no status tags; only TBD stays visible. */
+    if (!adminMode && String(status).toLowerCase().indexOf("tbd") < 0) return "";
     const st = String(status).toLowerCase();
     let cls = "source";
     if (st.indexOf("tbd") >= 0) cls = "tbd";
@@ -52310,6 +53217,51 @@ window.PARSEC_TITLES = {
     return '<span class="badge ' + cls + '">' + esc(status) + "</span>";
   }
   function signed(n) { return (n > 0 ? "+" : "") + n; }
+  /* ---------- v16: player-facing text has no ruling numbers, [P] tags or canon marks ---------- */
+  const REF_TOKENS = /\b(?:R|C|P|ISS|HS|HSU|OEU|VSU|LSU|CHR)-?\d+[a-z]?\b(?:'s)?|\bitems? \d+[a-z]?\b|\bREVISIONS \d+[a-z]?\b|\bFSI\b|\bL\d+\b|\b[A-Z]{1,6}\d+[a-z]?\b|[\w./-]+\.md\b|§[\d.\-–]+|\bDoc-[\w-]+|\bQ\d+\b|\bEst\.?|\bGrok text\b|\bcanon\b|\bconfirmed\b|\bsee\b|\bper\b|\breading \d*\b|\bin part\b|\bsupersed\w*\b|\bProposal\b|\bcarried\b|\bunruled\b|\(?[a-z]\)|\bp0\d\b|\b655566\b|\b7d2c03\b|\bConfirmed\b/g;
+  function isRefParen(inner) {
+    const rest = inner.replace(REF_TOKENS, "").replace(/\b(?:and|or|also|with|to)\b/g, "").replace(/[\s,;:/&–\-+.()\d]/g, "");
+    return rest.length === 0 && /[A-Za-z]/.test(inner) && /\d|Est|Grok|\.md/.test(inner);
+  }
+  function scrubRefs(s) {
+    if (s == null) return s;
+    let t = String(s);
+    if (!/[A-Z]-?\d|\[|\.md|item \d|L\d|REVISIONS/.test(t)) return t;
+    for (let i = 0; i < 3; i++) t = t.replace(/\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, function (m, inner) { return isRefParen(inner) ? "" : m; });
+    t = t.replace(/\s*\[(?:P|generated|Est\.?|[A-Z]{1,6}\d+[a-z]?(?:\s*[,;]\s*[A-Z]{1,6}\d+[a-z]?)*)\]/g, "");
+    t = t.replace(/(?:\s*(?:,|;|\/|and|or)\s*)?\b(?:confirmed |see |per |under |via )?(?:R|ISS)-\d{3}[a-z]?\b(?:\s*Q\d+)?(?:\s*\([a-z]\))?(?:'s)?/g, "");
+    t = t.replace(/\(\s*[,;/]?\s*/g, "(").replace(/\s*[,;/]\s*\)/g, ")").replace(/\(\s*\)/g, "").replace(/ {2,}/g, " ").replace(/ ([.,;:])/g, "$1").replace(/^\s*[:,;]\s*/, "");
+    return t;
+  }
+  let scrubObserver = null;
+  function scrubNode(root) {
+    if (!root || adminMode) return;
+    if (root.nodeType === 3) {
+      const p = root.parentNode;
+      if (p && /^(TEXTAREA|SCRIPT|STYLE)$/.test(p.nodeName)) return;
+      const v = root.nodeValue, nv = scrubRefs(v);
+      if (nv !== v) root.nodeValue = nv;
+      return;
+    }
+    if (root.nodeType !== 1 || /^(TEXTAREA|SCRIPT|STYLE|INPUT)$/.test(root.nodeName)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const list = [];
+    let n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(scrubNode);
+  }
+  function startScrubObserver() {
+    if (scrubObserver || typeof MutationObserver === "undefined") return;
+    scrubObserver = new MutationObserver(function (muts) {
+      if (adminMode) return;
+      muts.forEach(function (m) {
+        if (m.type === "characterData") scrubNode(m.target);
+        else (m.addedNodes || []).forEach(function (nd) { scrubNode(nd); });
+      });
+    });
+    scrubObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    scrubNode(document.body);
+  }
 
   /* ---------- dice ---------- */
   function rngInt(lo, hi) {
@@ -52700,6 +53652,7 @@ window.PARSEC_TITLES = {
   /* Every alert and confirm is also written to the action log. */
   function alert(msg) {
     logAction("alert", msg);
+    if (!adminMode) msg = scrubRefs(msg);
     try { return window.alert(msg); } catch (e) { return undefined; }
   }
   function confirm(msg) {
@@ -53135,6 +54088,8 @@ window.PARSEC_TITLES = {
       svc += "<tr" + termClick + "><td>" + termNo + "</td><td>" + esc(yrs) + "</td><td>" + esc(career) + "</td><td>" + esc(formatAmount(t.earnings)) + "</td><td>" + esc(formatAmount(t.runningSavings != null ? t.runningSavings : state.savings)) + "</td><td>" + esc(t.notes || "") + "</td></tr>";
     });
     if (!svc) svc = "<tr><td colspan='6'>—</td></tr>";
+    const senLine = sentenceSheetLine();
+    if (senLine) svc += "<tr class='sentence-row'><td colspan='6'><b>" + esc(senLine) + "</b></td></tr>";
 
     function parasHtml(text, leading) {
       const raw = String(text || "");
@@ -53211,6 +54166,7 @@ window.PARSEC_TITLES = {
         : "") +
       "<h2>Skills</h2>" +
       "<table><tr><th>Skill</th><th>Rank</th><th>Mod</th><th>Base untrained</th><th>Untrained sibling</th></tr>" + skillRows + "</table>" +
+      "<p class='career-cap-line'>" + esc(careerPhaseSheetLine()) + "</p>" +
       "<p class='sheet-note'>A trained discipline uses only its own Mod. The general line's Mod applies to that skill's untrained disciplines; add it to that discipline's own untrained penalty (the base shown is the general skill's, and some disciplines differ). Add the governing attribute's MP to any check. The Untrained sibling column uses R-284 (+10 per Parent rank, +5 per other Child rank, never above 0), which may differ from the Silas PDF footnote math — see the tool's ambiguities list.</p>" +
       "<h2>Service Record</h2>" +
       "<table><tr><th>Term</th><th>Years</th><th>Career</th><th>Earnings</th><th>Running savings</th><th>Notes</th></tr>" + svc + "</table>" +
@@ -53479,9 +54435,49 @@ window.PARSEC_TITLES = {
     return (career || "") + " / " + (discipline || "");
   }
   function currentTier(career, discipline) {
-    const key = disciplineKey(career, discipline);
-    const t = (state.disciplineTiers || {})[key];
-    return t != null ? t : 1;
+    const t = heldTier(career, discipline);
+    return t > 0 ? t : 1;
+  }
+  /* v16 promotion choice: grades held in a Discipline, from the service record. */
+  function gradesHeldIn(career, discipline) {
+    const set = {};
+    (state.terms || []).forEach(function (t) {
+      if (t.drifter || t.career !== career || t.discipline !== discipline) return;
+      if (t.tierStart != null) set[Number(t.tierStart)] = true;
+      if (t.tier != null) set[Number(t.tier)] = true;
+    });
+    return Object.keys(set).map(Number).filter(function (n) { return n > 0; }).sort(function (a, b) { return a - b; });
+  }
+  function peakHeldIn(career, discipline) {
+    const g = gradesHeldIn(career, discipline);
+    return g.length ? g[g.length - 1] : 0;
+  }
+  function promoPointsFor(T) {
+    if (!T || T.drifter || !T.rung) return 0;
+    const steps = (T.promotedHire ? 1 : 0) + (T.eventPromoSteps || (T.eventGavePromotion ? 1 : 0));
+    if (!steps) return 0;
+    const peak = peakHeldIn(T.rung.career, T.rung.discipline);
+    const from = Math.max(peak, T.tierStart || 1);
+    return Math.min(steps, Math.max(0, (T.tier || 1) - from));
+  }
+  function reenlistOptionsHtml(rung) {
+    const last = (state.terms || [])[(state.terms || []).length - 1];
+    if (!last || last.drifter || last.career !== rung.career || last.discipline !== rung.discipline) return "";
+    if (!(last.promotedHire || last.eventGavePromotion)) return "";
+    const promoted = Number(last.tier) || 1;
+    const held = gradesHeldIn(rung.career, rung.discipline).filter(function (g) { return g <= promoted; });
+    if (held.length < 2) return "";
+    const now = heldTier(rung.career, rung.discipline) || promoted;
+    const uw = unitWord(rung);
+    let h = "<div class='info reenlist-choice'><b>Promotion choice at re-enlistment</b><p class='muted'>Last term's promotion counted for that term. Re-enlist at the promoted " + uw.toLowerCase() + " (the default) or at any earlier " + uw.toLowerCase() + " held in this Discipline. Title, Pay, Cap and skill floors follow the " + uw.toLowerCase() + " chosen. The +1 skill point, skills bought and SOC already gained stay. A later promotion is one step from the " + uw.toLowerCase() + " chosen, with no second +1 for returning to a " + uw.toLowerCase() + " already held.</p>";
+    h += "<label>Re-enlist at <select id='reenlist-tier'>";
+    held.slice().reverse().forEach(function (g) {
+      const rg = resolveGrade(rung, g);
+      const pay = tierPay((rg.payBase != null ? rg.payBase : (rung.pay && rung.pay.value)), g).pay;
+      h += "<option value='" + g + "'" + (g === now ? " selected" : "") + ">" + uw + " " + g + (g === promoted ? " (promoted, default)" : "") + " · Pay " + esc(formatAmount(pay)) + " · Cap " + esc(rg.cap) + " · SPQ " + esc(rg.spq) + "</option>";
+    });
+    h += "</select></label></div>";
+    return h;
   }
   function isAcademicStudent(rung) {
     return !!(rung && rung.career === "Academic Student");
@@ -53708,7 +54704,7 @@ window.PARSEC_TITLES = {
     extra = extra || {};
     const lines = [];
     lines.push("PARSEC chargen consult. Do not invent mechanics or numbers. Do not change the roll or table result. If Admin Mode is Off, write player-facing text only. Never name Administrator-only secrets.");
-    lines.push("Return the requested text inside a single fenced code block (```), with nothing else inside that block, so it can be copied with one click.");
+    lines.push("Return the requested text inside a single fenced code block (triple backticks), with nothing else inside that block, so it can be copied with one click. Keep the whole reply under 1,900 characters, including the code block and the Generated names (Administrator review) list.");
     lines.push("If a new proper name is needed (person, ship, habitat, clan, place, or similar), generate it. Do not put [generated] in the text. Do not ask which name to use first. After the code block, list any generated names under a separate heading: Generated names (Administrator review).");
     lines.push("");
     lines.push("Task: " + (task || "event-narrative"));
@@ -53787,7 +54783,34 @@ window.PARSEC_TITLES = {
         lines.push("No Administrator secret is attached to this character. Do not invent one.");
       }
     }
-    return lines.join("\n");
+    return fitConsultPrompt(lines);
+  }
+  /* v16: every consult prompt is Discord-safe: starts with the trigger words, no Discord formatting, no mentions, 1,800 characters or fewer. */
+  const CONSULT_MAX = 1800;
+  function discordSafeLine(s) {
+    let t = String(s == null ? "" : s);
+    t = t.replace(/`+/g, "'").replace(/\*\*|__|~~|\|\|/g, "").replace(/@/g, "at ");
+    t = t.replace(/^\s*(?:>>>|>|-#|#+)\s*/, "");
+    return t;
+  }
+  function fitConsultPrompt(lines) {
+    let L = lines.map(function (x) { return discordSafeLine(adminMode ? x : scrubRefs(String(x).replace(/\[generated\]/g, "\u0001")).replace(/\u0001/g, "[generated]")); });
+    const trimmable = /^(Trained skills|Vision|Cluster mapping|Player note|Original result|Redo \(kept\)|Further discarded rolls|Table result|Term being narrated|Write|Career \/ rung|Notable location|Home|Allegiance)/;
+    const total = function () { return L.join("\n").length; };
+    let guard = 0;
+    while (total() > CONSULT_MAX && guard++ < 60) {
+      let bi = -1, bl = 0;
+      L.forEach(function (x, i) { if (trimmable.test(x) && x.length > bl && x.length > 90) { bi = i; bl = x.length; } });
+      if (bi < 0) break;
+      const excess = total() - CONSULT_MAX;
+      const keep = Math.max(90, bl - excess - 2);
+      L[bi] = L[bi].slice(0, keep - 1).replace(/\s+\S*$/, "") + "…";
+    }
+    L = L.filter(function (x, i) { return !(x === "" && L[i - 1] === ""); });
+    let out = L.join("\n");
+    if (out.length > CONSULT_MAX) out = out.slice(0, CONSULT_MAX - 1) + "…";
+    if (!/^PARSEC chargen consult/i.test(out)) out = "PARSEC chargen consult. " + out;
+    return out;
   }
   function consultUI(opts) {
     opts = opts || {};
@@ -53802,7 +54825,8 @@ window.PARSEC_TITLES = {
     const draft = (state.consultDrafts && state.consultDrafts[cid]) || "";
     return '<div class="consult" data-cid="' + esc(cid) + '">' +
       "<h3>" + esc(title) + "</h3>" +
-      '<p class="muted">No API key, no network. Copy this prompt to PARSEC Character Builder, then paste the reply.</p>' +
+      '<p class="muted">No API key, no network. Copy this prompt to PARSEC Character Builder, or post it as a new message inside a post (thread) in the #character-build forum of Parsec Playtest on Discord. Paste it as plain text, never as an attachment or file, and post a fresh message instead of editing. Then paste the reply here.</p>' +
+      (adminMode ? '<div class="tbd-box">Admin Mode is On. Do not post this consult in Discord. Discord consults are Admin Mode Off only.</div>' : '') +
       '<label class="block">Custom note for the Builder (optional; it is added to the copied prompt)</label>' +
       '<textarea class="consult-note" data-cid="' + esc(cid) + '" data-speakable="1" rows="2" placeholder="Story context, e.g. where the Operator is going and why">' + esc(note) + "</textarea>" +
       '<div class="actions"><button type="button" class="btn" data-act="copy-consult">Copy consult prompt</button></div>' +
@@ -54509,6 +55533,7 @@ window.PARSEC_TITLES = {
       const p = parseSkillName(k);
       if (p.parent === parent && p.child) {
         const r = sk[k].rank || 0;
+        if (pr.allowedChildren && pr.allowedChildren.length && pr.allowedChildren.indexOf(p.child) < 0) return; /* v16: scoped (Any) */
         childSum += r;
         if (r > bestChild) bestChild = r;
         if (parsed.child && p.child === parsed.child) namedChild = r;
@@ -55166,11 +56191,6 @@ window.PARSEC_TITLES = {
           ? "one player-facing clue sentence, hint only, never the secret; also a 3-6 sentence event narrative"
           : "3-6 sentence player-facing event narrative";
       }
-      html += "<div class='info'><b>Background skills</b><p class='muted'>Whether this event affects Background skill picks is the player's choice. Mechanical grants already on this event (for example a Child of choice under R-306) are separate and still apply if listed above.</p>";
-      const choice = state.bgEventAffectsSkills;
-      html += "<label><input type='radio' name='bg-event-skills' value='yes'" + (choice === true ? " checked" : "") + "> Yes — I will reflect this event in Background skill picks</label><br>";
-      html += "<label><input type='radio' name='bg-event-skills' value='no'" + (choice === false ? " checked" : "") + "> No — this event does not affect Background skill picks</label>";
-      html += "</div>";
       html += consultUI(consultOpts);
     }
     if (state.redosRemaining > 0 && ev.roll) {
@@ -55247,9 +56267,7 @@ window.PARSEC_TITLES = {
     state.proposals.applyP1CareerRoll = true;
     state.eventCareerRollAdj = (state.bgEvent.careerDice || []).reduce(function (sum, d) { return sum + (d.sign * (d.result || 0)); }, 0);
     recomputeDerived(state);
-    const skillChoice = $("input[name=bg-event-skills]:checked");
-    if (!skillChoice) { alert("Choose whether this event affects Background skill picks."); return false; }
-    state.bgEventAffectsSkills = skillChoice.value === "yes";
+    state.bgEventAffectsSkills = null; /* v16: the Yes/No question is removed. */
     if (state.bgEvent.historic) {
       state.historicFlags.push({ step: "Background Event", roll: state.bgEvent.roll, kind: state.bgEvent.roll <= 4 ? "bad" : "good" });
     }
@@ -55783,6 +56801,8 @@ window.PARSEC_TITLES = {
 
 
   function careerNames() {
+    if (state.sentence) return (state.sentence.workReleaseNext || !state.sentence.served) ? [] : ["Convict"];
+    if (state.drifterDue) return [];
     const set = {};
     usableRungs().forEach(function (r) { set[r.career] = true; });
     return Object.keys(set).sort();
@@ -55821,6 +56841,15 @@ window.PARSEC_TITLES = {
       issues.push({ kind: "origin", text: (rung.career || "This career") + " is " + rung.originRequired + " Origin only" + (rung.originRequiredNote ? " (" + rung.originRequiredNote + ")" : " (R-412)."), ok: false });
     }
     opts = opts || {};
+    if (!opts.forEventFimi && rung.career === "Navy (Officer)" && state.navyOfficerLockout) {
+      const since = (state.terms || []).filter(function (t) { return t.term > state.navyOfficerLockout.atTerm; }).length;
+      if (since < 2) issues.push({ kind: "navy-lockout", text: "The Navy (Officer) career ended after a Jail or Fired result. Re-entry needs at least 2 terms elsewhere (" + since + " so far).", ok: false });
+      else if (rung.discipline !== "Ensign") issues.push({ kind: "navy-lockout", text: "Re-entry to Navy (Officer) starts again at Ensign.", ok: false });
+    }
+    if (!opts.forEventFimi && rung.career === "Convict" && !state.sentence && state.convictReleased && ["Inmate", "Trustee", "Shot Caller"].indexOf(rung.discipline) >= 0) {
+      issues.push({ kind: "released", text: rung.discipline + " is closed after release, unless a new sentence begins.", ok: false });
+    }
+    const serving = !!(state.sentence && rung.career === "Convict");
     const held = heldTier(rung.career, rung.discipline);
     const gradeForCheck = opts.tier != null ? opts.tier : (held || 1);
     const resolved = resolveGrade(rung, gradeForCheck);
@@ -55848,7 +56877,7 @@ window.PARSEC_TITLES = {
     const firstEntry = held === 0;
     const socMin = (!forEventFimi && firstEntry) ? resolved.socMin : null;
     const soc = state.stats.final && state.stats.final.SOC;
-    if (!forEventFimi && socMin != null && soc != null && soc < socMin) issues.push({ kind: "soc", text: "SOC " + soc + " is below the minimum " + socMin + " (R-006).", ok: false });
+    if (!forEventFimi && !serving && socMin != null && soc != null && soc < socMin) issues.push({ kind: "soc", text: "SOC " + soc + " is below the minimum " + socMin + " (R-006).", ok: false });
     else if (!forEventFimi && socMin != null) issues.push({ kind: "soc", text: "SOC " + soc + " meets minimum " + socMin + ".", ok: true });
     if (!forEventFimi && resolved.socBand != null) issues.push({ kind: "soc-band", text: "Clearance band at " + ((resolved.track && resolved.track.unitLabel) || "Grade") + " " + resolved.floorsGrade + " is SOC " + resolved.socBand + " (display only, not a hire gate).", ok: true });
     if (!forEventFimi) {
@@ -55977,7 +57006,8 @@ window.PARSEC_TITLES = {
       return "<h3>8. Career terms</h3><p>This Operator has retired or closed: " + esc(state.endReason) + ". Terms completed: " + done + ".</p>" + recordedTermConsults() + acceptReject();
     }
     if (done >= allowed && allowed > 0) {
-      return "<h3>8. Career terms</h3><p>All " + allowed + " terms are recorded. Accept to move to muster-out.</p>" + recordedTermConsults() + acceptReject();
+      const sl = sentenceSheetLine();
+      return "<h3>8. Career terms</h3><p>All " + allowed + " terms are recorded. Accept to move to muster-out.</p>" + (sl ? "<div class='info sentence-box'>" + esc(sl) + "</div>" : "") + recordedTermConsults() + acceptReject();
     }
     const termNo = done + 1;
     const yrs = termYears(state, termNo);
@@ -55993,6 +57023,7 @@ window.PARSEC_TITLES = {
     html += "</select><label class='block'>Discipline (rung)</label><select id='car-rung'></select>";
     html += "<div id='car-omitted'></div>";
     html += "<div id='car-special'>";
+    html += sentencePanelHtml();
     const pathWarn = socCeilingWarning(null);
     if (pathWarn) html += "<div class='info soc-warning'>" + esc(pathWarn) + "</div>";
     if (militaryTermsServed() >= 2) {
@@ -56170,6 +57201,7 @@ window.PARSEC_TITLES = {
         }
       }
       h += "</div>";
+      if (!pendingRolls.car && !pendingRolls.term) h += reenlistOptionsHtml(rung);
       chk.issues.forEach(function (is) {
         h += "<div class='" + ((is.oamZero || !is.ok) ? "tbd-box" : "info") + "'>" + esc(is.text) + "</div>";
       });
@@ -56203,6 +57235,19 @@ window.PARSEC_TITLES = {
           disqualified: chkRaw.disqualified, adminOverride: pendingRolls.adminOverride ? adminOverrideSummary(pendingRolls.adminOverride) : null,
           CD: cd, eventModifier: evMod, bgCareerRollModifier: bgMod, carriedModifier: carried,
           issues: chk.issues.map(function (i) { return (i.ok ? "ok: " : "issue: ") + i.text; })
+        });
+      }
+      const rsel = $("#reenlist-tier");
+      if (rsel) {
+        rsel.addEventListener("change", function () {
+          const last = state.terms[state.terms.length - 1];
+          const key = disciplineKey(rung.career, rung.discipline);
+          const v = Number(rsel.value);
+          if (v === Number(last.tier)) state.reenlistChoice = null;
+          else state.reenlistChoice = { key: key, tier: v, from: Number(last.tier), afterTerm: state.terms.length };
+          logAction("reenlist-choice", "Re-enlist at " + unitWord(rung) + " " + v + " in " + rung.discipline + " (promoted " + last.tier + ")");
+          saveLocal();
+          showDetails(false);
         });
       }
       const pol = $("#claim-registry-polity");
@@ -56309,7 +57354,11 @@ window.PARSEC_TITLES = {
     if ((pendingRolls.carDiscardedList || []).length) h += "<div class='muted'>Discarded application roll(s): " + esc(pendingRolls.carDiscardedList.map(function (c) { return "d100 " + c.d100 + " → CAR " + c.car; }).join("; ")) + ". Only the kept roll counts.</div>";
     h += "<p class='muted'>This application roll is locked. Rerolling it spends one Redo (REVISIONS 51, 51a).</p>";
     if (state.redosRemaining > 0 && !pendingRolls.term) h += "<div class='actions'><button type='button' class='btn ghost' data-act='redo-car'>Spend a redo on this application roll (R-313 allows this on a failed application; redos may be used on any roll; redos left: " + state.redosRemaining + ")</button></div>";
-    if (outcome === "fail") {
+    if (outcome === "fail" && state.sentence && rung.career === "Convict") {
+      const hi = CONVICT_ORDER.indexOf(heldConvictPost());
+      const lower = CONVICT_ORDER[Math.max(0, hi - 1)];
+      h += "<div class='actions'><button type='button' class='btn' data-act='sentence-drop'>Serve this term as " + esc(lower) + " (failed advancement drops one Discipline)</button></div>";
+    } else if (outcome === "fail") {
       h += "<div class='actions'><button type='button' class='btn' data-act='start-drifter'>Accept failure and run a Drifter term</button></div>";
     } else {
       h += "<div class='actions'><button type='button' class='btn' data-act='start-term'>Continue this term (skill spend, event, pay)</button></div>";
@@ -56351,6 +57400,111 @@ window.PARSEC_TITLES = {
     else if (/\bpromotions?\b/i.test(blob)) out.promotion = 1;
     return out;
   }
+  /* v16 sentence lock: read a prison, jail or imprisonment sentence from Impact 1. */
+  function parseSentence(row) {
+    const s = String((row && row.impact1) || "");
+    if (!s) return null;
+    let m;
+    if (/long-term imprisonment/i.test(s)) return { lo: 2, hi: 8, label: s };
+    if ((m = s.match(/imprisoned sentence\s*(\d+)\s*terms?/i))) return { lo: Number(m[1]), hi: Number(m[1]), label: s };
+    if ((m = s.match(/\b(?:prison|jail|jailed)\b\s*\(\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*\)?\s*(?:terms?)?/i))) return { lo: Number(m[1]), hi: Number(m[2] || m[1]), label: s };
+    if (/\b(?:jail|jailed|prison)\b/i.test(s)) return { lo: 1, hi: 1, label: s };
+    return null;
+  }
+  const CONVICT_ORDER = ["Inmate", "Trustee", "Shot Caller", "Fixer", "Kingpin"];
+  function heldConvictPost() {
+    const sen = state.sentence;
+    const ts = (state.terms || []).filter(function (t) { return t.career === "Convict" && !t.drifter && (!sen || t.term > (sen.startedAfterTerm || 0)); });
+    return ts.length ? ts[ts.length - 1].discipline : "Inmate";
+  }
+  function rungByName(career, discipline) {
+    return usableRungs().find(function (r) { return r.career === career && r.discipline === discipline; }) || null;
+  }
+  function workReleaseRung() {
+    const cut = (state.terms || []).filter(function (t) { return t.career === "Cutter" && !t.drifter; });
+    const last = cut.length ? cut[cut.length - 1].discipline : null;
+    return (last && rungByName("Cutter", last)) || rungByName("Cutter", "Deck Swab");
+  }
+  function startNoRollTerm(rung, flags, source) {
+    if (!rung) { alert("That post is not in the data pack."); return; }
+    pendingRolls.carRung = rung;
+    pendingRolls.careerRung = rung;
+    pendingRolls.car = { outcome: "hired", skipHire: true, source: source, career: rung.career, discipline: rung.discipline };
+    pendingRolls.carCheck = effectiveCheck(checkApplication(rung, { forEventFimi: true }));
+    startTermWork({});
+    Object.assign(pendingRolls.term, flags || {});
+    logAction("term-start", "No-roll term: " + rungKeyOf(rung) + " (" + source + ")");
+    renderTermWork();
+    saveLocal();
+  }
+  function sentencePanelHtml() {
+    const sen = state.sentence;
+    let h = "";
+    if (sen) {
+      h += "<div class='info sentence-box'><b>Serving a sentence</b>: " + sen.remaining + " of " + sen.total + " term(s) left.";
+      if (sen.workReleaseNext) {
+        const wr = workReleaseRung();
+        h += " Work Release: this term is served on an ice cutter as Cutter (" + esc(wr ? wr.discipline : "Deck Swab") + "), with no application roll. Its SOC minimum and terms of service are waived, Cutter events, Pay and Cap apply, and it counts toward the sentence.</div>";
+        h += "<div class='actions'><button type='button' class='btn' data-act='sentence-work-release'>Start the Work Release Cutter term</button></div>";
+      } else if (!sen.served) {
+        h += " The first term of a sentence is served as a Convict (Inmate), with no application roll.</div>";
+        h += "<div class='actions'><button type='button' class='btn' data-act='sentence-inmate'>Start the Inmate term</button></div>";
+      } else {
+        const held = heldConvictPost();
+        h += " Serve this term at your current Convict post (" + esc(held) + ") with no application roll, or pick a Convict Discipline below and apply to advance. Terms of service and prerequisites still apply. A failed advancement never becomes a Drifter term; the Operator drops one Discipline instead (never below Inmate).</div>";
+        h += "<div class='actions'><button type='button' class='btn' data-act='sentence-stay'>Serve this term as " + esc(held) + "</button></div>";
+      }
+    } else if (state.drifterDue) {
+      h += "<div class='info sentence-box'><b>Released.</b> The next term is a required Drifter term, with no application roll. After it, the Operator picks freely. Inmate, Trustee and Shot Caller stay closed after release unless a new sentence begins.</div>";
+      h += "<div class='actions'><button type='button' class='btn' data-act='forced-drifter'>Start the required Drifter term</button></div>";
+    }
+    return h;
+  }
+  function sentenceAtCommit(T, termNo) {
+    const out = [];
+    const allowed = Number(state.termsAllowed) || 0;
+    const imp = String((T.event && T.event.row && T.event.row.impact1) || "");
+    const imp2 = String((T.event && T.event.row && T.event.row.impact2) || "");
+    if (T.drifter && T.forcedDrifter) state.drifterDue = false;
+    const socSet = imp2.match(/SOC set to\s*(-?\d+)/i) || imp.match(/SOC set to\s*(-?\d+)/i);
+    if (socSet) {
+      state.stats.final = state.stats.final || {};
+      state.stats.final.SOC = Number(socSet[1]);
+      out.push("SOC set to " + socSet[1] + ".");
+    }
+    if (state.sentence && (T.sentenceTerm || T.workReleaseTerm)) {
+      state.sentence.served = (state.sentence.served || 0) + 1;
+      state.sentence.remaining = Math.max(0, (state.sentence.remaining || 0) - 1);
+      if (T.workReleaseTerm) state.sentence.workReleaseNext = false;
+      if (T.sentenceTerm && /early release|full pardon|clean release/i.test(imp)) {
+        out.push("Released from custody; the sentence ends. The next term is a required Drifter term.");
+        state.sentence = null; state.drifterDue = true; state.convictReleased = true;
+      } else if (state.sentence.remaining <= 0) {
+        out.push("Sentence served. The next term is a required Drifter term.");
+        state.sentence = null; state.drifterDue = true; state.convictReleased = true;
+      } else if (T.sentenceTerm && /work release/i.test(imp)) {
+        if (termNo < allowed) { state.sentence.workReleaseNext = true; out.push("Work Release: the next term is served on an ice cutter as a Cutter and counts toward the sentence."); }
+        else out.push("Work Release came on the last term of the build, so no Cutter term is added.");
+      }
+    }
+    if (T.sentenceRoll && T.sentenceRoll.terms) {
+      const n = T.sentenceRoll.terms;
+      state.sentence = { total: n, remaining: n, served: 0, startedAfterTerm: termNo, source: imp, range: T.sentenceRoll.lo + (T.sentenceRoll.hi !== T.sentenceRoll.lo ? "–" + T.sentenceRoll.hi : "") };
+      state.drifterDue = false;
+      state.convictReleased = false;
+      out.push("Sentenced to " + n + " term" + (n === 1 ? "" : "s") + ". The next term starts the sentence as a Convict (Inmate).");
+    }
+    if (out.length) logAction("sentence", out.join(" "), { sentence: state.sentence ? clone(state.sentence) : null, drifterDue: !!state.drifterDue });
+    return out;
+  }
+  function sentenceSheetLine() {
+    const allowed = Number(state.termsAllowed) || 0;
+    const done = (state.terms || []).length;
+    if (state.sentence) return "Serving a sentence: " + state.sentence.remaining + " of " + state.sentence.total + " term(s) left (Convict, " + heldConvictPost() + "). No muster-out benefit while serving.";
+    if (state.drifterDue && allowed && done >= allowed) return "Drifter term due. The Administrator decides.";
+    if (state.drifterDue) return "Released. The next term is a required Drifter term.";
+    return "";
+  }
   function undoTermEventStats(T) {
     if (!T || !T.eventStatApplied) return;
     T.eventStatApplied.forEach(function (sd) {
@@ -56391,6 +57545,10 @@ window.PARSEC_TITLES = {
     T.eventPromoSteps = parsed.promotion || 0;
     T.eventGavePromotion = T.eventPromoSteps > 0;
     T.tier = (T.tierStart || 1) + (T.promotedHire ? 1 : 0) + (T.eventPromoSteps || 0);
+    if (!redisplay || T.sentenceRoll === undefined) {
+      const sp = parseSentence(T.event.row);
+      T.sentenceRoll = sp ? Object.assign({}, sp, { terms: sp.lo === sp.hi ? sp.lo : rngInt(sp.lo, sp.hi) }) : null;
+    }
     if (!redisplay || !T.eventStatDice) {
       T.eventStatDice = (parsed.statDice || []).map(function (sd) {
         const r = rollExpr(sd.dice);
@@ -56464,6 +57622,7 @@ window.PARSEC_TITLES = {
       const key = disciplineKey("Navy (Enlisted)", "Fleet NCO");
       if (!heldTier("Navy (Enlisted)", "Fleet NCO")) state.disciplineTiers[key] = 1;
     }
+    stampCareerCap(pendingRolls.term);
     logAction("term-start", "Special Academic Student term (" + (opts.reason || "") + "): " + student.discipline, { pay: pay, fleetNCOEntryTerm: !!opts.enteredFleetNCO, r465: !!opts.r465 });
     renderTermWork();
     lockCareerSelects();
@@ -56524,14 +57683,105 @@ window.PARSEC_TITLES = {
     return added;
   }
 
+  function careerPhaseCap(edu, vit) {
+    const e = Number(edu), v = Number(vit);
+    if (!isFinite(e) || !isFinite(v)) return 20;
+    return Math.max(20, Math.round((e + v) / 3));
+  }
+  function careerPhaseRanksUsed() {
+    let n = 0;
+    (state.terms || []).forEach(function (t) {
+      const sp = (t && t.spend) || {};
+      Object.keys(sp).forEach(function (k) { n += Number(sp[k]) || 0; });
+    });
+    return n;
+  }
+  function currentEduVit() {
+    recomputeDerived(state);
+    const f = (state.stats && state.stats.final) || {};
+    return { edu: Number(f.EDU) || 0, vit: Number(f.VIT) || 0 };
+  }
+  function stampCareerCap(T) {
+    if (!T) return T;
+    const ev = currentEduVit();
+    T.careerCapEdu = ev.edu;
+    T.careerCapVit = ev.vit;
+    T.careerCap = careerPhaseCap(ev.edu, ev.vit);
+    T.careerPhaseUsed = careerPhaseRanksUsed();
+    return T;
+  }
+  function termCareerCapInfo(T) {
+    T = T || (typeof pendingRolls !== "undefined" ? pendingRolls.term : null);
+    const ev = currentEduVit();
+    const edu = (T && T.careerCapEdu != null) ? T.careerCapEdu : ev.edu;
+    const vit = (T && T.careerCapVit != null) ? T.careerCapVit : ev.vit;
+    const cap = (T && T.careerCap != null) ? T.careerCap : careerPhaseCap(edu, vit);
+    const used = (T && T.careerPhaseUsed != null) ? T.careerPhaseUsed : careerPhaseRanksUsed();
+    return { cap: cap, used: used, room: Math.max(0, cap - used), edu: edu, vit: vit, keptOver: used > cap };
+  }
+  function applyCareerPhaseCap(pts, info) {
+    info = info || termCareerCapInfo();
+    const awarded = (pts.base || 0) + (pts.academics || 0) + (pts.promo || 0) + (pts.event || 0);
+    let room = info.room;
+    function take(n) {
+      n = n || 0;
+      const t = Math.min(n, room);
+      room -= t;
+      return t;
+    }
+    const out = Object.assign({}, pts);
+    out.awardedBase = pts.base || 0;
+    out.awardedAcademics = pts.academics || 0;
+    out.awardedPromo = pts.promo || 0;
+    out.awardedEvent = pts.event || 0;
+    out.base = take(pts.base);
+    out.academics = take(pts.academics);
+    out.promo = take(pts.promo);
+    out.event = take(pts.event);
+    out.awarded = awarded;
+    out.usable = out.base + out.academics + out.promo + out.event;
+    out.lost = awarded - out.usable;
+    out.careerCap = info.cap;
+    out.careerUsed = info.used;
+    out.careerRoom = info.room;
+    out.careerEdu = info.edu;
+    out.careerVit = info.vit;
+    return out;
+  }
+  function careerPhaseSheetLine() {
+    const ev = currentEduVit();
+    const cap = careerPhaseCap(ev.edu, ev.vit);
+    const used = careerPhaseRanksUsed();
+    let s = "Career-phase skill cap: " + cap + " (from EDU " + ev.edu + " + VIT " + ev.vit + "). Career ranks earned: " + used + (used > cap ? " (already bought ranks are kept)" : (" of " + cap)) + ".";
+    let pending = 0;
+    const T = (typeof pendingRolls !== "undefined") ? pendingRolls.term : null;
+    if (T && T.skillSpend) Object.keys(T.skillSpend).forEach(function (k) { pending += Number(T.skillSpend[k]) || 0; });
+    if (pending) s += " This term: " + pending + " pending.";
+    const lost = (state.terms || []).reduce(function (n, t) { return n + (Number(t.skillPtsLost) || 0); }, 0);
+    if (lost) s += " " + lost + " rank" + (lost === 1 ? " was" : "s were") + " lost to the cap in earlier terms.";
+    return s;
+  }
+  function careerPhaseTermHtml(pts) {
+    if (!pts) pts = applyCareerPhaseCap({ base: 0, academics: 0, promo: 0, event: 0 });
+    let h = "<div class='info career-cap-box'><b>Career-phase skill cap: " + pts.careerCap + "</b>, from EDU " + pts.careerEdu + " and VIT " + pts.careerVit + " at the start of this term. Career ranks already earned: " + pts.careerUsed + (pts.careerUsed > pts.careerCap ? " (already bought ranks are kept, even though they are above the current cap)." : (" of " + pts.careerCap + ".")) + " ";
+    if (pts.lost) {
+      h += "This term would have given " + pts.awarded + " skill rank" + (pts.awarded === 1 ? "" : "s") + ", but only " + pts.usable + " fit under the cap. " + pts.lost + " rank" + (pts.lost === 1 ? " is" : "s are") + " lost. The term still gives Pay, SOC, EDU and events.";
+    } else if (pts.careerUsed >= pts.careerCap) {
+      h += "No further career ranks can be bought until the cap rises.";
+    } else {
+      h += pts.careerRoom + " rank" + (pts.careerRoom === 1 ? "" : "s") + " remain before the cap.";
+    }
+    h += " The per-skill Career Skill Cap still applies.</div>";
+    return h;
+  }
   function termSkillPoints(promoted, eventPts, rung, promoSkillOnly) {
     /* 2 [P] per term, plus 1 [P] per promotion that term (R-298). Drifter: 2 (R-322). Academic Student: 3 general + 2 Academics Children (R-441), plus 1 per promotion. Event ranks are on top (R-366). R-442: an Academic Student whose promotion score reaches 86 still gets the +1 general skill point when the first-term bar blocks the CAR promotion; no rank, tier, or RPB change. */
     const promoCount = (typeof promoted === "number") ? promoted : (promoted ? 1 : 0);
     const promo = promoCount + ((promoSkillOnly && !promoCount) ? 1 : 0);
     if (isAcademicStudent(rung)) {
-      return { base: 3, academics: 2, promo: promo, event: eventPts || 0, status: "canon", ruling: "R-441", promoRuling: promoSkillOnly && !promoted ? "R-442" : "R-298", promoSkillOnly: !!(promoSkillOnly && !promoted) };
+      return applyCareerPhaseCap({ base: 3, academics: 2, promo: promo, event: eventPts || 0, status: "canon", ruling: "R-441", promoRuling: promoSkillOnly && !promoted ? "R-442" : "R-298", promoSkillOnly: !!(promoSkillOnly && !promoted) });
     }
-    return { base: 2, academics: 0, promo: promo, event: eventPts || 0, status: "proposal", ruling: "R-298", promoSkillOnly: false };
+    return applyCareerPhaseCap({ base: 2, academics: 0, promo: promo, event: eventPts || 0, status: "proposal", ruling: "R-298", promoSkillOnly: false });
   }
   function startTermWork(opts) {
     opts = opts || {};
@@ -56555,7 +57805,10 @@ window.PARSEC_TITLES = {
       savings: null,
       drifterPay: drifterPay
     };
+    if (!opts.drifter && rung && state.sentence && rung.career === "Convict") pendingRolls.term.sentenceTerm = true;
+    if (!opts.drifter && rung && state.reenlistChoice && state.reenlistChoice.key === disciplineKey(rung.career, rung.discipline) && state.reenlistChoice.afterTerm === (state.terms || []).length) pendingRolls.term.reenlistChoice = clone(state.reenlistChoice);
     if (!opts.drifter && rung) refreshEventFimi(pendingRolls.term);
+    stampCareerCap(pendingRolls.term);
     logAction("term-start", "Term " + ((state.terms || []).length + 1) + " started: " + (opts.drifter ? ("Drifter (R-458 Pay " + drifterPay + ")") : rungKeyOf(rung)), { tier: pendingRolls.term.tier, promotedHire: promotedHire, promoSkillOnly: promoSkillOnly, drifterPay: drifterPay, failedApplication: pendingRolls.term.failedApplication ? (pendingRolls.term.failedApplication.career + " / " + pendingRolls.term.failedApplication.discipline) : null });
     renderTermWork();
     lockCareerSelects();
@@ -56569,7 +57822,7 @@ window.PARSEC_TITLES = {
     const rung = T.rung;
     const eventResolved = !!(T.event && T.event.d100 != null);
     const ev = resolveEventTableName(rung && rung.eventTable, rung);
-    const pts = termSkillPoints((T.promotedHire ? 1 : 0) + (T.eventPromoSteps || (T.eventGavePromotion ? 1 : 0)), T.eventSkillPts || 0, T.rung, T.promoSkillOnly);
+    const pts = termSkillPoints(promoPointsFor(T), T.eventSkillPts || 0, T.rung, T.promoSkillOnly);
     const cap = termCapNow(T);
     let shown = rung ? displayTitleFor(rung, T.tier || 1, resolveGrade(rung, T.tier || 1)) : "";
     let h = "<h3>" + (T.drifter ? ("Drifter term (R-458 Pay " + ((T.drifterPay != null) ? T.drifterPay : termPayBase(T)) + ")") : (esc(rung.career) + " — " + esc(rung.discipline) + " — Grade " + (T.tier || 1) + (shown ? (" (" + esc(shown) + ")") : "") + (T.fleetNCOEntryTerm ? " (Fleet NCO entry Student term, Pay 0, R-461)" : "") + (T.r465StudentTerm ? " (Fleet NCO paid Student term, R-465)" : ""))) + "</h3>";
@@ -56610,6 +57863,7 @@ window.PARSEC_TITLES = {
     else h += "<p>Using table: " + esc(ev.name) + " " + badge(ev.status) + (ev.note ? " — " + esc(ev.note) : "") + "</p>";
     if (rung && rung.eventTableNote) h += "<div class='tbd-box'>" + esc(rung.eventTableNote) + "</div>";
     if (!T.event || adminUnlocked("event")) {
+      h += "<div class='ev-admin-mod'><label>Administrator event modifier <input type='number' id='ev-admin-mod' step='1' style='width:70px' value='" + esc(T.eventAdminMod ? T.eventAdminMod : "") + "' placeholder='0'></label> <label>Why <input type='text' id='ev-admin-mod-note' style='width:220px' value='" + esc(T.eventAdminModNote || "") + "' placeholder='optional'></label><div class='muted'>Enter a plus or minus modifier only when the Administrator calls for one for story circumstances. It is added to this term's event roll and shown on the sheet.</div></div>";
       h += "<div class='actions'><button type='button' class='btn' data-act='roll-term-event'>Roll d100 for the event</button> or type <input type='number' id='ev-d100' min='1' max='100' style='width:70px'></div>";
       if (adminMode) {
         h += "<div class='admin-box'><b>Administrator event entry</b><div class='muted'>Type a modified total (including values below 01 or above 100) or choose a row. A reason is required. This is logged as an Administrator entry.</div>";
@@ -56647,7 +57901,10 @@ window.PARSEC_TITLES = {
       }
     }
 
+    if (!T.drifter && ((T.promotedHire ? 1 : 0) + (T.eventPromoSteps || 0)) > promoPointsFor(T)) h += "<div class='info'>This promotion returns the Operator to a " + unitWord(rung).toLowerCase() + " already held, so it gives no extra skill point.</div>";
+    if (T.reenlistChoice) h += "<div class='info'>Re-enlisted at " + unitWord(rung) + " " + T.reenlistChoice.tier + " (the promoted " + unitWord(rung).toLowerCase() + " was " + T.reenlistChoice.from + ").</div>";
     h += "<h3>Skill points this term</h3>";
+    h += careerPhaseTermHtml(pts);
     if (!eventResolved) {
       h += "<div class='term-picks-locked'><b>Skill picks are locked</b> until the term event is rolled and resolved. The event can add skill ranks and change EDU or other stats, which may change what you want to spend.</div>";
     } else {
@@ -56665,7 +57922,9 @@ window.PARSEC_TITLES = {
       if (cap != null) h += " (Cap " + cap + (T.eventCapPlus ? ", includes event CAP+" + T.eventCapPlus : "") + ")";
       else h += " " + badge("TBD");
       h += ", except event CAP+ for that term only (R-365).</p>";
-      if (pts.academics) {
+      if (pts.usable === 0) {
+        h += "<p><b>No skill ranks can be bought this term</b> — they would pass the career-phase cap, so they are lost.</p>";
+      } else if (pts.academics) {
         const acadNames = academicsChildren().map(function (c) { return c.fullName; });
         h += "<h4>General pool</h4><div class='skill-pick' id='term-spend-general'>";
         h += collapsibleSkillPicker({ mode: "spend", inputClass: "spend spend-general", showCurrentRank: true, spendValues: T.skillSpendGeneral || T.skillSpend || {} });
@@ -56728,13 +57987,13 @@ window.PARSEC_TITLES = {
         let g = 0, a = 0;
         $all(".spend-general").forEach(function (i) { g += Number(i.value) || 0; });
         $all(".spend-academics").forEach(function (i) { a += Number(i.value) || 0; });
-        const gWant = pts.base + pts.promo + (T.eventSkillPts || 0);
+        const gWant = pts.base + pts.promo + (pts.event || 0);
         if ($("#spend-count-general")) $("#spend-count-general").textContent = "General spent " + g + " / " + gWant + " (includes event skill ranks, if any).";
         if ($("#spend-count-academics")) $("#spend-count-academics").textContent = "Academics spent " + a + " / " + pts.academics + ".";
       } else {
         let n = 0;
         $all(".spend").forEach(function (i) { n += Number(i.value) || 0; });
-        const budget = pts.base + pts.promo + (T.eventSkillPts || 0);
+        const budget = pts.base + pts.promo + (pts.event || 0);
         if ($("#spend-count")) $("#spend-count").textContent = "Spent " + n + " / " + budget + " (includes event skill ranks, if any).";
       }
     }
@@ -56758,6 +58017,10 @@ window.PARSEC_TITLES = {
     const chk = pendingRolls.carCheck || {};
     let mods = 0;
     const bits = [{ source: "d100", value: d100, method: method }];
+    /* v16 item 11: optional Administrator event modifier, entered at the Administrator's direction. */
+    const adminEvMod = (opts.modifiedTotal != null) ? 0 : ((redisplay && T.event && T.event.adminMod != null) ? Number(T.event.adminMod) : (Number(T.eventAdminMod) || 0));
+    const adminEvModNote = (redisplay && T.event) ? (T.event.adminModNote || "") : (T.eventAdminModNote || "");
+    if (adminEvMod) { mods += adminEvMod; bits.push({ source: "Administrator event modifier" + (adminEvModNote ? ": " + adminEvModNote : ""), value: adminEvMod }); }
     /* Item 96: FIMI and OVQ are not applied to the term event d100. The proposal was not adopted. Same-term FIMI on new grade floors can still affect later applications and Cap. */
     const total = (opts.modifiedTotal != null) ? Number(opts.modifiedTotal) : (d100 + mods);
     if (opts.modifiedTotal != null) bits.push({ source: "Administrator-entered modified total", value: total });
@@ -56765,7 +58028,7 @@ window.PARSEC_TITLES = {
     const historic = !off && isHistoric(total, false);
     let row = opts.row || (ev.table ? lookupEventRow(ev.table, total) : null);
     const discarded = (T.eventDiscarded || []).slice();
-    T.event = { d100: d100, method: method, mods: mods, bits: bits, total: total, off: off, historic: historic, row: row, discarded: discarded, adminReason: opts.reason || null, adminEntry: method === "administrator-entry" };
+    T.event = { d100: d100, method: method, mods: mods, bits: bits, total: total, off: off, historic: historic, row: row, discarded: discarded, adminReason: opts.reason || null, adminEntry: method === "administrator-entry", adminMod: adminEvMod || 0, adminModNote: adminEvModNote || "" };
     T.eventTable = ev.name || null;
     applyTermEventMechanics(T, !!redisplay);
     T.event.statDice = T.eventStatDice || [];
@@ -56784,6 +58047,10 @@ window.PARSEC_TITLES = {
     else if (off && row) h += "<div class='muted'>Modified total " + total + " is off the 01-100 band; the table's overflow row was used.</div>";
     if (row) {
       h += "<div class='info'><b>" + esc(row.range && row.range.raw) + "</b><div>Impact 1: " + esc(row.impact1) + "</div><div>Impact 2: " + esc(row.impact2) + "</div><div>" + esc(row.description) + "</div></div>";
+      if (T.sentenceRoll && T.sentenceRoll.terms) h += "<div class='info sentence-box'><b>Sentence: " + T.sentenceRoll.terms + " term" + (T.sentenceRoll.terms === 1 ? "" : "s") + "</b>" + (T.sentenceRoll.lo !== T.sentenceRoll.hi ? " (rolled " + T.sentenceRoll.lo + "–" + T.sentenceRoll.hi + "; a Redo on this event re-rolls the length)" : "") + ". When this term is accepted, the Operator is locked into Convict, starting at Inmate, until the sentence is served or a release event ends it. Then one required Drifter term follows.</div>";
+      if (state.sentence && T.sentenceTerm && /early release|full pardon|clean release/i.test(row.impact1 || "")) h += "<div class='info sentence-box'>Release: the sentence ends when this term is accepted. The next term is a required Drifter term.</div>";
+      if (state.sentence && T.sentenceTerm && /work release/i.test(row.impact1 || "")) h += "<div class='info sentence-box'>Work Release: if a sentence term and a build term remain, the next term is served on an ice cutter as a Cutter and counts toward the sentence.</div>";
+      if (T.rung && T.rung.career === "Navy (Officer)" && /\b(jail|fired|discharg)/i.test(row.impact1 || "")) h += "<div class='info sentence-box'>This result ends the Navy (Officer) career. Re-entry needs at least 2 terms elsewhere, and starts again at Ensign.</div>";
       h += "<p class='muted'>Apply mechanical effects shown. Event “N skills” = N ranks, each in any Child of the player's choice, within the Cap then in force (R-366). Event promotion raises this Discipline's grade / tier by one; it does not walk the Operator to a different Discipline (a Security Sentry is not moved to Fleet Mechanic, and a Master Chief is not moved back to a specialty). If this post uses a grade track, the new grade's skill floors apply to Cap for the remaining spend; a short floor is FIMI only (no block, no demotion). For a non-grade-track career, event promotion still moves to the next rung of the same career if prerequisites are met after this term's skill spend (R-364, R-369). If the spend does not qualify, flag and do not auto-resolve (unruled R-370 reading).</p>";
     } else if (!off) {
       if (!ev.table) {
@@ -56845,7 +58112,7 @@ window.PARSEC_TITLES = {
     const eventPromoSteps = T.eventPromoSteps || (eventGavePromotion ? 1 : 0);
     const promoted = !!(T.promotedHire || eventGavePromotion);
     if (eventGavePromotion) T.tier = (T.tierStart || 1) + (T.promotedHire ? 1 : 0) + eventPromoSteps;
-    const pts = termSkillPoints((T.promotedHire ? 1 : 0) + eventPromoSteps, T.eventSkillPts || 0, T.rung, T.promoSkillOnly);
+    const pts = termSkillPoints(promoPointsFor(T), T.eventSkillPts || 0, T.rung, T.promoSkillOnly);
     let spent = 0, generalSpent = 0, academicsSpent = 0;
     const spend = {};
     $all(".spend").forEach(function (i) {
@@ -56858,7 +58125,7 @@ window.PARSEC_TITLES = {
       else if (i.className.indexOf("spend-general") >= 0) generalSpent += n;
     });
     if (pts.academics) {
-      const gWant = pts.base + pts.promo + (T.eventSkillPts || 0);
+      const gWant = pts.base + pts.promo + (pts.event || 0);
       if (academicsSpent < pts.academics) {
         const cap = T.rung && T.rung.cap && T.rung.cap.value;
         let room = 0;
@@ -56880,7 +58147,7 @@ window.PARSEC_TITLES = {
       }
       if (generalSpent !== gWant) { alert("Spend exactly " + gWant + " points in the General pool (you have " + generalSpent + "). This includes event skill ranks (R-366)."); return; }
     } else {
-      const budget = pts.base + pts.promo + (T.eventSkillPts || 0);
+      const budget = pts.base + pts.promo + (pts.event || 0);
       if (spent !== budget) { alert("Spend exactly " + budget + " skill ranks this term (you have " + spent + "). This includes event skill ranks (R-366)."); return; }
     }
     const cap = termCapNow(T);
@@ -56909,6 +58176,12 @@ window.PARSEC_TITLES = {
     else if (T.promotedHire) notes = "Hired.";
     else if (T.promoSkillOnly) notes = "Hired, not promoted (first-term bar). Promotion score met 86; this term includes the promotion's +1 general skill point (R-442). No rank, tier, or RPB change.";
     else notes = "Hired.";
+    if (T.drifter && T.forcedDrifter) notes = "Required Drifter term after release from a sentence.";
+    if (T.workReleaseTerm) notes = "Work Release: served on an ice cutter as Cutter (" + T.rung.discipline + "); counts toward the sentence.";
+    if (T.sentenceTerm) notes = "Serving a sentence (" + T.rung.discipline + ")" + (T.sentenceDrop ? ", after a failed advancement" : "") + ".";
+    if (T.reenlistChoice) notes += " Re-enlisted at " + unitWord(T.rung) + " " + T.reenlistChoice.tier + " (promoted " + unitWord(T.rung).toLowerCase() + " was " + T.reenlistChoice.from + ").";
+    if (T.event && T.event.adminMod) notes += " Administrator event modifier " + signed(T.event.adminMod) + (T.event.adminModNote ? " (" + T.event.adminModNote + ")" : "") + ", event total " + T.event.total + ".";
+    if (pts.lost) notes += " " + pts.lost + " skill rank" + (pts.lost === 1 ? " was" : "s were") + " lost to the career-phase cap (" + pts.careerUsed + " of " + pts.careerCap + " already earned).";
     if (T.event && T.event.row) notes += " Event: " + (T.event.row.impact1 || "") + " / " + (T.event.row.impact2 || "");
     if (T.event && T.event.historic) {
       notes += " Historic event.";
@@ -56977,6 +58250,26 @@ window.PARSEC_TITLES = {
       /* Fleet NCO grade stays frozen (R-465). */
     }
     maybeGrantSocBumps(T);
+    if (!T.drifter && T.rung && T.rung.career === "Navy (Officer)" && T.rung.discipline !== "Ensign") {
+      const prevNavy = (state.terms || []).filter(function (t) { return t.career === "Navy (Officer)" && !t.drifter; }).slice(-1)[0];
+      state.ensignLineBumps = state.ensignLineBumps || {};
+      if (prevNavy && prevNavy.discipline === "Ensign" && !state.ensignLineBumps[T.rung.discipline]) {
+        state.ensignLineBumps[T.rung.discipline] = termNo;
+        state.stats.final.SOC = (Number(state.stats.final.SOC) || 0) + 5;
+        T.socBump = (T.socBump || 0) + 5;
+        notes += " +5 SOC on first entering a line post from Ensign.";
+        logAction("soc-bump", "+5 SOC on first entering " + T.rung.discipline + " from Ensign");
+      }
+    }
+    if (!T.drifter && T.rung && T.rung.career === "Navy (Officer)") {
+      if (T.rung.discipline === "Ensign" && state.navyOfficerLockout) state.navyOfficerLockout = null;
+      if (T.event && T.event.row && /\b(jail|fired|discharg)/i.test(T.event.row.impact1 || "")) {
+        state.navyOfficerLockout = { atTerm: termNo, reason: T.event.row.impact1 };
+        notes += " The Navy (Officer) career ends here. Re-entry needs at least 2 terms elsewhere, and starts again at Ensign.";
+      }
+    }
+    sentenceAtCommit(T, termNo).forEach(function (x) { notes += " " + x; });
+    if (T.reenlistChoice || state.reenlistChoice) state.reenlistChoice = null;
     for (const sk in spend) grantSkill(sk, spend[sk], T.drifter ? "drifter-term" : "career-term");
     if (T.event && T.event.historic) {
       state.historicFlags.push({ step: "Term " + termNo, total: T.event.total, kind: T.event.total < 5 ? "bad" : "good" });
@@ -57013,6 +58306,18 @@ window.PARSEC_TITLES = {
       eventEarnings: { factor: usedFactor, note: factorNote, parsed: evFac },
       eventGavePromotion: !!eventGavePromotion,
       eventPromoSteps: eventPromoSteps,
+      sentenceTerm: !!T.sentenceTerm,
+      workReleaseTerm: !!T.workReleaseTerm,
+      forcedDrifter: !!T.forcedDrifter,
+      reenlistChoice: T.reenlistChoice || null,
+      eventAdminMod: (T.event && T.event.adminMod) || 0,
+      careerCap: pts.careerCap,
+      careerCapEdu: T.careerCapEdu,
+      careerCapVit: T.careerCapVit,
+      careerPhaseUsed: pts.careerUsed,
+      skillPtsAwarded: pts.awarded,
+      skillPtsUsable: pts.usable,
+      skillPtsLost: pts.lost,
       promotedHire: !!T.promotedHire,
       promoSkillOnly: !!T.promoSkillOnly,
       tierStart: (T.tierStart != null ? T.tierStart : null),
@@ -57048,6 +58353,13 @@ window.PARSEC_TITLES = {
 
   function renderMuster() {
     let html = "<h3>9. Muster out / close</h3>";
+    if (state.sentence) {
+      if (!state.endReason) state.endReason = "Serving a sentence (" + state.sentence.remaining + " term(s) left)";
+      if (!state.currentPosting) state.currentPosting = "Convict (" + heldConvictPost() + "), serving a sentence";
+      html += "<div class='info sentence-box'>" + esc(sentenceSheetLine()) + "</div>";
+    } else if (state.drifterDue) {
+      html += "<div class='info sentence-box'>" + esc(sentenceSheetLine()) + "</div>";
+    }
     html += "<div class='tbd-box'>Muster-out benefits and gear are " + badge("TBD") + " (R-303: left to the careers pass). Record end reason, final age, credits/debt. Do not invent benefit tables.</div>";
     html += field("End reason", "end-reason", state.endReason);
     html += "<p>Final age (working): " + ageNow(state) + " " + badge("Proposal") + " starting age 18. " + (finalGradesText() ? esc(finalGradesText()) + " " : "") + "Running savings: <b>" + esc(formatAmount(state.savings)) + "</b>. Credits: " + esc(formatAmount(state.credits)) + ". Debt: " + esc(formatAmount(state.debt)) + ".</p>";
@@ -57127,7 +58439,6 @@ window.PARSEC_TITLES = {
       "<h2>Task pane</h2>" +
       actionLogBox() +
       (adminMode ? adminRecoveryBox() : "") +
-      listenPasteBox() +
       renderStepList() +
       "<p class='muted'>Stay inside the current step until it is accepted (p00). The sheet may show accepted values only, plus provisional work in this pane.</p>" +
       (state.step !== "origin" && state.step !== "bgSkills" ? originMigrationBanner() + repairBanner() : "") +
@@ -57153,6 +58464,7 @@ window.PARSEC_TITLES = {
     renderLeft();
     renderSheet($("#sheetpane"));
     attachSpeakButtons($("#sheetpane"));
+    if (!adminMode) { scrubNode($("#leftpane")); scrubNode($("#sheetpane")); }
     if (adminMode) {
       /* Administrator appendix lives under the sheet, unprinted */
       const pack = DATA.adminOnly || {};
@@ -57234,6 +58546,7 @@ window.PARSEC_TITLES = {
       "table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:3pt 5pt;text-align:left}" +
       "th{background:#ddd}.mp td{font-weight:bold;background:#f3f3f3}.gen td{background:#eef}.ind{padding-left:16pt}p{margin:4pt 0}h3{font-size:11pt;margin:10pt 0 2pt}" +
       ".tbd{color:#8a3b2a;font-weight:bold}.sheet-note{font-size:8.5pt}@page{size:letter;margin:.6in}";
+    if (!adminMode) scrubNode(tmp);
     return "<!DOCTYPE html><html><head><meta charset='utf-8'><title>" + esc(state.name || "Operator Sheet") + "</title><style>" + css + "</style></head><body>" + tmp.innerHTML + "</body></html>";
   }
 
@@ -57306,7 +58619,7 @@ window.PARSEC_TITLES = {
         const blob = new Blob([JSON.stringify({ entries: titlesRegister() }, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "parsec-titles-v15.json";
+        a.download = "parsec-titles-v16.json";
         a.click();
       } else if (act === "roll-car") {
         if (pendingRolls.car && !consumeAdminUnlock("car")) { alert("This application has already been rolled. A new roll spends a Redo (REVISIONS item 51)."); return; }
@@ -57335,8 +58648,33 @@ window.PARSEC_TITLES = {
         showCarResult(pendingRolls.car.d100, pendingRolls.car.method, true);
         renderTop();
         saveLocal();
+      } else if (act === "sentence-inmate" || act === "sentence-stay" || act === "sentence-drop" || act === "sentence-work-release" || act === "forced-drifter") {
+        if (pendingRolls.term) return;
+        if (act === "forced-drifter") {
+          if (!state.drifterDue) return;
+          pendingRolls.car = null;
+          startTermWork({ drifter: true });
+          pendingRolls.term.forcedDrifter = true;
+          renderTermWork();
+          saveLocal();
+        } else if (act === "sentence-work-release") {
+          if (!state.sentence || !state.sentence.workReleaseNext) return;
+          startNoRollTerm(workReleaseRung(), { workReleaseTerm: true }, "Work Release");
+        } else if (act === "sentence-inmate") {
+          if (!state.sentence) return;
+          startNoRollTerm(rungByName("Convict", "Inmate"), { sentenceTerm: true }, "sentence");
+        } else if (act === "sentence-stay") {
+          if (!state.sentence) return;
+          startNoRollTerm(rungByName("Convict", heldConvictPost()), { sentenceTerm: true }, "sentence");
+        } else {
+          if (!state.sentence || !pendingRolls.car || pendingRolls.car.outcome !== "fail") return;
+          const hi = CONVICT_ORDER.indexOf(heldConvictPost());
+          const lower = CONVICT_ORDER[Math.max(0, hi - 1)];
+          startNoRollTerm(rungByName("Convict", lower), { sentenceTerm: true, sentenceDrop: true }, "failed advancement while serving");
+        }
       } else if (act === "start-drifter") {
         if (pendingRolls.term) return;
+        if (state.sentence) { alert("While serving a sentence, a failed application never becomes a Drifter term."); return; }
         if (!pendingRolls.car || pendingRolls.car.outcome !== "fail") { alert("A Drifter term follows a failed application roll."); return; }
         startTermWork({ drifter: true });
       } else if (act === "start-term") {
@@ -57379,6 +58717,10 @@ window.PARSEC_TITLES = {
         if (T0.event && !consumeAdminUnlock("event")) { alert("The event has already been rolled. A new roll spends a Redo."); return; }
         const typed = $("#ev-d100") && $("#ev-d100").value;
         const d = typed ? Number(typed) : rngInt(1, 100);
+        const modIn = $("#ev-admin-mod") && $("#ev-admin-mod").value;
+        T0.eventAdminMod = (modIn !== "" && modIn != null && isFinite(Number(modIn))) ? Math.trunc(Number(modIn)) : 0;
+        T0.eventAdminModNote = (($("#ev-admin-mod-note") && $("#ev-admin-mod-note").value) || "").trim();
+        if (T0.eventAdminMod) logAction("modifier", "Administrator event modifier " + signed(T0.eventAdminMod) + (T0.eventAdminModNote ? " (" + T0.eventAdminModNote + ")" : "") + " entered for this term's event roll");
         showTermEvent(d, typed ? "entered" : "rolled");
         renderTermWork();
         saveLocal();
@@ -57697,8 +59039,15 @@ window.PARSEC_TITLES = {
     });
   }
 
+  function pendingReenlistKey() {
+    const pr = pendingRolls || {};
+    const r = (pr.term && pr.term.rung) || pr.carRung || pr.careerRung;
+    return r ? disciplineKey(r.career, r.discipline) : null;
+  }
   function heldTier(career, discipline) {
     const key = disciplineKey(career, discipline);
+    const rc = state.reenlistChoice;
+    if (rc && rc.key === key && rc.afterTerm === (state.terms || []).length && pendingReenlistKey() === key) return Number(rc.tier);
     const t = (state.disciplineTiers || {})[key];
     return t != null ? Number(t) : 0;
   }
@@ -57763,10 +59112,10 @@ window.PARSEC_TITLES = {
       };
     });
     if (track.entryGradeGate && floorsGrade === 1) {
-      prereqs.unshift(track.entryGradeGate);
+      prereqs.splice(Math.min(1, prereqs.length), 0, track.entryGradeGate);
     } else if (rung.prerequisites) {
       rung.prerequisites.forEach(function (p) {
-        if (p && p.kind === "grade") prereqs.unshift(p);
+        if (p && p.kind === "grade") prereqs.splice(Math.min(1, prereqs.length), 0, p);
       });
     }
     const capMap = track.capByGrade || {};
@@ -57821,7 +59170,7 @@ window.PARSEC_TITLES = {
   function titlesRegister() {
     const pack = window.PARSEC_TITLES || (DATA && DATA.generatedTitles) || { entries: [] };
     const local = (function () {
-      try { return JSON.parse(localStorage.getItem("parsec-titles-v15") || localStorage.getItem("parsec-titles-v14") || "null"); } catch (e) { return null; }
+      try { return JSON.parse(localStorage.getItem("parsec-titles-v16") || localStorage.getItem("parsec-titles-v15") || "null"); } catch (e) { return null; }
     })();
     const entries = [].concat((pack && pack.entries) || [], (local && local.entries) || [], (state.generatedTitles && state.generatedTitles.entries) || []);
     return entries;
@@ -57842,10 +59191,10 @@ window.PARSEC_TITLES = {
     state.generatedTitles.entries = (state.generatedTitles.entries || []).filter(function (e) { return !(e.slot === slot && e.polity === rec.polity); });
     state.generatedTitles.entries.push(rec);
     try {
-      const prev = JSON.parse(localStorage.getItem("parsec-titles-v15") || localStorage.getItem("parsec-titles-v14") || "{\"entries\":[]}");
+      const prev = JSON.parse(localStorage.getItem("parsec-titles-v16") || localStorage.getItem("parsec-titles-v15") || "{\"entries\":[]}");
       prev.entries = (prev.entries || []).filter(function (e) { return !(e.slot === slot && e.polity === rec.polity); });
       prev.entries.push(rec);
-      localStorage.setItem("parsec-titles-v15", JSON.stringify(prev));
+      localStorage.setItem("parsec-titles-v16", JSON.stringify(prev));
     } catch (e) {}
     logAction("titles", "Recorded generated title for " + slot + " (" + (polity || "any polity") + "): " + title);
     return rec;
@@ -57876,7 +59225,12 @@ window.PARSEC_TITLES = {
     if (soc == null) return null;
     const vision = String((state.vision || "") + " " + (state.clusterMapping || "") + " " + (state.careerSummary || "")).toLowerCase();
     const highCommand = /admiral|high command|commanding officer|fleet nco|master chief|captain of a|flag officer/.test(vision);
+    const aviation = /fighter|pilot|air group|\bcag\b|flight leader/.test(vision);
     const gates = [];
+    if (!rung && aviation) {
+      [["Fighter Pilot", 60], ["Flight Leader", 65], ["Commander, Air Group (CAG)", 70]].forEach(function (g) { if (soc < g[1]) gates.push(g[0] + " SOC " + g[1]); });
+      if (gates.length) return "A low SOC can set a ceiling on a Navy pilot / CAG path. Current SOC is " + soc + ". This Operator will not meet " + gates[0] + " without a SOC increase. This is advice, not a block.";
+    }
     if (rung && rung.career === "Navy (Enlisted)") {
       if (soc < 55) gates.push("Fleet NCO's SOC 55 entry gate (R-461)");
     }
@@ -57969,10 +59323,23 @@ window.PARSEC_TITLES = {
     heliosCrecheByName: heliosCrecheByName,
     permanentRemainder: permanentRemainder,
     get adminMode() { return adminMode; },
+    careerPhaseCap: careerPhaseCap,
+    careerPhaseRanksUsed: careerPhaseRanksUsed,
+    careerPhaseSheetLine: careerPhaseSheetLine,
+    applyCareerPhaseCap: applyCareerPhaseCap,
+    stampCareerCap: stampCareerCap,
+    termSkillPoints: termSkillPoints,
+    parseSentence: parseSentence,
+    scrubRefs: scrubRefs,
+    gradesHeldIn: gradesHeldIn,
+    promoPointsFor: promoPointsFor,
+    sentenceSheetLine: sentenceSheetLine,
+    get pendingRolls() { return pendingRolls; },
     setAdminMode: function (v) { adminMode = !!v; }
   };
   function boot() {
     try { bindChrome(); } catch (e) {}
+    try { startScrubObserver(); } catch (e) {}
     try {
       if (!DATA) { renderNeedData(); return; }
     } catch (e) {
