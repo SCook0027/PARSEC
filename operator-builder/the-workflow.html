@@ -7,6 +7,40 @@
   <title>The Workflow · PARSEC Operator Builder · PARSEC</title>
   <link rel="icon" href="../assets/parsec-logo.jpg">
   <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+    .cr-jump{margin-top:1.2em;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:1em;font-size:13px}
+    .cr-jump .cr-jump-label{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+    .cr-jump a{padding:3px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg-card);color:var(--cyan);text-decoration:none;font-weight:600}
+    .cr-jump a:hover,.cr-jump a:focus{border-color:var(--cyan);box-shadow:var(--shadow-cyan)}
+    .cr-jump.wf-jump{margin-top:.2em}
+    .cr-jump.wf-links{margin-top:.9em;margin-bottom:0}
+    .attr-page h2[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
+    .attr-page .attr-prose a{color:var(--cyan)}
+    .attr-prose h3,.wf-h3{margin:.95em 0 .4em;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cyan)}
+    .wf-h3{margin-top:1.2em}
+    .wf-table th[scope=row]{white-space:nowrap}
+    .wf-table.wf-narrow{width:auto;min-width:420px}
+    .attr-table-wrap:has(.wf-narrow){width:max-content;max-width:100%}
+    .wf-after{margin-top:1em}
+    .wf-split{margin-top:.2em;align-items:flex-start}
+    .wf-split .attr-beside{min-width:18rem;max-width:none;flex:1 1 20rem;line-height:1.55}
+    .wf-split .attr-beside h3{margin:0 0 .4em;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cyan)}
+    .wf-split .attr-beside ul{margin:0;padding-left:1.2em}
+    .wf-split .attr-beside li{margin:0 0 .35em}
+    @media print{
+      @page{size:letter landscape;margin:.4in}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .site-header .nav-toggle{display:none}
+      .attr-prose:not(.attr-prose--single){column-count:2!important;column-gap:2em!important}
+      .attr-split{flex-direction:row!important}
+      .attr-page h2,.attr-page h3{break-after:avoid;page-break-after:avoid}
+      .attr-page h2 + .attr-prose,.attr-page h2 + .wf-links{break-before:avoid;page-break-before:avoid}
+      .attr-page .attr-prose:not(.wf-after){break-inside:avoid}
+      .attr-table tr{break-inside:avoid}
+      .attr-table thead{display:table-header-group}
+      .attr-table-wrap{overflow:visible}
+    }
+  </style>
 </head>
 <body data-root=".." data-page="operator-builder/the-workflow.html">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -30,14 +64,143 @@
         <span aria-current="page">The Workflow</span>
       </nav>
       <h1 class="page-title">The Workflow</h1>
-      <section class="prep-panel" aria-labelledby="prep-title">
-        <p class="prep-kicker">Page in preparation</p>
-        <h2 id="prep-title">This entry is being prepared</h2>
-        <p>The PARSEC family page for <strong>The Workflow</strong> will be published here. The title, menu and place in the family are already set. Until the entry is written, use the menu to reach the rest of the family.</p>
-        <figure class="prep-figure">
-          <img src="../assets/under-construction.jpg" width="1280" height="720" alt="A spherical space station under construction in orbit above a cloud-covered planet: half its hull is plated, the rest is open scaffolding, with construction craft around it.">
-        </figure>
-      </section>
+      <nav class="cr-jump wf-jump" aria-label="Jump to a step"><span class="cr-jump-label">Jump to</span> <a href="#introduction">Introduction</a> <a href="#rtfm">RTFM</a> <a href="#register">Register</a> <a href="#vision">Vision</a> <a href="#origin">Origin</a> <a href="#operator-name">Operator Name</a> <a href="#stats">Stats</a> <a href="#allegiance">Allegiance</a> <a href="#notable-location">Notable Location</a> <a href="#background-event">Background Event</a> <a href="#background-skills">Background Skills</a> <a href="#career-terms">Career Terms</a></nav>
+      <article class="attr-page">
+        <h2 id="introduction">Introduction</h2>
+        <div class="attr-prose">
+<p>The workflow for creating an Operator in the PARSEC game.</p>
+<p>The <a href="../HTMLV2/parsec-operator-builder.html">parsec-operator-builder</a> is tied to the Parsec Playtest Discord server which is tied to a Grok Liaison.</p>
+<p>Full disclosure here; this is a beta test so things may not always work perfectly. If you ask for suggestions, it may give you incorrect answers or it may require an Administrator to give it a kick in the buttock to make it move. Some careers may still have bugs in them.</p>
+<p>The Grok Liaison is typically left in an asleep mode. Because of how flakey it is and wanting to be able to participate in the character creation process, I wake it when characters are being built. This saves usage.</p>
+        </div>
+<nav class="cr-jump wf-links" aria-label="Builder"><span class="cr-jump-label">Builder</span> <a href="../HTMLV2/parsec-operator-builder.html">Open the Operator Builder (v16)</a></nav>
+        <h2 id="rtfm">RTFM</h2>
+        <div class="attr-prose attr-prose--single">
+<p>Please review the Quick-Reference rules especially the <a href="../quick-reference/careers.html">Careers</a>. If you don’t choose the right skills you may never qualify for a career you aspire to gain. Grok is pretty good at spinning events but not so good at making decisions or giving fully reliable advice.</p>
+        </div>
+<nav class="cr-jump wf-links" aria-label="Quick Reference"><span class="cr-jump-label">Quick Reference</span> <a href="../quick-reference/careers.html">Careers</a> <a href="../quick-reference/skills.html">Skills</a> <a href="../quick-reference/attributes.html">Attributes</a> <a href="../quick-reference/history-and-setting.html">History and Setting</a> <a href="../quick-reference/the-hominids-of-sol.html">The Hominids of Sol</a> <a href="../quick-reference/hcl-origins.html">HCL Origins</a> <a href="../quick-reference/ipc-origins.html">IPC Origins</a> <a href="../quick-reference/crc-origin.html">CRC Origin</a> <a href="../quick-reference/oea-origin.html">OEA Origin</a></nav>
+        <h2 id="register">Register</h2>
+        <div class="attr-prose">
+<p><strong>Player Name.</strong> I’d hope you can figure that one out.</p>
+<p><strong>Terms Allowed</strong> is 12 (2-year terms). This should be hard coded but, for testing, I have made Operators with assorted term lengths so left it flexible.</p>
+<p><strong>ACTION REQUIRED:</strong> go to the Parsec Playtest Discord Server and make a post with the subject of “Player Name” Character 01 (or a higher number if you have been a usage piggy and making too many characters).</p>
+<p>As the character is developed, prompts will be generated that will take into account the vision, past events, custom notes, choices being made and help write a narrative which will have names and places fitting to the setting.</p>
+        </div>
+
+        <h2 id="vision">Vision</h2>
+        <div class="attr-prose">
+<p>You put in what the vision for your character is. Do you want to be a hotshot engineer, a rowdy criminal, a fallen-from-grace scientific researcher? Put in the target career you aspire your character to reach.</p>
+<p>It is also a good idea to include any quirks or obligations that can be used as a scapegoat when you get a bad roll you just can’t redo enough to get out of. This isn’t required but a good Administrator who is attentive to the creation process may (or should) give some bonus along the way to reward hard choices.</p>
+<p><strong>Check two.</strong> One is the primary, the other is secondary. This should help in terms of the narrative and consults.</p>
+<p><strong>CUSTOM NOTE:</strong> this is especially important for players who want to retain greater agency over their Operator’s narrative. This may end up being a repeat of the Vision or something else. We’ll be revisiting this through the creation process.</p>
+        </div>
+
+        <h2 id="origin">Origin</h2>
+        <div class="attr-prose attr-prose--single">
+<p>Choose the Origin for your Operator.</p>
+        </div>
+<nav class="cr-jump wf-links" aria-label="Origin briefs"><span class="cr-jump-label">Origin briefs</span> <a href="../quick-reference/hcl-origins.html">HCL Origins</a> <a href="../quick-reference/ipc-origins.html">IPC Origins</a> <a href="../quick-reference/crc-origin.html">CRC Origin</a> <a href="../quick-reference/oea-origin.html">OEA Origin</a></nav>
+        <h2 id="operator-name">Operator Name</h2>
+        <div class="attr-prose attr-prose--single">
+<p>Origins have established themes and the names follow that theme. You can make up a name or you can ask for help.</p>
+        </div>
+
+        <h2 id="stats">Stats</h2>
+        <div class="attr-prose">
+<p>Roll the dice and distribute the attributes/stats (see <a href="../quick-reference/attributes.html">Attributes</a>). It will put them in order from highest to lowest, then you can assign each to a stat or use a redo for each roll you want to have rerolled.</p>
+<p>The option for a consult exists and it is getting better at the suggestions but still makes some sloppy choices. Know your vision, know the skills, and make your own decision.</p>
+<p>One often overlooked thing is that there are SOC requirements for some <a href="../quick-reference/careers.html">careers</a>. Higher SOC will open doors, and lower ones will close them.</p>
+        </div>
+
+        <h2 id="allegiance">Allegiance</h2>
+        <div class="attr-prose attr-prose--single">
+<p>This is the background allegiance and doesn’t obligate future allegiances but could influence the adventures. The allegiance entities hold various social standing within their respective origins depending if they are mainstream and in favor with the dominant powers or are outcasts or rebels.</p>
+        </div>
+
+        <h2 id="notable-location">Notable Location</h2>
+        <div class="attr-prose attr-prose--single">
+<p>These are the locations of major habitats and they will be shown based on the social standing of the Operator and/or their chosen allegiance. This is where the Operator grew up.</p>
+        </div>
+
+        <h2 id="background-event">Background Event</h2>
+        <div class="attr-prose">
+<p>Roll the dice and it will give the barebones description of the event. This is a formative event in the Operator’s past. Results &lt;5 and &gt;95 can be historic and get written into the builder and eventually the game itself as history.</p>
+<p>A custom note can be made if the player has some preference to the circumstances of the event and the agent will take this into consideration in crafting the narrative.</p>
+        </div>
+
+        <h2 id="background-skills">Background Skills</h2>
+        <div class="attr-prose">
+<p>Origins come with four background skills that are taught to every child and were reviewed in the Origins brief (see the <a href="../quick-reference/hcl-origins.html">HCL</a>, <a href="../quick-reference/ipc-origins.html">IPC</a>, <a href="../quick-reference/crc-origin.html">CRC</a> and <a href="../quick-reference/oea-origin.html">OEA</a> briefs).</p>
+<p>Additional skills can be selected at this point. For how skills work, see <a href="../quick-reference/skills.html">Skills</a>.</p>
+<h3>How many picks</h3>
+<p>You get 3 plus the Modifier Number (MN) of your final DIS (Discipline) on the Stat Modifier Table, and never fewer than 1. Each pick is one rank in one Child, which is a named discipline of a skill. Picks never buy a General skill. The table shows the count for every DIS range.</p>
+        </div>
+        <div class="attr-split wf-split">
+          <div class="attr-table-wrap attr-table-wrap--wide"><table class="attr-table attr-table--wide wf-table wf-narrow"><thead><tr><th scope="col">Final DIS</th><th scope="col">Modifier Number (MN)</th><th scope="col">Background picks</th></tr></thead><tbody>
+<tr><th scope="row">16–25</th><td>−4</td><td>1 (minimum)</td></tr>
+<tr><th scope="row">26–35</th><td>−3</td><td>1 (minimum)</td></tr>
+<tr><th scope="row">36–45</th><td>−2</td><td>1</td></tr>
+<tr><th scope="row">46–55</th><td>−1</td><td>2</td></tr>
+<tr><th scope="row">56–65</th><td>0</td><td>3</td></tr>
+<tr><th scope="row">66–75</th><td>+1</td><td>4</td></tr>
+<tr><th scope="row">76–85</th><td>+2</td><td>5</td></tr>
+<tr><th scope="row">86–95</th><td>+3</td><td>6</td></tr>
+<tr><th scope="row">96–105</th><td>+4</td><td>7</td></tr>
+<tr><th scope="row">106–115</th><td>+5</td><td>8</td></tr>
+<tr><th scope="row">116–125</th><td>+6</td><td>9</td></tr>
+</tbody></table></div>
+          <div class="attr-beside attr-prose-like"><h3>The limits</h3><ul><li>No Child can go above 2 ranks at creation.</li><li>Origin skills start at rank 1, free. One pick takes an Origin Child from 1 to 2. An Origin General skill cannot be raised by a pick.</li><li>Only the disciplines in the table below can be picked. Careers and later training can still teach the rest.</li><li>Administration and Advocacy picks are for your home polity only.</li><li>Not offered: Beastcraft, Carouse (Beastcraft is not in the starting setting, and Carouse has been removed).</li></ul></div>
+        </div>
+        <h3 class="wf-h3">What you can pick</h3>
+        <div class="attr-table-wrap attr-table-wrap--wide"><table class="attr-table attr-table--wide wf-table "><thead><tr><th scope="col">Skill</th><th scope="col">Disciplines you can pick</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">Academics</th><td>History, Art &amp; Culture, Science, Economics, Strategic Planning</td><td></td></tr>
+<tr><th scope="row">Administration</th><td>Your Origin’s home polity only</td><td>HCL: Helios Core, Helium Skimmer, Kuiper Exile; IPC: Forge-Born, Lunarite, Venusian; OEA: True Human; CRC: Vaacci</td></tr>
+<tr><th scope="row">Advocacy</th><td>Your Origin’s home polity only</td><td>HCL: Helios Core, Helium Skimmer, Kuiper Exile; IPC: Forge-Born, Lunarite, Venusian; OEA: True Human; CRC: Vaacci</td></tr>
+<tr><th scope="row">Artistry</th><td>Any Artistry discipline</td><td></td></tr>
+<tr><th scope="row">Athletics</th><td>Agility, Strength, Vitality, Zero-G</td><td>No sport disciplines.</td></tr>
+<tr><th scope="row">Drive</th><td>2-Wheel, 4-Wheel</td><td></td></tr>
+<tr><th scope="row">Electronics</th><td>Computers, Comms &amp; Sensors</td><td></td></tr>
+<tr><th scope="row">Engineering</th><td>Habitat</td><td></td></tr>
+<tr><th scope="row">Gambling</th><td>—</td><td>No disciplines are listed for it yet, so there is nothing to pick.</td></tr>
+<tr><th scope="row">Linguistics</th><td>—</td><td>No disciplines are listed for it yet, so there is nothing to pick.</td></tr>
+<tr><th scope="row">Mechanic</th><td>Machinery, Environmental</td><td></td></tr>
+<tr><th scope="row">Medic</th><td>First Aid</td><td></td></tr>
+<tr><th scope="row">Melee</th><td>Unarmed, Blunt, Blade, Zero-G</td><td>No Chain.</td></tr>
+<tr><th scope="row">Navigation</th><td>System, Orbital, Labyrinth</td><td></td></tr>
+<tr><th scope="row">Persuasion</th><td>Deception, Seduce</td><td></td></tr>
+<tr><th scope="row">Pilot</th><td>Small Craft, Atmospheric</td><td></td></tr>
+<tr><th scope="row">Ranged Combat</th><td>Energy, Projectile</td><td>One of Energy or Projectile per pick.</td></tr>
+<tr><th scope="row">Recon</th><td>Streetwise</td><td></td></tr>
+<tr><th scope="row">Science</th><td>Applied, Biology, Chemistry, Planetology, Physics</td><td></td></tr>
+<tr><th scope="row">Survival</th><td>Vacuum, The Blue, Hostile, Frontier, Planetary Ruin</td><td></td></tr>
+</tbody></table></div>
+        <h3 class="wf-h3">What your Origin already gives you</h3>
+        <div class="attr-table-wrap attr-table-wrap--wide"><table class="attr-table attr-table--wide wf-table "><thead><tr><th scope="col">Origin</th><th scope="col">Skills it gives you at rank 1, free</th></tr></thead><tbody>
+<tr><th scope="row">Forge-Born</th><td>Athletics (All), Melee (Blunt), Ranged Combat (Energy), Ranged Combat (Projectile), Vacc Suit (Ship Suit)</td></tr>
+<tr><th scope="row">Helios Core</th><td>Advocacy (HCL), Engineering (Power), Science (All), Vacc Suit (Ship Suit)</td></tr>
+<tr><th scope="row">Helium Skimmer</th><td>Advocacy (HCL), Mechanic (All), Pilot (Small Craft), Vacc Suit (Basic Ship Suit)</td></tr>
+<tr><th scope="row">Kuiper Exile</th><td>Mechanic (All), Pilot (Small Craft), Survival (Hostile), Vacc Suit (Ship Suit)</td></tr>
+<tr><th scope="row">Lunarite</th><td>Academics (All), Vacc Suit (Ship Suit), Science (Applied), Electronics (Computers)</td></tr>
+<tr><th scope="row">True Human</th><td>Advocacy (OEA), Mechanic (Environmental), Medic (All), Survival (Planetary Ruin)</td></tr>
+<tr><th scope="row">Vaacci</th><td>Vacc Suit (Ship Suit), Survival (Vacuum), Athletics (Agility), Mechanic (All)</td></tr>
+<tr><th scope="row">Venusian</th><td>Artistry (All), Mechanic (Environmental), Pilot (Atmospheric), Vacc Suit (Basic Ship Suit)</td></tr>
+</tbody></table></div>
+        <div class="attr-prose attr-prose--single wf-after">
+<p>When picking starting skills it is highly recommended to pick skills that will get your Operator’s foot in the door for a <a href="../quick-reference/careers.html">career</a> or as an academic (student).</p>
+        </div>
+
+        <h2 id="career-terms">Career Terms</h2>
+        <div class="attr-prose">
+<p>This will cycle for however many terms were specified at the start. In v16 it will show every <a href="../quick-reference/careers.html">Career</a> irrespective of whether the Operator qualifies for a Discipline in its path, and that will be changed for v17.</p>
+<p>Under the Career it will show what Discipline(s) the Operator qualifies for. If the Operator barely qualifies, it will be a FIMI qualification (Fake It Until You Make It), which will be a shade of red, or Overqualified, which will be a shade of green.</p>
+<p>FIMI results in a penalty to the application and events and Overqualified will have a bonus to them.</p>
+<p>Once a Discipline is selected, they roll to apply for the job. If they fail to get the job, they are Drifters, who will have some opportunity to earn money but much less than what they could earn at a career.</p>
+<p>If someone has had a result which gets them imprisoned, they will remain a convict until all the sentenced terms are passed but they can advance within the prison system.</p>
+<p>They then pick their skills which is at least 2 but a good event could give promotions and bonus skills.</p>
+<p>Roll for Savings and the term is done. The savings is modified by a die roll against discipline (undisciplined people may spend money stupidly so end up with less saved). This is money earned above the cost of living.</p>
+        </div>
+
+      </article>
     </div>
   </main>
   <footer class="site-footer">
