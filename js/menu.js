@@ -37,7 +37,20 @@
       items: [
         { href: "operations/introduction-to-the-rules.html", label: "Introduction to the rules" },
         { href: "operations/skills-and-assisting.html", label: "Skills and assisting" },
-        { href: "operations/melee-combat.html", label: "Melee Combat" },
+        {
+          href: "operations/combat-operations-ground.html",
+          label: "Combat Operations - Ground",
+          children: [
+            { href: "operations/combat-operations-ground.html#combat-round-and-phases", label: "Combat Round and Phases" },
+            { href: "operations/combat-operations-ground.html#movement", label: "Movement" },
+            { href: "operations/combat-operations-ground.html#tactical-skills", label: "Tactical Skills" },
+            { href: "operations/combat-operations-ground.html#melee", label: "Melee" },
+            { href: "operations/combat-operations-ground.html#ranged", label: "Ranged" },
+            { href: "operations/combat-operations-ground.html#damage-wounds-and-armor", label: "Damage, Wounds and Armor" }
+            // PLACEHOLDER (not visible): Medical goes here when written, as
+            // { href: "operations/combat-operations-ground.html#medical", label: "Medical" }
+          ]
+        },
         { href: "operations/close-vehicle-combat.html", label: "Close Vehicle Combat" },
         { href: "operations/distant-space-combat.html", label: "Distant Space Combat" },
         { href: "operations/downtime-income.html", label: "Downtime income" }
@@ -119,6 +132,24 @@
           itemLi.appendChild(kicker);
         } else {
           itemLi.appendChild(a);
+        }
+        if (item.children && item.children.length) {
+          itemLi.classList.add("has-sub");
+          var sub = document.createElement("ul");
+          sub.className = "nav-sub";
+          sub.setAttribute("role", "menu");
+          sub.setAttribute("aria-label", item.label);
+          item.children.forEach(function (child) {
+            var subLi = document.createElement("li");
+            subLi.setAttribute("role", "none");
+            var ca = document.createElement("a");
+            ca.href = resolve(root, child.href);
+            ca.textContent = child.label;
+            ca.setAttribute("role", "menuitem");
+            subLi.appendChild(ca);
+            sub.appendChild(subLi);
+          });
+          itemLi.appendChild(sub);
         }
         dropdown.appendChild(itemLi);
       });

@@ -1,0 +1,59 @@
+/* Styles for Combat Operations - Ground (submenu, tags, open notes). Loaded after parsec.css. */
+
+/* [P] and reading tags */
+.p-tag {
+  display: inline-block;
+  margin: 0 0.2em;
+  padding: 0 0.35em;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--gold);
+  background: var(--gold-deep);
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.p-tag--reading {
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+/* Open notes and examples, built on .attr-formula */
+.rule-open,
+.rule-example {
+  margin: 0 0 0.8em;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  line-height: 1.45;
+}
+.rule-open { border-left: 3px solid var(--gold); }
+.rule-example { border-left: 3px solid var(--cyan); }
+.rule-open p,
+.rule-example p { margin: 0 0 0.5em; }
+.rule-open ul { margin: 0; padding-left: 1.2em; }
+.rule-open li { margin: 0 0 0.3em; }
+.rule-example ul { margin: 0 0 0.3em; padding-left: 1.2em; }
+.rule-example li { margin: 0 0 0.3em; }
+
+/* In-page contents card */
+.card.toc { max-width: 26rem; margin: 0 0 1em; }
+
+/* Submenu under Combat Operations - Ground in the Operations dropdown */
+.nav-dropdown li.has-sub > a { font-weight: 600; }
+.nav-sub {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px 14px;
+}
+.nav-dropdown .nav-sub a {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 5px 12px;
+}
+.nav-dropdown .nav-sub a:hover { color: var(--cyan); }

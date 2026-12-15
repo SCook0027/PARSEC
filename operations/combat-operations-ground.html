@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Combat Operations - Ground · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <link rel="stylesheet" href="../css/combat-ground.css">
+</head>
+<body data-root=".." data-page="operations/combat-operations-ground.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Combat Operations - Ground</span>
+      </nav>
+      <h1 class="page-title">Combat Operations - Ground</h1>
+      <section class="prep-panel" aria-labelledby="draft-title">
+        <p class="prep-kicker">How to read this page</p>
+        <h2 id="draft-title">Rules status</h2>
+        <p>Built from approved rulings. Numbers marked <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> are proposed and not yet approved. Items marked <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span> are readings that are not yet confirmed. Open notes list what is not ruled yet.</p>
+      </section>
+      <nav class="card toc" aria-label="On this page">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#combat-round-and-phases">Combat Round and Phases</a></li>
+          <li><a href="#movement">Movement</a></li>
+          <li><a href="#tactical-skills">Tactical Skills</a></li>
+          <li><a href="#melee">Melee</a></li>
+          <li><a href="#ranged">Ranged</a></li>
+          <li><a href="#damage-wounds-and-armor">Damage, Wounds and Armor</a></li>
+          <!-- PLACEHOLDER (not visible): future contents entry for Combat Operations - Medical goes here, as <li><a href="#medical">Medical</a></li> -->
+        </ul>
+      </nav>
+      <article class="attr-page">
+
+<!-- SECTION 1 of 6: Combat Round and Phases. Sources: R-547, R-549 to R-552, R-554, R-570, R-575, R-581, R-585, R-586, R-588. The outbox player text xo-combat-phases-player-text.txt shows the OLD frame (5 s round, 6 phases, turn by turn) and was NOT used where it differs. -->
+<h2 id="combat-round-and-phases">Combat Round and Phases</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>Combat Operations is for fast action. Deliberative tasks that take minutes or hours, such as planning a route or repairing a system, belong to Skilled Operations. The two overlap on how long a task takes.</p>
+<h3>Time and order</h3>
+<ul>
+<li>A combat round is <strong>30 seconds</strong>. It has <strong>5 phases</strong> of 6 seconds each.</li>
+<li>At the start of every round each character rolls initiative: <strong>1d100 + AGI MP</strong>. Initiative sets the order of the phases.</li>
+<li>Phases are interleaved. In each phase, every character acts in initiative order, then the next phase begins.</li>
+<li>A tie on initiative goes to the higher raw AGI stat, then the higher DEX MP, then the higher raw DEX stat.</li>
+<li>A character who joins a fight in the middle of a round acts from the next phase, last in the order, until the next round’s initiative roll.</li>
+</ul>
+<h3>Spending phases</h3>
+<ul>
+<li>Phases are not locked to a kind of action. Spend them on ranged combat, melee combat, skill use and maneuvers, in any mix. More phases means more complexity and greater impact.</li>
+<li>Some actions take the whole round, all 5 phases: using your full movement to accelerate or decelerate the most you can, a complex combat maneuver, and a complex skill. <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span></li>
+<li>Pointing a weapon at a target takes 1 phase.</li>
+<li>A character makes at most <strong>3 attack rolls</strong> a round. An off-hand attack counts. A burst counts as one roll.</li>
+<li>A reaction (a parry, a dodge or another defense) costs <strong>1 of your unspent phases</strong> this round. With none left, you cannot react. Phases you do not spend are lost at the end of the round, so holding phases to react costs you something.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Phase costs">
+<thead><tr><th scope="col">Action</th><th scope="col" class="attr-col-num">Phases</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Melee maneuver at DC 25, 40 or 55 (setups, defenses, the plain attack)</th><td class="attr-col-num">1</td><td>No rank gate.</td></tr>
+<tr><th scope="row">Melee maneuver at DC 70</th><td class="attr-col-num">2</td><td>Needs 2 ranks in the discipline.</td></tr>
+<tr><th scope="row">Melee maneuver at DC 85</th><td class="attr-col-num">3</td><td>Needs 4 ranks.</td></tr>
+<tr><th scope="row">Melee maneuver at DC 100</th><td class="attr-col-num">5 (the full round)</td><td>Needs 6 ranks.</td></tr>
+<tr><th scope="row">Charge</th><td class="attr-col-num">2</td><td>Phase 1 the move, phase 2 the attack.</td></tr>
+<tr><th scope="row">Shove, Escape, plain attack</th><td class="attr-col-num">1</td><td>Each is a DC 55 action.</td></tr>
+<tr><th scope="row">Disarm</th><td class="attr-col-num">3</td><td>DC 85.</td></tr>
+<tr><th scope="row">Called shot (melee)</th><td class="attr-col-num">2</td><td>DC 70.</td></tr>
+<tr><th scope="row">Called shot (ranged)</th><td class="attr-col-num">2</td><td>Adds +15 to the range DC.</td></tr>
+<tr><th scope="row">Snap shot</th><td class="attr-col-num">1</td><td>One attack roll.</td></tr>
+<tr><th scope="row">Aimed shot</th><td class="attr-col-num">2</td><td>One attack roll.</td></tr>
+<tr><th scope="row">Reload</th><td class="attr-col-num">2</td><td>Launcher or Heavy: 4. A bow has no separate reload.</td></tr>
+<tr><th scope="row">Dodge or parry</th><td class="attr-col-num">1 unspent phase</td><td>A reaction.</td></tr>
+<tr><th scope="row">A phase spent moving</th><td class="attr-col-num">1</td><td>Push-off, jump, stop, re-attach and bounce each use 1 phase. Releasing mag-boots is free. A gravity-change roll costs no phase.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Actions that take more than one phase</h3>
+<ul>
+<li>To start an action that takes more than one phase, declare that you are starting it. Declare each phase that continues it.</li>
+<li>The phases must be contiguous, each building toward the action. The completion can land in the next round.</li>
+</ul>
+<div class="attr-formula rule-example">
+<p><strong>Example: one round</strong> <em>(example values, not canon)</em></p>
+<p>The Operator rolls initiative 62 + 5 (AGI MP) = 67. A boarder rolls 40 + 10 = 50. In every phase the Operator acts first, then the boarder.</p>
+<ul>
+<li>Phase 1: the Operator fires a snap shot (1 phase, attack roll 1). The boarder moves.</li>
+<li>Phases 2 and 3: the Operator takes an aimed shot (2 phases, attack roll 2).</li>
+<li>Phase 4: the boarder fires. The Operator has 2 unspent phases and spends 1 to dodge. That leaves 1.</li>
+<li>Phase 5: nothing else is spent. The last unspent phase is lost when the round ends. The Operator has used 2 of 3 attack rolls.</li>
+</ul>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>When the roll for a multi-phase action is made (at the start, at the end, or each phase); what breaking the chain costs; whether a reaction, damage or an interruption breaks it; whether a chain can reach a third round; whether a player can abandon it.</li>
+<li>A character who joins a fight in phase 5.</li>
+<li>A tie that is still level after raw AGI, DEX MP and raw DEX.</li>
+<li>What counts as a “complex” maneuver or skill.</li>
+<li>Whether a parry and riposte (DC 70) costs 1 reaction phase or 2.</li>
+<li>When a stun lock starts and ends within the round, and whether a locked target also loses its reactions.</li>
+<li>Phase costs for skill use, Pilot and Medic actions, and for a ranged feint, are not set.</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 2 of 6: Movement. Sources: R-549, R-550, R-552, R-553, R-554, R-555, outbox/xo-combat-movement-player-text.txt (numbers approved by R-555). Step names Surge/Overdrive stay [P] pending the Cultural Commissar. -->
+<h2 id="movement">Movement</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>Distances are in meters, with feet in brackets. Movement depends on gravity, and gravity can change fast aboard a ship: thrust, spin, an engine cut, a flip-and-burn.</p>
+<h3>Gravity bands</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gravity bands">
+<thead><tr><th scope="col">Band</th><th scope="col">Gravity</th><th scope="col">Athletics used</th><th scope="col">Examples and notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>under 0.1 g</td><td>Athletics (Zero-G)</td><td>Free fall, engines cut, tiny asteroids.</td></tr>
+<tr><th scope="row">Low</th><td>0.1 to under 0.6 g</td><td>Athletics (Agility)</td><td>Moons, Mars, a light cruise burn.</td></tr>
+<tr><th scope="row">Average</th><td>0.6 to under 1.2 g</td><td>Athletics (Strength)</td><td>Earth-like, a hard burn.</td></tr>
+<tr><th scope="row">High</th><td>1.2 to under 2 g</td><td>Athletics (Strength)</td><td>&mdash;</td></tr>
+<tr><th scope="row">Super</th><td>2 g and over</td><td>Athletics (Strength)</td><td>Above about 3 g the crew is in couches and does not move about.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>In locked mag-boots on a steel deck, use Athletics (Agility) in the None and Low bands. Athletics (Vitality) is not used in Combat Operations.</li>
+<li>The Administrator names the band for where you are, and which way is down. A planned change (a pilot’s burn, a spin-up) is announced one phase ahead. A sudden one (a hit, a failure) is announced when it happens.</li>
+<li>A throttle change or an engine cut takes effect within 1 phase. A flip-and-burn leaves the ship in None for several rounds, and it is announced ahead.</li>
+<li>In a spin ring, thrown objects and jumps curve (Coriolis). The Administrator says where they land. It adds no roll.</li>
+</ul>
+<h3>Speed steps</h3>
+<p>You have a speed step. It carries from phase to phase and from round to round, whatever your place in the initiative order. Your distance in a phase is the step you end the phase at.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Speed steps">
+<thead><tr><th scope="col">Step</th><th scope="col">Meters a phase (feet)</th><th scope="col">Rank needed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stopped</th><td>0</td><td>&mdash;</td></tr>
+<tr><th scope="row">Walk</th><td>10 (33)</td><td>None</td></tr>
+<tr><th scope="row">Jog</th><td>20 (66)</td><td>None</td></tr>
+<tr><th scope="row">Run</th><td>30 (98)</td><td>1 rank in the Athletics Child that applies</td></tr>
+<tr><th scope="row">Sprint</th><td>45 (148)</td><td>2 ranks in the Athletics Child that applies</td></tr>
+<tr><th scope="row">Surge <span class="p-tag" title="Name pending review by the PARSEC Cultural Commissar">[P] name under review</span></th><td>65 (213)</td><td>Open space and a Longreach pack only. Step roll target 85. A hit at Surge is Critical.</td></tr>
+<tr><th scope="row">Overdrive <span class="p-tag" title="Name pending review by the PARSEC Cultural Commissar">[P] name under review</span></th><td>90 (295)</td><td>Open space and a Longreach pack only. Step roll target 100. A hit at Overdrive is Dying.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The rank gates are hard gates. More ranks never raise your top speed; they make the rolls below easier. An alternative pair of names for the two steps past Sprint, Boost and Burn, is also under review.</p>
+<h3>Gaining and losing steps</h3>
+<p>Spend a phase moving to gain steps. If you spend no phase moving, you lose steps (momentum), except in free fall, where you keep gliding at the same speed for free.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gaining and losing steps">
+<thead><tr><th scope="col">Condition</th><th scope="col" class="attr-col-num">Gain a phase</th><th scope="col" class="attr-col-num">Lose a phase</th><th scope="col">Top speed</th></tr></thead>
+<tbody>
+<tr><th scope="row">None, floating (push off a surface)</th><td class="attr-col-num">2</td><td class="attr-col-num">0 (no slowdown gliding in vacuum)</td><td>Glide cap, below</td></tr>
+<tr><th scope="row">None or Low, in locked mag-boots on steel</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td><td>Jog</td></tr>
+<tr><th scope="row">Low</th><td class="attr-col-num">2</td><td class="attr-col-num">1</td><td>&mdash;</td></tr>
+<tr><th scope="row">Average</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td><td>&mdash;</td></tr>
+<tr><th scope="row">High</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td><td>Run</td></tr>
+<tr><th scope="row">Super</th><td class="attr-col-num">1</td><td class="attr-col-num">3</td><td>Walk</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>A turn of more than 90 degrees costs 1 step. At Run or Sprint, a turn of more than 90 degrees, or passing a hatch, also needs the step roll. A Sprint turn in a corridor is a roll at the Sprint step number, and a miss is a wall hit at Sprint speed (an Impact). Ladders cap you at Walk. In a glide you can only turn by pushing off or bouncing off a surface.</li>
+<li>Suits: a Basic Ship Suit or Standard Work Suit does not change your top step. A Heavy Duty Exosuit, Tactical Boarding Suit or Crimson Plate lowers it by one, and none of the three can Sprint in High gravity. A suit gives no bonus in free fall; only gear helps.</li>
+<li>Drift Wings work only where there is air, at a cruise of 2 to 3 m/s, slower than Walk.</li>
+</ul>
+<h3>The step roll</h3>
+<p>It is one roll, at one moment, with the Athletics Child for the band you are in. The target number is set by your speed step, and rises by 15 for each gravity band the change crosses beyond the first. A character who is Stopped and braced rolls nothing.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Step roll targets">
+<thead><tr><th scope="col">Your step</th><th scope="col" class="attr-col-num">Walk</th><th scope="col" class="attr-col-num">Jog</th><th scope="col" class="attr-col-num">Run</th><th scope="col" class="attr-col-num">Sprint</th></tr></thead>
+<tbody>
+<tr><th scope="row">Target number</th><td class="attr-col-num">25</td><td class="attr-col-num">40</td><td class="attr-col-num">55</td><td class="attr-col-num">70</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Roll when</strong> gravity changes while you are moving and unbraced; you stop without footing (grab a hold, re-attach mag-boots, bounce off a wall, redirect off a surface); you land after a leap or glide into gravity; or you turn more than 90 degrees or pass a hatch at Run or Sprint.</li>
+<li><strong>Success:</strong> you keep your footing and your speed, capped by the new band. A natural 96-00 always succeeds.</li>
+<li><strong>Miss:</strong> you lose 1 step and control. In gravity you stay up but cannot gain a step next phase. In low or no gravity you tumble and cannot steer or stop until you touch a surface.</li>
+<li><strong>Miss by 3 MN or more, or a natural 01-05:</strong> you hit something at your current speed (see Impact) and end Stopped.</li>
+</ul>
+<h3>Low gravity and free fall</h3>
+<ul>
+<li>Spend a phase or two accelerating, then jump and glide. Releasing mag-boots into a glide carries your speed. A hard jump adds 1 step (roll Athletics (Agility) against 40). Glide speed cannot pass your top speed for your ranks.</li>
+<li>Air: in a pressurized ship a glide loses 1 step for each full round of gliding, and never drops below Walk. In vacuum a glide loses nothing. Do not assume an atmosphere.</li>
+<li>Stop by grabbing a hold or locking mag-boots on a steel deck. A tether or hand-hold stops you in 1 phase, but at Sprint that is an Impact, unless the tether has give, such as a Springline. A thruster or maneuvering pack cannot stop a glide in 1 phase.</li>
+<li>Wall bounce: a success changes direction without losing speed (+1 step if you drive off, up to your top speed). A miss is a tumble.</li>
+<li>A glide is capped at Sprint speed, 45 m (148 ft) a phase, unaided. Gear is the Administrator’s call, except that in open space a Longreach pack may push a glide up to 2 steps past Sprint.</li>
+</ul>
+<h3>Maneuvering packs</h3>
+<ul>
+<li>A cold-gas pack spends a full round to gain or lose 1 step. It cannot stop a glide in 1 phase.</li>
+<li>A pack’s total change is limited: about 0.4 step for a Lifeline, 3 steps for a Spindle and 20 steps for a Longreach.</li>
+<li>In open space only, a Longreach pack may push a glide up to 2 steps past Sprint. Inside a hull, and for anyone without the pack, Sprint stays the cap.</li>
+</ul>
+<h3>Mag-boots</h3>
+<ul>
+<li>Boots in combat assume a suit. You can only walk on steel (most work areas aboard ship are steel-plated); the Administrator says when a deck is not. Walking in locked boots on steel is Athletics (Agility).</li>
+<li>Release the boots to glide: it is free and takes no phase. You switch to Athletics (Zero-G) and carry your speed.</li>
+<li>Re-attaching at Walk or Jog is routine: one phase, and you land Stopped. Re-attaching at Run or Sprint is only a drag-stop: it needs a steel deck and 5 to 10 m of skid, and ends Stopped. The step roll still applies, and on a short deck a miss is a tumble.</li>
+</ul>
+<h3>Impact and falls</h3>
+<p>A collision or fall gives an injury band by speed or height, and you may make an Athletics absorb roll. The Administrator names the band.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Impact bands">
+<thead><tr><th scope="col">You hit a surface at</th><th scope="col">Band</th></tr></thead>
+<tbody>
+<tr><th scope="row">Walk or Jog</th><td>A stagger, no harm</td></tr>
+<tr><th scope="row">Run</th><td>Minor</td></tr>
+<tr><th scope="row">Sprint</th><td>Serious</td></tr>
+</tbody>
+</table>
+</div>
+<p>Hard, sharp or open surfaces can raise the band by one. <strong>Absorb:</strong> roll Athletics (the Child of the band) against 55. A success lowers the band by one. MN 2 or better is no harm.</p>
+<p>For a fall, the effective drop is the meters fallen multiplied by the local gravity in g: Moon 0.17, Mars 0.38, Titan 0.14. Where no figure is given, use 0.3 for the Low band, 1 for Average, 1.5 for High, 2 for Super, and 3.5 at 3.5 g.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Fall bands">
+<thead><tr><th scope="col">Effective drop</th><th scope="col">Band</th></tr></thead>
+<tbody>
+<tr><th scope="row">Under 2 m</th><td>No harm</td></tr>
+<tr><th scope="row">2 to 5 m</th><td>Minor</td></tr>
+<tr><th scope="row">5 to 10 m</th><td>Serious</td></tr>
+<tr><th scope="row">10 to 20 m</th><td>Critical</td></tr>
+<tr><th scope="row">Over 20 m</th><td>Dying</td></tr>
+</tbody>
+</table>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>How an Impact or fall turns into damage. Bands set the number of weapon dice, and an Impact has no weapon die, so the dice for an Impact are not set (see Damage, Wounds and Armor).</li>
+<li>The names of the two steps past Sprint (Surge and Overdrive, or Boost and Burn), pending the PARSEC Cultural Commissar.</li>
+<li>When the roll for a multi-phase action is made, and the interruption rules (see Combat Round and Phases).</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 3 of 6: Tactical Skills. Sources: R-556 to R-569, outbox/xo-tactical-skills-player-text.txt, outbox/xo-feint-bands-proposal.txt (Table A ruled in full by R-569). Gap mappings accepted by R-564; their DCs and effects stay [P]. -->
+<h2 id="tactical-skills">Tactical Skills</h2>
+<div class="attr-prose attr-prose--single">
+
+<h3>Leading and rallying</h3>
+<ul>
+<li>In combat, when you use Persuasion (Command) to inspire or rally your side, the enemy’s leader opposes you with their own Persuasion (Command).</li>
+<li>The leader is whoever directs that side, whether by rank or by taking charge in the fight.</li>
+<li>If the enemy has no leader, roll Persuasion (Command) against 55.</li>
+<li>A rally affects your whole side, limited to those within earshot or on comms.</li>
+</ul>
+<h3>Spotting a lie or a trick</h3>
+<ul>
+<li>A verbal lie is caught with Investigation (Interview).</li>
+<li>In combat, a trick made with physical cues is read with Recon (Pattern Reading).</li>
+</ul>
+<h3>Feints</h3>
+<ul>
+<li>A feint, in melee or ranged combat, is <strong>Persuasion (Deception)</strong> against the target’s <strong>Recon (Pattern Reading)</strong>. Both sides roll against 55, and a tie goes to the one feinting.</li>
+<li>In melee, a Feint is a setup maneuver at DC 40 on every ladder (1 phase).</li>
+<li>The feint result is the feinter’s margin minus the reader’s margin. Look it up on the table below for the change to the feinter’s <strong>next attack only</strong>. A result from -5 to +5 has no effect.</li>
+<li>In melee, a feint bonus counts toward the +30 limit on all Assists to a melee roll. A feint penalty is applied after that limit. The +10 cap on a setup’s Assist does not apply to the Feint.</li>
+<li>In ranged combat, if the feint gives a bonus and the weapon’s tier Assist also applies, take the better of the two. A feint penalty always applies to the next shot.</li>
+<li>A failed feint shows where the attack was meant to go, so the feinter takes a penalty to their next attack.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Feint result table">
+<thead><tr><th scope="col">Feint result (net margin)</th><th scope="col" class="attr-col-num">Change to the feinter’s next attack</th></tr></thead>
+<tbody>
+<tr><th scope="row">-56 and below</th><td class="attr-col-num">-35</td></tr>
+<tr><th scope="row">-55 to -46</th><td class="attr-col-num">-30</td></tr>
+<tr><th scope="row">-45 to -36</th><td class="attr-col-num">-25</td></tr>
+<tr><th scope="row">-35 to -26</th><td class="attr-col-num">-20</td></tr>
+<tr><th scope="row">-25 to -16</th><td class="attr-col-num">-15</td></tr>
+<tr><th scope="row">-15 to -6</th><td class="attr-col-num">-10</td></tr>
+<tr><th scope="row">-5 to +5</th><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">+6 to +15</th><td class="attr-col-num">+10</td></tr>
+<tr><th scope="row">+16 to +25</th><td class="attr-col-num">+15</td></tr>
+<tr><th scope="row">+26 to +35</th><td class="attr-col-num">+20</td></tr>
+<tr><th scope="row">+36 to +45</th><td class="attr-col-num">+25</td></tr>
+<tr><th scope="row">+46 to +55</th><td class="attr-col-num">+30</td></tr>
+<tr><th scope="row">+56 and above</th><td class="attr-col-num">+35</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attr-formula rule-example">
+<p><strong>Example: a feint</strong> <em>(example values, not canon)</em></p>
+<p>The Operator (Persuasion (Deception) +30, CHR MP +10) feints against a boarder (Recon (Pattern Reading) +20, INT MP +5). The Operator rolls 55: 55 + 40 = 95, margin +40. The boarder rolls 44: 44 + 25 = 69, margin +14. The feint result is 40 - 14 = +26, which is +20 to the Operator’s next attack. Had the net been -30 instead, the next attack would take -20, applied after the +30 limit.</p>
+</div>
+<h3>Other tactical uses</h3>
+<p>These use existing skills. Their targets and effects are not set.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Other tactical uses">
+<thead><tr><th scope="col">Use</th><th scope="col">Roll</th><th scope="col">Target and effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Suppression or covering fire</th><td>Ranged Combat, the Child of the weapon you are firing</td><td><span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> not yet set</td></tr>
+<tr><th scope="row">Stealth and ambush</th><td>Recon (Surveillance)</td><td><span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> not yet set</td></tr>
+<tr><th scope="row">Using cover</th><td>Athletics (Agility)</td><td><span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> not yet set</td></tr>
+<tr><th scope="row">Squad tactics</th><td>Persuasion (Command)</td><td><span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> not yet set</td></tr>
+<tr><th scope="row">Morale and fear</th><td>Persuasion (Command)</td><td><span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> not yet set</td></tr>
+</tbody>
+</table>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>What a won rally actually gives, and whether squad tactics and morale share a rally’s reach.</li>
+<li>The phase cost of a ranged feint, and whether a ranged feint is a separate action.</li>
+<li>Whether a feint Assist is lost if the next attack is not made.</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 4 of 6: Melee. Sources: R-212 to R-237 (P-012 Operations > Combat > Melee, approved by R-237), R-549, R-570 to R-582, R-626, R-628 to R-631. "Exchange" is now one round (R-575). Damage text in P-012 ("waits for the combat pass") is replaced by the Damage, Wounds and Armor section. -->
+<h2 id="melee">Melee</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>Melee Combat has five disciplines. Each has its own maneuver ladder: classic technique for the traditional weapons, a distinct microgravity technique for Zero-G.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Melee disciplines">
+<thead><tr><th scope="col">Discipline</th><th scope="col">Grade</th><th scope="col" class="attr-col-num">Untrained</th><th scope="col" class="attr-col-num">Cost</th><th scope="col">Stat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Melee (general)</th><td>Simple</td><td class="attr-col-num">-10</td><td class="attr-col-num">2</td><td>Follows the discipline it stands in for</td></tr>
+<tr><th scope="row">Melee (Blade)</th><td>Simple</td><td class="attr-col-num">-10</td><td class="attr-col-num">2</td><td>DEX</td></tr>
+<tr><th scope="row">Melee (Blunt)</th><td>Simple</td><td class="attr-col-num">-10</td><td class="attr-col-num">2</td><td>STR</td></tr>
+<tr><th scope="row">Melee (Chain)</th><td>Average</td><td class="attr-col-num">-20</td><td class="attr-col-num">2</td><td>AGI</td></tr>
+<tr><th scope="row">Melee (Unarmed)</th><td>Simple</td><td class="attr-col-num">-10</td><td class="attr-col-num">2</td><td>By maneuver (see the Unarmed ladder)</td></tr>
+<tr><th scope="row">Melee (Zero-G)</th><td>Advanced</td><td class="attr-col-num">-40</td><td class="attr-col-num">2</td><td>AGI</td></tr>
+</tbody>
+</table>
+</div>
+<p>A rank in a discipline is +10 to that discipline and +2 to general Melee. A trained discipline uses only its own ranks. A check is d100 + skill + stat MP against a DC. A natural 01-05 always fails and 96-00 always succeeds.</p>
+<h3>Which discipline: braced or in free fall</h3>
+<ul>
+<li><strong>Free fall, unbraced:</strong> every melee attack, grapple and parry uses Melee (Zero-G) and its ladder, whatever the weapon.</li>
+<li><strong>Braced or under thrust:</strong> a fighter braced (mag-boots locked to a ferromagnetic deck, a handhold, toe loops), or under thrust of 0.1 g or more, uses the weapon’s own discipline.</li>
+<li>Mag-boots hold only on ferromagnetic surfaces. A hard shove beyond the holding force peels a boot off. On aluminum or composite decks, footing means tethers and handholds.</li>
+</ul>
+<h3>Attack and defense</h3>
+<ul>
+<li>Attacks are opposed. The attacker rolls against the maneuver’s DC (55 for a plain attack). The defender rolls a defense against 55. The larger margin wins, and a tie goes to the defender.</li>
+<li>The net margin (attacker’s minus defender’s) gives the MN on the Assist/Crit Table. If the defender fails, the attacker’s own margin counts. An attacker’s natural 96-00 always lands.</li>
+<li><strong>Parry:</strong> roll the discipline for what is in hand against 55. Empty-handed, that is Unarmed (AGI). In unbraced free fall it is Zero-G.</li>
+<li><strong>Dodge:</strong> roll Athletics (Agility) against 55, for 1 reaction phase. A dodge needs room and footing, so it is unavailable in unbraced free fall.</li>
+<li><strong>Parry and riposte:</strong> roll against 70 instead. On a win, counter in the same motion.</li>
+<li>Guard and Cover are setup maneuvers taken in advance. What they add is not yet set.</li>
+</ul>
+<h3>Assists</h3>
+<ul>
+<li>A melee weapon’s tier counts as an Assist to the attack: shelf +0, plain issue +10, silk +20, the hard stuff +30. The defender’s weapon tier Assists their parry under the same cap.</li>
+<li>All Assists to a melee roll together are capped at +30: weapon tier, setup maneuvers and allies. A homebrew weapon’s -10 is a penalty, not an Assist, and applies after the cap.</li>
+<li>A setup maneuver rolls unopposed against its rung. Its margin gives the Assist from the AP column of the Assist/Crit Table to your next attack, and <strong>a setup’s Assist is capped at +10</strong>. The Feint is not capped this way; it uses its own table (see Tactical Skills).</li>
+</ul>
+<h3>Rung costs, rank gates and holds</h3>
+<p>A maneuver at a high rung needs ranks in the discipline, or it cannot be attempted. Gear and Assists cannot buy a novice into a master’s rung. Missing a DC 70 or higher maneuver by 26 or more (MN 3), or on a natural 01-05, leaves you open.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rungs">
+<thead><tr><th scope="col" class="attr-col-num">DC</th><th scope="col" class="attr-col-num">Ranks needed</th><th scope="col" class="attr-col-num">Phases</th><th scope="col" class="attr-col-num">Escape penalty when this rung holds you</th></tr></thead>
+<tbody>
+<tr><th scope="row">25</th><td class="attr-col-num">None</td><td class="attr-col-num">1</td><td class="attr-col-num">&mdash;</td></tr>
+<tr><th scope="row">40</th><td class="attr-col-num">None</td><td class="attr-col-num">1</td><td class="attr-col-num">&mdash;</td></tr>
+<tr><th scope="row">55</th><td class="attr-col-num">None</td><td class="attr-col-num">1</td><td class="attr-col-num">None</td></tr>
+<tr><th scope="row">70</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td><td class="attr-col-num">-10</td></tr>
+<tr><th scope="row">85</th><td class="attr-col-num">4</td><td class="attr-col-num">3</td><td class="attr-col-num">-20</td></tr>
+<tr><th scope="row">100</th><td class="attr-col-num">6</td><td class="attr-col-num">5 (the full round)</td><td class="attr-col-num">-30</td></tr>
+</tbody>
+</table>
+</div>
+<p>In unbraced free fall a fighter may try Seam cut, Contact lay or Disarm rolled with Melee (Zero-G) at that maneuver’s DC. Zero-G ranks count for the rank gate.</p>
+<h3>Maneuver ladders</h3>
+<p>The 25 and 40 rungs hold setups and defenses, not attacks. The plain attack sits at 55. Rows marked <span class="p-tag p-tag--reading">new</span> were added by later rulings and have no narrative line yet.</p>
+<p><strong>Blade (DEX)</strong></p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Blade ladder">
+<thead><tr><th scope="col">Maneuver</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Narrative</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Guard</th><td class="attr-col-num">25</td><td>Blade forward, point on the threat, weight balanced.</td><td>Setup. Effect not yet set.</td></tr>
+<tr><th scope="row">Feint</th><td class="attr-col-num">40</td><td>A false thrust that draws the opponent’s guard to the wrong line.</td><td>Setup. Persuasion (Deception) against Recon (Pattern Reading).</td></tr>
+<tr><th scope="row">Thrust or cut</th><td class="attr-col-num">55</td><td>The plain committed attack: drive the point in or draw the edge across.</td><td>Plain attack.</td></tr>
+<tr><th scope="row">Parry and riposte</th><td class="attr-col-num">70</td><td>Turn the incoming blade aside and answer on the same motion.</td><td>Defense. Counter on a win.</td></tr>
+<tr><th scope="row">Bind</th><td class="attr-col-num">70</td><td>Press your blade along theirs and hold it pinned off line.</td><td>Hold.</td></tr>
+<tr><th scope="row">Called shot <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">70</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Seam cut</th><td class="attr-col-num">85</td><td>Against a suited target, put the edge into a joint, hose or visor seal.</td><td>Goes through an armored suit at net MN 1+.</td></tr>
+<tr><th scope="row">Disarm</th><td class="attr-col-num">85</td><td>Bind, twist and strip the weapon from the hand.</td><td>Needs net MN 1+. Cannot disarm a weapon on a mag-grip or tether.</td></tr>
+<tr><th scope="row">Stop thrust</th><td class="attr-col-num">100</td><td>Strike into the opponent’s attack as it begins, so your point arrives first.</td><td>Effect not yet set.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Blunt (STR)</strong></p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Blunt ladder">
+<thead><tr><th scope="col">Maneuver</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Narrative</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hold off</th><td class="attr-col-num">25</td><td>Keep the weapon between you and them and make them respect its length.</td><td>Setup or defense. Effect not yet set.</td></tr>
+<tr><th scope="row">Beat</th><td class="attr-col-num">40</td><td>Knock the opponent’s weapon or guard aside to open a line.</td><td>Setup. Assists your next attack (setup cap +10).</td></tr>
+<tr><th scope="row">Feint <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">40</td><td>&mdash;</td><td>Setup. Persuasion (Deception) against Recon (Pattern Reading).</td></tr>
+<tr><th scope="row">Swing</th><td class="attr-col-num">55</td><td>The plain committed blow, the whole body behind it.</td><td>Plain attack.</td></tr>
+<tr><th scope="row">Contact lay</th><td class="attr-col-num">55</td><td>With a stun baton, lay both contacts across a limb or the torso rather than swinging.</td><td>Stun (see Stun and pulled blows).</td></tr>
+<tr><th scope="row">Limb strike</th><td class="attr-col-num">70</td><td>Hit the weapon arm or the leg to take it out of the fight.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Hook and trip</th><td class="attr-col-num">70</td><td>Catch an ankle or the back of a knee with the shaft and pull.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Called shot <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">70</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Lever lock</th><td class="attr-col-num">85</td><td>Use the shaft as a lever on an arm or the neck to pin or take down.</td><td>Hold.</td></tr>
+<tr><th scope="row">Disarm <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">85</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Guard breaker</th><td class="attr-col-num">100</td><td>A single blow that drives straight through a block or parry and lands.</td><td>Effect not yet set.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Chain (AGI)</strong></p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Chain ladder">
+<thead><tr><th scope="col">Maneuver</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Narrative</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Recover</th><td class="attr-col-num">25</td><td>Bring the weapon back under control and choke up to the length you want.</td><td>Setup. Effect not yet set.</td></tr>
+<tr><th scope="row">Spin guard</th><td class="attr-col-num">40</td><td>Keep the weapon moving to hold a ring of space around you.</td><td>Defense. Effect not yet set.</td></tr>
+<tr><th scope="row">Feint <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">40</td><td>&mdash;</td><td>Setup. Persuasion (Deception) against Recon (Pattern Reading).</td></tr>
+<tr><th scope="row">Lash</th><td class="attr-col-num">55</td><td>The plain attack: the full length, released at the target.</td><td>Plain attack.</td></tr>
+<tr><th scope="row">Entangle</th><td class="attr-col-num">70</td><td>Wrap an arm or leg and hold it.</td><td>Hold.</td></tr>
+<tr><th scope="row">Weapon snag</th><td class="attr-col-num">70</td><td>Wrap the opponent’s weapon and pull it off line.</td><td>Hold.</td></tr>
+<tr><th scope="row">Called shot <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">70</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Line snag</th><td class="attr-col-num">85</td><td>Catch a tether, hose or harness strap with the weighted end.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Takedown pull</th><td class="attr-col-num">85</td><td>Wrap the legs and pull the opponent off their feet. Under thrust or gravity only.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Disarm <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">85</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Two-point wrap</th><td class="attr-col-num">100</td><td>One cast that binds the weapon arm and a second limb together.</td><td>Hold. Any extra edge is not yet set.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Unarmed (stat by maneuver)</strong></p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Unarmed ladder">
+<thead><tr><th scope="col">Maneuver</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Stat</th><th scope="col">Narrative</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cover</th><td class="attr-col-num">25</td><td>AGI</td><td>Hands up, chin down, elbows in; take the hit on the arms.</td><td>Setup. Effect not yet set.</td></tr>
+<tr><th scope="row">Feint</th><td class="attr-col-num">40</td><td>CHR (Persuasion (Deception))</td><td>Show a strike to one line and pull the guard to it.</td><td>Setup. Persuasion (Deception) against Recon (Pattern Reading).</td></tr>
+<tr><th scope="row">Strike</th><td class="attr-col-num">55</td><td>DEX</td><td>The plain committed blow: punch, elbow, knee or kick.</td><td>Plain attack.</td></tr>
+<tr><th scope="row">Clinch</th><td class="attr-col-num">55</td><td>STR</td><td>Close in and tie up the arms so neither of you strikes freely.</td><td>Hold.</td></tr>
+<tr><th scope="row">Escape</th><td class="attr-col-num">55</td><td>AGI</td><td>Slip, twist and break the grip.</td><td>Escape from a hold.</td></tr>
+<tr><th scope="row">Sweep</th><td class="attr-col-num">70</td><td>STR</td><td>Take the legs out from under them as their weight shifts.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Hip throw</th><td class="attr-col-num">70</td><td>STR</td><td>Load them over your hip and put them on the deck.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Called shot <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">70</td><td>&mdash;</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Joint lock</th><td class="attr-col-num">85</td><td>STR</td><td>A wrist lock or arm bar that pins, forces a drop, or forces surrender.</td><td>Hold.</td></tr>
+<tr><th scope="row">Disarm <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">85</td><td>STR <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Reversal</th><td class="attr-col-num">100</td><td>STR</td><td>Turn their attack or hold into your throw or your hold.</td><td>Effect not yet set.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Zero-G (AGI)</strong></p>
+<p>This is the ladder for unbraced free fall, whatever the weapon. Every strike pushes you back, and unbraced swings are weak and set both fighters tumbling. Handholds, mag-boots and tethers decide fights. Whoever controls the other’s body, air line or helmet wins. Blades thrust better than they cut. A locked-up target drifts and tumbles. There are no sound cues in vacuum.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Zero-G ladder">
+<thead><tr><th scope="col">Maneuver</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Narrative</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Anchor</th><td class="attr-col-num">25</td><td>Get a grip on a handhold, hook a toe loop, clip a hook or lock your boots to steel.</td><td>Setup. An anchored fighter is braced and uses the weapon’s discipline.</td></tr>
+<tr><th scope="row">Kill spin</th><td class="attr-col-num">40</td><td>Stop your own tumble by catching structure or sweeping your limbs against the rotation, and bring your eyes back to the threat.</td><td>Setup or defense. Effect not yet set.</td></tr>
+<tr><th scope="row">Feint <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">40</td><td>&mdash;</td><td>Setup. Persuasion (Deception) against Recon (Pattern Reading).</td></tr>
+<tr><th scope="row">Momentum strike</th><td class="attr-col-num">55</td><td>The plain zero-g attack: a thrust or blow along your own drift line, so your mass is behind it instead of pushing you away.</td><td>Plain attack.</td></tr>
+<tr><th scope="row">Hook-on</th><td class="attr-col-num">55</td><td>Catch a limb, harness or pack and join their drift; now you fight as one body.</td><td>Hold. Both fighters lock into one drift.</td></tr>
+<tr><th scope="row">Spin transfer</th><td class="attr-col-num">70</td><td>On contact, pass your rotation into them: they tumble, you come out steady. A boot-locked target has to be peeled off first.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Called shot <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">70</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Rebound</th><td class="attr-col-num">85</td><td>Push off one surface and bank off a second, arriving on a line they weren’t watching.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Lifeline seize</th><td class="attr-col-num">85</td><td>Get a hand on their air line, helmet or pack controls.</td><td>Effect not yet set.</td></tr>
+<tr><th scope="row">Disarm <span class="p-tag p-tag--reading" title="Row added by a ruling; narrative line not yet written">new</span></th><td class="attr-col-num">85</td><td>&mdash;</td><td>See New melee actions.</td></tr>
+<tr><th scope="row">Cast-off</th><td class="attr-col-num">100</td><td>Hold them, brace, and push them clear of every handhold on a drift line while you stay anchored.</td><td>Effect not yet set.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cast-off and Lifeline seize can kill a suited person outside the hull. The Administrator decides when they are a fight and when they are an attempted killing. A tethered target can’t be cast clear; their line stops them.</p>
+<h3>New melee actions</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="New melee actions">
+<thead><tr><th scope="col">Action</th><th scope="col">Ruled</th><th scope="col">Still proposed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Charge</th><td>2 phases. Phase 1: move at Run or Sprint, starting at least 10 m away, and end next to the target. Phase 2: a plain attack (DC 55) with a +20 Assist, inside the +30 cap. The defender parries or dodges as for any attack.</td><td>A Charge that misses by 26 or more, or on a natural 01-05, leaves you open <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. No Charge where the band’s top step is below Run (Super gravity) <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. In free fall the Administrator calls any Impact <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
+<tr><th scope="row">Shove</th><td>A plain attack (DC 55, 1 phase) that does no damage. Net MN 1+: the target is pushed 2 m and loses 1 speed step. Net MN 3+: it also unlocks locked mag-boots.</td><td>Shove uses STR <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A shoved target cannot gain a step in its next move phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A tethered or boot-locked target is not moved, only unbraced at MN 3+ <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
+<tr><th scope="row">Disarm</th><td>DC 85 on every ladder (3 phases, 4 ranks). Needs net MN 1+. A weapon on a mag-grip or tether cannot be disarmed.</td><td>The weapon lands 2 m away <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Taking it up again costs 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. The defender picks which weapon is struck when holding two <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Stat tags: Blunt STR, Chain AGI, Unarmed STR, Zero-G AGI <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
+<tr><th scope="row">Called shot</th><td>DC 70 on every ladder (2 phases, 2 ranks). Its effect is the one in Damage, Wounds and Armor: it ignores 1 armor step <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td><td>The location list (limb, weapon arm, head or visor, torso) <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. How Called shot and Blunt’s Limb strike relate.</td></tr>
+<tr><th scope="row">Two weapons</th><td>A weapon in each hand: one off-hand attack in the same phase as the main attack, at -20. Needs 2 ranks in the discipline. Each attack roll counts toward the cap of 3 a round.</td><td>The -20 applies after the +30 cap <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A parry uses the better of the two weapon tiers <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Not usable unbraced in free fall <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Holds, disarms and escapes</h3>
+<ul>
+<li>A winning hold maneuver does no damage and holds the target. The holds are Bind, Clinch, Entangle, Weapon snag, Two-point wrap, Joint lock, Hook-on and Lever lock.</li>
+<li>A held fighter can only strike back Unarmed, at -20.</li>
+<li><strong>Escape:</strong> once each round, a held fighter may try to escape with an opposed roll: the escaper’s Unarmed on AGI against the holder’s discipline, both against 55, with a tie going to the holder. The hold’s rung sets a penalty on the escape roll (see Rungs).</li>
+<li>In free fall, a hold such as Hook-on locks both fighters into one drift.</li>
+</ul>
+<h3>Stun and pulled blows</h3>
+<ul>
+<li>The stun baton uses Melee (Blunt). A Contact lay that lands (net MN 0 or better) locks an unsuited, uninsulated target for <strong>one round</strong>, with no damage dice <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A target cannot be stun-locked two rounds in a row.</li>
+<li>Stun does not work through a vacc suit or insulation. Against a sealed suit a stun weapon hits like a light club.</li>
+<li>Restraint (tether, cuffs, foam) must follow at once in zero-g, because a locked-up target drifts.</li>
+</ul>
+<h3>Suits and vacuum</h3>
+<ul>
+<li>A blade that lands at net MN 1+ holes a soft suit. That is a breach, handled by vacuum Medic.</li>
+<li>Against an armored suit, a blade gets through only with Seam cut at DC 85, landing at net MN 1+.</li>
+<li>There are no sound cues in vacuum. Fighters can talk only through helmet or solid contact, as muffled speech.</li>
+</ul>
+<div class="attr-formula rule-example">
+<p><strong>Example: a charge and a shove</strong> <em>(example values, not canon)</em></p>
+<p>The Operator (Melee (Blade) 3, DEX MP +10, plain-issue boarding knife) is 25 m from a raider (Melee (Blade) 3, parry +40) on a steel deck in average gravity. The Operator is already at a Walk and has Athletics (Strength) 1.</p>
+<ul>
+<li>Phase 1: the Operator spends the phase moving, gains 2 steps to Run, and covers 25 of the 30 m, ending beside the raider.</li>
+<li>Phase 2: the charge, a plain attack (DC 55). The charge’s +20 and the knife’s +10 make +30, exactly the cap. The Operator rolls 38: 38 + 30 (Blade 3) + 10 (DEX MP) + 30 = 108, margin +53. The raider parries (a reaction, 1 phase): 44 + 40 = 84, margin +29. Net +24 is MN 2. The knife lands.</li>
+<li>The damage, on a raider in a soft suit (0 armor): W = MN 2 - 0 armor + 0 (light melee) = 2, which is Minor, so 1d6. The roll is 4: 4 damage. A d6 for the stat gives 3, so STR. The blade also holes the soft suit (net MN 1+), a breach.</li>
+<li>Phase 3: a shove, a plain attack. STR MP +5 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>: 51 + 30 + 5 = 86, margin +31. The raider parries: 30 + 40 = 70, margin +15. Net +16 is MN 2: the raider is pushed 2 m and loses a step. MN 3 would have unlocked its boots.</li>
+<li>The Operator spent 3 of 5 phases and 2 of 3 attack rolls. The raider spent 2 phases on parries.</li>
+</ul>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>Whether a multi-phase maneuver, a Charge, a Shove, a Disarm, a Called shot or a riposte counts as more than one attack roll under the cap of 3.</li>
+<li>Whether a Charge may cross a round boundary, and whether a failed setup applies a penalty to the next attack.</li>
+<li>How a pulled blow works now that there are no extra dice from MN.</li>
+<li>How a blade’s breach on a soft suit and the suit leak of the Damage section fit together.</li>
+<li>What the Sweep and Hip throw (DC 70) do that a Shove does not.</li>
+<li>Whether an unarmed disarm is possible against any weapon.</li>
+<li>The die for Unarmed strikes (see Damage, Wounds and Armor).</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 5 of 6: Ranged. Sources: R-583 to R-597, R-576 to R-582 carry-overs, R-564, outbox/xo-ranged-rules-player-text.txt, PARSEC Tech consult ranged-bands-reloads-recoil-2026-12-15.md (distances adopted by R-594, gloved reloads R-597). Weapon names are Tech's catalog names. -->
+<h2 id="ranged">Ranged</h2>
+<div class="attr-prose attr-prose--single">
+
+<h3>Skill</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Ranged Combat skills">
+<thead><tr><th scope="col">Skill</th><th scope="col">Grade</th><th scope="col" class="attr-col-num">Untrained</th><th scope="col">Stat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ranged Combat (Parent)</th><td>Average</td><td class="attr-col-num">-20</td><td>DEX</td></tr>
+<tr><th scope="row">Ranged Combat (Archaic)</th><td>Complex</td><td class="attr-col-num">-30</td><td>STR</td></tr>
+<tr><th scope="row">Ranged Combat (Energy)</th><td>Average</td><td class="attr-col-num">-20</td><td>DEX</td></tr>
+<tr><th scope="row">Ranged Combat (Projectile)</th><td>Simple</td><td class="attr-col-num">-10</td><td>DEX</td></tr>
+<tr><th scope="row">Ranged Combat (Launcher)</th><td>&mdash;</td><td class="attr-col-num">-30</td><td>INT</td></tr>
+<tr><th scope="row">Ranged Combat (Heavy)</th><td>&mdash;</td><td class="attr-col-num">-30</td><td>STR</td></tr>
+</tbody>
+</table>
+</div>
+<p>A rank in a Child is +10 to that Child.</p>
+<h3>Assists</h3>
+<ul>
+<li>A ranged attack takes one Assist, and the weapon’s tier counts as it, inside the +30 cap: shelf +0, plain issue +10, silk +20, the hard stuff +30. A homebrew weapon’s -10 is applied after the cap.</li>
+<li>Aiming gives +10. Aiming’s +10 and the weapon’s tier count together, under the +30 cap.</li>
+<li>A spotter’s Assist, or an ally’s set-up Assist, to a ranged shot is capped at +10.</li>
+</ul>
+<h3>Range sets the difficulty</h3>
+<p>The distance of the shot sets its DC, in five bands, from nearest to farthest. Long shots need ranks in the weapon’s Child <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>, or they cannot be attempted.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Range bands">
+<thead><tr><th scope="col">Band</th><th scope="col" class="attr-col-num">DC</th><th scope="col" class="attr-col-num">Ranks needed</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 (point-blank)</th><td class="attr-col-num">40</td><td class="attr-col-num">None</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">55</td><td class="attr-col-num">None</td></tr>
+<tr><th scope="row">3</th><td class="attr-col-num">70</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">4</th><td class="attr-col-num">85</td><td class="attr-col-num">4</td></tr>
+<tr><th scope="row">5 (extreme)</th><td class="attr-col-num">100</td><td class="attr-col-num">6</td></tr>
+</tbody>
+</table>
+</div>
+<p>The distances are the weapon’s own, listed below (band = the farthest distance in meters for that band). A dash means that band does not exist for the weapon.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Range band distances in meters">
+<thead><tr><th scope="col">Weapon (Child)</th><th scope="col" class="attr-col-num">Band 1 (DC 40)</th><th scope="col" class="attr-col-num">Band 2 (55)</th><th scope="col" class="attr-col-num">Band 3 (70)</th><th scope="col" class="attr-col-num">Band 4 (85)</th><th scope="col" class="attr-col-num">Band 5 (100)</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bow</th><td class="attr-col-num">5</td><td class="attr-col-num">20</td><td class="attr-col-num">45</td><td class="attr-col-num">90</td><td class="attr-col-num">180</td><td>Hunting effective about 30-45 m</td></tr>
+<tr><th scope="row">Crossbow</th><td class="attr-col-num">5</td><td class="attr-col-num">25</td><td class="attr-col-num">60</td><td class="attr-col-num">120</td><td class="attr-col-num">250</td><td>Flatter and faster than a bow</td></tr>
+<tr><th scope="row">Sling</th><td class="attr-col-num">5</td><td class="attr-col-num">20</td><td class="attr-col-num">50</td><td class="attr-col-num">100</td><td class="attr-col-num">200</td><td>Hard to aim past about 50 m</td></tr>
+<tr><th scope="row">Black powder, smoothbore</th><td class="attr-col-num">5</td><td class="attr-col-num">25</td><td class="attr-col-num">60</td><td class="attr-col-num">100</td><td class="attr-col-num">150</td><td>A rifled long gun: 10 / 50 / 120 / 250 / 400</td></tr>
+<tr><th scope="row">Pistol, powder or coil (Projectile)</th><td class="attr-col-num">5</td><td class="attr-col-num">15</td><td class="attr-col-num">30</td><td class="attr-col-num">50</td><td class="attr-col-num">80</td><td>Effective about 25 m</td></tr>
+<tr><th scope="row">Carbine, powder or coil</th><td class="attr-col-num">10</td><td class="attr-col-num">40</td><td class="attr-col-num">120</td><td class="attr-col-num">250</td><td class="attr-col-num">400</td><td>Effective about 150 m</td></tr>
+<tr><th scope="row">Rifle, powder</th><td class="attr-col-num">15</td><td class="attr-col-num">75</td><td class="attr-col-num">250</td><td class="attr-col-num">500</td><td class="attr-col-num">800</td><td>&mdash;</td></tr>
+<tr><th scope="row">Rifle, coil (Longreach)</th><td class="attr-col-num">15</td><td class="attr-col-num">100</td><td class="attr-col-num">350</td><td class="attr-col-num">800</td><td class="attr-col-num">1500</td><td>Vacuum: up to about 2500</td></tr>
+<tr><th scope="row">Needler (Hush)</th><td class="attr-col-num">3</td><td class="attr-col-num">8</td><td class="attr-col-num">15</td><td class="attr-col-num">25</td><td class="attr-col-num">40</td><td>Light flechette, low speed</td></tr>
+<tr><th scope="row">Stun probe, wired (Snap)</th><td class="attr-col-num">2</td><td class="attr-col-num">5</td><td class="attr-col-num">8</td><td class="attr-col-num">&mdash;</td><td class="attr-col-num">&mdash;</td><td>Wires run 5-8 m</td></tr>
+<tr><th scope="row">Stun probe, wireless</th><td class="attr-col-num">3</td><td class="attr-col-num">6</td><td class="attr-col-num">10</td><td class="attr-col-num">15</td><td class="attr-col-num">&mdash;</td><td>Less reliable</td></tr>
+<tr><th scope="row">Laser pistol (Glint)</th><td class="attr-col-num">10</td><td class="attr-col-num">30</td><td class="attr-col-num">60</td><td class="attr-col-num">120</td><td class="attr-col-num">250</td><td>Vacuum about 300</td></tr>
+<tr><th scope="row">Laser rifle (Lantern)</th><td class="attr-col-num">25</td><td class="attr-col-num">100</td><td class="attr-col-num">400</td><td class="attr-col-num">1000</td><td class="attr-col-num">2000</td><td>Vacuum about 3000, scoped</td></tr>
+<tr><th scope="row">Grenade launcher (Gaffer-P)</th><td class="attr-col-num">10</td><td class="attr-col-num">40</td><td class="attr-col-num">120</td><td class="attr-col-num">250</td><td class="attr-col-num">375</td><td>Low-velocity 40 mm</td></tr>
+<tr><th scope="row">Gyrojet tube (Thunderhead)</th><td class="attr-col-num">20</td><td class="attr-col-num">75</td><td class="attr-col-num">250</td><td class="attr-col-num">500</td><td class="attr-col-num">1000</td><td>Wild inside about 10-20 m</td></tr>
+<tr><th scope="row">Foam or mist (Foamer, Mistcaster)</th><td class="attr-col-num">3</td><td class="attr-col-num">8</td><td class="attr-col-num">15</td><td class="attr-col-num">25</td><td class="attr-col-num">40</td><td>&mdash;</td></tr>
+<tr><th scope="row">Heavy coilgun (Rattlebrace)</th><td class="attr-col-num">25</td><td class="attr-col-num">100</td><td class="attr-col-num">500</td><td class="attr-col-num">1200</td><td class="attr-col-num">2000</td><td>Vacuum about 3000</td></tr>
+<tr><th scope="row">Heavy laser (Furnace)</th><td class="attr-col-num">50</td><td class="attr-col-num">150</td><td class="attr-col-num">600</td><td class="attr-col-num">1500</td><td class="attr-col-num">3000</td><td>Vacuum about 5000</td></tr>
+</tbody>
+</table>
+</div>
+<p>Still proposed, each added to the shot’s DC: a shooter who is moving +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, a target moving fast +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, darkness without sensors +20 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, and zero-g without bracing +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Mist and smoke act on the attack side, not as armor: a shot through mist takes -20 to hit with a laser <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<h3>Phases</h3>
+<p>A snap shot costs 1 phase. An aimed shot costs 2. A reload costs 2, and a Launcher or Heavy reload costs 4. A character makes at most 3 attack rolls in a round, and a burst is 1 roll. An off-hand attack with a second weapon takes -20 and needs 2 ranks <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>.</p>
+<h3>Defense and cover</h3>
+<ul>
+<li>A target may dodge a shot with Athletics (Agility) against 55, for 1 phase. A target in zero-g without footing may still dodge, at -20.</li>
+<li>Partial cover gives +10, heavy cover +20. Cover is added to the shooter’s range DC, or to the dodge if the target dodges. A target in cover cannot also dodge: it is one or the other. Cover counts once. <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span></li>
+<li>A ranged feint is Persuasion (Deception) against the target’s Recon (Pattern Reading), with the result and limits in Tactical Skills.</li>
+</ul>
+<h3>Other ranged actions</h3>
+<ul>
+<li><strong>Called shot:</strong> 2 phases, and +15 to the range DC. Its effect is in Damage, Wounds and Armor.</li>
+<li><strong>Suppression or covering fire:</strong> Ranged Combat, the Child of the weapon in use. Target and effect are <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> and not yet set.</li>
+<li><strong>Burst and auto-fire:</strong> not written yet.</li>
+</ul>
+<h3>Reloads</h3>
+<ul>
+<li>A reload costs 2 phases, and a Launcher or Heavy reload costs 4.</li>
+<li>A bow has no separate reload. Nocking is part of the snap shot or the aimed shot.</li>
+<li>Black powder, the windlass crossbow and the heavy laser cell use the bare-hand times, rounded up to whole phases: black powder 3 or 4 phases, windlass crossbow 4 or 8, heavy laser cell 4 or 7.</li>
+<li>In pressurized suit gloves, reloads take longer. Use the gloved times in the table, rounded up to whole phases. <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span></li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gloved reload times in phases">
+<thead><tr><th scope="col">Reload</th><th scope="col" class="attr-col-num">Short end</th><th scope="col" class="attr-col-num">Long end</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bow nock and draw</th><td class="attr-col-num">1</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Crossbow, lever or goat’s foot</th><td class="attr-col-num">2</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Windlass crossbow</th><td class="attr-col-num">8</td><td class="attr-col-num">10</td></tr>
+<tr><th scope="row">Sling</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Black powder</th><td class="attr-col-num">5</td><td class="attr-col-num">7</td></tr>
+<tr><th scope="row">Magazine swap</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Coil cell</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Steam mag (laser)</th><td class="attr-col-num">2</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Laser backpack cell</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Stun-probe cartridge</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Needler mag</th><td class="attr-col-num">1</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Grenade launcher, per round</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Grenade launcher, drum</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Gyrojet tube, per rocket</th><td class="attr-col-num">3</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Heavy coilgun belt or drum</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Heavy laser cell and heat pack</th><td class="attr-col-num">5</td><td class="attr-col-num">10</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attr-formula rule-example">
+<p><strong>Example: an aimed shot</strong> <em>(example values, not canon)</em></p>
+<p>The Operator (Ranged Combat (Projectile) 4, DEX MP +5) aims a plain-issue chemical rifle (Ironside) at a boarder 100 m away behind partial cover. A rifle’s band 3 runs to 250 m, so the range DC is 70, and the Operator has the 2 ranks it needs. The cover adds 10: DC 80. The Assists are the rifle’s +10 and the aim’s +10, +20 in all. The aimed shot takes 2 phases.</p>
+<p>The Operator rolls 52: 52 + 40 + 5 + 20 = 117, margin +37 against 80. The boarder stayed in cover and did not dodge, so the shot is unopposed and MN is 4. The boarder wears a Tactical Boarding Suit (kinetic 2). W = 4 - 2 + 1 (rifle) = 3, which is Minor: 1d8. The roll is 5, less 2 armor, for 3 damage. A d6 for the stat gives 6, so AGI.</p>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>Whether a shooter with too few ranks may fire at long range with a penalty instead of being barred, and whether Parent ranks count toward the gate.</li>
+<li>Which end of Tech’s time ranges applies to reloads: the short end or the long end.</li>
+<li>Recoil, including zero-g recoil. Burst drift in free fall, the bracing needed to fire a heavy weapon in zero-g, and whether laser pulses count as a burst are all unanswered.</li>
+<li>Whether a spotter’s or an ally’s Assist may join the tier and the aim.</li>
+<li>Whether a weapon has a maximum range beyond which it cannot fire.</li>
+<li>Whether the gloved times also apply to bow nocking or to an ungloved shooter in free fall.</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 6 of 6: Damage, Wounds and Armor. Sources: R-598 to R-631, with R-610 to R-619 superseding parts of R-598 to R-602 and R-615 as Tully's own text; R-614 and R-619: 0 VIT = mortal = Dying. Tables: PARSEC Tech consults armor-weapon-classes-2026-12-15.md (R-604) and melee-weapon-dice-2026-12-15.md (R-628, R-629, R-630). -->
+<h2 id="damage-wounds-and-armor">Damage, Wounds and Armor</h2>
+<div class="attr-prose attr-prose--single">
+
+<h3>From hit to damage, step by step</h3>
+<ol>
+<li><strong>Land the hit.</strong> The net margin of the attack gives the MN on the Assist/Crit Table. MN is never more than 6.</li>
+<li><strong>Work out W</strong>, the hit’s wound value: <strong>W = MN - armor steps + weapon class steps.</strong> Armor steps are the target’s steps of the matching type, kinetic or energy.</li>
+<li><strong>Read the band</strong> from W (table below). If armor drives W below 0, the hit glances off and does no damage.</li>
+<li><strong>Roll the weapon dice.</strong> The band sets how many dice. The weapon sets the size of each die. Subtract the target’s armor steps from <em>each die</em>. A die cannot go below 0. Add the dice: that is the damage.</li>
+<li><strong>Roll a d6</strong> to pick the stat: 1-3 STR, 4-6 AGI. Roll it once per hit. All of that hit’s damage goes to that stat. When it reaches 0, the rest carries to the other stat <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>. When STR and AGI are both 0, damage goes to VIT.</li>
+<li><strong>Check the suit.</strong> A hit that does damage after armor makes a suit leak.</li>
+</ol>
+<p>Damage is the lasting loss. There is no after-fight roll. Armor works twice: it lowers W, and it lowers every die.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Margin to MN">
+<thead><tr><th scope="col">Net margin</th><th scope="col" class="attr-col-num">MN</th></tr></thead>
+<tbody>
+<tr><th scope="row">-5 to 5</th><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">6 to 15</th><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">16 to 25</th><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">26 to 35</th><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">36 to 45</th><td class="attr-col-num">4</td></tr>
+<tr><th scope="row">46 to 55</th><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">56 and above</th><td class="attr-col-num">6</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Wound bands</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Wound bands">
+<thead><tr><th scope="col">W</th><th scope="col">Band</th><th scope="col" class="attr-col-num">Weapon dice</th></tr></thead>
+<tbody>
+<tr><th scope="row">Below 0</th><td>Glances off</td><td class="attr-col-num">No damage</td></tr>
+<tr><th scope="row">0 to 3</th><td>Minor</td><td class="attr-col-num">1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">4</th><td>Serious</td><td class="attr-col-num">2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">5</th><td>Critical</td><td class="attr-col-num">3 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">6 or more</th><td>Dying</td><td class="attr-col-num">4 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The band sets only how many dice a hit rolls. It does not set the injury. Injury comes from STR, AGI and VIT.</p>
+<h3>Injury</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Injury">
+<thead><tr><th scope="col">Stat at 0</th><th scope="col">Injury</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">STR or AGI</th><td>Serious injury</td><td>-10 to all rolls <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">STR and AGI both</th><td>Critical injury</td><td>-20 to all rolls, and movement is limited to a Walk <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">VIT</th><td>Mortal injury</td><td>The same as Dying: you are down and on the bleed-out clock (default 5 minutes <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>).</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Armor</h3>
+<p>Each suit has separate <strong>kinetic</strong> steps and <strong>energy</strong> (laser) steps. A kinetic hit uses the kinetic steps, and a laser hit uses the energy steps. Lasers (Glint, Lantern, Furnace) are energy; slugs, rockets and grenade fragments are kinetic. Armor steps lower W and every die. Mist and similar effects are not armor.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Suit armor steps">
+<thead><tr><th scope="col">Suit</th><th scope="col" class="attr-col-num">Kinetic steps</th><th scope="col" class="attr-col-num">Energy steps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Soft suits and clothing (Basic Ship Suit, Standard Work Suit, skinsuits, duty and breach wear)</th><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Heavy Duty Exosuit (base)</th><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Tactical Boarding Suit (base)</th><td class="attr-col-num">2</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Crimson Plate</th><td class="attr-col-num">3</td><td class="attr-col-num">2</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Armor features">
+<thead><tr><th scope="col">Feature</th><th scope="col" class="attr-col-num">Kinetic steps</th><th scope="col" class="attr-col-num">Energy steps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kinetic armor feature</th><td class="attr-col-num">+1</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Energy armor feature</th><td class="attr-col-num">0</td><td class="attr-col-num">+1</td></tr>
+<tr><th scope="row">Heavy kinetic armor feature</th><td class="attr-col-num">3</td><td class="attr-col-num">1</td></tr>
+</tbody>
+</table>
+</div>
+<p>When a feature is on a suit, the suit’s steps are the higher of its base steps and the feature’s, <strong>capped at 3</strong>. The armor levels light 1, plate 2 and heavy 3 are <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. The per-suit values above are PARSEC Tech’s, adopted as written.</p>
+<h3>Weapon class and dice</h3>
+<p>Weapon class adds to W (sidearm 0, rifle +1, heavy +2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>), and also sets the die: sidearm d6, rifle d8, heavy d10. Class therefore raises damage three ways: more W, more dice, and a bigger die.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Ranged weapon classes">
+<thead><tr><th scope="col">Class</th><th scope="col" class="attr-col-num">W steps</th><th scope="col" class="attr-col-num">Die</th><th scope="col">Weapons</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sidearm</th><td class="attr-col-num">0 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d6</td><td>Deckhand, Lockerline sidearm, Duelist, Glint. The Hush needler and the Snap stun pistols do no wound against a sealed suit.</td></tr>
+<tr><th scope="row">Rifle</th><td class="attr-col-num">+1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d8</td><td>Boarder, Breaker-C, Lunar Pattern, Kickless, Forge Carbine, Ironside, Longreach, Lantern.</td></tr>
+<tr><th scope="row">Heavy</th><td class="attr-col-num">+2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d10</td><td>Rattlebrace, Doorknocker, Forge Hammer, Furnace, Gaffer-P (if it damages), Thunderhead.</td></tr>
+<tr><th scope="row">No damage</th><td class="attr-col-num">&mdash;</td><td class="attr-col-num">No dice</td><td>Foamer, Mistcaster. Stun probes and sleep needlers fail against any sealed suit.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Melee weapons add W steps the same way: light 0, heavy or two-handed +1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Melee dice are d6 for a light weapon and d8 for a heavy or two-handed one <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Melee weapons">
+<thead><tr><th scope="col">Die</th><th scope="col" class="attr-col-num">W steps</th><th scope="col">Weapons</th></tr></thead>
+<tbody>
+<tr><th scope="row">d6</th><td class="attr-col-num">0</td><td>Deck knife, Suitcutter, Boarding knife, Peacekeeper baton, Warden baton, Monkey line, Stinger</td></tr>
+<tr><th scope="row">d8</th><td class="attr-col-num">+1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td>Courtier, Spanner, Hatchbreaker, Cargo chain, Forge Blade (the Crimson Guard signature weapon)</td></tr>
+<tr><th scope="row">No damage</th><td class="attr-col-num">&mdash;</td><td>Grapple glove: counts as Unarmed</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Stun batons and the Stinger cannot stun through a sealed suit; against one they hit like light clubs.</li>
+<li>Vibro blades cut soft suits but not armor. Kinetic plate stops blades except at joints and seals (see Seam cut).</li>
+<li>Modules (stun, vibro edge, molecular edge) do not change the die.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Average damage per die after armor">
+<thead><tr><th scope="col">Die</th><th scope="col" class="attr-col-num">0 steps</th><th scope="col" class="attr-col-num">1 step</th><th scope="col" class="attr-col-num">2 steps</th><th scope="col" class="attr-col-num">3 steps</th></tr></thead>
+<tbody>
+<tr><th scope="row">d6</th><td class="attr-col-num">3.5</td><td class="attr-col-num">2.5</td><td class="attr-col-num">1.67</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">d8</th><td class="attr-col-num">4.5</td><td class="attr-col-num">3.5</td><td class="attr-col-num">2.63</td><td class="attr-col-num">1.88</td></tr>
+<tr><th scope="row">d10</th><td class="attr-col-num">5.5</td><td class="attr-col-num">4.5</td><td class="attr-col-num">3.6</td><td class="attr-col-num">2.8</td></tr>
+</tbody>
+</table>
+</div>
+<p>Average per hit, with no armor, by band (Minor 1 die, Serious 2, Critical 3, Dying 4 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>): d6 3.5, 7, 10.5, 14. d8 4.5, 9, 13.5, 18. d10 5.5, 11, 16.5, 22. An average of 3.5 is the Minor sidearm hit; an unarmored target hit by a heavy weapon at MN 3 is W 5, which is 3d10, average 16.5.</p>
+<h3>Ignoring armor</h3>
+<ul>
+<li>A <strong>Called shot</strong> ignores 1 armor step <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li>The <strong>Doorknocker</strong> ignores 1 kinetic armor step. It does not change the energy steps and applies to no other weapon.</li>
+<li>An ignored step applies both to W and to each die.</li>
+</ul>
+<h3>Leaks</h3>
+<p>Any hit that does damage after armor makes a suit leak, whether the suit is soft or armored. A slap patch seals a leak in 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<div class="attr-formula rule-example">
+<p><strong>Example: three hits</strong> <em>(example values, not canon)</em></p>
+<p>A boarder with a rifle (class +1, d8) fires at the Operator, who wears a Heavy Duty Exosuit (kinetic 1). The Operator’s STR is 62 and AGI is 55.</p>
+<ul>
+<li><strong>Hit 1.</strong> Net margin 31 is MN 3. W = 3 - 1 + 1 = 3, which is Minor: 1d8. The roll is 6, less 1 armor, for 5 damage. The d6 gives 2, so STR: 62 becomes 57. The hit did damage after armor, so the suit leaks. A slap patch takes 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li><strong>Hit 2.</strong> Net margin 52 is MN 5. W = 5 - 1 + 1 = 5, which is Critical: 3d8. The rolls are 7, 2 and 8. Each loses 1 to armor: 6, 1 and 7, for 14 damage. The d6 gives 5, so AGI: 55 becomes 41. Neither stat is at 0, so there is no injury penalty yet.</li>
+<li><strong>Hit 3.</strong> The Operator fires a Rattlebrace (heavy: +2, d10) at a boarder in Crimson Plate (kinetic 3). Net margin 60 is MN 6. W = 6 - 3 + 2 = 5, which is Critical: 3d10. The rolls are 9, 4 and 2. Each loses 3 to armor, with a floor of 0: 6, 1 and 0, for 7 damage. The d6 gives 4, so AGI.</li>
+<li>If that boarder’s AGI were 5, the 7 damage would take it to 0 with 2 left over. The 2 carries to STR <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>. AGI at 0 is a serious injury: -10 to all rolls <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+</ul>
+</div>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>The die for Unarmed strikes, and for the Grapple glove.</li>
+<li>The Forge Blade counts as heavy for W steps (+1) because it rolls d8, though it is a one-handed short blade. It is flagged for Tully.</li>
+<li>Leak rate and patch supply. Whether a hit whose dice all come up 0 after armor counts as a glance and so does not leak.</li>
+<li>Weapons not on Tech’s lists, and which armor column a melee hit uses.</li>
+<li>Whether a Called shot’s ignored step and the Doorknocker’s stack.</li>
+<li>Whether “the higher of the two” for an armor feature applies to kinetic and energy separately, or once for the suit.</li>
+<li>The named suit variants (for example Breaker, Sentinel, Wraith, Bastion and Mule-4X) are on PARSEC Tech’s list and are not repeated here. Several of Tech’s rows say “if stacked” or give a range, and need one final value under the cap of 3.</li>
+<li>What happens when damage continues after VIT reaches 0, and how much of STR, AGI and VIT damage is recovered. These, mental damage (DIS) and the one tenth of damage that needs more than standard treatment wait for a later Combat Operations section.</li>
+<li>Whether VIT, which Attributes works out as the average of STR and AGI, is worked out again while they are damaged.</li>
+<li>How an Impact or fall is rolled, since it has no weapon die.</li>
+<li>The cost of buying back VIT, given the damage a hit now does.</li>
+</ul>
+</div>
+
+</div>
+<!-- ============================================================ -->
+<!-- PLACEHOLDER (not visible): Combat Operations - Medical.        -->
+<!-- Tully will add a Medical section to Combat Operations - Ground -->
+<!-- after this draft. When it is written: add a <h2 id="medical">  -->
+<!-- section here, a contents entry in the "On this page" list      -->
+<!-- above, and a { href: "...#medical", label: "Medical" } child   -->
+<!-- in js/menu.js under Combat Operations - Ground. Deferred items -->
+<!-- for it: STR and AGI recovery, mental damage (DIS), the 1/10    -->
+<!-- of damage needing extra treatment, quick stabilize, bleed-out. -->
+<!-- ============================================================ -->
+
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
