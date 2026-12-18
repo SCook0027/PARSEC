@@ -82,6 +82,52 @@
     }
   ];
 
+  /* Collapsible menu styles. Injected here so only js/menu.js needs updating.
+     Appended after the page stylesheets, so these rules win over parsec.css
+     (which opens desktop dropdowns on :hover / :focus-within) without !important. */
+  var COLLAPSIBLE_CSS = [
+    "/* Groups open only by click (class is-open), never by hover or keyboard focus alone. */",
+    "@media (min-width: 880px) {",
+    "  .nav-group:hover:not(.is-open) > .nav-dropdown,",
+    "  .nav-group:focus-within:not(.is-open) > .nav-dropdown { display: none; }",
+    "}",
+    "/* Page items with children (e.g. Combat Operations - Ground, Medical Care) */",
+    ".nav-dropdown li.has-sub > a { font-weight: 600; }",
+    ".nav-sub-row { display: flex; align-items: stretch; }",
+    ".nav-sub-row > a { flex: 1 1 auto; min-width: 0; }",
+    ".nav-sub-toggle {",
+    "  appearance: none; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;",
+    "  min-width: 36px; padding: 0 10px; margin: 0; border: 0; border-left: 1px solid var(--line, rgba(255,255,255,0.08));",
+    "  background: transparent; color: var(--muted, #8fa3bf); font: inherit; font-size: 13px; line-height: 1; cursor: pointer;",
+    "}",
+    ".nav-sub-toggle:hover, .nav-sub-toggle:focus-visible { color: var(--cyan, #3ad7f0); background: rgba(58, 215, 240, 0.08); }",
+    ".nav-sub-caret { display: inline-block; transition: transform 0.15s ease; }",
+    ".nav-sub-toggle[aria-expanded=\"true\"] { color: var(--cyan, #3ad7f0); }",
+    ".nav-sub-toggle[aria-expanded=\"true\"] .nav-sub-caret { transform: rotate(90deg); }",
+    ".nav-sub { list-style: none; margin: 0; padding: 0 0 4px 14px; }",
+    ".nav-dropdown .nav-sub a { font-size: 13px; color: var(--muted, #8fa3bf); padding: 5px 12px; }",
+    ".nav-dropdown .nav-sub a:hover { color: var(--cyan, #3ad7f0); }",
+    ".nav-dropdown li.has-sub > .nav-sub { display: none; }",
+    ".nav-dropdown li.has-sub.is-sub-open > .nav-sub { display: block; }",
+    "@media (max-width: 879px) {",
+    "  .nav-sub-row { justify-content: center; }",
+    "  .nav-sub-row > a { flex: 0 1 auto; }",
+    "  .nav-dropdown .nav-sub a { text-align: center; }",
+    "}"
+  ].join("\n");
+
+  function injectStyles() {
+    if (document.getElementById("parsec-menu-collapsible-styles")) return;
+    var style = document.createElement("style");
+    style.id = "parsec-menu-collapsible-styles";
+    style.textContent = COLLAPSIBLE_CSS;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function slug(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
   function resolve(root, path) {
     if (!root || root === "." || root === "./") return path;
     return root.replace(/\/+$/, "") + "/" + path;
@@ -150,10 +196,42 @@
         }
         if (item.children && item.children.length) {
           itemLi.classList.add("has-sub");
+          /* Link opens the page; the caret button beside it shows/hides the section submenu. */
+          var row = document.createElement("div");
+          row.className = "nav-sub-row";
+          row.setAttribute("role", "none");
+          itemLi.removeChild(a);
+          row.appendChild(a);
+
+          var subToggle = document.createElement("button");
+          subToggle.type = "button";
+          subToggle.className = "nav-sub-toggle";
+          subToggle.id = "nav-sub-btn-" + slug(item.label);
+          subToggle.setAttribute("aria-expanded", "false");
+          subToggle.setAttribute("aria-label", item.label + " sections");
+          subToggle.title = "Show or hide " + item.label + " sections";
+          var caret = document.createElement("span");
+          caret.className = "nav-sub-caret";
+          caret.setAttribute("aria-hidden", "true");
+          caret.textContent = "\u25B8";
+          subToggle.appendChild(caret);
+          row.appendChild(subToggle);
+          itemLi.appendChild(row);
+
           var sub = document.createElement("ul");
           sub.className = "nav-sub";
+          sub.id = "nav-sub-" + slug(item.label);
           sub.setAttribute("role", "menu");
           sub.setAttribute("aria-label", item.label);
+          subToggle.setAttribute("aria-controls", sub.id);
+
+          (function (liEl, btnEl) {
+            btnEl.addEventListener("click", function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+              setSubOpen(liEl, !liEl.classList.contains("is-sub-open"));
+            });
+          })(itemLi, subToggle);
           item.children.forEach(function (child) {
             var subLi = document.createElement("li");
             subLi.setAttribute("role", "none");
@@ -196,6 +274,16 @@
       var b = g.querySelector(".nav-group-btn");
       if (b) b.setAttribute("aria-expanded", "false");
     });
+    var subs = document.querySelectorAll(".nav-dropdown li.has-sub");
+    subs.forEach(function (liEl) {
+      setSubOpen(liEl, false);
+    });
+  }
+
+  function setSubOpen(liEl, open) {
+    liEl.classList.toggle("is-sub-open", open);
+    var b = liEl.querySelector(":scope > .nav-sub-row > .nav-sub-toggle");
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   function setupToggle() {
@@ -248,11 +336,13 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
+      injectStyles();
       build();
       setupToggle();
       setupPrepGuards();
     });
   } else {
+    injectStyles();
     build();
     setupToggle();
     setupPrepGuards();
