@@ -45,10 +45,25 @@
             { href: "operations/combat-operations-ground.html#movement", label: "Movement" },
             { href: "operations/combat-operations-ground.html#tactical-skills", label: "Tactical Skills" },
             { href: "operations/combat-operations-ground.html#melee", label: "Melee" },
+            { href: "operations/combat-operations-ground.html#stun-and-emp", label: "Stun and EMP" },
             { href: "operations/combat-operations-ground.html#ranged", label: "Ranged" },
             { href: "operations/combat-operations-ground.html#damage-wounds-and-armor", label: "Damage, Wounds and Armor" }
-            // PLACEHOLDER (not visible): Medical goes here when written, as
-            // { href: "operations/combat-operations-ground.html#medical", label: "Medical" }
+          ]
+        },
+        {
+          href: "operations/medical-care.html",
+          label: "Medical Care",
+          children: [
+            { href: "operations/medical-care.html#facilities-and-treatment", label: "Facilities and Treatment" },
+            { href: "operations/medical-care.html#triage-in-combat", label: "Triage in Combat" },
+            { href: "operations/medical-care.html#injury-vit-and-bleeding", label: "Injury, VIT and Bleeding" },
+            { href: "operations/medical-care.html#stasis-and-the-medlocker", label: "Stasis and the Medlocker" },
+            { href: "operations/medical-care.html#limb-and-organ-loss", label: "Limb and Organ Loss" },
+            { href: "operations/medical-care.html#recovery-and-old-injury", label: "Recovery and Old Injury" },
+            { href: "operations/medical-care.html#radiation-and-toxins", label: "Radiation and Toxins" },
+            { href: "operations/medical-care.html#hypoxia-vacuum-and-pressure", label: "Hypoxia, Vacuum and Pressure" },
+            { href: "operations/medical-care.html#medical-costs-and-financing", label: "Medical Costs and Financing" },
+            { href: "operations/medical-care.html#blue-psychosis", label: "Blue Psychosis" }
           ]
         },
         { href: "operations/close-vehicle-combat.html", label: "Close Vehicle Combat" },

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Medical Care · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <link rel="stylesheet" href="../css/combat-ground.css">
+</head>
+<body data-root=".." data-page="operations/medical-care.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Medical Care</span>
+      </nav>
+      <h1 class="page-title">Medical Care</h1>
+      <section class="prep-panel" aria-labelledby="draft-title">
+        <p class="prep-kicker">How to read this page</p>
+        <h2 id="draft-title">Rules status</h2>
+        <p>Built from approved rulings through R-741. Numbers marked <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> are proposed and not yet approved. Items marked <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span> are readings that are not yet confirmed. Open notes list what is not ruled yet. Medical costs and financing, the bends prep and tab numbers, and the facility tier names are in force as written unless revised in future versions.</p>
+      </section>
+      <nav class="card toc" aria-label="On this page">
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#facilities-and-treatment">Facilities and Treatment</a></li>
+          <li><a href="#triage-in-combat">Triage in Combat</a></li>
+          <li><a href="#injury-vit-and-bleeding">Injury, VIT and Bleeding</a></li>
+          <li><a href="#stasis-and-the-medlocker">Stasis and the Medlocker</a></li>
+          <li><a href="#limb-and-organ-loss">Limb and Organ Loss</a></li>
+          <li><a href="#recovery-and-old-injury">Recovery and Old Injury</a></li>
+          <li><a href="#radiation-and-toxins">Radiation and Toxins</a></li>
+          <li><a href="#hypoxia-vacuum-and-pressure">Hypoxia, Vacuum and Pressure</a></li>
+          <li><a href="#medical-costs-and-financing">Medical Costs and Financing</a></li>
+          <li><a href="#blue-psychosis">Blue Psychosis</a></li>
+        </ul>
+      </nav>
+      <article class="attr-page">
+
+<!-- SECTION 1: Facilities and Treatment. Sources: R-632, R-633, R-648, R-649, R-652, R-735; outbox/xo-medical-care-proposal.md §2. -->
+<h2 id="facilities-and-treatment">Facilities and Treatment</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>How much can be done for a patient depends on the medic’s skill and on the facilities at hand. A well-stocked medbay run by an operator who knows the basics can do more than a doctor who lacks those facilities.</p>
+<ul>
+<li><strong>Bands come from the stats:</strong> Minor means damage taken with no stat at 0; Serious means STR or AGI at 0; Critical means both at 0; Dying means VIT at 0 or below.</li>
+<li><strong>Each facility keeps its gear bonus and adds a cap:</strong> the highest band it can treat, meaning improve. Anyone can stabilize anything anywhere. Above the cap, you can only stabilize and move the patient.</li>
+<li><strong>Certified scripts:</strong> at a Bulkhead medbay or better, a basic operator can run the autodoc’s certified procedures on basic Medic (Medic (general)) instead of Medic (Surgeon). These include closure, debridement, chest drain, fracture fixation and graft seating, with a human confirming each step. Off-script work still needs a Surgeon.</li>
+<li><strong>Treatment restores a point:</strong> one successful treatment restores 1 point to the stat at 0 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>: VIT for a Dying patient, otherwise STR or AGI. The rest comes back through recovery.</li>
+</ul>
+<h3>Facility ladder</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Facility ladder">
+<thead><tr><th scope="col" class="attr-col-num">Tier</th><th scope="col">Kit or facility</th><th scope="col" class="attr-col-num">Gear bonus</th><th scope="col">Treats up to</th><th scope="col">Also allows</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>Bare hands</td><td class="attr-col-num">-20 (First Aid and Triage only)</td><td>Stabilize only</td><td>&mdash;</td></tr>
+<tr><th scope="row">1</th><td>Personal pocket kit or suit medical module</td><td class="attr-col-num">-10 pocket <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>; module +0</td><td>Stabilize; Minor</td><td>Limb cuff, injector dose, patch</td></tr>
+<tr><th scope="row">2</th><td>Crewpack med pack</td><td class="attr-col-num">+0</td><td>Minor; quick hold</td><td>Stitchkit closure</td></tr>
+<tr><th scope="row">3</th><td>Fieldkey medic’s kit</td><td class="attr-col-num">+10</td><td>Serious (no cutting)</td><td>Damage-control only for Dying; immediate radiation course</td></tr>
+<tr><th scope="row">4</th><td>Couchlocker medlocker (built-in stasis pod)</td><td class="attr-col-num">+10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td>Critical, including surgery</td><td>Damage-control; pressure-tent work off-ship; coma with oxygen by infusion; the pod holds only</td></tr>
+<tr><th scope="row">5</th><td>Bulkhead medbay with Steadyhand autodoc</td><td class="attr-col-num">+20</td><td>Critical surgery</td><td>Certified scripts; nanite restoration; recompression; acute radiation course; Budget hand or eye fit</td></tr>
+<tr><th scope="row">6</th><td>Cruiser sickbay</td><td class="attr-col-num">+20</td><td>Critical</td><td>Off-script grafts; skin and vat grafts; isolation; Standard chrome</td></tr>
+<tr><th scope="row">7</th><td>Station hospital</td><td class="attr-col-num">+30</td><td>Everything</td><td>Organ replacement; Premium chrome; own-cell flesh; marrow reseed</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The field penalty, +10 to the DC for field work with no medbay, applies at Tiers 0 to 4.</li>
+<li>Lasting damage is not restored below Tier 5.</li>
+<li>A medlocker counts as a medbay for having a stasis pod.</li>
+</ul>
+<h3>Environment modifiers</h3>
+<p>Environment modifiers are added to the DC of the patient’s band. They extend the existing surgery modifiers to all Medic work. The total environment modifier is capped at <strong>+30</strong> <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Environment modifiers">
+<thead><tr><th scope="col">Condition</th><th scope="col">First Aid, Triage or Doctor</th><th scope="col">Surgery or script</th></tr></thead>
+<tbody>
+<tr><th scope="row">Doctor’s burn, 0.3 to 1 g, planet or large slow spin</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">Zero-g, braced, with containment (restraint field, suction)</th><td>0</td><td>+10</td></tr>
+<tr><th scope="row">Zero-g, unbraced or no containment</th><td>+10</td><td>+20</td></tr>
+<tr><th scope="row">Small fast spin (Coriolis)</th><td>0</td><td>+10</td></tr>
+<tr><th scope="row">Hard burn, maneuvering, engine vibration</th><td>+10</td><td>+10</td></tr>
+<tr><th scope="row">Turnover mid-procedure (thrust cut, coast)</th><td>&mdash;</td><td>The procedure pauses; if unsecured, +10 and any miss is a bad miss</td></tr>
+<tr><th scope="row">Heavy radiation with unhardened gear</th><td>+10</td><td>Scripts unavailable; +10</td></tr>
+<tr><th scope="row">Under fire</th><td>+10</td><td>+10</td></tr>
+<tr><th scope="row">Vacuum, through a suit</th><td>+10, and twice the time</td><td>No surgery</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+
+<!-- SECTION 2: Triage in Combat. Sources: R-549, R-603, R-634, R-650, R-651; outbox/xo-medical-care-proposal.md §3. -->
+<h2 id="triage-in-combat">Triage in Combat</h2>
+<div class="attr-prose attr-prose--single">
+
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Triage actions">
+<thead><tr><th scope="col">Action</th><th scope="col" class="attr-col-num">Phases</th><th scope="col">Check</th></tr></thead>
+<tbody>
+<tr><th scope="row">Slap patch on a suit leak</th><td class="attr-col-num">1</td><td>None</td></tr>
+<tr><th scope="row">Seal a limb cuff, or fire one injector dose (suit module)</th><td class="attr-col-num">1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td>None; the wearer or a buddy confirms</td></tr>
+<tr><th scope="row">Quick hold</th><td class="attr-col-num">1</td><td>Medic (First Aid), INT, against the band +20 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">Stabilize</th><td class="attr-col-num">10 (2 rounds)</td><td>Medic (First Aid), INT, against the band</td></tr>
+<tr><th scope="row">Triage</th><td class="attr-col-num">5 per casualty</td><td>Medic (Triage), INT</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Quick hold</h3>
+<ul>
+<li>A quick hold takes 1 phase and needs a Crewpack or better. It can be used on Serious, Critical and Dying patients.</li>
+<li>On a success, the patient is <strong>held</strong> for 5 phases, plus 1 per MN, to a maximum of 10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. For a Dying patient the bleeding stops while held, and the band does not drop. The patient is not stable, but can be moved, and a full Stabilize can follow while held.</li>
+<li>A new wound ends the hold. Holds do not stack.</li>
+<li>A bad miss (miss by 3 or more MN, or a natural 01-05) drops the patient a band, or a Dying patient loses 3 phases <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li>A quick hold is not used on a limb with a sealed cuff or on a stable patient.</li>
+</ul>
+
+</div>
+
+
+<!-- SECTION 3: Injury, VIT and Bleeding. Sources: R-602, R-615, R-620, R-636, R-664, R-667, R-672, R-674, R-675, R-713, R-715, R-726, R-734, R-739. -->
+<h2 id="injury-vit-and-bleeding">Injury, VIT and Bleeding</h2>
+<div class="attr-prose attr-prose--single">
+
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Injury bands">
+<thead><tr><th scope="col">State</th><th scope="col">Injury</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">STR or AGI at 0</th><td>Serious</td><td>-10 to all rolls</td></tr>
+<tr><th scope="row">STR and AGI both at 0</th><td>Critical</td><td>-20 to all rolls, and movement is limited to a Walk</td></tr>
+<tr><th scope="row">VIT 0 to -19</th><td>Dying</td><td>Down and bleeding, 1-3 VIT a round, until VIT reaches -20 or the bleeding is stopped</td></tr>
+<tr><th scope="row">VIT -20</th><td>Dead</td><td>No returning, as a general rule</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Live VIT</h3>
+<ul>
+<li>VIT is worked out again from the current STR and AGI each time either takes damage, so total VIT drops as they do.</li>
+<li>Damage that goes straight to VIT, such as radiation or hazard damage, is tracked against that live value. VIT can fall below the calculated value.</li>
+</ul>
+<h3>Bleeding</h3>
+<ul>
+<li>There is no fixed death clock. A Dying character bleeds until VIT reaches -20 or the bleeding is stopped. The same drain applies to a character who has collapsed from hypoxia or vacuum.</li>
+<li><strong>Each round, the bleed is 1-3 points of VIT.</strong> The player rolls it at the Administrator’s direction, on the first phase of each round the character is debilitated.</li>
+<li>Medical care can bring a patient back from negative VIT, but only at a medbay or better.</li>
+<li>At -20 VIT the character is dead, as a general rule. If the brain is preserved, a stasis pod can hold the patient as the doorway to very expensive and ethically challenged options.</li>
+</ul>
+<div class="attr-formula rule-example">
+<p><strong>Example: bleeding out</strong> <em>(example values, not canon)</em></p>
+<p>A boarder is dropped to VIT 0 in a fight and is Dying. On phase 1 of the next round the player rolls the bleed at the Administrator’s direction: 2. VIT is now -2. The next round the roll is 3: VIT -5. A medic reaches the boarder and stabilizes them, and the bleeding stops at -5. Only a medbay or better can bring the boarder back up from negative VIT.</p>
+</div>
+
+</div>
+
+
+<!-- SECTION 4: Stasis and the Medlocker. Sources: R-640 to R-647, R-666, R-675, R-714. -->
+<h2 id="stasis-and-the-medlocker">Stasis and the Medlocker</h2>
+<div class="attr-prose attr-prose--single">
+
+<ul>
+<li>A mortal wound, one where AGI and VIT are at 0, can have death arrested by a medically induced coma in a specialized medical pod. The medic’s challenge is keeping the patient alive long enough to be put into stasis.</li>
+<li>The <strong>stasis pod</strong> is a medical version of the sleeper pod, with perfusion and monitoring. It is found in any medbay, and there is also a portable version. It holds a patient indefinitely while it is powered.</li>
+<li>The medic bridges the gap to the pod by stabilizing or by quick hold. A field cold bag adds 1 to 2 hours <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li>A <strong>medlocker</strong> counts as a medbay for a stasis pod and has a built-in pod. It puts the patient into a coma and provides oxygen by infusion.</li>
+<li>The medlocker arrests tissue death from lack of oxygen, so it puts limb or organ loss on hold, except where the damage destroys the part outright (see Limb and Organ Loss).</li>
+<li>A plain <strong>sleeper pod</strong> can hold a stabilized casualty once the bleeding is controlled, indefinitely while powered, but never a Dying patient.</li>
+</ul>
+
+</div>
+
+
+<!-- SECTION 5: Limb and Organ Loss. Sources: R-638, R-654, R-663, R-665, R-668, R-669, R-670, R-671, R-676, R-677, R-714, R-740. -->
+<h2 id="limb-and-organ-loss">Limb and Organ Loss</h2>
+<div class="attr-prose attr-prose--single">
+
+<ul>
+<li>When a character goes Critical, or takes any damaging hit while Critical or Dying, roll 1d6 for the limb or organ at risk. A Called shot picks the location instead.</li>
+<li>The part is saved by Critical surgery at a medbay or better (Tier 5+) within 6 hours <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> of the wound. If the window is missed, or the surgery fails by 3 or more MN, the part is lost.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Limb and organ loss">
+<thead><tr><th scope="col" class="attr-col-num">d6</th><th scope="col">Part at risk</th><th scope="col">Effect until replaced <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Left arm</td><td rowspan="2">That hand’s tasks are impossible; two-handed tasks -20</td></tr>
+<tr><th scope="row">2</th><td>Right arm</td></tr>
+<tr><th scope="row">3</th><td>Left leg</td><td rowspan="2">Walk max in gravity; zero-g movement -10</td></tr>
+<tr><th scope="row">4</th><td>Right leg</td></tr>
+<tr><th scope="row">5</th><td>Torso organ (lung, liver, kidney or heart: the Administrator decides)</td><td>Lung: chrome lung-assist bridge, or Dying. Kidney: dialysis or a chrome filter. Liver: printed only. Heart: chrome.</td></tr>
+<tr><th scope="row">6</th><td>Eye or ear</td><td>Eye: -10 to sight-based checks and ranged attacks</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Outright destruction</h3>
+<p>On a Crit of 4 or higher, roll 1d6. The part shown is destroyed outright, regardless of a medlocker.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Outright destruction">
+<thead><tr><th scope="col" class="attr-col-num">1d6</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Left arm destroyed</td></tr>
+<tr><th scope="row">2</th><td>Right arm destroyed</td></tr>
+<tr><th scope="row">3</th><td>Left leg destroyed</td></tr>
+<tr><th scope="row">4</th><td>Right leg destroyed</td></tr>
+<tr><th scope="row">5</th><td>Torso: an organ is destroyed</td></tr>
+<tr><th scope="row">6</th><td>Loss of an eye, or internal damage to an ear</td></tr>
+</tbody>
+</table>
+</div>
+<p>A Crit of 4 or higher is read as Critical, MN 4 or better <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>.</p>
+<h3>Replacement</h3>
+<ul>
+<li>Lost organs are replaced with organs from flesh printers. Lost limbs are replaced with chrome.</li>
+<li>Organ replacement requires a hospital and a month of ICU after the operation, during which the patient cannot act or adventure. The month is spent as downtime: first resting in the ICU while the organ is printed, then heavy caloric intake as nanites speed the healing. The heavy food is included in the hospital bill.</li>
+<li>Whether the patient loses income during the ICU month is ruled by the Administrator case by case. The other Operators may take their own downtime activities in the habitat where the hospital is.</li>
+<li>A lost lung is replaced the same way, with a printed organ.</li>
+</ul>
+<div class="rule-open">
+<p><strong>Open</strong> (not ruled yet)</p>
+<ul>
+<li>How a lost eye or ear is replaced: flesh printer or chrome.</li>
+<li>Cost and any stat effects of chrome and printed organs (waiting on PARSEC Tech).</li>
+<li>Whether time in the medlocker counts against the 6-hour window after the patient leaves it.</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 6: Recovery and Old Injury. Sources: R-635, R-637, R-652, R-653, R-717, R-734. -->
+<h2 id="recovery-and-old-injury">Recovery and Old Injury</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>Recovery runs by rates, not rolls.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Recovery rates">
+<thead><tr><th scope="col">Care level</th><th scope="col" class="attr-col-num">Points restored per day <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Rest (Tiers 0 to 2)</th><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Field kit or medlocker (Tiers 3 and 4)</th><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Medbay or sickbay (Tiers 5 and 6)</th><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Station hospital (Tier 7)</th><td class="attr-col-num">4</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Points go to VIT first, then to STR or AGI.</li>
+<li>Free rest recovers at these rates. Paid nanite restoration is the faster option: it restores the recoverable damage at the end of its course instead of waiting.</li>
+<li>At Serious or worse, a day counts only if the Nurse’s daily check succeeds; each MN adds 10% speed, to a cap of 75%. A stat at 0 at a band above the facility’s cap does not recover until it is treated.</li>
+</ul>
+<h3>Old Injury</h3>
+<ul>
+<li>One tenth of the damage received needs more than standard treatment. This is the existing <strong>Old Injury</strong>: 1 lasting point per 10 damage, per stat, rounded up.</li>
+<li>Standard care brings back the other nine tenths and never the Old Injury.</li>
+<li>The Old Injury needs physical therapy. <strong>1-3 points are restored per month of rehabilitation</strong>, rolled by the player at the Administrator’s direction. While undergoing rehabilitation, the operator can earn income based on their skills.</li>
+</ul>
+
+</div>
+
+
+<!-- SECTION 7: Radiation and Toxins. Sources: R-639, R-655, R-716; outbox/xo-medical-care-proposal.md §7. -->
+<h2 id="radiation-and-toxins">Radiation and Toxins</h2>
+<div class="attr-prose attr-prose--single">
+
+<h3>Radiation</h3>
+<p>Radiation directly damages VIT. The onset damage is rolled once, when the dose takes hold.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Radiation dose bands">
+<thead><tr><th scope="col">Dose</th><th scope="col">Level</th><th scope="col">Effect at onset <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></th><th scope="col">Treatment band (Doctor)</th><th scope="col">Minimum tier</th></tr></thead>
+<tbody>
+<tr><th scope="row">Under 0.5 Sv</th><td>Logged</td><td>None</td><td>Minor: cumulative course, 1-2 days every few months</td><td>5</td></tr>
+<tr><th scope="row">0.5 to 2 Sv</th><td>Mild</td><td>1d6 VIT; -10 for 1 week</td><td>Serious</td><td>3 (immediate course, 10-60 minutes)</td></tr>
+<tr><th scope="row">2 to 4 Sv</th><td>Moderate</td><td>2d10 VIT; untreated, one band worse every 3 days</td><td>Critical</td><td>5 (acute course, 3-7 days)</td></tr>
+<tr><th scope="row">4 to 8 Sv</th><td>Severe</td><td>4d10 VIT; untreated, death in 1-2 weeks</td><td>Dying (slow clock, in days)</td><td>5 survives to about 8 Sv</td></tr>
+<tr><th scope="row">8 to 12 Sv</th><td>Lethal</td><td>VIT to 0</td><td>Dying +15</td><td>7, with an own-cell marrow bank</td></tr>
+<tr><th scope="row">Over 12 Sv</th><td>Fatal</td><td>&mdash;</td><td>None</td><td>&mdash;</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Toxins</h3>
+<p>The Administrator sets a potency band. Untreated, the patient drops one band per interval: Irritant (Minor), Toxic (Serious, hours), Severe (Critical, an hour), Lethal (Dying, minutes). Treatment is decontamination, then Doctor treatment against the band, at the tier the band needs. There is no antidote catalog, so specific antidotes are the Administrator’s call.</p>
+
+</div>
+
+
+<!-- SECTION 8: Hypoxia, Vacuum and Pressure. Sources: R-656 to R-663, R-665, R-666, R-668, R-726, R-735, R-739; outbox/xo-medical-care-proposal.md §7A. R-657's 10-round clock replaced by R-713 and R-739. -->
+<h2 id="hypoxia-vacuum-and-pressure">Hypoxia, Vacuum and Pressure</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>These hazards do not hit STR or AGI. They set a hazard band (Serious, Critical or Dying). A patient’s band is the worse of the hazard band and the stat band. When the patient is rescued, roll that band’s dice once, as d6s, straight to VIT.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Hazard dice">
+<thead><tr><th scope="col">Band</th><th scope="col" class="attr-col-num">Hazard dice to VIT</th><th scope="col" class="attr-col-num">Average</th></tr></thead>
+<tbody>
+<tr><th scope="row">Minor</th><td class="attr-col-num">None</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Serious</th><td class="attr-col-num">2d6</td><td class="attr-col-num">7</td></tr>
+<tr><th scope="row">Critical</th><td class="attr-col-num">3d6</td><td class="attr-col-num">10.5</td></tr>
+<tr><th scope="row">Dying</th><td class="attr-col-num">4d6</td><td class="attr-col-num">14</td></tr>
+</tbody>
+</table>
+</div>
+<p>Nothing is rolled across a stretch of time: one roll at the moment of rescue, and one at the end of a decompression.</p>
+<h3>Hypoxia</h3>
+<p>The Administrator reads the partial pressure of oxygen: ppO2 = total pressure × O2 share. Ship air is 70 kPa × 30% = 21 kPa.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Oxygen levels">
+<thead><tr><th scope="col">Level</th><th scope="col">ppO2 (kPa)</th><th scope="col">Effect on every check <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></th><th scope="col">Collapse after <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">L0</th><td>16 or more</td><td>None</td><td>Never</td></tr>
+<tr><th scope="row">L1</th><td>12 to 16</td><td>-5</td><td>Never</td></tr>
+<tr><th scope="row">L2</th><td>8 to 12</td><td>-10</td><td>Never</td></tr>
+<tr><th scope="row">L3</th><td>5 to 8</td><td>-20</td><td>8 rounds (4 minutes)</td></tr>
+<tr><th scope="row">L4</th><td>3 to 5</td><td>-20</td><td>1 round (30 seconds)</td></tr>
+<tr><th scope="row">L5</th><td>Under 3, or vacuum</td><td>Helpless at once</td><td>2 phases (12 seconds)</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The collapse timer belongs to the level and starts when that level is entered. A full round back at L2 or better clears it.</li>
+<li><strong>After collapse:</strong> there is no fixed death clock. The collapsed character loses 1-3 VIT each round, rolled by the player at the Administrator’s direction on the first phase of each debilitated round, until VIT reaches -20 or the character is rescued and the drain is stopped.</li>
+<li><strong>Rescue:</strong> air or a bag restores L0. A Serious casualty wakes 1 round later; a Critical one stays out until treated or for 1 hour; a Dying one needs a quick hold or stasis first. At rescue, roll the hazard dice once.</li>
+</ul>
+<h3>Sudden vacuum</h3>
+<ol>
+<li><strong>Phases 1 and 2</strong> (12 seconds): the victim can still act.</li>
+<li><strong>Exhale check, once, at the moment of exposure:</strong> INT against 40. A miss is a Critical lung injury at once (3d6 at rescue), which stands even if the exposure is short. Holding the breath is what causes the injury.</li>
+<li><strong>Collapse after 2 phases</strong>, then the 1-3 VIT drain each round above.</li>
+<li><strong>Rescue:</strong> bag the victim or repressurize. No body treatment is possible until there is pressure. A rescue ball takes 1 round to put on a collapsed casualty <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+</ol>
+<p>Vacuum does not always cost a lung. Only a missed exhale check gives a Critical lung injury, and a Critical lung injury loses a lung without a medbay within 6 hours, with no d6 location roll.</p>
+<h3>Slow decompression, low pressure and the bends</h3>
+<p>Going to a lower pressure in under an hour, with nitrogen in the blood, risks bubbles. Risk follows R = ppN2 before ÷ pressure after. Make one check, at the end of the exposure, never a roll for every minute.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Bends check">
+<thead><tr><th scope="col">R = ppN2 ÷ pressure after</th><th scope="col">Prep time (prebreathe or staged stops)</th><th scope="col" class="attr-col-num">Bends DC if unprepared</th></tr></thead>
+<tbody>
+<tr><th scope="row">1.6 or less</th><td>None</td><td class="attr-col-num">No check</td></tr>
+<tr><th scope="row">Over 1.6 to 2.0</th><td>30 minutes</td><td class="attr-col-num">40</td></tr>
+<tr><th scope="row">Over 2.0 to 2.6</th><td>1 hour</td><td class="attr-col-num">55</td></tr>
+<tr><th scope="row">Over 2.6</th><td>2 hours</td><td class="attr-col-num">70</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>If the prep is done in full, no check is made. With a bends tab and 10 minutes of prep, no check is made up to R 2.6; with a bends tab and no prep, the DC is 20 lower.</li>
+<li><strong>The check:</strong> d100 + VIT MP against the DC. A miss by 1 or 2 MN is Serious bends. A miss by 3 or more MN, or a natural 01-05, is Critical bends. Onset is 1 hour after the drop <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Serious: -10; Critical: -20 and Walk max.</li>
+<li>Untreated, the band worsens one step every 6 hours (up to Critical), and each worsening rolls that band’s dice <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li><strong>Treatment:</strong> a recompression course on 100% oxygen, 1 hour for Serious and 3 hours for Critical <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, one band better on success. A medbay chamber treats any band. A pressure tent recompresses Serious bends only; Critical bends need a medbay (pending PARSEC Tech). Biomedical’s medbay profile Assists.</li>
+</ul>
+<h3>High pressure</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="High-pressure hazards">
+<thead><tr><th scope="col">Hazard</th><th scope="col">Threshold</th><th scope="col">Effect</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><th scope="row">Narcosis</th><td>Nitrogen partial pressure above about 300 kPa</td><td>-10 per 100 kPa over 300, to a cap of -30, on INT and precision checks; no damage</td><td>Ascend, or a mix without nitrogen</td></tr>
+<tr><th scope="row">Oxygen toxicity, lungs</th><td>ppO2 above about 50 kPa for about a day</td><td>-5 per day, to a cap of -20, cleared by a day at L0</td><td>Normal air</td></tr>
+<tr><th scope="row">Oxygen toxicity, brain</th><td>ppO2 above about 140 kPa</td><td>After 10 minutes, a seizure: helpless 1 round, hazard band Serious at the end, no roll</td><td>Lower ppO2</td></tr>
+<tr><th scope="row">Barotrauma</th><td>Change faster than about 10 kPa a round with the breath held</td><td>Critical lung injury, as in sudden vacuum; ears and sinuses on a rise: -5 for 1 hour</td><td>Exhale, change slowly</td></tr>
+<tr><th scope="row">Crush</th><td>Ambient pressure over the shell’s rating</td><td>The shell fails: fatal for those inside</td><td>Stay above the rating</td></tr>
+</tbody>
+</table>
+</div>
+<p>Coming back up is a bends check, with R computed on the dive’s nitrogen.</p>
+<h3>Suit leaks</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Suit leaks">
+<thead><tr><th scope="col">Event</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><th scope="row">A hit that does damage after armor, at Minor or Serious</th><td><strong>Small leak:</strong> about 30 minutes of make-up gas, 60 rounds; the clock divides by the number of open leaks. A slap patch seals it in 1 phase, no roll.</td></tr>
+<tr><th scope="row">Stun or sleep needles that penetrate a suit</th><td>Small leak: the 60-round clock starts.</td></tr>
+<tr><th scope="row">A hit at Critical or Dying</th><td><strong>Big breach:</strong> the suit is flat in 2 rounds, and the wearer is then in sudden vacuum. The patch is rolled against 70, 1 phase.</td></tr>
+<tr><th scope="row">Make-up gas runs out</th><td>The suit loses 1 oxygen level a round, from L0: L1, L2, L3, L4, L5 (5 rounds).</td></tr>
+<tr><th scope="row">Limb breach</th><td>A limb cuff seals the limb in 1 phase, no roll; the limb is in vacuum.</td></tr>
+<tr><th scope="row">EMP shutdown in vacuum</th><td>The suit’s air reserve holds for the 1d6 rounds of shutdown (see Combat Operations - Ground, Stun and EMP).</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attr-formula rule-example">
+<p><strong>Example: a blown hatch</strong> <em>(example values, not canon)</em></p>
+<ul>
+<li>In a passage, a deckhand is hit by sudden vacuum when a hatch blows. Exhale check: INT MP +5. Roll 50 + 5 = 55 against 40, a success, so no lung injury. The deckhand collapses after 2 phases.</li>
+<li>A suited rigger reaches the deckhand in 1 round and bags them in 1 round: bagged 2 rounds after the collapse. The player rolls the drain at the Administrator’s direction: 2, then 1, so VIT falls by 3 while collapsed.</li>
+<li>At rescue the hazard dice are rolled once: Serious, 2d6 = 5 + 2 = 7 to VIT.</li>
+<li>If the exhale check had missed, it would be a Critical lung injury (3d6 at rescue), and without a medbay within 6 hours the lung would be lost. A medlocker holds the patient in a coma with oxygen by infusion meanwhile.</li>
+</ul>
+</div>
+
+</div>
+
+
+<!-- SECTION 9: Medical Costs and Financing. Sources: R-676, R-677, R-678, R-735; outbox/medical-costs-draft.md. Declared in force as written unless revised (R-735). -->
+<h2 id="medical-costs-and-financing">Medical Costs and Financing</h2>
+<div class="attr-prose attr-prose--single">
+
+<p>Medical costs are made up of the nanites, medications and other physical medical supplies, and of the costs for the medical personnel and facilities. Patients may need to pull some strings to get care financed, and if they live, they can expect strings attached. These costs and financing rules are in force as written unless revised in future versions. Currency is scrip.</p>
+<h3>Prices that already exist</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Known medical prices">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nanite healing of attribute damage</th><td>1,000 per point (up to 90% of the damage)</td></tr>
+<tr><th scope="row">Same, by a skilled Operator (Medic (Doctor) 3+) with facilities</th><td>330 per point</td></tr>
+<tr><th scope="row">Same, after 2 or more military terms</th><td>Free (the permanent tenth still applies)</td></tr>
+<tr><th scope="row">Med pack</th><td>200-600</td></tr>
+<tr><th scope="row">Nanite sequencer (medic’s kit)</th><td>5-15k</td></tr>
+<tr><th scope="row">Acute radiation course</th><td>10-40k (ballpark)</td></tr>
+<tr><th scope="row">Cumulative radiation course</th><td>2-8k per course (ballpark)</td></tr>
+<tr><th scope="row">Sleeper pod</th><td>40-120k</td></tr>
+<tr><th scope="row">Rescue ball</th><td>200-800</td></tr>
+<tr><th scope="row">Budget hand or eye, fitted</th><td>2-5k</td></tr>
+<tr><th scope="row">Standard limb, surgery</th><td>10-20k</td></tr>
+<tr><th scope="row">Premium brain-grade work</th><td>30-80k</td></tr>
+<tr><th scope="row">Chrome leg / full chrome arm / leg pair</th><td>25,000 / 35,000 / 60,000</td></tr>
+<tr><th scope="row">Chrome heart, with a beat / pulseless</th><td>150,000 / 70,000</td></tr>
+<tr><th scope="row">Lung assist</th><td>90,000</td></tr>
+<tr><th scope="row">Printed own-cell kidney</th><td>180,000</td></tr>
+<tr><th scope="row">Own-cell flesh / donor flesh</th><td>250k-1M+ / 30-120k</td></tr>
+</tbody>
+</table>
+</div>
+<h3>What a bill includes</h3>
+<ul>
+<li>Staff and facility charges for the stay, including each ICU day of the hospital month. No source yet gives a daily charge for any tier, so the Administrator sets it until PARSEC Tech supplies one.</li>
+<li>Supplies: nanites, medications, a printed organ or a chrome limb, and surgery and fitting fees.</li>
+<li>For organ replacement: the hospital’s ICU month plus the printed organ. The heavy food during nanite healing is included in the hospital bill.</li>
+<li>Brain preservation at -20 VIT is very expensive; no price is set yet.</li>
+</ul>
+<h3>Financing</h3>
+<ol>
+<li><strong>Pay from savings.</strong> If the crew can pay, they pay. Healing can put an Operator into debt.</li>
+<li><strong>Debt.</strong> If they cannot pay, the hospital or a lender carries the bill as debt, paid down as other debts are.</li>
+<li><strong>Favor or patron.</strong> An employer, a patron, a navy or a faction pays, in exchange for an obligation.</li>
+<li><strong>Strings attached:</strong> the obligation is narrative, at the Administrator’s call: a job owed, a debt to a faction, a restriction on where the crew may go, a favor called in later, or a lien on pay.</li>
+<li><strong>Military benefit:</strong> after 2 or more military terms, nanite healing of lasting attribute damage is free. Whether it covers hospital, organ or ICU costs is open.</li>
+</ol>
+<div class="attr-formula rule-example">
+<p><strong>Example: a printed lung</strong> <em>(example values, not canon)</em></p>
+<p>A deckhand loses a lung after a vacuum accident and reaches a station hospital. The surgeon replaces it with a printed organ, and the deckhand spends a month in ICU: first resting while the organ is printed, then heavy calories while nanites speed healing. The food is in the bill. The bill is the ICU month plus the printed organ plus medications. The deckhand’s savings cover only part of it, so the captain asks an employer to pay. The employer agrees, and the deckhand owes a job afterward. The Administrator rules whether the deckhand loses income for the month. Meanwhile the other Operators take downtime work in the habitat.</p>
+</div>
+
+</div>
+
+
+<!-- SECTION 10: Blue Psychosis placeholder. In review pending Lore, Tech and Cultural Commissar consults. -->
+<h2 id="blue-psychosis">Blue Psychosis</h2>
+<div class="attr-prose attr-prose--single">
+<div class="rule-open">
+<p><strong>In review.</strong> The Blue Psychosis rules are still being reviewed, pending consults with PARSEC Lore, PARSEC Tech and the Cultural Commissar. They will be added here when that review is done.</p>
+</div>
+</div>
+
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>

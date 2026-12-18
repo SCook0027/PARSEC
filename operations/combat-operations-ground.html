@@ -34,7 +34,7 @@
       <section class="prep-panel" aria-labelledby="draft-title">
         <p class="prep-kicker">How to read this page</p>
         <h2 id="draft-title">Rules status</h2>
-        <p>Built from approved rulings. Numbers marked <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> are proposed and not yet approved. Items marked <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span> are readings that are not yet confirmed. Open notes list what is not ruled yet.</p>
+        <p>Revised 2026-12-18 to include every ruling through R-741. Built from approved rulings. Numbers marked <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> are proposed and not yet approved. Items marked <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span> are readings that are not yet confirmed. Open notes list what is not ruled yet.</p>
       </section>
       <nav class="card toc" aria-label="On this page">
         <h3>On this page</h3>
@@ -43,14 +43,14 @@
           <li><a href="#movement">Movement</a></li>
           <li><a href="#tactical-skills">Tactical Skills</a></li>
           <li><a href="#melee">Melee</a></li>
+          <li><a href="#stun-and-emp">Stun and EMP</a></li>
           <li><a href="#ranged">Ranged</a></li>
           <li><a href="#damage-wounds-and-armor">Damage, Wounds and Armor</a></li>
-          <!-- PLACEHOLDER (not visible): future contents entry for Combat Operations - Medical goes here, as <li><a href="#medical">Medical</a></li> -->
         </ul>
       </nav>
       <article class="attr-page">
 
-<!-- SECTION 1 of 6: Combat Round and Phases. Sources: R-547, R-549 to R-552, R-554, R-570, R-575, R-581, R-585, R-586, R-588. The outbox player text xo-combat-phases-player-text.txt shows the OLD frame (5 s round, 6 phases, turn by turn) and was NOT used where it differs. -->
+<!-- SECTION 1 of 6: Combat Round and Phases. Sources: R-547, R-549 to R-552, R-554, R-570, R-575, R-581, R-585, R-586, R-588, R-711, R-728 to R-732. The outbox player text xo-combat-phases-player-text.txt shows the OLD frame (5 s round, 6 phases, turn by turn) and was NOT used where it differs. -->
 <h2 id="combat-round-and-phases">Combat Round and Phases</h2>
 <div class="attr-prose attr-prose--single">
 
@@ -60,8 +60,9 @@
 <li>A combat round is <strong>30 seconds</strong>. It has <strong>5 phases</strong> of 6 seconds each.</li>
 <li>At the start of every round each character rolls initiative: <strong>1d100 + AGI MP</strong>. Initiative sets the order of the phases.</li>
 <li>Phases are interleaved. In each phase, every character acts in initiative order, then the next phase begins.</li>
-<li>A tie on initiative goes to the higher raw AGI stat, then the higher DEX MP, then the higher raw DEX stat.</li>
-<li>A character who joins a fight in the middle of a round acts from the next phase, last in the order, until the next round’s initiative roll.</li>
+<li>A tie on initiative goes to the higher raw AGI stat, then the higher DEX MP, then the higher raw DEX stat. If the characters are still tied after raw DEX, their actions happen at the same time.</li>
+<li>There are no hold phases. Instead, you may <strong>delay</strong> to act after someone with a lower initiative: an operator who rolled 95 can choose to go after one who rolled 55, and then acts on 54 in every phase of that round. You can always move lower in the initiative order, but never back up again during that round.</li>
+<li>A character who joins a fight in the middle of a round comes in on their own rolled initiative, at the phase the battle is in. Preferably, they rolled initiative earlier and spent their earlier phases getting there, for example reaching and cycling an airlock before entering the fight.</li>
 </ul>
 <h3>Spending phases</h3>
 <ul>
@@ -69,7 +70,8 @@
 <li>Some actions take the whole round, all 5 phases: using your full movement to accelerate or decelerate the most you can, a complex combat maneuver, and a complex skill. <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span></li>
 <li>Pointing a weapon at a target takes 1 phase.</li>
 <li>A character makes at most <strong>3 attack rolls</strong> a round. An off-hand attack counts. A burst counts as one roll.</li>
-<li>A reaction (a parry, a dodge or another defense) costs <strong>1 of your unspent phases</strong> this round. With none left, you cannot react. Phases you do not spend are lost at the end of the round, so holding phases to react costs you something.</li>
+<li>A reaction (a parry, a dodge or another defense) costs <strong>1 phase</strong>. With no phases left, you cannot react. Phases you do not spend are lost at the end of the round.</li>
+<li><strong>Banked reactions:</strong> you may spend a phase in advance to bank a reaction, such as a dodge. A banked reaction is kept until you use it, including across the end of a round into the next one. Banking it costs the phase you could have used for something else.</li>
 </ul>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Phase costs">
@@ -96,6 +98,8 @@
 <ul>
 <li>To start an action that takes more than one phase, declare that you are starting it. Declare each phase that continues it.</li>
 <li>The phases must be contiguous, each building toward the action. The completion can land in the next round.</li>
+<li><strong>When you roll:</strong> on the starting phase you declare that you are <em>preparing</em> the action. On the phase that completes it, you declare that you are <em>executing</em> it, and the roll is made then. If the completing phase falls in the next round, initiative is rolled for that round first, and you execute the action on your phase in the new order.</li>
+<li><strong>Ending it early:</strong> a multi-phase action can end at any phase, by your choice or by circumstances: the target moves out of reach, you are stunned or otherwise debilitated, or you see a better target. You then take a different action on that phase.</li>
 </ul>
 <div class="attr-formula rule-example">
 <p><strong>Example: one round</strong> <em>(example values, not canon)</em></p>
@@ -107,15 +111,20 @@
 <li>Phase 5: nothing else is spent. The last unspent phase is lost when the round ends. The Operator has used 2 of 3 attack rolls.</li>
 </ul>
 </div>
+<div class="attr-formula rule-example">
+<p><strong>Example: a Charge across a round boundary</strong> <em>(example values, not canon)</em></p>
+<ul>
+<li>Round 3, phase 4: Bruce spends a phase to bank a dodge, because he expects an attack.</li>
+<li>Round 3, phase 5 (the last phase): Bruce declares that he is preparing a Charge. A Charge takes 2 phases, so it cannot finish in round 3.</li>
+<li>Round 4 begins, and initiative is rolled again. Before Bruce’s first phase, a boarder swings a stun baton at him. Bruce uses his banked dodge and makes the contested roll.</li>
+<li>On his first phase in round 4, Bruce declares that he is executing the Charge, and the attack is rolled. If the target had moved out of reach, or Bruce chose a better target, the Charge would end and he would take a different action.</li>
+</ul>
+</div>
 <div class="rule-open">
 <p><strong>Open</strong> (not ruled yet)</p>
 <ul>
-<li>When the roll for a multi-phase action is made (at the start, at the end, or each phase); what breaking the chain costs; whether a reaction, damage or an interruption breaks it; whether a chain can reach a third round; whether a player can abandon it.</li>
-<li>A character who joins a fight in phase 5.</li>
-<li>A tie that is still level after raw AGI, DEX MP and raw DEX.</li>
 <li>What counts as a “complex” maneuver or skill.</li>
 <li>Whether a parry and riposte (DC 70) costs 1 reaction phase or 2.</li>
-<li>When a stun lock starts and ends within the round, and whether a locked target also loses its reactions.</li>
 <li>Phase costs for skill use, Pilot and Medic actions, and for a ranged feint, are not set.</li>
 </ul>
 </div>
@@ -123,7 +132,7 @@
 </div>
 
 
-<!-- SECTION 2 of 6: Movement. Sources: R-549, R-550, R-552, R-553, R-554, R-555, outbox/xo-combat-movement-player-text.txt (numbers approved by R-555). Step names Surge/Overdrive stay [P] pending the Cultural Commissar. -->
+<!-- SECTION 2 of 6: Movement. Sources: R-549, R-550, R-552, R-553, R-554, R-555, outbox/xo-combat-movement-player-text.txt (numbers approved by R-555). Step names Surge and Overdrive approved by Tully, R-733 (2026-12-18). -->
 <h2 id="movement">Movement</h2>
 <div class="attr-prose attr-prose--single">
 
@@ -158,12 +167,12 @@
 <tr><th scope="row">Jog</th><td>20 (66)</td><td>None</td></tr>
 <tr><th scope="row">Run</th><td>30 (98)</td><td>1 rank in the Athletics Child that applies</td></tr>
 <tr><th scope="row">Sprint</th><td>45 (148)</td><td>2 ranks in the Athletics Child that applies</td></tr>
-<tr><th scope="row">Surge <span class="p-tag" title="Name pending review by the PARSEC Cultural Commissar">[P] name under review</span></th><td>65 (213)</td><td>Open space and a Longreach pack only. Step roll target 85. A hit at Surge is Critical.</td></tr>
-<tr><th scope="row">Overdrive <span class="p-tag" title="Name pending review by the PARSEC Cultural Commissar">[P] name under review</span></th><td>90 (295)</td><td>Open space and a Longreach pack only. Step roll target 100. A hit at Overdrive is Dying.</td></tr>
+<tr><th scope="row">Surge</th><td>65 (213)</td><td>Open space and a Longreach pack only. Step roll target 85. A hit at Surge is Critical.</td></tr>
+<tr><th scope="row">Overdrive</th><td>90 (295)</td><td>Open space and a Longreach pack only. Step roll target 100. A hit at Overdrive is Dying.</td></tr>
 </tbody>
 </table>
 </div>
-<p>The rank gates are hard gates. More ranks never raise your top speed; they make the rolls below easier. An alternative pair of names for the two steps past Sprint, Boost and Burn, is also under review.</p>
+<p>The rank gates are hard gates. More ranks never raise your top speed; they make the rolls below easier.</p>
 <h3>Gaining and losing steps</h3>
 <p>Spend a phase moving to gain steps. If you spend no phase moving, you lose steps (momentum), except in free fall, where you keep gliding at the same speed for free.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
@@ -250,8 +259,7 @@
 <p><strong>Open</strong> (not ruled yet)</p>
 <ul>
 <li>How an Impact or fall turns into damage. Bands set the number of weapon dice, and an Impact has no weapon die, so the dice for an Impact are not set (see Damage, Wounds and Armor).</li>
-<li>The names of the two steps past Sprint (Surge and Overdrive, or Boost and Burn), pending the PARSEC Cultural Commissar.</li>
-<li>When the roll for a multi-phase action is made, and the interruption rules (see Combat Round and Phases).</li>
+
 </ul>
 </div>
 
@@ -494,7 +502,7 @@
 <tr><th scope="row">Charge</th><td>2 phases. Phase 1: move at Run or Sprint, starting at least 10 m away, and end next to the target. Phase 2: a plain attack (DC 55) with a +20 Assist, inside the +30 cap. The defender parries or dodges as for any attack.</td><td>A Charge that misses by 26 or more, or on a natural 01-05, leaves you open <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. No Charge where the band’s top step is below Run (Super gravity) <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. In free fall the Administrator calls any Impact <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
 <tr><th scope="row">Shove</th><td>A plain attack (DC 55, 1 phase) that does no damage. Net MN 1+: the target is pushed 2 m and loses 1 speed step. Net MN 3+: it also unlocks locked mag-boots.</td><td>Shove uses STR <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A shoved target cannot gain a step in its next move phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A tethered or boot-locked target is not moved, only unbraced at MN 3+ <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
 <tr><th scope="row">Disarm</th><td>DC 85 on every ladder (3 phases, 4 ranks). Needs net MN 1+. A weapon on a mag-grip or tether cannot be disarmed.</td><td>The weapon lands 2 m away <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Taking it up again costs 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. The defender picks which weapon is struck when holding two <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Stat tags: Blunt STR, Chain AGI, Unarmed STR, Zero-G AGI <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
-<tr><th scope="row">Called shot</th><td>DC 70 on every ladder (2 phases, 2 ranks). Its effect is the one in Damage, Wounds and Armor: it ignores 1 armor step <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td><td>The location list (limb, weapon arm, head or visor, torso) <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. How Called shot and Blunt’s Limb strike relate.</td></tr>
+<tr><th scope="row">Called shot</th><td>DC 70 on every ladder (2 phases, 2 ranks). Its effect is the one in Damage, Wounds and Armor: it ignores 1 armor step.</td><td>The location list (limb, weapon arm, head or visor, torso) <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. How Called shot and Blunt’s Limb strike relate.</td></tr>
 <tr><th scope="row">Two weapons</th><td>A weapon in each hand: one off-hand attack in the same phase as the main attack, at -20. Needs 2 ranks in the discipline. Each attack roll counts toward the cap of 3 a round.</td><td>The -20 applies after the +30 cap <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A parry uses the better of the two weapon tiers <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Not usable unbraced in free fall <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</td></tr>
 </tbody>
 </table>
@@ -508,9 +516,8 @@
 </ul>
 <h3>Stun and pulled blows</h3>
 <ul>
-<li>The stun baton uses Melee (Blunt). A Contact lay that lands (net MN 0 or better) locks an unsuited, uninsulated target for <strong>one round</strong>, with no damage dice <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. A target cannot be stun-locked two rounds in a row.</li>
-<li>Stun does not work through a vacc suit or insulation. Against a sealed suit a stun weapon hits like a light club.</li>
-<li>Restraint (tether, cuffs, foam) must follow at once in zero-g, because a locked-up target drifts.</li>
+<li>The stun baton uses Melee (Blunt). A stun hit that penetrates leaves the target <strong>incapacitated</strong>, with no damage dice. The full rules, including penetration by suit, duration, repeats and EMP, are in <a href="#stun-and-emp">Stun and EMP</a>.</li>
+<li>A stun baton can also be swung as an ordinary club: that is a normal Melee (Blunt) attack with club damage against armor, including against a suit the needles cannot penetrate.</li>
 </ul>
 <h3>Suits and vacuum</h3>
 <ul>
@@ -533,7 +540,7 @@
 <p><strong>Open</strong> (not ruled yet)</p>
 <ul>
 <li>Whether a multi-phase maneuver, a Charge, a Shove, a Disarm, a Called shot or a riposte counts as more than one attack roll under the cap of 3.</li>
-<li>Whether a Charge may cross a round boundary, and whether a failed setup applies a penalty to the next attack.</li>
+<li>Whether a failed setup applies a penalty to the next attack.</li>
 <li>How a pulled blow works now that there are no extra dice from MN.</li>
 <li>How a blade’s breach on a soft suit and the suit leak of the Damage section fit together.</li>
 <li>What the Sweep and Hip throw (DC 70) do that a Shove does not.</li>
@@ -545,7 +552,88 @@
 </div>
 
 
-<!-- SECTION 5 of 6: Ranged. Sources: R-583 to R-597, R-576 to R-582 carry-overs, R-564, outbox/xo-ranged-rules-player-text.txt, PARSEC Tech consult ranged-bands-reloads-recoil-2026-12-15.md (distances adopted by R-594, gloved reloads R-597). Weapon names are Tech's catalog names. -->
+<!-- SECTION: Stun and EMP. Sources: R-679 to R-694, R-718 to R-727; [P] tags dropped by R-726. Weapon-specific details (energized vs blunt baton, EMP weapon stats) belong to the later Equipment chapter (R-712). -->
+<h2 id="stun-and-emp">Stun and EMP</h2>
+<div class="attr-prose attr-prose--single">
+
+<h3>Stun weapons</h3>
+<ul>
+<li>The stun baton and the Snap and Snap Wireless stun probes deliver their charge through needles. The Hush sleep needler works the same way. The needles can penetrate a Basic Ship Suit.</li>
+<li>The stun baton uses Melee (Blunt).</li>
+<li>A stun hit that penetrates puts the target in an <strong>incapacitated</strong> state, with no damage dice. In zero-g the incapacitated target keeps drifting on its momentum; under gravity it collapses to the ground.</li>
+<li>An incapacitated target has no reactions, such as a parry or a dodge, while incapacitated.</li>
+</ul>
+<h3>Penetration</h3>
+<p>Each net MN (+10 margin, starting at +6) is 1 raise. Armored suits need raises on the hit before the needles get through, and the more armor, the more raises.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Stun needle penetration by suit">
+<thead><tr><th scope="col">Suit</th><th scope="col" class="attr-col-num">Raises needed to penetrate</th><th scope="col" class="attr-col-num">Margin needed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unsuited target</th><td class="attr-col-num">0</td><td class="attr-col-num">-5 or better</td></tr>
+<tr><th scope="row">Basic Ship Suit</th><td class="attr-col-num">0</td><td class="attr-col-num">-5 or better</td></tr>
+<tr><th scope="row">Standard Work Suit</th><td class="attr-col-num">1</td><td class="attr-col-num">+6</td></tr>
+<tr><th scope="row">Heavy Duty Exosuit</th><td class="attr-col-num">2</td><td class="attr-col-num">+16</td></tr>
+<tr><th scope="row">Tactical Boarding Suit</th><td class="attr-col-num">3</td><td class="attr-col-num">+26</td></tr>
+<tr><th scope="row">Crimson Plate</th><td class="attr-col-num">4</td><td class="attr-col-num">+36</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>A stun hit that lands but does not have enough raises to penetrate has <strong>no stun effect</strong>.</li>
+<li>A stun baton swung as an ordinary club is a normal Melee (Blunt) attack and deals club damage against armor, including against a suit the needles cannot penetrate.</li>
+<li>How armor features (kinetic or heavy kinetic) or a Bodyprint change these raises is left to the later Equipment chapter. Until then, the base suit raises above apply.</li>
+</ul>
+<h3>How long incapacitation lasts</h3>
+<ul>
+<li>Incapacitation starts from the phase the hit lands and runs in full rounds of 5 phases.</li>
+<li>A penetrating hit incapacitates for <strong>2 rounds</strong> (10 phases, 1 minute), plus <strong>2 rounds for each leftover raise</strong>. Raises used to penetrate do not add to the duration.</li>
+<li>Hush sleep lasts as long as stun: 2 rounds for a hit, plus 2 rounds for each leftover raise.</li>
+<li><strong>Natural 96-00:</strong> a natural 96-00 always penetrates. If it has fewer total raises than the suit needs, it penetrates with 0 leftover raises, for the base 2 rounds. Otherwise, subtract the suit’s penetration raises first, work out 2 + 2 for each leftover raise, and <strong>double that total once</strong>.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Stun duration by leftover raises">
+<thead><tr><th scope="col" class="attr-col-num">Leftover raises</th><th scope="col" class="attr-col-num">Rounds</th><th scope="col" class="attr-col-num">On a natural 96-00</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">1</th><td class="attr-col-num">4</td><td class="attr-col-num">8</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">6</td><td class="attr-col-num">12</td></tr>
+<tr><th scope="row">3</th><td class="attr-col-num">8</td><td class="attr-col-num">16</td></tr>
+<tr><th scope="row">4</th><td class="attr-col-num">10</td><td class="attr-col-num">20</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Repeats, leaks and waking early</h3>
+<ul>
+<li>A target can be stunned again once they recover. The old rule that a target could not be stun-locked two rounds in a row no longer applies.</li>
+<li>A stun can also be applied again to a target who is already incapacitated. The new duration is added to the rounds remaining.</li>
+<li>Stun or sleep needles that penetrate a suit cause a <strong>small leak</strong>, which starts the small-leak clock of 60 rounds (see Medical Care, suit leaks). A slap patch seals it in 1 phase.</li>
+<li>An adjacent ally can bring a stunned or sleeping target out of it early: the ally spends 1 phase and rolls Medic (First Aid) against 55.</li>
+</ul>
+<div class="attr-formula rule-example">
+<p><strong>Example: a stun baton against a Work Suit</strong> <em>(example values, not canon)</em></p>
+<ul>
+<li>A marine (Melee (Blunt) +35) strikes a dock worker in a Standard Work Suit with a stun baton, against DC 55.</li>
+<li>The marine rolls 95: 95 + 35 = 130, margin +75, which is 7 raises. The Work Suit needs 1 raise to penetrate, leaving 6 leftover raises: 2 + 12 = 14 rounds incapacitated.</li>
+<li>If the marine had rolled a natural 97 with the same total, the duration would be doubled once, to 28 rounds.</li>
+<li>Four raises against a Work Suit leave 3 leftover raises: 2 + 6 = 8 rounds. On a natural 96-00 that is 16 rounds.</li>
+<li>A hit with 0 raises against the Work Suit lands but does not penetrate, so it has no stun effect. Swung as a club instead, the baton would deal normal club damage against the suit’s armor.</li>
+<li>The needles leave a small leak in the Work Suit: 60 rounds of make-up gas unless it is patched. A nearby ally can wake the worker early by spending 1 phase on Medic (First Aid) against 55.</li>
+</ul>
+</div>
+<h3>EMP</h3>
+<ul>
+<li>EMP weapons use electromagnetic pulses to disable the electronics of a target. A vacc suit whose life support, servos or other systems that give it strength are disabled fails.</li>
+<li>A vacc suit that fails to EMP <strong>shuts down and restarts after 1d6 rounds</strong>.</li>
+<li>During the shutdown, heating, comms and servos are out. Powered suits lock until restart.</li>
+<li>In vacuum, the suit’s air reserve holds during the shutdown, so the wearer takes no hypoxia or vacuum harm in those 1d6 rounds.</li>
+<li><strong>Hardened gear ignores EMP.</strong> Military issue gear is hardened. Civilian suits or gear can buy EMP hardening at +40% cost.</li>
+<li>EMP weapon stats, range and the skill used belong to the later Equipment chapter.</li>
+</ul>
+
+</div>
+
+
+<!-- SECTION 5 of 6: Ranged. Sources: R-583 to R-597, R-576 to R-582 carry-overs, R-564, outbox/xo-ranged-rules-player-text.txt, PARSEC Tech consult ranged-bands-reloads-recoil-2026-12-15.md (distances adopted by R-594, gloved reloads R-597). Weapon names are Tech's catalog names. R-712, R-737, R-738 and R-741: weapon-specific effects, recoil, Heavy zero-g bracing and per-weapon range increments belong to the Equipment chapter; laser pulses are one roll. -->
 <h2 id="ranged">Ranged</h2>
 <div class="attr-prose attr-prose--single">
 
@@ -584,7 +672,7 @@
 </tbody>
 </table>
 </div>
-<p>The distances are the weapon’s own, listed below (band = the farthest distance in meters for that band). A dash means that band does not exist for the weapon.</p>
+<p>The distances are the weapon’s own, listed below (band = the farthest distance in meters for that band). A dash means that band does not exist for the weapon. Range increments depend on the weapon, and each weapon’s increments are set in the Equipment chapter.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Range band distances in meters">
 <thead><tr><th scope="col">Weapon (Child)</th><th scope="col" class="attr-col-num">Band 1 (DC 40)</th><th scope="col" class="attr-col-num">Band 2 (55)</th><th scope="col" class="attr-col-num">Band 3 (70)</th><th scope="col" class="attr-col-num">Band 4 (85)</th><th scope="col" class="attr-col-num">Band 5 (100)</th><th scope="col">Note</th></tr></thead>
@@ -610,9 +698,9 @@
 </tbody>
 </table>
 </div>
-<p>Still proposed, each added to the shot’s DC: a shooter who is moving +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, a target moving fast +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, darkness without sensors +20 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, and zero-g without bracing +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Mist and smoke act on the attack side, not as armor: a shot through mist takes -20 to hit with a laser <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<p>Still proposed, each added to the shot’s DC: a shooter who is moving +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, a target moving fast +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, darkness without sensors +20 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>, and zero-g without bracing +10 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Mist and smoke act on the attack side, not as armor: a shot through mist takes -20 to hit with a laser.</p>
 <h3>Phases</h3>
-<p>A snap shot costs 1 phase. An aimed shot costs 2. A reload costs 2, and a Launcher or Heavy reload costs 4. A character makes at most 3 attack rolls in a round, and a burst is 1 roll. An off-hand attack with a second weapon takes -20 and needs 2 ranks <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>.</p>
+<p>A snap shot costs 1 phase. An aimed shot costs 2. A reload costs 2, and a Launcher or Heavy reload costs 4. A character makes at most 3 attack rolls in a round, and a burst is 1 roll. Laser pulses count as a single burst roll, not one roll for each pulse. An off-hand attack with a second weapon takes -20 and needs 2 ranks <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>.</p>
 <h3>Defense and cover</h3>
 <ul>
 <li>A target may dodge a shot with Athletics (Agility) against 55, for 1 phase. A target in zero-g without footing may still dodge, at -20.</li>
@@ -624,6 +712,13 @@
 <li><strong>Called shot:</strong> 2 phases, and +15 to the range DC. Its effect is in Damage, Wounds and Armor.</li>
 <li><strong>Suppression or covering fire:</strong> Ranged Combat, the Child of the weapon in use. Target and effect are <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span> and not yet set.</li>
 <li><strong>Burst and auto-fire:</strong> not written yet.</li>
+</ul>
+<h3>Weapon details in the Equipment chapter</h3>
+<ul>
+<li>A weapon may have specifics of its own, set in the later Equipment chapter: for example, an energized stun baton against a blunt baton that uses only the kinetic energy of the swing, a pistol that fires microwaves instead of a laser, or a ballistic rifle that fires molten metal instead of solid rounds.</li>
+<li>Recoil and kickback, including the change in velocity from firing, belong to the Equipment chapter. A powder-fired projectile may behave differently from a magnetically driven needle.</li>
+<li>Whether a Heavy weapon needs bracing in zero-g depends on how it propels its projectile: a self-propelled missile leaves the launcher slowly and then drives itself, while a chemical-explosive or magnetically propelled round is different. This is detailed per weapon in the Equipment chapter.</li>
+<li>Range increments depend on the weapon and are set in the Equipment chapter. The five difficulty bands (DC 40, 55, 70, 85 and 100) stay as above.</li>
 </ul>
 <h3>Reloads</h3>
 <ul>
@@ -665,9 +760,9 @@
 <ul>
 <li>Whether a shooter with too few ranks may fire at long range with a penalty instead of being barred, and whether Parent ranks count toward the gate.</li>
 <li>Which end of Tech’s time ranges applies to reloads: the short end or the long end.</li>
-<li>Recoil, including zero-g recoil. Burst drift in free fall, the bracing needed to fire a heavy weapon in zero-g, and whether laser pulses count as a burst are all unanswered.</li>
+<li>Burst drift in free fall.</li>
 <li>Whether a spotter’s or an ally’s Assist may join the tier and the aim.</li>
-<li>Whether a weapon has a maximum range beyond which it cannot fire.</li>
+<li>Whether a weapon has a maximum range beyond which it cannot fire. This is a weapon detail for the Equipment chapter.</li>
 <li>Whether the gloved times also apply to bow nocking or to an ungloved shooter in free fall.</li>
 </ul>
 </div>
@@ -675,7 +770,7 @@
 </div>
 
 
-<!-- SECTION 6 of 6: Damage, Wounds and Armor. Sources: R-598 to R-631, with R-610 to R-619 superseding parts of R-598 to R-602 and R-615 as Tully's own text; R-614 and R-619: 0 VIT = mortal = Dying. Tables: PARSEC Tech consults armor-weapon-classes-2026-12-15.md (R-604) and melee-weapon-dice-2026-12-15.md (R-628, R-629, R-630). -->
+<!-- SECTION 6 of 6: Damage, Wounds and Armor. Sources: R-598 to R-631, with R-610 to R-619 superseding parts of R-598 to R-602 and R-615 as Tully's own text; R-614 and R-619: 0 VIT = mortal = Dying. Locked by R-726 (all [P] tags dropped). R-713, R-715 and Medical Care: live VIT, bleeding and recovery are on the Medical Care page. Tables: PARSEC Tech consults armor-weapon-classes-2026-12-15.md (R-604) and melee-weapon-dice-2026-12-15.md (R-628, R-629, R-630). -->
 <h2 id="damage-wounds-and-armor">Damage, Wounds and Armor</h2>
 <div class="attr-prose attr-prose--single">
 
@@ -686,6 +781,7 @@
 <li><strong>Read the band</strong> from W (table below). If armor drives W below 0, the hit glances off and does no damage.</li>
 <li><strong>Roll the weapon dice.</strong> The band sets how many dice. The weapon sets the size of each die. Subtract the target’s armor steps from <em>each die</em>. A die cannot go below 0. Add the dice: that is the damage.</li>
 <li><strong>Roll a d6</strong> to pick the stat: 1-3 STR, 4-6 AGI. Roll it once per hit. All of that hit’s damage goes to that stat. When it reaches 0, the rest carries to the other stat <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>. When STR and AGI are both 0, damage goes to VIT.</li>
+<li><strong>Live VIT:</strong> each time STR, AGI or both take damage, total VIT is worked out again from the current STR and AGI, so VIT drops as they do. See Medical Care.</li>
 <li><strong>Check the suit.</strong> A hit that does damage after armor makes a suit leak.</li>
 </ol>
 <p>Damage is the lasting loss. There is no after-fight roll. Armor works twice: it lowers W, and it lowers every die.</p>
@@ -709,10 +805,10 @@
 <thead><tr><th scope="col">W</th><th scope="col">Band</th><th scope="col" class="attr-col-num">Weapon dice</th></tr></thead>
 <tbody>
 <tr><th scope="row">Below 0</th><td>Glances off</td><td class="attr-col-num">No damage</td></tr>
-<tr><th scope="row">0 to 3</th><td>Minor</td><td class="attr-col-num">1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
-<tr><th scope="row">4</th><td>Serious</td><td class="attr-col-num">2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
-<tr><th scope="row">5</th><td>Critical</td><td class="attr-col-num">3 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
-<tr><th scope="row">6 or more</th><td>Dying</td><td class="attr-col-num">4 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
+<tr><th scope="row">0 to 3</th><td>Minor</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">4</th><td>Serious</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">5</th><td>Critical</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">6 or more</th><td>Dying</td><td class="attr-col-num">4</td></tr>
 </tbody>
 </table>
 </div>
@@ -722,9 +818,9 @@
 <table class="attr-table attr-table--wide" aria-label="Injury">
 <thead><tr><th scope="col">Stat at 0</th><th scope="col">Injury</th><th scope="col">Effect</th></tr></thead>
 <tbody>
-<tr><th scope="row">STR or AGI</th><td>Serious injury</td><td>-10 to all rolls <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
-<tr><th scope="row">STR and AGI both</th><td>Critical injury</td><td>-20 to all rolls, and movement is limited to a Walk <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td></tr>
-<tr><th scope="row">VIT</th><td>Mortal injury</td><td>The same as Dying: you are down and on the bleed-out clock (default 5 minutes <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>).</td></tr>
+<tr><th scope="row">STR or AGI</th><td>Serious injury</td><td>-10 to all rolls</td></tr>
+<tr><th scope="row">STR and AGI both</th><td>Critical injury</td><td>-20 to all rolls, and movement is limited to a Walk</td></tr>
+<tr><th scope="row">VIT</th><td>Mortal injury</td><td>The same as Dying: you are down and bleeding. There is no fixed death clock: each round you lose 1-3 points of VIT until VIT reaches -20 or the bleeding is stopped (see Medical Care).</td></tr>
 </tbody>
 </table>
 </div>
@@ -751,33 +847,33 @@
 </tbody>
 </table>
 </div>
-<p>When a feature is on a suit, the suit’s steps are the higher of its base steps and the feature’s, <strong>capped at 3</strong>. The armor levels light 1, plate 2 and heavy 3 are <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. The per-suit values above are PARSEC Tech’s, adopted as written.</p>
+<p>When a feature is on a suit, the suit’s steps are the higher of its base steps and the feature’s, <strong>capped at 3</strong>. The armor levels light 1, plate 2 and heavy 3 are. The per-suit values above are PARSEC Tech’s, adopted as written.</p>
 <h3>Weapon class and dice</h3>
-<p>Weapon class adds to W (sidearm 0, rifle +1, heavy +2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>), and also sets the die: sidearm d6, rifle d8, heavy d10. Class therefore raises damage three ways: more W, more dice, and a bigger die.</p>
+<p>Weapon class adds to W (sidearm 0, rifle +1, heavy +2), and also sets the die: sidearm d6, rifle d8, heavy d10. Class therefore raises damage three ways: more W, more dice, and a bigger die.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Ranged weapon classes">
 <thead><tr><th scope="col">Class</th><th scope="col" class="attr-col-num">W steps</th><th scope="col" class="attr-col-num">Die</th><th scope="col">Weapons</th></tr></thead>
 <tbody>
-<tr><th scope="row">Sidearm</th><td class="attr-col-num">0 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d6</td><td>Deckhand, Lockerline sidearm, Duelist, Glint. The Hush needler and the Snap stun pistols do no wound against a sealed suit.</td></tr>
-<tr><th scope="row">Rifle</th><td class="attr-col-num">+1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d8</td><td>Boarder, Breaker-C, Lunar Pattern, Kickless, Forge Carbine, Ironside, Longreach, Lantern.</td></tr>
-<tr><th scope="row">Heavy</th><td class="attr-col-num">+2 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td class="attr-col-num">d10</td><td>Rattlebrace, Doorknocker, Forge Hammer, Furnace, Gaffer-P (if it damages), Thunderhead.</td></tr>
-<tr><th scope="row">No damage</th><td class="attr-col-num">&mdash;</td><td class="attr-col-num">No dice</td><td>Foamer, Mistcaster. Stun probes and sleep needlers fail against any sealed suit.</td></tr>
+<tr><th scope="row">Sidearm</th><td class="attr-col-num">0</td><td class="attr-col-num">d6</td><td>Deckhand, Lockerline sidearm, Duelist, Glint. The Hush needler and the Snap stun pistols do no wound damage; they incapacitate when their needles penetrate (see Stun and EMP).</td></tr>
+<tr><th scope="row">Rifle</th><td class="attr-col-num">+1</td><td class="attr-col-num">d8</td><td>Boarder, Breaker-C, Lunar Pattern, Kickless, Forge Carbine, Ironside, Longreach, Lantern.</td></tr>
+<tr><th scope="row">Heavy</th><td class="attr-col-num">+2</td><td class="attr-col-num">d10</td><td>Rattlebrace, Doorknocker, Forge Hammer, Furnace, Gaffer-P (if it damages), Thunderhead.</td></tr>
+<tr><th scope="row">No damage</th><td class="attr-col-num">&mdash;</td><td class="attr-col-num">No dice</td><td>Foamer, Mistcaster. Stun probes and sleep needlers incapacitate only when their needles penetrate the suit (see Stun and EMP).</td></tr>
 </tbody>
 </table>
 </div>
-<p>Melee weapons add W steps the same way: light 0, heavy or two-handed +1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>. Melee dice are d6 for a light weapon and d8 for a heavy or two-handed one <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<p>Melee weapons add W steps the same way: light 0, heavy or two-handed +1. Melee dice are d6 for a light weapon and d8 for a heavy or two-handed one.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Melee weapons">
 <thead><tr><th scope="col">Die</th><th scope="col" class="attr-col-num">W steps</th><th scope="col">Weapons</th></tr></thead>
 <tbody>
 <tr><th scope="row">d6</th><td class="attr-col-num">0</td><td>Deck knife, Suitcutter, Boarding knife, Peacekeeper baton, Warden baton, Monkey line, Stinger</td></tr>
-<tr><th scope="row">d8</th><td class="attr-col-num">+1 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span></td><td>Courtier, Spanner, Hatchbreaker, Cargo chain, Forge Blade (the Crimson Guard signature weapon)</td></tr>
+<tr><th scope="row">d8</th><td class="attr-col-num">+1</td><td>Courtier, Spanner, Hatchbreaker, Cargo chain, Forge Blade (the Crimson Guard signature weapon)</td></tr>
 <tr><th scope="row">No damage</th><td class="attr-col-num">&mdash;</td><td>Grapple glove: counts as Unarmed</td></tr>
 </tbody>
 </table>
 </div>
 <ul>
-<li>Stun batons and the Stinger cannot stun through a sealed suit; against one they hit like light clubs.</li>
+<li>Stun batons and the Stinger stun through a suit only if the hit has enough raises to penetrate it (see Stun and EMP). A stun baton swung as a club deals club damage against armor.</li>
 <li>Vibro blades cut soft suits but not armor. Kinetic plate stops blades except at joints and seals (see Seam cut).</li>
 <li>Modules (stun, vibro edge, molecular edge) do not change the die.</li>
 </ul>
@@ -791,23 +887,23 @@
 </tbody>
 </table>
 </div>
-<p>Average per hit, with no armor, by band (Minor 1 die, Serious 2, Critical 3, Dying 4 <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>): d6 3.5, 7, 10.5, 14. d8 4.5, 9, 13.5, 18. d10 5.5, 11, 16.5, 22. An average of 3.5 is the Minor sidearm hit; an unarmored target hit by a heavy weapon at MN 3 is W 5, which is 3d10, average 16.5.</p>
+<p>Average per hit, with no armor, by band (Minor 1 die, Serious 2, Critical 3, Dying 4): d6 3.5, 7, 10.5, 14. d8 4.5, 9, 13.5, 18. d10 5.5, 11, 16.5, 22. An average of 3.5 is the Minor sidearm hit; an unarmored target hit by a heavy weapon at MN 3 is W 5, which is 3d10, average 16.5.</p>
 <h3>Ignoring armor</h3>
 <ul>
-<li>A <strong>Called shot</strong> ignores 1 armor step <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li>A <strong>Called shot</strong> ignores 1 armor step.</li>
 <li>The <strong>Doorknocker</strong> ignores 1 kinetic armor step. It does not change the energy steps and applies to no other weapon.</li>
 <li>An ignored step applies both to W and to each die.</li>
 </ul>
 <h3>Leaks</h3>
-<p>Any hit that does damage after armor makes a suit leak, whether the suit is soft or armored. A slap patch seals a leak in 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</p>
+<p>Any hit that does damage after armor makes a suit leak, whether the suit is soft or armored. A slap patch seals a leak in 1 phase.</p>
 <div class="attr-formula rule-example">
 <p><strong>Example: three hits</strong> <em>(example values, not canon)</em></p>
 <p>A boarder with a rifle (class +1, d8) fires at the Operator, who wears a Heavy Duty Exosuit (kinetic 1). The Operator’s STR is 62 and AGI is 55.</p>
 <ul>
-<li><strong>Hit 1.</strong> Net margin 31 is MN 3. W = 3 - 1 + 1 = 3, which is Minor: 1d8. The roll is 6, less 1 armor, for 5 damage. The d6 gives 2, so STR: 62 becomes 57. The hit did damage after armor, so the suit leaks. A slap patch takes 1 phase <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li><strong>Hit 1.</strong> Net margin 31 is MN 3. W = 3 - 1 + 1 = 3, which is Minor: 1d8. The roll is 6, less 1 armor, for 5 damage. The d6 gives 2, so STR: 62 becomes 57. The hit did damage after armor, so the suit leaks. A slap patch takes 1 phase.</li>
 <li><strong>Hit 2.</strong> Net margin 52 is MN 5. W = 5 - 1 + 1 = 5, which is Critical: 3d8. The rolls are 7, 2 and 8. Each loses 1 to armor: 6, 1 and 7, for 14 damage. The d6 gives 5, so AGI: 55 becomes 41. Neither stat is at 0, so there is no injury penalty yet.</li>
 <li><strong>Hit 3.</strong> The Operator fires a Rattlebrace (heavy: +2, d10) at a boarder in Crimson Plate (kinetic 3). Net margin 60 is MN 6. W = 6 - 3 + 2 = 5, which is Critical: 3d10. The rolls are 9, 4 and 2. Each loses 3 to armor, with a floor of 0: 6, 1 and 0, for 7 damage. The d6 gives 4, so AGI.</li>
-<li>If that boarder’s AGI were 5, the 7 damage would take it to 0 with 2 left over. The 2 carries to STR <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>. AGI at 0 is a serious injury: -10 to all rolls <span class="p-tag" title="Proposed number, not yet approved by Tully">[P]</span>.</li>
+<li>If that boarder’s AGI were 5, the 7 damage would take it to 0 with 2 left over. The 2 carries to STR <span class="p-tag p-tag--reading" title="Rules Lawyer reading, not yet confirmed by Tully">[reading]</span>. AGI at 0 is a serious injury: -10 to all rolls.</li>
 </ul>
 </div>
 <div class="rule-open">
@@ -820,8 +916,7 @@
 <li>Whether a Called shot’s ignored step and the Doorknocker’s stack.</li>
 <li>Whether “the higher of the two” for an armor feature applies to kinetic and energy separately, or once for the suit.</li>
 <li>The named suit variants (for example Breaker, Sentinel, Wraith, Bastion and Mule-4X) are on PARSEC Tech’s list and are not repeated here. Several of Tech’s rows say “if stacked” or give a range, and need one final value under the cap of 3.</li>
-<li>What happens when damage continues after VIT reaches 0, and how much of STR, AGI and VIT damage is recovered. These, mental damage (DIS) and the one tenth of damage that needs more than standard treatment wait for a later Combat Operations section.</li>
-<li>Whether VIT, which Attributes works out as the average of STR and AGI, is worked out again while they are damaged.</li>
+<li>Mental damage (DIS) is covered with Blue Psychosis on the Medical Care page, which is still in review.</li>
 <li>How an Impact or fall is rolled, since it has no weapon die.</li>
 <li>The cost of buying back VIT, given the damage a hit now does.</li>
 </ul>
@@ -829,14 +924,7 @@
 
 </div>
 <!-- ============================================================ -->
-<!-- PLACEHOLDER (not visible): Combat Operations - Medical.        -->
-<!-- Tully will add a Medical section to Combat Operations - Ground -->
-<!-- after this draft. When it is written: add a <h2 id="medical">  -->
-<!-- section here, a contents entry in the "On this page" list      -->
-<!-- above, and a { href: "...#medical", label: "Medical" } child   -->
-<!-- in js/menu.js under Combat Operations - Ground. Deferred items -->
-<!-- for it: STR and AGI recovery, mental damage (DIS), the 1/10    -->
-<!-- of damage needing extra treatment, quick stabilize, bleed-out. -->
+<p>Injuries, bleeding, recovery, stasis, limb and organ loss, radiation, toxins, hypoxia, vacuum and pressure are covered on the <a href="medical-care.html">Medical Care</a> page.</p>
 <!-- ============================================================ -->
 
       </article>
