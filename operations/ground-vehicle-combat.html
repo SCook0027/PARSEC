@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Ground Vehicle Combat · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the ground vehicle pages; built on the parsec.css tokens. */
+.gv-page h2[id], .gv-page h3[id], .gv-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.gv-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.gv-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.gv-page ul, .gv-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.gv-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.gv-page li > ul { margin: 0.3em 0 0.3em; }
+.gv-page p { line-height: 1.55; }
+.gv-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.gv-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gv-toc ol { margin: 0; padding-left: 1.4em; }
+.gv-toc li { margin: 0 0 3px; }
+.gv-formula {
+  margin: 0 0 0.8em;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 1.08em;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.gv-example {
+  margin: 0 0 0.8em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.gv-example p { margin: 0 0 0.5em; }
+.gv-example p:last-child { margin-bottom: 0; }
+.gv-example ul { margin: 0 0 0.5em; padding-left: 1.2em; }
+.gv-example li { margin: 0 0 0.3em; }
+.veh-card {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.veh-card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 0.04em; color: var(--cyan); }
+.veh-sub { margin: 0 0 6px; color: var(--muted); }
+.veh-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 14px; align-items: start; }
+.veh-grid .attr-table-wrap { margin: 0; }
+.veh-grid table { width: 100%; }
+.veh-ops { margin: 0; }
+.veh-ops dt { font-weight: 700; color: var(--cyan); margin-top: 6px; }
+.veh-ops dd { margin: 0 0 4px; line-height: 1.45; }
+tr.derived th, tr.derived td { font-weight: 700; }
+tr.derived th { color: var(--gold); }
+.gv-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 720px) { .veh-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-root=".." data-page="operations/ground-vehicle-combat.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Ground Vehicle Combat</span>
+      </nav>
+      <h1 class="page-title">Ground Vehicle Combat</h1>
+<article class="attr-page gv-page">
+
+<p class="gv-lead">Ground Vehicle Combat covers fights between vehicles on the surface of a world, including pursuits by air or space craft. Vehicle combat uses the <strong>1-minute combat round of 5 phases, 12 seconds each</strong>, on a hex grid with altitude levels. Ground combat is assumed to take place above <strong>0.3 G</strong>; below that, surface driving gives way to ballistic hops (§2.8). Vehicle classification, stat blocks, Handling checks and Flee &amp; Pursue are covered in <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a>.</p>
+
+<nav class="gv-toc" aria-label="On this page">
+  <p class="gv-toc-title">On this page</p>
+  <ol>
+    <li><a href="#s1">Combat Time: The 1-Minute Round of 5 Phases</a></li>
+    <li><a href="#s2">Hex Grid, Altitude &amp; 5-Phase Movement</a></li>
+    <li><a href="#s3">Armor DR, Frame Damage, Cascades &amp; Component Pools</a></li>
+    <li><a href="#s4">Worked Play Example: Mars Canyon Pursuit &amp; Combat (0.38 G)</a></li>
+  </ol>
+</nav>
+
+<div class="attr-prose attr-prose--single">
+
+<!-- ===================== §1 ===================== -->
+<h2 id="s1">§1 Combat Time: The 1-Minute Round of 5 Phases</h2>
+<p>When ground vehicle operations involve combat, a round is <strong>1 minute = 5 phases of 12 seconds</strong>. Vehicles move in initiative order in each of the 5 phases, as in personal combat. Personal foot combat keeps its 30-second round of 5 six-second phases, so one vehicle combat round equals two personal combat rounds. If a vehicle fight also has Operators on foot, the Administrator runs everyone on the 1-minute vehicle round.</p>
+<ul>
+<li><strong>Outside combat</strong> (travel, survey, routine driving) there are no combat rounds; time is kept in minutes and hours as usual.</li>
+<li><strong>Flee &amp; Pursue</strong> (<a href="ground-vehicle-operations.html#s4">Ground Vehicle Operations §4</a>) also uses 1-minute pursuit rounds.</li>
+<li><strong>Bands per round:</strong> the Accel (0→Max) and Braking (Max→0) rates on a vehicle's mobility block (<a href="ground-vehicle-operations.html#s2">Ground Vehicle Operations §2.3</a>) are counted in bands per round and are used as listed.</li>
+<li><strong>Distance:</strong> 1 km/h for 1 minute (60 s) = 16.67 m = 0.167 hex of 100 m, so <strong>hexes per round = round(speed in km/h ÷ 6)</strong>.</li>
+</ul>
+
+<!-- ===================== §2 ===================== -->
+<h2 id="s2">§2 Hex Grid, Altitude &amp; 5-Phase Movement</h2>
+<p>Vehicle combat is played on a hex grid that includes altitude, so a ground vehicle pursued by an air or space craft can be tracked in three dimensions.</p>
+
+<h3 id="s2-1">2.1 Hex and altitude scale</h3>
+<ul>
+<li><strong>Horizontal hex: 100 m</strong>, flat-top (flat edge on top), so one facing points straight ahead and the six facings are 60° apart. Ground vehicles at Max move about 4 to 12 hexes a 1-minute round (lander 4, rover 7, tank 10, APC 12; §2.3).</li>
+<li><strong>Altitude levels: each 100 m high</strong>, the same as one hex, so vertical and horizontal distances count in the same units.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Altitude levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Height above ground</th><th scope="col">Typical use</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>ground</td><td>rovers, APCs, tanks, landed craft, hoppers on wheels</td></tr>
+<tr><th scope="row">1</th><td>up to 100 m</td><td>hover and skimmer craft, a hopper just after launch, nap-of-ground flight</td></tr>
+<tr><th scope="row">2</th><td>100–200 m</td><td>low strafing runs, canyon-top flight</td></tr>
+<tr><th scope="row">3</th><td>200–300 m</td><td>gunship attack runs</td></tr>
+<tr><th scope="row">4</th><td>300–400 m</td><td>approach and overwatch</td></tr>
+<tr><th scope="row">5</th><td>400–500 m</td><td>top of the tactical board</td></tr>
+<tr><th scope="row">Above 5</th><td>over 500 m</td><td>off the tactical board: tracked with the chase bands until it dives in</td></tr>
+</tbody></table></div>
+<ul>
+<li>Terrain height is counted in the same levels: a canyon wall or crater rim can be 1, 2 or more levels high.</li>
+<li>Each airborne token carries an <strong>altitude badge</strong> (0 to 5), and each vehicle token shows its facing.</li>
+</ul>
+
+<h3 id="s2-2">2.2 3D range</h3>
+<p>Count horizontal hexes <strong>H</strong> and level difference <strong>V</strong>, then:</p>
+<p class="gv-formula"><strong>Range = max(H, V) + floor(min(H, V) ÷ 2)</strong></p>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact" aria-label="3D range lookup">
+<thead><tr><th scope="col" class="attr-col-num">H (hexes)</th><th scope="col" class="attr-col-num">V (levels)</th><th scope="col" class="attr-col-num">True distance</th><th scope="col" class="attr-col-num">Range (formula)</th><th scope="col" class="attr-col-num">H + V</th><th scope="col" class="attr-col-num">max(H, V)</th></tr></thead>
+<tbody>
+<tr><td class="attr-col-num">3</td><td class="attr-col-num">1</td><td class="attr-col-num">3.16</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">4</td><td class="attr-col-num">3</td></tr>
+<tr><td class="attr-col-num">4</td><td class="attr-col-num">3</td><td class="attr-col-num">5.00</td><td class="attr-col-num"><strong>5</strong></td><td class="attr-col-num">7</td><td class="attr-col-num">4</td></tr>
+<tr><td class="attr-col-num">2</td><td class="attr-col-num">2</td><td class="attr-col-num">2.83</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">4</td><td class="attr-col-num">2</td></tr>
+<tr><td class="attr-col-num">6</td><td class="attr-col-num">2</td><td class="attr-col-num">6.32</td><td class="attr-col-num"><strong>7</strong></td><td class="attr-col-num">8</td><td class="attr-col-num">6</td></tr>
+<tr><td class="attr-col-num">1</td><td class="attr-col-num">4</td><td class="attr-col-num">4.12</td><td class="attr-col-num"><strong>4</strong></td><td class="attr-col-num">5</td><td class="attr-col-num">4</td></tr>
+<tr><td class="attr-col-num">5</td><td class="attr-col-num">3</td><td class="attr-col-num">5.83</td><td class="attr-col-num"><strong>6</strong></td><td class="attr-col-num">8</td><td class="attr-col-num">5</td></tr>
+<tr><td class="attr-col-num">0</td><td class="attr-col-num">3</td><td class="attr-col-num">3.00</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">3</td><td class="attr-col-num">3</td></tr>
+</tbody></table></div>
+<ul>
+<li>Ranged shots use five range bands at DC 40, 55, 70, 85 and 100, with rank gates at DC 70, 85 and 100.</li>
+<li>Vehicle-mounted gunnery in space uses the km range bands; on a tactical board of a few km every such shot is inside the shortest band, so altitude changes DC only for weapons whose band distances are shorter.</li>
+</ul>
+
+<h3 id="s2-3">2.3 Speed Bands on the hex grid</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Speed Bands on the hex grid">
+<thead><tr><th scope="col">Speed Band</th><th scope="col" class="attr-col-num">Hexes per 1-minute round (per phase), rover Vmax 40 km/h</th><th scope="col" class="attr-col-num">Hexes per 1-minute round (per phase), APC Vmax 70 km/h</th><th scope="col">Legal maneuver codes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stopped</th><td class="attr-col-num">0 (0)</td><td class="attr-col-num">0 (0)</td><td>S0 turns in place (tracked vehicles may pivot up to 120°: 4S0, 5S0); wheeled vehicles turn in place only at Slow or less</td></tr>
+<tr><th scope="row">Slow</th><td class="attr-col-num">2 (1 in 2 of the 5 phases)</td><td class="attr-col-num">4 (1 in 4 of the 5 phases)</td><td>distance 1, 0, −1; turns up to 120°; reverse allowed</td></tr>
+<tr><th scope="row">Cruise</th><td class="attr-col-num">4 (1 in 4 of the 5 phases)</td><td class="attr-col-num">8 (1 or 2 per phase)</td><td>distance 1 to 2 per moving phase; ending turn up to 60°; 120° only with a Handling check</td></tr>
+<tr><th scope="row">Max</th><td class="attr-col-num">7 (1 or 2 per phase)</td><td class="attr-col-num">12 (2 or 3 per phase)</td><td>distance up to 3 per moving phase; straight paths; ending turn up to 60° only after the straight run</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Hexes per round</strong> = round(band speed in km/h ÷ 6), because 1 km/h for 1 minute (60 s) is 16.67 m and a hex is 100 m (§1). Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax.</li>
+<li><strong>Other sample vehicles at Max:</strong> tank 60 km/h = 1,000 m/min = 10 hexes (2 per phase); ballistic lander on the surface 25 km/h = 417 m/min = 4 hexes (1 in 4 of the 5 phases); Mercury Rolling City 4 km/h = 67 m/min = 0.67 hex, so 1 hex every 1½ minutes (moving terrain). See the <a href="ground-vehicle-operations.html#s6">sample stat blocks</a>.</li>
+<li><strong>Momentum:</strong> the Speed Band carries from phase to phase and round to round. A vehicle changes band by at most its 0→Max rate to speed up, or its Max→0 rate to slow down, spread over the round.</li>
+<li><strong>Straight hexes before a 60° turn:</strong> Slow 0, Cruise 1, Max 2 (Earth-normal tier; §2.8 adjusts for gravity).</li>
+</ul>
+
+<h3 id="s2-4">2.4 Spreading movement across the 5 phases of the 1-minute round</h3>
+<ul>
+<li>The round's hexes are divided as evenly as possible over the 5 phases. In the 1-minute round, a rover at Cruise (4 hexes) moves 1 hex in 4 of the 5 phases; a rover at Max (7 hexes) moves 1 or 2 hexes per phase (1, 1, 2, 1, 2); an APC at Max (12 hexes) moves 2 or 3 hexes in each phase (2, 2, 3, 2, 3); a tank at Max (10 hexes) moves 2 hexes in each phase.</li>
+<li>In each phase, every vehicle moves in initiative order. A fast pursuer and a slow rover share the map without either jumping past the other between phases.</li>
+<li>Each moving phase, the driver picks one maneuver code (§2.5).</li>
+</ul>
+
+<h3 id="s2-5">2.5 The 27-code maneuver menu</h3>
+<p>Each code has three parts, for example <strong>2L2</strong>:</p>
+<ul>
+<li><strong>First digit = ending facing</strong>, counted from the starting facing: <strong>1</strong> = straight ahead (no turn), <strong>2</strong> = 60° left, <strong>3</strong> = 60° right, <strong>4</strong> = 120° left, <strong>5</strong> = 120° right.</li>
+<li><strong>Letter = path type:</strong> <strong>S</strong> = straight along the facing line (ahead, or astern for −1); <strong>L</strong> = the path shifts to the left; <strong>R</strong> = the path shifts to the right.</li>
+<li><strong>Last number = hexes moved:</strong> 3, 2, 1, 0 (turn in place) or −1 (back one hex).</li>
+</ul>
+<p>The code separates the <strong>path</strong> from the <strong>ending facing</strong>: a vehicle can move straight ahead and still end turned 60° (2S3, 3S3). No maneuver ends more than 120° from the starting facing.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="The 27 maneuver codes">
+<thead><tr><th scope="col">Codes</th><th scope="col">Path (hexes moved)</th><th scope="col">Ending facing</th></tr></thead>
+<tbody>
+<tr><th scope="row">2S3 / 1S3 / 3S3</th><td>straight ahead 3</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2S2 / 1S2 / 3S2</th><td>straight ahead 2</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2S1 / 1S1 / 3S1</th><td>straight ahead 1</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">4S0 / 2S0 / 1S0 / 3S0 / 5S0</th><td>none (turn in place)</td><td>120° left / 60° left / ahead / 60° right / 120° right</td></tr>
+<tr><th scope="row">2S-1 / 1S-1 / 3S-1</th><td>straight astern 1</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2L1 / 3L1</th><td>1 hex to the forward-left</td><td>60° left / 120° left</td></tr>
+<tr><th scope="row">2R1 / 3R1</th><td>1 hex to the forward-right</td><td>60° right / 120° right</td></tr>
+<tr><th scope="row">2L2 / 4L2</th><td>bent path: 1 hex ahead, then 1 hex forward-left</td><td>60° left / 120° left</td></tr>
+<tr><th scope="row">2R2 / 4R2</th><td>bent path: 1 hex ahead, then 1 hex forward-right</td><td>60° right / 120° right</td></tr>
+<tr><th scope="row">3L2</th><td>straight diagonal: 2 hexes along the forward-left line</td><td>60° left</td></tr>
+<tr><th scope="row">3R2</th><td>straight diagonal: 2 hexes along the forward-right line</td><td>60° right</td></tr>
+</tbody></table></div>
+<p>Which codes are legal at each Speed Band is set in §2.3.</p>
+
+<h3 id="s2-6">2.6 Climb, dive and hybrid hoppers</h3>
+<p>A climb or dive is a third path type beside S, L and R: a maneuver may trade hexes of forward movement for levels. Add <strong>U</strong> (up) or <strong>D</strong> (down) and the number of levels, for example <strong>1S2U1</strong> = ahead 2 hexes, climb 1 level, end facing ahead.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Altitude changes">
+<thead><tr><th scope="col">Altitude change</th><th scope="col">Cost</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Climb 1 level</th><td>1 hex of this phase's movement</td><td>thrust or lift must beat local gravity</td></tr>
+<tr><th scope="row">Dive 1 level</th><td>no movement cost; may add 1 hex of movement (gravity assist)</td><td>steep dives (2+ levels in one phase) need a Handling check</td></tr>
+<tr><th scope="row">Level flight</th><td>normal</td><td>—</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Winged craft in air</strong> (Pilot (Atmospheric)) must stay at Slow or faster to stay up. Dropping to Stopped in the air is a stall: it loses levels and rolls on the mishap ladder.</li>
+<li><strong>Thrust-borne craft</strong> (hoppers, Small Craft on thrusters; Pilot (Small Craft)) can hover and do not stall, but every climb and hover costs thrust. A thrust failure sends them onto a ballistic arc.</li>
+<li><strong>Hover and skimmer craft</strong> (Drive (Hover)) stay at Level 1 and cannot climb higher.</li>
+<li><strong>Thin air:</strong> on Mars winged craft need more speed or wing area; on airless Mercury, pursuit from above is by thrust craft only.</li>
+<li><strong>Hybrid hoppers:</strong> on the surface the hopper uses the ground menu and Drive. Launch lifts it from Level 0 to Level 1 or higher and switches it to Pilot (Small Craft) (Pilot (Atmospheric) when flying in air on lift). In flight it keeps its horizontal hexes per phase and changes level along its arc, steering only within its thrust. Landing is one roll with the skill of the regime it lands from; once rolling, it is back on Drive (<a href="ground-vehicle-operations.html#s1">Ground Vehicle Operations §1.3</a>).</li>
+</ul>
+
+<h3 id="s2-7">2.7 Strafing Passes for fast air and space pursuers</h3>
+<p>A craft faster than about <strong>150 km/h</strong> (more than 25 hexes a 1-minute round) does not crawl across the map hex by hex. It makes a <strong>Strafing Pass</strong>:</p>
+<ol>
+<li>It enters from a board edge at a chosen level, on a straight line.</li>
+<li>It crosses the board in one or two phases along its line; the Administrator marks the line rather than stepping every hex.</li>
+<li>It may fire once during the pass, at the 3D range at the moment it fires.</li>
+<li>It leaves the board and needs at least 1 full round to turn around and come back, unless it slows to about 150 km/h or less and stays on the map as a normal token.</li>
+</ol>
+<p>For scale, a gunship at 400 km/h covers 67 hexes a 1-minute round and a Small Craft at 900 km/h covers 150. Passes keep fast craft dangerous without 60-hex bookkeeping and give ground vehicles a reason to use terrain between passes.</p>
+
+<h3 id="s2-8">2.8 Gravity tiers (ground combat above 0.3 G)</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gravity tiers">
+<thead><tr><th scope="col">Ground tier</th><th scope="col">Gravity</th><th scope="col">Examples</th><th scope="col">Braking (Max→0)</th><th scope="col">Straight hexes before a 60° turn</th><th scope="col">Handling DC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Low-traction ground</th><td>above 0.3 to under 0.6 G</td><td>Mars 0.38, Mercury 0.38</td><td>−1 band/round from the listed rate (never below 1 band per round)</td><td>+1</td><td>+0 on Mars and worlds with an atmosphere; +10 on major moons</td></tr>
+<tr><th scope="row">Earth-normal</th><td>0.6 to under 1.2 G</td><td>Earth-like worlds</td><td>as listed</td><td>as listed</td><td>+0</td></tr>
+<tr><th scope="row">High-G</th><td>1.2 G and over</td><td>high-G worlds</td><td>+1 band/round</td><td>−1 (minimum 0)</td><td>+0, but Accel drops 1 band/round if the vehicle's 0→Max is 2 or more</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Climb and dive:</strong> in low-traction ground gravity a dive gains its bonus hex more easily, and a thrust craft climbs 1 level for the normal 1 hex. In high-G, climbing 1 level costs 2 hexes of movement for thrust craft.</li>
+<li><strong>Below 0.3 G:</strong> on Luna (0.16 G), Ceres (0.03 G) and small moons, wheel traction breaks down and fast surface driving turns into bouncing and ballistic hops. Those scenes use the hybrid hopper rules (§2.6) instead of the ground menu.</li>
+<li>For scale: at 0.38 G a vehicle needs roughly 2.6 times the braking distance it needs on Earth.</li>
+</ul>
+
+<h3 id="s2-9">2.9 Facing, firing arcs, cover and crashes</h3>
+<ul>
+<li>Each hardpoint mount is <strong>fixed forward</strong>, <strong>limited arc</strong> (front or one side) or <strong>turret</strong> (all around). A fixed forward mount fires only at targets in the forward 120°; a dive lets an aircraft bring a fixed forward gun onto a ground target below.</li>
+<li>Ground vehicles firing up at a craft use the 3D range. A mount that cannot elevate far enough cannot fire at a target more than 2 levels above it unless it is a turret or an anti-air mount.</li>
+<li>A terrain feature blocks line of sight if its level is higher than the line between shooter and target. A Level 2 canyon wall hides a rover on the floor from a gunship at Level 2 or lower on the far side, but not from one at Level 3 or higher.</li>
+<li>Ground vehicles break pursuit by getting under rims, into canyons, tunnels or under overhangs, which also blocks scanners (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5</a>).</li>
+<li>Crashes in air or on the ground use the mishap ladder (<a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3.4</a>).</li>
+</ul>
+
+<!-- ===================== §3 ===================== -->
+<h2 id="s3">§3 Armor DR, Frame Damage, Cascades &amp; Component Pools</h2>
+<p>This section covers how a hit on a vehicle is resolved: armor, the frame, damage cascades and component pools. Vehicle Armor DR is listed by location on each vehicle's stat block (<a href="ground-vehicle-operations.html#s6">Ground Vehicle Operations §6</a>).</p>
+
+<h3 id="s3-1">3.1 How a hit on a vehicle is resolved</h3>
+<ol>
+<li>Roll the attack against the range band DC. A Called Shot adds +15 DC and costs 2 phases.</li>
+<li><strong>W = MN + weapon class steps − Armor DR</strong> of the location hit. Pistol W+0, Carbine W+0, Rifle W+1, Heavy W+2.</li>
+<li>If W is below 0, the hit <strong>glances off with no damage</strong>.</li>
+<li>Otherwise roll dice by band: W 0–3 → 1 die, W 4 → 2, W 5 → 3, W 6 or more → 4.</li>
+<li>Subtract the Armor DR from <strong>each die</strong>, floor 0. A Called Shot ignores 1 DR on W and on each die.</li>
+<li>The damage goes to the location's pool (§3.4); hull damage goes to vehicle VIT (§3.2).</li>
+</ol>
+<p>A burst is 1 roll, so a burst does not add dice against armor.</p>
+
+<h3 id="s3-2">3.2 Frame-first damage order and damage cascades</h3>
+<p>Physical damage hits VIT (Frame) first, then cascades into STR and AGI. Electronic stress goes to DIS first, then to INT or CHR (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5.3</a>).</p>
+<ul>
+<li>Rolled damage goes to VIT first. Once VIT is 0, further damage goes to STR or AGI, picked by a d6 (1–3 STR, 4–6 AGI).</li>
+<li><strong>Frame damage slows the vehicle:</strong> as damage cascades into STR, Drive Output falls, the STR-to-Mass ratio drops, and the vehicle slows, accelerates poorly, and stalls when STR reaches 0.</li>
+<li><strong>Vehicle states:</strong> VIT at half or less = <strong>Damaged</strong> (−10 to Drive/Pilot); VIT 0 = <strong>Disabled</strong>; STR 0 = <strong>Immobilized</strong>; AGI 0 = <strong>Uncontrollable</strong>; STR and AGI both 0 = <strong>Wrecked</strong>.</li>
+</ul>
+
+<h3 id="s3-3">3.3 Vehicle Armor DR</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Vehicle Armor DR">
+<thead><tr><th scope="col">Vehicle</th><th scope="col">Scale</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Running gear DR</th><th scope="col" class="attr-col-num">Exposed soft parts DR</th></tr></thead>
+<tbody>
+<tr><th scope="row">Motorcycle, quad</th><td>Personal</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Open rover, buggy (Strider type)</th><td>Personal</td><td class="attr-col-num">1–2</td><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Pressurized rover (Long Hauler type)</th><td>Light</td><td class="attr-col-num">3</td><td class="attr-col-num">2</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Ballistic lander</th><td>Medium</td><td class="attr-col-num">4</td><td class="attr-col-num">3</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Colonial Security APC</th><td>Medium</td><td class="attr-col-num">6</td><td class="attr-col-num">5</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Main Battle Tank</th><td>Heavy</td><td class="attr-col-num">10</td><td class="attr-col-num">8</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Mercury rolling twilight city</th><td>Super-Heavy</td><td class="attr-col-num">12</td><td class="attr-col-num">10</td><td class="attr-col-num">2</td></tr>
+</tbody></table></div>
+<ul>
+<li>Vehicle DR is not capped at 3 like suit armor.</li>
+<li>Kinetic and energy DR use the same value on vehicles.</li>
+</ul>
+
+<h3 id="s3-4">3.4 Component (“limb”) pools and Called Shots</h3>
+<p>Hard parts have a pool of round(VIT / 4) and soft parts a pool of round(VIT / 10). Components are hit by a Called Shot and tracked separately from VIT.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Component pools">
+<thead><tr><th scope="col">Component type</th><th scope="col">Examples</th><th scope="col">DR</th><th scope="col">Pool</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hard structural</th><td>tracks, wheels, legs, hull plates, engine block, turret ring</td><td>the location's Armor DR; inherits the vehicle's uncapped VIT</td><td><strong>round(VIT / 4)</strong></td></tr>
+<tr><th scope="row">Exposed soft</th><td>optics, radar masts, comm dishes, sensor pods, EW emitters, external fuel or coolant lines</td><td>soft-part DR (§3.3)</td><td><strong>round(VIT / 10)</strong></td></tr>
+<tr><th scope="row">Hull</th><td>the vehicle body</td><td>hull DR</td><td>vehicle VIT</td></tr>
+</tbody></table></div>
+<ul>
+<li>A component is hit only by a <strong>Called Shot</strong> (2 phases, +15 DC, ignores 1 DR). An ordinary hit strikes the hull.</li>
+<li>Component damage is taken from the component's own pool and does not also reduce vehicle VIT. At 0 the component is destroyed: a destroyed track or wheel immobilizes or slows the vehicle; a destroyed optic or mast blinds that sensor.</li>
+</ul>
+
+<h3 id="s3-5">3.5 Anti-Armor weapons</h3>
+<p>A weapon with a dedicated Anti-Armor warhead (for example the Thunderhead gyrojet rocket tube, Corvane Defense, or a vehicle-mounted gun) <strong>ignores 4 Armor DR</strong> on W and on each die. This leaves rifles useless against tanks while anti-armor weapons still hurt APCs and tracks. Vehicle-mounted guns may also roll more dice, as their weapon entry states.</p>
+
+<h3 id="s3-6">3.6 Hominid vs. vehicle rifle scaling</h3>
+<p>It takes more rifle shots to disable a vehicle than a hominid. Rifle (d8, W+1), ordinary hits on the hull; each cell is the average number of hits that land needed to bring VIT to 0.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rifle hits to disable">
+<thead><tr><th scope="col">Target</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Rifle MN 1</th><th scope="col" class="attr-col-num">Rifle MN 3</th><th scope="col" class="attr-col-num">Rifle MN 5</th><th scope="col" class="attr-col-num">Rifle MN 6</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unarmored hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">0</td><td class="attr-col-num">13.3</td><td class="attr-col-num">6.7</td><td class="attr-col-num">3.3</td><td class="attr-col-num">3.3</td></tr>
+<tr><th scope="row">Tactical-suited hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">2</td><td class="attr-col-num">22.9</td><td class="attr-col-num">22.9</td><td class="attr-col-num">11.4</td><td class="attr-col-num">7.6</td></tr>
+<tr><th scope="row">Pressurized rover (Long Hauler type)</th><td class="attr-col-num">120</td><td class="attr-col-num">3</td><td class="attr-col-num">∞ (bounces)</td><td class="attr-col-num">64.0</td><td class="attr-col-num">64.0</td><td class="attr-col-num">32.0</td></tr>
+<tr><th scope="row">Colonial Security APC</th><td class="attr-col-num">200</td><td class="attr-col-num">6</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">533.3</td><td class="attr-col-num">533.3</td></tr>
+<tr><th scope="row">Main Battle Tank</th><td class="attr-col-num">320</td><td class="attr-col-num">10</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td></tr>
+</tbody></table></div>
+<ul>
+<li>At MN 3 the pressurized rover needs 64 rifle hits, against 22.9 for a suited hominid (about 2.8×) and 6.7 for an unarmored one (about 9.6×); at MN 1 rover hull hits bounce.</li>
+<li>Open rovers and quads (Personal scale, DR 0–1) can stay closer to a suited hominid, because they are unpressurized open frames.</li>
+</ul>
+
+<!-- ===================== §4 ===================== -->
+<h2 id="s4">§4 Worked Play Example: Mars Canyon Pursuit &amp; Combat (0.38 G)</h2>
+<div class="gv-example">
+<p><strong>Scene.</strong> Mars, 0.38 G (Low-traction ground tier, §2.8), thin air. Survey driver <strong>Ysolde Brakka</strong> drives the pressurized Long Hauler rover (STR 160, VIT 120, Vmax 40 km/h, 0→Max 2 bands/round, Max→0 2 bands/round; <a href="ground-vehicle-operations.html#v1">Ground Vehicle Operations §6</a>) north along a canyon floor, with <strong>Ondine Sarrow</strong> working the rover's sensors. A rival claim crew's atmospheric gunship (Vmax 400 km/h, slowed to 72 km/h to follow the canyon) dives in behind them to strafe. Hexes are 100 m, levels 100 m. The canyon walls are Level 2.</p>
+<p><strong>Bands to hexes (1-minute round, §1).</strong> Rover: Slow 2, Cruise 4, Max 7 hexes per round (40 ÷ 6 = 6.67 → 7). At Cruise the rover moves 1 hex in 4 of the 5 phases (phases 2–5). Gunship slowed to 72 km/h: 72 ÷ 6 = 12 hexes per round, 2 or 3 hexes per phase (2, 2, 3, 2, 3).</p>
+<p><strong>Round start.</strong> Rover at Cruise (4 hexes this round), Level 0, facing north, at hex R0. The canyon runs north from R0 for 2 hexes, then bends 60° right. The gunship enters from the south edge, Level 3, 9 hexes due south of R0, flying north. The round is 1 minute with 5 phases of 12 seconds.</p>
+</div>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Phase by phase pursuit">
+<thead><tr><th scope="col">Phase (12 s)</th><th scope="col">Rover (Level 0)</th><th scope="col">Gunship</th><th scope="col" class="attr-col-num">Gap H / V</th><th scope="col" class="attr-col-num">3D range</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td>at R0, Cruise, facing north</td><td>9 hexes south of R0, Level 3</td><td class="attr-col-num">9 / 3</td><td class="attr-col-num">max 9 + floor(3 ÷ 2) = <strong>10</strong></td></tr>
+<tr><th scope="row">1</th><td>holds (Cruise moves in phases 2–5); Ondine's scanner beat, below</td><td>moves 2 hexes north (to 7 south of R0), dives to Level 2 (D1)</td><td class="attr-col-num">7 / 2</td><td class="attr-col-num">7 + 1 = <strong>8</strong></td></tr>
+<tr><th scope="row">2</th><td><strong>1S1</strong>: 1 hex north, to R1</td><td>moves 2 hexes north (to 5 south of R0)</td><td class="attr-col-num">6 / 2</td><td class="attr-col-num">6 + 1 = <strong>7</strong></td></tr>
+<tr><th scope="row">3</th><td><strong>3S1</strong>: 1 hex north to R2, the bend, ends facing 60° right (Handling check below)</td><td>moves 3 hexes north (to 2 south of R0), dives to Level 1 (D1)</td><td class="attr-col-num">4 / 1</td><td class="attr-col-num">4 + 0 = <strong>4</strong></td></tr>
+<tr><th scope="row">4</th><td><strong>1S1</strong> along the new heading: 1 hex forward-right, behind the bend</td><td>moves 2 hexes north, reaches R0, Level 1, and fires</td><td class="attr-col-num">3 / 1</td><td class="attr-col-num">3 + 0 = <strong>3</strong></td></tr>
+<tr><th scope="row">5</th><td><strong>1S1</strong>: 1 hex further along the new heading, deeper behind the bend</td><td>moves 3 hexes north (3 hexes past R0), climbs to Level 3 (U2) and leaves the north edge</td><td class="attr-col-num">—</td><td class="attr-col-num">—</td></tr>
+</tbody></table></div>
+<div class="gv-example">
+<p><strong>Scanner and EW beat, Phase 1.</strong> Ondine runs the rover's mast passive, listening for the gunship's approach. The Administrator sets the detection DC at 40 for a fast, loud atmospheric craft. Ondine rolls Electronics (Comms &amp; Sensors) +20 with INT MP 0: 38 + 20 = 58, margin 18, MN 2, so the crew knows the gunship is diving in before it fires. The gunship then switches on active jamming; the jamming announces its bearing to the rover's passive mast, and the rover's driver-assist, already off-road in a canyon, stays out of it.</p>
+<p><strong>Handling check, Phase 3.</strong> Ysolde turns 60° right at Cruise after 1 straight hex. Cruise needs 1 straight hex before a 60° turn, and low-traction ground adds 1, so 2 are needed. Turning after 1 is a tight turn.</p>
+<ul>
+<li>Target: terrain DC 55 (loose dust, Average) + Mars low-g +0 + Cruise +10 = <strong>DC 65</strong>.</li>
+<li>Ysolde: Drive (4-Wheel) +30 from ranks and gear, DEX MP 0. She rolls 41: 41 + 30 = <strong>71</strong>, beats 65 by 6, MN 1. The <strong>3S1</strong> turn succeeds and the rover follows the bend.</li>
+<li>If she had rolled 30: 30 + 30 = 60, short of 65 by 5, <strong>MN 0</strong>. The roll still misses the DC, but by less than 1 MN, so it falls short of the mishap ladder's first step (a miss by 1–2 MN: drift, skid or lose a band). The rover does not make the turn cleanly, and the Administrator decides whether it scrapes through the bend or slides wide. A miss by 3+ MN would be a rollover.</li>
+</ul>
+<p><strong>Shot, Phase 4.</strong> The gunship fires from Level 1 at H = 3, V = 1: range 3 hexes (true distance √(300² + 100²) = 316 m). But the rover has turned behind the bend, and the Level 2 canyon wall stands between a Level 1 gunship and the rover, so there is no line of sight and the shot is lost. If the rover had slid straight on past the bend, it would still be in the open, in the gunship's line.</p>
+<p><strong>After the pass.</strong> The gunship needs at least 1 round to come around for another pass.</p>
+<p><strong>Braking note.</strong> If the rover had to stop at the bend from Cruise on Mars, its Max→0 of 2 bands/round drops by 1 on low-traction ground to 1 band/round, so Cruise → Slow → Stopped takes 2 rounds instead of 1 (Earth-normal: 1 round). That is why turning into the bend beats stopping in it.</p>
+<p><strong>Result.</strong> One 1-minute round, five phases of 12 seconds, one Handling roll. The rover used a chart maneuver (3S1), the gunship used altitude levels, the 3D formula gave the range, the scanner gave warning, and the canyon wall did the rest.</p>
+</div>
+
+</div>
+
+<p class="gv-nav-foot">See also: <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a> — classification, vehicle stat blocks, Handling checks, <a href="ground-vehicle-operations.html#s4">Flee &amp; Pursue</a>, sensors and electronic warfare.</p>
+
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
