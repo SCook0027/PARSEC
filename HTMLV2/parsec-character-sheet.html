@@ -130,6 +130,19 @@ tr.zeroed td.cur { color: var(--danger); }
 .skills-table td.total { font-weight: 700; }
 .skills-table input.ranks { width: 64px; }
 .skills-table input.rb { width: 70px; }
+.skills-table .sk-label { display: flex; align-items: center; gap: 6px; }
+.skills-table .child-label { padding-left: 26px; }
+.skills-table tr.sk-child td.sk-name .sk-title { color: var(--text); }
+.skills-table tr.sk-top td.sk-name .sk-title { font-weight: 700; }
+.skills-table tr.sk-top.trained td.sk-name .sk-title, .skills-table tr.sk-child.trained td.sk-name .sk-title { color: var(--cyan); }
+.skills-table tr.sk-child { background: rgba(58, 215, 240, 0.035); }
+.skills-table tr[hidden] { display: none; }
+.sk-toggle { background: transparent; border: 1px solid var(--line); color: var(--cyan); border-radius: 4px; width: 22px; height: 22px; line-height: 1; padding: 0; cursor: pointer; flex: 0 0 auto; }
+.sk-toggle:hover, .sk-toggle:focus-visible { border-color: var(--cyan); }
+.sk-toggle-spacer { display: inline-block; width: 22px; flex: 0 0 auto; }
+.kid-count { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 0 5px; }
+.skills-table .usual { font-size: 11px; color: var(--muted); margin-left: 4px; }
+.skills-table td.sk-name input { flex: 1 1 auto; }
 .auto-tag { font-size: 11px; color: var(--muted); margin-left: 4px; }
 .empty-row td { color: var(--muted); text-align: center; }
 
@@ -267,12 +280,13 @@ tr.zeroed td.cur { color: var(--danger); }
       <h2>Skills</h2>
       <div class="skill-tools">
         <input type="search" id="skill-filter" placeholder="Filter skills…" aria-label="Filter skills">
-        <button type="button" class="btn small edit-only" id="btn-add-skill">+ Add Skill</button>
-        <span class="note">Total = Rank Bonus + Stat MP. Stat MP follows the current attribute, so it changes with Damage.</span>
+        <button type="button" class="btn small" id="btn-expand-all" aria-pressed="false">Expand All</button>
+        <button type="button" class="btn small edit-only" id="btn-add-skill">+ Add Custom Skill</button>
+        <span class="note">Every skill is listed A–Z. Use ▸ to show a skill's Disciplines. Total = Rank Bonus + Non-Prof. + Stat MP. A Discipline with no ranks uses its general skill's bonus, and takes its non-proficiency penalty. Stat MP follows the current attribute, so it changes with Damage.</span>
       </div>
       <div class="table-scroll">
         <table class="skills-table" id="skills-table">
-          <thead><tr><th>Skill</th><th>Stat</th><th class="num">Ranks</th><th class="num">Rank Bonus</th><th class="num">Stat MP</th><th class="num">Total</th><th class="col-actions edit-only"><span class="sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th>Skill</th><th>Stat</th><th class="num">Ranks</th><th class="num">Rank Bonus</th><th class="num" title="Non-proficiency penalty">Non-Prof.</th><th class="num">Stat MP</th><th class="num">Total</th><th class="col-actions edit-only"><span class="sr-only">Actions</span></th></tr></thead>
           <tbody id="skills-body"></tbody>
         </table>
       </div>
@@ -456,27 +470,166 @@ tr.zeroed td.cur { color: var(--danger); }
     if (p.child && SKILL_STATS[p.parent]) return SKILL_STATS[p.parent].slice();
     return [];
   }
-  function autoRankBonus(sk) {
-    var p = parseSkill(sk.name);
-    var r = num(sk.ranks) || 0;
-    if (p.child) return r * 10;
-    var childSum = 0;
-    S.skills.forEach(function (o) {
-      var q = parseSkill(o.name);
-      if (q.child && q.parent.toLowerCase() === p.parent.toLowerCase()) childSum += num(o.ranks) || 0;
+  /* ---------- skill catalog (Skills Quick Reference order) ---------- */
+  /* p = non-proficiency penalty by grade: Simple -10, Average -20, Complex -30, Advanced -40, Arduous/Special -50; null = not set */
+  var SKILL_CATALOG = [
+    {n:"Academics", k:"general", p:-20, d:[{n:"Academics (Art & Culture)",p:-10}, {n:"Academics (History)",p:-20}, {n:"Academics (Science)",p:-30}, {n:"Academics (Strategic Planning)",p:-30}, {n:"Academics (Economics)",p:null}]},
+    {n:"Administration", k:"general", p:-20, d:[{n:"Administration (CRC)",p:-10}, {n:"Administration (HCL)",p:-20}, {n:"Administration (IPC)",p:-30}, {n:"Administration (OEA)",p:-20}, {n:"Administration (TOC)",p:-20}]},
+    {n:"Advocacy", k:"general", p:-20, d:[{n:"Advocacy (HCL)",p:-20}, {n:"Advocacy (IPC)",p:-30}, {n:"Advocacy (CRC)",p:-10}, {n:"Advocacy (OEA)",p:-20}, {n:"Advocacy (TOC)",p:-20}]},
+    {n:"Artistry", k:"general", p:-20, d:[{n:"Artistry (Dance)",p:-20}, {n:"Artistry (Entertaining)",p:-20}, {n:"Artistry (Craft)",p:-20}, {n:"Artistry (Immersive)",p:-20}, {n:"Artistry (Music)",p:-20}, {n:"Artistry (Visual)",p:-20}, {n:"Artistry (Writing)",p:-20}]},
+    {n:"Athletics", k:"general", p:-30, d:[{n:"Athletics (Crimson Brawl)",p:-30}, {n:"Athletics (Plasma Torch)",p:-30}, {n:"Athletics (Vacblade Duel)",p:-30}, {n:"Athletics (Agility)",p:null}, {n:"Athletics (Strength)",p:null}, {n:"Athletics (Vitality)",p:null}, {n:"Athletics (Zero-G)",p:-30}]},
+    {n:"Beastcraft", k:"standalone", p:-30, d:[]},
+    {n:"Demolition", k:"general", p:-30, d:[{n:"Demolition (Breaching)",p:-20}, {n:"Demolition (Excavation)",p:-20}, {n:"Demolition (Ordnance)",p:-30}]},
+    {n:"Drive", k:"general", p:-20, d:[{n:"Drive (2-Wheel)",p:-20}, {n:"Drive (4-Wheel)",p:-10}, {n:"Drive (Tracked)",p:-10}, {n:"Drive (Hover)",p:-30}]},
+    {n:"Electronics", k:"general", p:-20, d:[{n:"Electronics (Computers)",p:-10}, {n:"Electronics (Hardware)",p:-30}, {n:"Electronics (Robotics)",p:-30}, {n:"Electronics (Comms & Sensors)",p:-20}, {n:"Electronics (Security)",p:-30}]},
+    {n:"Engineering", k:"general", p:-30, d:[{n:"Engineering (Biomedical)",p:-30}, {n:"Engineering (Chemical)",p:-30}, {n:"Engineering (Habitat)",p:-30}, {n:"Engineering (Propulsion)",p:-30}, {n:"Engineering (Structural)",p:-30}, {n:"Engineering (Warp)",p:-50}, {n:"Engineering (Weapons)",p:-30}, {n:"Engineering (Power)",p:-30}]},
+    {n:"Gambling", k:"standalone", p:-10, d:[]},
+    {n:"Gunnery", k:"general", p:-20, d:[{n:"Gunnery (Beam Weapons)",p:-20}, {n:"Gunnery (Capital Weapons)",p:-20}, {n:"Gunnery (Dart Guidance)",p:-30}, {n:"Gunnery (Point Defense)",p:-20}, {n:"Gunnery (Kinetic Weapons)",p:-20}]},
+    {n:"Investigation", k:"general", p:-30, d:[{n:"Investigation (Forensics)",p:-30}, {n:"Investigation (Records)",p:-30}, {n:"Investigation (Interview)",p:-30}]},
+    {n:"Linguistics", k:"standalone", p:-30, d:[]},
+    {n:"Mechanic", k:"general", p:-20, d:[{n:"Mechanic (Environmental)",p:-20}, {n:"Mechanic (Hull & Frame)",p:-20}, {n:"Mechanic (Machinery)",p:-20}, {n:"Mechanic (Power Systems)",p:-20}, {n:"Mechanic (Propulsion)",p:-20}, {n:"Mechanic (Weapons)",p:-20}, {n:"Mechanic (Warp)",p:-30}]},
+    {n:"Medic", k:"general", p:-20, d:[{n:"Medic (Doctor)",p:-30}, {n:"Medic (First Aid)",p:-10}, {n:"Medic (Nurse)",p:-20}, {n:"Medic (Surgeon)",p:-40}, {n:"Medic (Triage)",p:-20}, {n:"Medic (Xenomedicine)",p:-50}]},
+    {n:"Melee", k:"general", p:-10, d:[{n:"Melee (Blade)",p:-10}, {n:"Melee (Blunt)",p:-10}, {n:"Melee (Chain)",p:-20}, {n:"Melee (Unarmed)",p:-10}, {n:"Melee (Zero-G)",p:-40}]},
+    {n:"Navigation", k:"general", p:-20, d:[{n:"Navigation (Labyrinth)",p:-30}, {n:"Navigation (Orbital)",p:-10}, {n:"Navigation (System)",p:-20}, {n:"Navigation (Warpweave)",p:-50}]},
+    {n:"Persuasion", k:"general", p:-20, d:[{n:"Persuasion (Broker)",p:-20}, {n:"Persuasion (Command)",p:-20}, {n:"Persuasion (Deception)",p:-20}, {n:"Persuasion (Diplomat)",p:-20}, {n:"Persuasion (Seduce)",p:-20}]},
+    {n:"Pilot", k:"general", p:-30, d:[{n:"Pilot (Atmospheric)",p:-30}, {n:"Pilot (Capital)",p:-20}, {n:"Pilot (Small Craft)",p:-20}]},
+    {n:"Profession", k:"general", p:-20, d:[]},
+    {n:"Psionics", k:"general", p:-50, d:[{n:"Psionics (Blue Empathy)",p:-50}, {n:"Psionics (Dream Glimpse)",p:-50}, {n:"Psionics (Echo Read)",p:-50}, {n:"Psionics (Storm Veil)",p:-50}, {n:"Psionics (Surge)",p:-50}, {n:"Psionics (Void Whisper)",p:-50}]},
+    {n:"Ranged Combat", k:"general", p:-20, d:[{n:"Ranged Combat (Archaic)",p:-30}, {n:"Ranged Combat (Energy)",p:-20}, {n:"Ranged Combat (Projectile)",p:-10}, {n:"Ranged Combat (Launcher)",p:-30}, {n:"Ranged Combat (Heavy)",p:-30}]},
+    {n:"Recon", k:"general", p:-20, d:[{n:"Recon (Passive Scan)",p:-10}, {n:"Recon (Pattern Reading)",p:-20}, {n:"Recon (Prospector)",p:-20}, {n:"Recon (Streetwise)",p:-10}, {n:"Recon (Surveillance)",p:-20}, {n:"Recon (Tactical Sight)",p:-30}]},
+    {n:"Science", k:"general", p:-30, d:[{n:"Science (Applied)",p:-20}, {n:"Science (Behavioral)",p:-20}, {n:"Science (Biology)",p:-30}, {n:"Science (Chemistry)",p:-30}, {n:"Science (Cryptology)",p:-30}, {n:"Science (Material)",p:-30}, {n:"Science (Medical)",p:-30}, {n:"Science (Physics)",p:-30}, {n:"Science (Planetology)",p:-30}, {n:"Science (Space)",p:-30}, {n:"Science (Warp Theory)",p:-50}]},
+    {n:"Survival", k:"general", p:-20, d:[{n:"Survival (Frontier)",p:-10}, {n:"Survival (Hostile)",p:-30}, {n:"Survival (The Blue)",p:-50}, {n:"Survival (Vacuum)",p:-40}, {n:"Survival (Planetary Ruin)",p:-10}]},
+    {n:"Vacc Suit", k:"general", p:-20, d:[{n:"Vacc Suit (Basic Ship Suit)",p:-10}, {n:"Vacc Suit (Crimson Plate)",p:-50}, {n:"Vacc Suit (Heavy Duty Exosuit)",p:-30}, {n:"Vacc Suit (Standard Work Suit)",p:-20}, {n:"Vacc Suit (Tactical Boarding Suit)",p:-40}]}
+  ];
+  var CAT_TOP = {};      /* lower name -> top-level entry */
+  var CAT_CHILD = {};    /* lower name -> {parent, p} */
+  var CAT_PARENT_OF = {};/* lower parent name -> canonical parent name */
+  SKILL_CATALOG.forEach(function (g) {
+    CAT_TOP[g.n.toLowerCase()] = g;
+    CAT_PARENT_OF[g.n.toLowerCase()] = g.n;
+    g.d.forEach(function (c) { CAT_CHILD[c.n.toLowerCase()] = { parent: g.n, p: c.p, n: c.n }; });
+  });
+  function canonName(name) {
+    var l = String(name || "").trim().toLowerCase();
+    if (CAT_TOP[l]) return CAT_TOP[l].n;
+    if (CAT_CHILD[l]) return CAT_CHILD[l].n;
+    return String(name || "").trim();
+  }
+  /* Where a stored skill belongs: {top: name, child: bool, customTop: bool} */
+  function placeSkill(name) {
+    var n = String(name || "").trim();
+    var l = n.toLowerCase();
+    if (CAT_TOP[l]) return { top: CAT_TOP[l].n, child: false };
+    if (CAT_CHILD[l]) return { top: CAT_CHILD[l].parent, child: true };
+    var p = parseSkill(n);
+    if (p.child && CAT_PARENT_OF[p.parent.toLowerCase()]) return { top: CAT_PARENT_OF[p.parent.toLowerCase()], child: true, custom: true };
+    if (p.child) return { top: p.parent, child: true, custom: true, customTop: true };
+    return { top: n, child: false, custom: true, customTop: true };
+  }
+  function findStored(name) {
+    var l = String(name || "").trim().toLowerCase();
+    for (var i = 0; i < S.skills.length; i++) if (String(S.skills[i].name || "").trim().toLowerCase() === l) return S.skills[i];
+    return null;
+  }
+  function getStored(name, create) {
+    var s = findStored(name);
+    if (!s && create) {
+      var opts = lookupSkillStats(name);
+      s = { id: nextId(), name: name, stat: opts.length ? opts[0] : "", statOptions: opts, ranks: 0, rbManual: false, rankBonus: null };
+      S.skills.push(s);
+    }
+    return s;
+  }
+  function ranksOf(name) { var s = findStored(name); return s ? (num(s.ranks) || 0) : 0; }
+  function statOf(name) {
+    var s = findStored(name);
+    if (s) return String(s.stat || "").toUpperCase();
+    var opts = lookupSkillStats(name);
+    return opts.length ? opts[0] : "";
+  }
+
+  /* Build the display tree: every catalog skill, plus custom skills from the loaded file. */
+  function skillTree() {
+    var tops = SKILL_CATALOG.map(function (g) {
+      return { name: g.n, kind: g.k, pen: g.p, custom: false, kids: g.d.map(function (c) { return { name: c.n, pen: c.p, custom: false }; }) };
     });
-    return r * 5 + childSum * 2;
+    var byName = {};
+    tops.forEach(function (t) { byName[t.name.toLowerCase()] = t; });
+    S.skills.forEach(function (s) {
+      var n = String(s.name || "").trim();
+      if (!n) { return; }
+      var pl = placeSkill(n);
+      if (!pl.custom) return;
+      var key = pl.top.toLowerCase();
+      if (!pl.child) {
+        if (!byName[key]) { var t = { name: n, kind: "custom", pen: null, custom: true, id: s.id, kids: [] }; tops.push(t); byName[key] = t; }
+        return;
+      }
+      var top = byName[key];
+      if (!top) { top = { name: pl.top, kind: "custom", pen: null, custom: true, kids: [] }; tops.push(top); byName[key] = top; }
+      if (!top.kids.some(function (k) { return k.name.toLowerCase() === n.toLowerCase(); })) top.kids.push({ name: n, pen: top.pen, custom: true, id: s.id });
+    });
+    /* blank custom top-level rows being typed */
+    S.skills.forEach(function (s) {
+      if (String(s.name || "").trim() === "" && s.custom) tops.push({ name: "", kind: "custom", pen: null, custom: true, id: s.id, kids: [] });
+    });
+    tops.forEach(function (t) { t.kids.sort(function (a, b) { return a.name.localeCompare(b.name); }); });
+    tops.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    return tops;
   }
-  function rankBonusOf(sk) {
-    if (sk.rbManual && num(sk.rankBonus) != null) return num(sk.rankBonus);
-    return autoRankBonus(sk);
+
+  function childRankSum(top) {
+    var sum = 0;
+    top.kids.forEach(function (k) { sum += ranksOf(k.name); });
+    return sum;
   }
-  function statMPOf(sk) {
-    var st = String(sk.stat || "").toUpperCase();
+  /* General skill bonus: +5 per direct general rank, +2 per rank in its Disciplines. */
+  function generalBonus(top) { return ranksOf(top.name) * 5 + childRankSum(top) * 2; }
+
+  function topCalc(top) {
+    var r = ranksOf(top.name);
+    var kids = childRankSum(top);
+    var rb, np = 0;
+    if (top.kids.length) {
+      rb = generalBonus(top);
+      if (r === 0 && kids === 0 && top.pen != null) np = top.pen;
+    } else {
+      rb = r * 10;
+      if (r === 0 && top.pen != null) np = top.pen;
+    }
+    return { ranks: r, rb: rb, np: np };
+  }
+  function kidCalc(top, kid) {
+    var r = ranksOf(kid.name);
+    if (r >= 1) return { ranks: r, rb: r * 10, np: 0 };
+    var np = kid.pen != null ? kid.pen : 0;
+    return { ranks: 0, rb: generalBonus(top), np: np };
+  }
+  function mpForStat(st) {
+    st = String(st || "").toUpperCase();
     if (ATTR_KEYS.indexOf(st) < 0) return null;
     var cur = currentOf(st);
     if (cur == null) return null;
     return statMods(cur).mp;
+  }
+
+  function statSelectHtml(name, idAttr) {
+    var opts = lookupSkillStats(name);
+    var cur = statOf(name);
+    var h = "<option value=''>—</option>";
+    ATTR_KEYS.forEach(function (k) { h += "<option value='" + k + "'" + (k === cur ? " selected" : "") + ">" + k + "</option>"; });
+    if (cur && ATTR_KEYS.indexOf(cur) < 0) h += "<option value='" + esc(cur) + "' selected>" + esc(cur) + "</option>";
+    return "<select class='ro-play' data-sk='stat' aria-label='Stat for " + esc(name || "custom skill") + "'>" + h + "</select>" +
+      (opts.length > 1 ? "<span class='usual' title='Usual governing attributes'>(" + opts.join("/") + ")</span>" : "");
+  }
+
+  var expandedSkills = {};   /* top name (lower) -> true */
+  var printExpanded = null;
+
+  function npText(np, pen, ranks) {
+    if (ranks >= 1) return "—";
+    if (pen == null) return "—";
+    return np === 0 ? "0" : signed(np);
   }
 
   /* ---------- rendering ---------- */
@@ -539,18 +692,54 @@ tr.zeroed td.cur { color: var(--danger); }
 
   function renderSkills() {
     var body = $("#skills-body");
+    var tree = skillTree();
     var html = "";
-    if (!S.skills.length) html = "<tr class='empty-row'><td colspan='7'>No skills yet.</td></tr>";
-    S.skills.forEach(function (sk) {
-      var general = !parseSkill(sk.name).child;
-      html += "<tr data-skill='" + sk.id + "' class='" + (general ? "general" : "") + "'>" +
-        "<td class='sk-name'><input type='text' class='ro-play' list='skill-names' data-sk='name' value='" + esc(sk.name) + "' aria-label='Skill'></td>" +
-        "<td class='stat-cell'><select class='ro-play' data-sk='stat' aria-label='Stat for " + esc(sk.name) + "'>" + statOptionsHtml(sk) + "</select></td>" +
-        "<td class='num'><input type='number' class='ranks ro-play' step='1' min='0' data-sk='ranks' value='" + (num(sk.ranks) == null ? "" : num(sk.ranks)) + "' aria-label='Ranks'></td>" +
-        "<td class='num'><input type='number' class='rb ro-play' step='1' data-sk='rankBonus' aria-label='Rank bonus' title='" + (sk.rbManual ? "Entered by hand" : "Calculated from ranks") + "' value='" + rankBonusOf(sk) + "'>" + (sk.rbManual ? "<span class='auto-tag'>manual</span>" : "") + "</td>" +
-        "<td class='num' data-sk-mp></td>" +
-        "<td class='num total' data-sk-total></td>" +
-        "<td class='col-actions edit-only'><button type='button' class='btn small danger' data-sk-del aria-label='Delete " + esc(sk.name) + "'>✕</button></td></tr>";
+    tree.forEach(function (top) {
+      var key = (top.name || top.id || "").toLowerCase();
+      var hasKids = top.kids.length > 0 || (top.kind === "general");
+      var open = !!expandedSkills[key];
+      var tc = topCalc(top);
+      var stored = top.name ? findStored(top.name) : S.skills.find(function (s) { return s.id === top.id; });
+      var trained = tc.ranks > 0 || childRankSum(top) > 0;
+      html += "<tr class='sk-top general" + (trained ? " trained" : "") + "' data-top='" + esc(key) + "'" + (top.id ? " data-custom-id='" + top.id + "'" : "") + " data-name='" + esc(top.name) + "'>";
+      html += "<td class='sk-name'><span class='sk-label'>";
+      if (top.kids.length) {
+        html += "<button type='button' class='sk-toggle' data-sk-toggle='" + esc(key) + "' aria-expanded='" + (open ? "true" : "false") + "' aria-label='" + (open ? "Hide" : "Show") + " Disciplines of " + esc(top.name) + "'><span class='chev' aria-hidden='true'>" + (open ? "▾" : "▸") + "</span></button>";
+      } else {
+        html += "<span class='sk-toggle-spacer' aria-hidden='true'></span>";
+      }
+      if (top.custom) {
+        html += "<input type='text' class='ro-play' list='skill-names' data-sk='name' data-custom-id='" + (stored ? stored.id : "") + "' value='" + esc(top.name) + "' aria-label='Custom skill' placeholder='Skill name'>";
+      } else {
+        html += "<span class='sk-title'>" + esc(top.name) + "</span>";
+      }
+      if (top.kids.length) html += "<span class='kid-count'>" + top.kids.length + "</span>";
+      html += "</span></td>";
+      html += "<td class='stat-cell'>" + statSelectHtml(top.name) + "</td>";
+      html += "<td class='num'><input type='number' class='ranks ro-play' step='1' min='0' data-sk='ranks' value='" + tc.ranks + "' aria-label='Ranks in " + esc(top.name) + "'></td>";
+      html += "<td class='num rb-val' data-sk-rb></td>";
+      html += "<td class='num np-val' data-sk-np></td>";
+      html += "<td class='num' data-sk-mp></td>";
+      html += "<td class='num total' data-sk-total></td>";
+      html += "<td class='col-actions edit-only'>" +
+        (top.kind !== "standalone" && top.kind !== "custom" || top.kids.length ? "<button type='button' class='btn small' data-sk-addchild='" + esc(top.name) + "' title='Add a custom Discipline under " + esc(top.name) + "'>+ Disc.</button>" : "") +
+        (top.custom && stored ? " <button type='button' class='btn small danger' data-sk-del='" + stored.id + "' aria-label='Delete " + esc(top.name) + "'>✕</button>" : "") +
+        "</td></tr>";
+      top.kids.forEach(function (kid) {
+        var ks = findStored(kid.name);
+        html += "<tr class='sk-child" + (ranksOf(kid.name) > 0 ? " trained" : "") + "' data-top='" + esc(key) + "' data-name='" + esc(kid.name) + "'" + (open ? "" : " hidden") + ">";
+        html += "<td class='sk-name'><span class='sk-label child-label'>";
+        if (kid.custom && ks) html += "<input type='text' class='ro-play' data-sk='name' data-custom-id='" + ks.id + "' value='" + esc(kid.name) + "' aria-label='Custom Discipline' placeholder='" + esc(top.name) + " (Discipline)'>";
+        else html += "<span class='sk-title'>" + esc(kid.name) + "</span>";
+        html += "</span></td>";
+        html += "<td class='stat-cell'>" + statSelectHtml(kid.name) + "</td>";
+        html += "<td class='num'><input type='number' class='ranks ro-play' step='1' min='0' data-sk='ranks' value='" + ranksOf(kid.name) + "' aria-label='Ranks in " + esc(kid.name) + "'></td>";
+        html += "<td class='num rb-val' data-sk-rb></td>";
+        html += "<td class='num np-val' data-sk-np></td>";
+        html += "<td class='num' data-sk-mp></td>";
+        html += "<td class='num total' data-sk-total></td>";
+        html += "<td class='col-actions edit-only'>" + (kid.custom && ks ? "<button type='button' class='btn small danger' data-sk-del='" + ks.id + "' aria-label='Delete " + esc(kid.name) + "'>✕</button>" : "") + "</td></tr>";
+      });
     });
     body.innerHTML = html;
     updateSkillDerived();
@@ -558,31 +747,80 @@ tr.zeroed td.cur { color: var(--danger); }
     applyMode();
   }
 
+  function setCell(row, sel, text, n, extra) {
+    var c = row.querySelector(sel);
+    if (!c) return;
+    c.textContent = text;
+    c.className = "num " + (extra || "") + " " + cls(n);
+  }
+
   function updateSkillDerived() {
-    S.skills.forEach(function (sk) {
-      var row = $("#skills-body tr[data-skill='" + sk.id + "']");
-      if (!row) return;
-      var rb = rankBonusOf(sk);
-      var mp = statMPOf(sk);
-      var rbInput = row.querySelector("[data-sk='rankBonus']");
-      if (rbInput && document.activeElement !== rbInput) rbInput.value = rb;
-      var mpCell = row.querySelector("[data-sk-mp]");
-      mpCell.textContent = mp == null ? "—" : signed(mp);
-      mpCell.className = "num " + cls(mp);
-      var total = rb + (mp == null ? 0 : mp);
-      var tCell = row.querySelector("[data-sk-total]");
-      tCell.textContent = signed(total);
-      tCell.className = "num total " + cls(total);
+    var tree = skillTree();
+    tree.forEach(function (top) {
+      var key = (top.name || top.id || "").toLowerCase();
+      var row = null;
+      $all("#skills-body tr.sk-top").forEach(function (r) { if (r.getAttribute("data-top") === key && (!top.id || r.getAttribute("data-custom-id") === top.id)) row = r; });
+      if (row) {
+        var tc = topCalc(top);
+        var mp = mpForStat(statOf(top.name));
+        setCell(row, "[data-sk-rb]", tc.rb === 0 ? "0" : signed(tc.rb), tc.rb, "rb-val");
+        var isGeneral = top.kids.length > 0;
+        var prof = isGeneral ? (tc.ranks > 0 || childRankSum(top) > 0) : tc.ranks > 0;
+        setCell(row, "[data-sk-np]", prof ? "—" : npText(tc.np, top.pen, 0), prof ? null : (tc.np || null), "np-val");
+        setCell(row, "[data-sk-mp]", mp == null ? "—" : signed(mp), mp);
+        var total = tc.rb + tc.np + (mp == null ? 0 : mp);
+        setCell(row, "[data-sk-total]", signed(total), total, "total");
+        row.classList.toggle("trained", prof);
+      }
+      top.kids.forEach(function (kid) {
+        var krow = null;
+        $all("#skills-body tr.sk-child").forEach(function (r) { if (r.getAttribute("data-name").toLowerCase() === kid.name.toLowerCase()) krow = r; });
+        if (!krow) return;
+        var kc = kidCalc(top, kid);
+        var kmp = mpForStat(statOf(kid.name));
+        setCell(krow, "[data-sk-rb]", kc.rb === 0 ? "0" : signed(kc.rb), kc.rb, "rb-val");
+        setCell(krow, "[data-sk-np]", kc.ranks >= 1 ? "—" : npText(kc.np, kid.pen, 0), kc.ranks >= 1 ? null : (kc.np || null), "np-val");
+        setCell(krow, "[data-sk-mp]", kmp == null ? "—" : signed(kmp), kmp);
+        var kt = kc.rb + kc.np + (kmp == null ? 0 : kmp);
+        setCell(krow, "[data-sk-total]", signed(kt), kt, "total");
+        krow.classList.toggle("trained", kc.ranks > 0);
+      });
     });
   }
 
   function applyFilter() {
     var q = ($("#skill-filter").value || "").trim().toLowerCase();
-    $all("#skills-body tr[data-skill]").forEach(function (row) {
-      var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
-      var hay = sk ? (sk.name + " " + (sk.stat || "")).toLowerCase() : "";
-      row.hidden = !!q && hay.indexOf(q) < 0;
+    var tops = $all("#skills-body tr.sk-top");
+    tops.forEach(function (tr) {
+      var key = tr.getAttribute("data-top");
+      var kids = $all("#skills-body tr.sk-child").filter(function (r) { return r.getAttribute("data-top") === key; });
+      if (!q) {
+        tr.hidden = false;
+        var open = !!expandedSkills[key];
+        kids.forEach(function (k) { k.hidden = !open; });
+        return;
+      }
+      var topHit = (tr.getAttribute("data-name") + " " + statOf(tr.getAttribute("data-name"))).toLowerCase().indexOf(q) >= 0;
+      var anyKid = false;
+      kids.forEach(function (k) {
+        var hit = topHit || (k.getAttribute("data-name") + " " + statOf(k.getAttribute("data-name"))).toLowerCase().indexOf(q) >= 0;
+        k.hidden = !hit;
+        if (hit) anyKid = true;
+      });
+      tr.hidden = !(topHit || anyKid);
     });
+  }
+
+  function rowSkillName(row) { return row.getAttribute("data-name"); }
+  function rowStored(row, create) {
+    var cid = row.getAttribute("data-custom-id");
+    if (!rowSkillName(row) && cid) return S.skills.find(function (s) { return s.id === cid; }) || null;
+    var inp = row.querySelector("input[data-custom-id]");
+    if (inp && inp.getAttribute("data-custom-id")) {
+      var s = S.skills.find(function (x) { return x.id === inp.getAttribute("data-custom-id"); });
+      if (s) return s;
+    }
+    return getStored(rowSkillName(row), create);
   }
 
   function renderService() {
@@ -855,7 +1093,7 @@ tr.zeroed td.cur { color: var(--danger); }
     });
     n.skills = (Array.isArray(raw.skills) ? raw.skills : []).map(function (s) {
       s = s || {};
-      return { id: nextId(), name: str(s.name), stat: str(s.stat).toUpperCase(), statOptions: Array.isArray(s.statOptions) ? s.statOptions : lookupSkillStats(s.name), ranks: num(s.ranks) == null ? 0 : num(s.ranks), rbManual: !!s.rbManual, rankBonus: num(s.rankBonus) };
+      return { id: nextId(), name: str(s.name), stat: str(s.stat).toUpperCase(), statOptions: Array.isArray(s.statOptions) ? s.statOptions : lookupSkillStats(s.name), ranks: num(s.ranks) == null ? 0 : num(s.ranks), rbManual: !!s.rbManual, rankBonus: num(s.rankBonus), custom: !!s.custom };
     });
     n.service = (Array.isArray(raw.service) ? raw.service : []).map(function (e) {
       e = e || {};
@@ -952,14 +1190,12 @@ tr.zeroed td.cur { color: var(--danger); }
       if (b) { S.attributes[b].base = num(t.value); updateDerived(); autosave(); return; }
       var d = t.getAttribute && t.getAttribute("data-attr-dmg");
       if (d) { S.attributes[d].damage = Math.max(0, num(t.value) || 0); updateDerived(); autosave(); return; }
-      var row = t.closest && t.closest("tr[data-skill]");
-      if (row && t.hasAttribute("data-sk")) {
-        var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
+      var row = t.closest && t.closest("tr[data-name]");
+      if (row && t.getAttribute("data-sk") === "ranks") {
+        if (isPlay()) return;
+        var sk = rowStored(row, true);
         if (!sk) return;
-        var key = t.getAttribute("data-sk");
-        if (key === "rankBonus") { sk.rbManual = t.value !== ""; sk.rankBonus = num(t.value); }
-        else if (key === "ranks") { sk.ranks = num(t.value) == null ? 0 : num(t.value); }
-        else sk[key] = t.value;
+        sk.ranks = Math.max(0, num(t.value) == null ? 0 : num(t.value));
         updateSkillDerived();
         autosave();
         return;
@@ -979,14 +1215,16 @@ tr.zeroed td.cur { color: var(--danger); }
     document.addEventListener("change", function (ev) {
       var t = ev.target;
       if (t.matches && t.matches("select[data-sk='stat']")) {
-        var row = t.closest("tr[data-skill]");
-        var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
+        var row = t.closest("tr[data-name]");
+        var sk = row && !isPlay() ? rowStored(row, true) : null;
         if (sk) { sk.stat = t.value; updateSkillDerived(); autosave(); }
       }
       if (t.matches && t.matches("input[data-sk='name']")) {
-        var row2 = t.closest("tr[data-skill]");
-        var sk2 = S.skills.find(function (s) { return s.id === row2.getAttribute("data-skill"); });
+        var row2 = t.closest("tr[data-name]");
+        var sk2 = row2 ? rowStored(row2, false) : null;
         if (sk2) {
+          sk2.name = t.value.trim();
+          sk2.custom = true;
           var opts = lookupSkillStats(sk2.name);
           if (opts.length && (!sk2.stat || (sk2.statOptions && sk2.statOptions.indexOf(sk2.stat) >= 0 && opts.indexOf(sk2.stat) < 0))) sk2.stat = opts[0];
           sk2.statOptions = opts;
@@ -1008,8 +1246,30 @@ tr.zeroed td.cur { color: var(--danger); }
         autosave();
         return;
       }
+      if (t.hasAttribute("data-sk-toggle")) {
+        var tk = t.getAttribute("data-sk-toggle");
+        if (expandedSkills[tk]) delete expandedSkills[tk]; else expandedSkills[tk] = true;
+        renderSkills();
+        var again = null;
+        $all("[data-sk-toggle]").forEach(function (b) { if (b.getAttribute("data-sk-toggle") === tk) again = b; });
+        if (again) again.focus();
+        return;
+      }
+      if (t.hasAttribute("data-sk-addchild") && !isPlay()) {
+        var pn = t.getAttribute("data-sk-addchild");
+        var cs = { id: nextId(), name: pn + " ()", stat: "", statOptions: [], ranks: 0, rbManual: false, rankBonus: null, custom: true };
+        var cn = 1;
+        while (findStored(cs.name)) { cn += 1; cs.name = pn + " (New " + cn + ")"; }
+        if (cs.name === pn + " ()") cs.name = pn + " (New)";
+        var po = lookupSkillStats(pn); cs.statOptions = po; cs.stat = po.length ? po[0] : "";
+        S.skills.push(cs);
+        expandedSkills[pn.toLowerCase()] = true;
+        renderSkills(); autosave();
+        $all("#skills-body input[data-sk='name']").forEach(function (i) { if (i.getAttribute("data-custom-id") === cs.id) { i.focus(); i.select(); } });
+        return;
+      }
       if (t.hasAttribute("data-sk-del") && !isPlay()) {
-        var id = t.closest("tr").getAttribute("data-skill");
+        var id = t.getAttribute("data-sk-del");
         S.skills = S.skills.filter(function (s) { return s.id !== id; });
         renderSkills(); autosave(); return;
       }
@@ -1031,10 +1291,10 @@ tr.zeroed td.cur { color: var(--danger); }
       toast("All attribute damage cleared.");
     });
     $("#btn-add-skill").addEventListener("click", function () {
-      S.skills.push({ id: nextId(), name: "", stat: "", statOptions: [], ranks: 1, rbManual: false, rankBonus: null });
+      var blank = { id: nextId(), name: "", stat: "", statOptions: [], ranks: 0, rbManual: false, rankBonus: null, custom: true };
+      S.skills.push(blank);
       renderSkills(); autosave();
-      var inputs = $all("#skills-body input[data-sk='name']");
-      if (inputs.length) inputs[inputs.length - 1].focus();
+      $all("#skills-body input[data-sk='name']").forEach(function (i) { if (i.getAttribute("data-custom-id") === blank.id) i.focus(); });
     });
     $("#btn-add-service").addEventListener("click", function () {
       S.service.push({ id: nextId(), term: String(S.service.length + 1), years: "", career: "", discipline: "", title: "", earnings: "", savings: "", notes: "" });
@@ -1045,6 +1305,15 @@ tr.zeroed td.cur { color: var(--danger); }
       renderCareers(); autosave();
     });
     $("#skill-filter").addEventListener("input", applyFilter);
+    $("#btn-expand-all").addEventListener("click", function () {
+      var btn = $("#btn-expand-all");
+      var expand = btn.getAttribute("aria-pressed") !== "true";
+      expandedSkills = {};
+      if (expand) skillTree().forEach(function (t) { if (t.kids.length) expandedSkills[(t.name || t.id || "").toLowerCase()] = true; });
+      btn.setAttribute("aria-pressed", expand ? "true" : "false");
+      btn.textContent = expand ? "Collapse All" : "Expand All";
+      renderSkills();
+    });
 
     /* tabs */
     var tabBtns = $all(".tabs [role=tab]");
@@ -1098,8 +1367,8 @@ tr.zeroed td.cur { color: var(--danger); }
     });
   }
   function unfitTextareas() { $all("textarea").forEach(function (ta) { ta.style.height = ""; }); }
-  window.addEventListener("beforeprint", function () { addPrintCopies(); fitTextareas(); });
-  window.addEventListener("afterprint", function () { unfitTextareas(); removePrintCopies(); });
+  window.addEventListener("beforeprint", function () { printExpanded = expandedSkills; expandedSkills = {}; skillTree().forEach(function (t) { if (t.kids.length) expandedSkills[(t.name || t.id || "").toLowerCase()] = true; }); renderSkills(); addPrintCopies(); fitTextareas(); });
+  window.addEventListener("afterprint", function () { if (printExpanded) { expandedSkills = printExpanded; printExpanded = null; renderSkills(); } unfitTextareas(); removePrintCopies(); });
 
   function boot() {
     addSkillList();
