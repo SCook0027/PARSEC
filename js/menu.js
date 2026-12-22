@@ -51,7 +51,8 @@
       items: [
         { href: "operator-builder/introduction-to-the-tool.html", label: "Introduction to the tool" },
         { href: "operator-builder/the-workflow.html", label: "The Workflow" },
-        { href: "HTMLV2/parsec-operator-builder.html", label: "parsec-operator-builder.html" }
+        { href: "HTMLV2/parsec-operator-builder.html", label: "parsec-operator-builder.html" },
+        { href: "HTMLV2/parsec-character-sheet.html", label: "PARSEC Operator Sheet" }
       ]
     }
   ];

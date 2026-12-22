@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1a">
+<title>PARSEC Operator Sheet</title>
+<style>
+/* PARSEC Operator Sheet — self-contained. Palette matches the PARSEC site theme. */
+:root {
+  --bg: #070b14;
+  --bg-raised: #0b1220;
+  --bg-card: #10192b;
+  --bg-header: #080e1a;
+  --line: #1c2c44;
+  --line-strong: #2a3d5c;
+  --text: #e8eef6;
+  --muted: #9aa8bc;
+  --cyan: #3ad7f0;
+  --cyan-dim: #1a8fa3;
+  --cyan-deep: #0b3d4a;
+  --gold: #d4a84b;
+  --gold-dim: #8a6e28;
+  --gold-deep: #3a2e12;
+  --danger: #ff7b6b;
+  --warn: #f0b43a;
+  --ok: #5fd39a;
+  --radius: 6px;
+  --font: "Segoe UI", "Source Sans 3", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.topbar { background: var(--bg-header); border-bottom: 1px solid var(--line); }
+.topbar-inner, .wrap { max-width: 1120px; margin: 0 auto; padding: 10px 16px; }
+.wrap { padding-bottom: 48px; }
+.title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.title-row h1 { margin: 0; font-size: 24px; letter-spacing: .02em; color: var(--gold); font-weight: 700; }
+.back-link { margin-left: auto; color: var(--cyan); text-decoration: none; font-size: 14px; }
+.back-link:hover { text-decoration: underline; }
+
+.kind-toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: var(--bg-raised); }
+.kind-toggle label { position: relative; cursor: pointer; }
+.kind-toggle input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.kind-toggle span { display: inline-block; padding: 3px 14px; font-size: 13px; color: var(--muted); }
+.kind-toggle input:checked + span { background: var(--cyan-deep); color: var(--text); font-weight: 600; }
+.kind-toggle input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.kind-note { font-size: 12px; color: var(--muted); }
+
+.menubar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.btn { background: var(--bg-card); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--cyan-dim); }
+.btn.primary { border-color: var(--gold-dim); color: var(--gold); }
+.btn.small { padding: 2px 8px; font-size: 13px; }
+.btn.danger { color: var(--danger); }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; margin-left: 4px; }
+.seg button { border: 0; border-radius: 0; background: var(--bg-card); padding: 6px 16px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--gold-deep); color: var(--gold); font-weight: 700; box-shadow: inset 0 -2px 0 var(--gold); }
+.mode-pill { font-size: 12px; color: var(--muted); }
+.menu-sep { flex: 1; }
+
+.namebar { display: flex; align-items: center; gap: 12px; margin: 16px 0 10px; flex-wrap: wrap; }
+.namebar label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.namebar input { flex: 1 1 280px; font-size: 22px; font-weight: 700; padding: 6px 10px; }
+
+input[type=text], input[type=number], input[type=search], select, textarea {
+  background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 4px; padding: 5px 8px; color: var(--text); width: 100%;
+}
+input[type=number] { text-align: right; -moz-appearance: textfield; }
+input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--text); background: transparent; border-color: transparent; cursor: default; -webkit-text-fill-color: var(--text); }
+select:disabled { appearance: none; -webkit-appearance: none; }
+body.mode-play .ro-play:disabled { border-bottom: 1px dotted var(--line); }
+
+.tabs { display: flex; gap: 2px; border-bottom: 2px solid var(--line-strong); flex-wrap: wrap; margin-top: 6px; }
+.tabs button { background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 8px 16px; cursor: pointer; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--bg-card); color: var(--gold); border-color: var(--line-strong); font-weight: 700; }
+.tabpanel { padding-top: 16px; }
+.tabpanel[hidden] { display: none; }
+
+.card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 16px; }
+.card h2 { margin: 0 0 10px; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); }
+.card h3 { margin: 12px 0 6px; font-size: 14px; color: var(--gold); }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+.details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+.detail { display: grid; grid-template-columns: auto 1fr; align-items: center; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 0; }
+.detail .k { background: var(--bg-raised); color: var(--gold); font-weight: 700; padding: 7px 10px; white-space: nowrap; border-right: 1px solid var(--line); align-self: stretch; display: flex; align-items: center; }
+.detail .v { padding: 3px 6px; min-width: 0; }
+.detail .v.pair { display: flex; align-items: center; gap: 4px; }
+.detail .v.pair .slash { color: var(--muted); }
+.detail.span2 { grid-column: span 2; }
+.detail.span3 { grid-column: span 3; }
+
+table { width: 100%; border-collapse: collapse; }
+.table-scroll { overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 5px 7px; text-align: left; vertical-align: middle; }
+thead th { background: var(--bg-raised); color: var(--gold); font-size: 13px; letter-spacing: .03em; white-space: nowrap; }
+td.num, th.num { text-align: right; }
+td.ctr, th.ctr { text-align: center; }
+tbody tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+.attr-name b { color: var(--cyan); }
+.attr-name span { color: var(--muted); font-size: 13px; margin-left: 6px; }
+.attr-table td input { width: 78px; }
+.attr-table .dmg-cell { display: flex; align-items: center; gap: 3px; justify-content: flex-end; }
+.attr-table .dmg-cell input { width: 58px; }
+.step { padding: 2px 7px; line-height: 1.2; font-weight: 700; }
+.cur { font-weight: 700; }
+tr.damaged td.cur { color: var(--warn); }
+tr.zeroed td.cur { color: var(--danger); }
+.flag { display: inline-block; font-size: 11px; margin-left: 5px; padding: 0 5px; border-radius: 3px; border: 1px solid currentColor; }
+.flag.dmg { color: var(--warn); }
+.flag.zero { color: var(--danger); }
+.mp-val { font-weight: 700; }
+.neg { color: #ff9f8f; }
+.pos { color: var(--ok); }
+.attr-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+
+.skill-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; }
+.skill-tools input[type=search] { max-width: 260px; }
+.skills-table td input, .skills-table td select { min-width: 0; }
+.skills-table .sk-name { min-width: 200px; }
+.skills-table tr.general td.sk-name input, .skills-table tr.general td.sk-name .ro { font-weight: 700; }
+.skills-table .stat-cell { white-space: nowrap; }
+.skills-table .stat-cell select { width: auto; min-width: 70px; display: inline-block; }
+.skills-table .stat-cell input { width: 90px; display: inline-block; margin-left: 4px; }
+.skills-table td.total { font-weight: 700; }
+.skills-table input.ranks { width: 64px; }
+.skills-table input.rb { width: 70px; }
+.auto-tag { font-size: 11px; color: var(--muted); margin-left: 4px; }
+.empty-row td { color: var(--muted); text-align: center; }
+
+.construction { text-align: center; padding: 36px 20px; border: 1px dashed var(--gold-dim); }
+.construction .uc-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: 3px 12px; border-radius: 999px; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.construction h2 { margin-top: 12px; }
+.construction ul { display: inline-block; text-align: left; margin: 8px 0 14px; }
+
+.svc-table td input, .svc-table td textarea, .car-table td input, .car-table td textarea { min-width: 0; }
+.svc-table textarea, .car-table textarea { min-height: 38px; }
+.svc-table td.term-col input { width: 56px; }
+.svc-table td:nth-child(2) input { min-width: 84px; }
+.svc-table td:nth-child(8) { min-width: 220px; width: 28%; }
+.svc-table textarea, .car-table textarea { field-sizing: content; }
+.svc-table { min-width: 900px; }
+.car-table td:nth-child(4) { width: 45%; }
+.prose { white-space: pre-wrap; line-height: 1.6; }
+.prose-view { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; min-height: 60px; }
+.prose-view:empty::before { content: "—"; color: var(--muted); }
+
+.toast { position: fixed; right: 18px; left: auto; bottom: 18px; transform: none; pointer-events: none; transform: translateX(-50%); background: var(--bg-card); color: var(--text); border: 1px solid var(--cyan-dim); border-left: 4px solid var(--cyan); border-radius: var(--radius); padding: 9px 16px; box-shadow: 0 6px 24px rgba(0,0,0,.5); z-index: 50; max-width: 90vw; }
+.toast.error { border-color: var(--danger); border-left-color: var(--danger); }
+.toast[hidden] { display: none; }
+.print-copy { display: none; }
+.footer { max-width: 1120px; margin: 0 auto; padding: 12px 16px 24px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.footer a { color: var(--cyan); }
+
+@media (max-width: 760px) {
+  .details-grid { grid-template-columns: 1fr; }
+  .detail.span2, .detail.span3 { grid-column: span 1; }
+  .title-row h1 { font-size: 20px; }
+  .back-link { margin-left: 0; }
+  th, td { padding: 4px 5px; }
+}
+
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .menubar, .tabs, .skill-tools, .attr-tools, .toast, .back-link, .kind-note, .no-print, .col-actions { display: none !important; }
+  .topbar { background: #fff; border-bottom: 2px solid #000; }
+  .title-row h1 { color: #000; }
+  .card { background: #fff; border: 1px solid #999; break-inside: avoid; }
+  .card h2, .card h3, thead th, .detail .k, .namebar label { color: #000; }
+  .tabpanel[hidden] { display: block !important; }
+  .tabpanel::before { content: attr(data-print-title); display: block; font-weight: 700; font-size: 14pt; margin: 10px 0 6px; border-bottom: 1px solid #000; }
+  input, select, textarea { color: #000 !important; -webkit-text-fill-color: #000 !important; background: transparent !important; border-color: transparent !important; }
+  th, td, .detail, .details-grid { border-color: #999; }
+  thead th, .detail .k, .prose-view { background: #eee !important; }
+  .pos, .neg, tr.damaged td.cur, tr.zeroed td.cur { color: #000; }
+  .footer { color: #333; border-color: #999; }
+  .footer a { color: #000; }
+  .step { display: none !important; }
+  .print-hide { display: none !important; }
+  .print-copy { display: inline-block; white-space: pre-wrap; overflow-wrap: anywhere; color: #000; }
+  td.num .print-copy, td.ctr .print-copy { text-align: right; }
+  .svc-table, .skills-table, .car-table { min-width: 0 !important; }
+  .svc-table td:nth-child(8) { min-width: 0; }
+  .namebar .print-copy { font-size: 16pt; font-weight: 700; }
+  .attr-table td input { width: 60px; }
+  textarea { overflow: hidden; }
+}
+</style>
+</head>
+<body class="mode-edit">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-row">
+      <h1>PARSEC Operator Sheet</h1>
+      <div class="kind-toggle" role="radiogroup" aria-label="Sheet type" title="Sheet mode selector — Vehicle sheet layout coming later">
+        <label><input type="radio" name="sheet-kind" id="kind-operator" value="operator" checked><span>Operator</span></label>
+        <label><input type="radio" name="sheet-kind" id="kind-vehicle" value="vehicle"><span>Vehicle</span></label>
+      </div>
+      <span class="kind-note" id="kind-note">Vehicle sheet layout coming later</span>
+      <a class="back-link" id="back-main" href="../PARSEC%20Main.html">← PARSEC Main</a>
+    </div>
+    <div class="menubar" role="toolbar" aria-label="Sheet menu">
+      <button type="button" class="btn" id="btn-load-cb" title="Load a character saved by the PARSEC Operator Builder (JSON)">Load CB</button>
+      <button type="button" class="btn" id="btn-load-cs" title="Load a character sheet saved by this page (cs.*.json)">Load CS</button>
+      <button type="button" class="btn primary" id="btn-save-cs" title="Save this sheet as cs.[name].json">Save CS</button>
+      <button type="button" class="btn" id="btn-print">Print</button>
+      <span class="menu-sep"></span>
+      <div class="seg" role="group" aria-label="Edit or Play mode">
+        <button type="button" id="btn-edit" aria-pressed="true">Edit</button>
+        <button type="button" id="btn-play" aria-pressed="false">Play</button>
+      </div>
+      <span class="mode-pill" id="mode-pill">Edit mode: every field can be changed.</span>
+      <input type="file" id="file-cb" accept=".json,application/json" hidden>
+      <input type="file" id="file-cs" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="namebar">
+    <label for="f-name">Operator Name</label>
+    <input type="text" id="f-name" class="ro-play" data-field="name" placeholder="Operator name" autocomplete="off">
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Sheet tabs">
+    <button type="button" role="tab" id="tab-btn-1" aria-controls="tab-1" aria-selected="true">1 · Operator Sheet</button>
+    <button type="button" role="tab" id="tab-btn-2" aria-controls="tab-2" aria-selected="false">2 · Equipment</button>
+    <button type="button" role="tab" id="tab-btn-3" aria-controls="tab-3" aria-selected="false">3 · Service Record &amp; Narrative</button>
+    <button type="button" role="tab" id="tab-btn-4" aria-controls="tab-4" aria-selected="false">4 · Career Summary</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <section class="tabpanel" id="tab-1" role="tabpanel" aria-labelledby="tab-btn-1" data-print-title="Operator Sheet">
+    <div class="card">
+      <h2>Operator Details</h2>
+      <div class="details-grid">
+        <div class="detail"><span class="k">Origin</span><span class="v"><input type="text" class="ro-play" id="f-origin" data-field="origin"></span></div>
+        <div class="detail"><span class="k">Alliance</span><span class="v"><input type="text" class="ro-play" id="f-alliance" data-field="alliance"></span></div>
+        <div class="detail"><span class="k">Home</span><span class="v"><input type="text" class="ro-play" id="f-home" data-field="home"></span></div>
+        <div class="detail"><span class="k">Age / Year</span><span class="v pair"><input type="text" class="ro-play" id="f-age" data-field="age" aria-label="Age"><span class="slash">/</span><input type="text" class="ro-play" id="f-year" data-field="year" aria-label="Year"></span></div>
+        <div class="detail"><span class="k">Height</span><span class="v"><input type="text" class="ro-play" id="f-height" data-field="height"></span></div>
+        <div class="detail"><span class="k">Weight</span><span class="v"><input type="text" class="ro-play" id="f-weight" data-field="weight"></span></div>
+        <div class="detail span3"><span class="k">Current posting</span><span class="v"><input type="text" class="ro-play" id="f-posting" data-field="posting"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Attributes</h2>
+      <div class="attr-tools">
+        <button type="button" class="btn small" id="btn-heal-all">Heal All</button>
+        <span class="note">Current = Base − Damage. MP and MC come from the current value. Damage can be changed in Edit and Play mode.</span>
+      </div>
+      <div class="table-scroll">
+        <table class="attr-table" id="attr-table">
+          <thead><tr><th>Attribute</th><th class="num">Base</th><th class="num">Damage</th><th class="num">Current</th><th class="num">MP</th><th class="num">MC</th></tr></thead>
+          <tbody id="attr-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Skills</h2>
+      <div class="skill-tools">
+        <input type="search" id="skill-filter" placeholder="Filter skills…" aria-label="Filter skills">
+        <button type="button" class="btn small edit-only" id="btn-add-skill">+ Add Skill</button>
+        <span class="note">Total = Rank Bonus + Stat MP. Stat MP follows the current attribute, so it changes with Damage.</span>
+      </div>
+      <div class="table-scroll">
+        <table class="skills-table" id="skills-table">
+          <thead><tr><th>Skill</th><th>Stat</th><th class="num">Ranks</th><th class="num">Rank Bonus</th><th class="num">Stat MP</th><th class="num">Total</th><th class="col-actions edit-only"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="skills-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section class="tabpanel" id="tab-2" role="tabpanel" aria-labelledby="tab-btn-2" data-print-title="Equipment" hidden>
+    <div class="card construction">
+      <span class="uc-badge">Under Construction</span>
+      <h2>Equipment</h2>
+      <p>This tab will hold the Operator's gear in a future update:</p>
+      <ul>
+        <li>Equipment and carried items</li>
+        <li>Suits and armor</li>
+        <li>Weapons</li>
+        <li>Hardpoints</li>
+        <li>Scrip</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Equipment Notes</h2>
+      <textarea id="f-equipment" class="ro-play" data-field="equipmentNotes" placeholder="Notes on gear, suits, weapons and scrip"></textarea>
+      <div class="prose prose-view" id="v-equipment" hidden></div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section class="tabpanel" id="tab-3" role="tabpanel" aria-labelledby="tab-btn-3" data-print-title="Service Record &amp; Narrative" hidden>
+    <div class="card">
+      <h2>Service Record</h2>
+      <div class="skill-tools"><button type="button" class="btn small edit-only" id="btn-add-service">+ Add Entry</button></div>
+      <div class="table-scroll">
+        <table class="svc-table">
+          <thead><tr><th class="ctr">Term</th><th>Years</th><th>Career</th><th>Discipline / Post</th><th>Rank / Title</th><th class="num">Earnings</th><th class="num">Running Savings</th><th>Notes</th><th class="col-actions edit-only"></th></tr></thead>
+          <tbody id="service-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="service-extra"></p>
+    </div>
+    <div class="card">
+      <h2>Narrative</h2>
+      <h3>Description</h3>
+      <textarea id="f-description" class="ro-play" data-field="description" placeholder="Appearance and manner"></textarea>
+      <div class="prose prose-view" id="v-description" hidden></div>
+      <h3>Story</h3>
+      <textarea id="f-narrative" class="ro-play" data-field="narrative" rows="12" placeholder="Background and career narrative"></textarea>
+      <div class="prose prose-view" id="v-narrative" hidden></div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section class="tabpanel" id="tab-4" role="tabpanel" aria-labelledby="tab-btn-4" data-print-title="Career Summary" hidden>
+    <div class="card">
+      <h2>Career Summary</h2>
+      <div class="skill-tools"><button type="button" class="btn small edit-only" id="btn-add-career">+ Add Career</button></div>
+      <div class="table-scroll">
+        <table class="car-table">
+          <thead><tr><th>Career</th><th class="num">Terms</th><th>Rank / Title</th><th>Notes / Benefits / Muster-Out</th><th class="col-actions edit-only"></th></tr></thead>
+          <tbody id="career-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Career Summary Notes</h2>
+      <textarea id="f-careersummary" class="ro-play" data-field="careerSummaryText" rows="10"></textarea>
+      <div class="prose prose-view" id="v-careersummary" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>PARSEC · RivenWord RPG</span>
+  <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ATTRS = [
+    ["STR", "Strength"], ["DEX", "Dexterity"], ["AGI", "Agility"], ["VIT", "Vitality"], ["INT", "Intellect"],
+    ["DIS", "Discipline"], ["EDU", "Education"], ["CHR", "Charisma"], ["SOC", "Social Standing"]
+  ];
+  var ATTR_KEYS = ATTRS.map(function (a) { return a[0]; });
+  var FORMAT = "parsec-character-sheet";
+  var LS_KEY = "parsec-character-sheet-autosave";
+
+  /* Governing attributes for PARSEC skills (used to fill the Stat column when a Character Builder file is loaded). */
+  var SKILL_STATS = {"Academics":["EDU"],"Academics (Art & Culture)":["EDU"],"Academics (History)":["EDU"],"Academics (Science)":["EDU"],"Academics (Strategic Planning)":["EDU"],"Academics (Economics)":["EDU"],"Administration":["INT","EDU"],"Administration (CRC)":["INT","EDU"],"Administration (HCL)":["INT","EDU"],"Administration (IPC)":["INT","EDU"],"Administration (OEA)":["INT","EDU"],"Administration (TOC)":["INT","EDU"],"Advocacy":["EDU"],"Advocacy (HCL)":["EDU"],"Advocacy (IPC)":["EDU"],"Advocacy (CRC)":["CHR"],"Advocacy (OEA)":["EDU"],"Advocacy (TOC)":["EDU"],"Artistry":[],"Artistry (Dance)":["AGI"],"Artistry (Digital)":["INT"],"Artistry (Instrument)":["DEX"],"Artistry (Entertaining)":["CHR"],"Artistry (Sculpture)":["DEX"],"Artistry (Craft)":["DEX"],"Artistry (Immersive)":["INT"],"Artistry (Music)":["DEX"],"Artistry (Visual)":["DEX"],"Artistry (Writing)":["INT"],"Athletics":[],"Athletics (Crimson Brawl)":[],"Athletics (Plasma Torch)":[],"Athletics (Vacblade Duel)":[],"Athletics (Agility)":["AGI"],"Athletics (Strength)":["STR"],"Athletics (Vitality)":["VIT"],"Athletics (Zero-G)":[],"Beastcraft":["CHR"],"Demolition":["INT","EDU"],"Demolition (Breaching)":["INT","EDU"],"Demolition (Excavation)":["INT","EDU"],"Demolition (Ordnance)":["INT","EDU"],"Drive":["DEX"],"Drive (2-Wheel)":["AGI"],"Drive (4-Wheel)":["DEX"],"Drive (Tracked)":["DEX"],"Drive (Hover)":["DEX"],"Electronics":["INT"],"Electronics (Comms)":["INT"],"Electronics (Computers)":["INT","EDU"],"Electronics (Hardware)":["INT"],"Electronics (Power)":["INT"],"Electronics (Robotics)":["INT"],"Electronics (Sensors)":["INT"],"Electronics (Comms & Sensors)":["INT"],"Electronics (Security)":["INT"],"Engineering":["INT","EDU"],"Engineering (Biomedical)":["INT","EDU"],"Engineering (Chemical)":["INT","EDU"],"Engineering (Habitat)":["INT","EDU"],"Engineering (Propulsion)":["INT","EDU"],"Engineering (Structural)":["INT","EDU"],"Engineering (Warp)":["INT","EDU"],"Engineering (Weapons)":["INT","EDU"],"Engineering (Power)":["INT","EDU"],"Gambling":["INT","CHR"],"Gunnery":["DEX","INT"],"Gunnery (Beam Weapons)":["DEX"],"Gunnery (Capital Weapons)":["INT"],"Gunnery (Dart Guidance)":["INT"],"Gunnery (Point Defense)":["DEX"],"Gunnery (Kinetic Weapons)":["INT"],"Investigation":["INT","EDU"],"Investigation (Forensics)":["INT","EDU"],"Investigation (Records)":["INT","EDU"],"Investigation (Interview)":["INT","EDU"],"Linguistics":["INT","EDU"],"Mechanic":["INT","EDU","STR"],"Mechanic (Environmental)":["INT","EDU"],"Mechanic (Hull & Frame)":["INT","EDU","STR"],"Mechanic (Machinery)":["INT","EDU"],"Mechanic (Power Systems)":["INT","EDU"],"Mechanic (Propulsion)":["INT","EDU"],"Mechanic (Weapons)":["INT","EDU"],"Mechanic (Warp)":["INT","EDU"],"Medic":["INT","EDU"],"Medic (Doctor)":["INT","EDU"],"Medic (First Aid)":["INT","EDU"],"Medic (Nurse)":["INT","EDU"],"Medic (Surgeon)":["INT","EDU"],"Medic (Triage)":["INT","EDU"],"Medic (Xenomedicine)":["INT","EDU"],"Melee":["DEX","STR","AGI"],"Melee (Blade)":["DEX"],"Melee (Blunt)":["STR"],"Melee (Chain)":["AGI"],"Melee (Unarmed)":["DEX","STR","AGI"],"Melee (Zero-G)":["AGI"],"Navigation":["INT","EDU"],"Navigation (Labyrinth)":["INT","EDU"],"Navigation (Orbital)":["INT","EDU"],"Navigation (System)":["INT","EDU"],"Navigation (Warpweave)":["INT","EDU"],"Persuasion":["CHR","SOC"],"Persuasion (Broker)":["CHR","SOC"],"Persuasion (Command)":["CHR","SOC"],"Persuasion (Deception)":["CHR"],"Persuasion (Diplomat)":["SOC"],"Persuasion (Seduce)":["CHR"],"Pilot":["DEX"],"Pilot (Atmospheric)":["DEX"],"Pilot (Capital)":["INT"],"Pilot (Small Craft)":["DEX"],"Profession":[],"Psionics":[],"Psionics (Blue Empathy)":["INT"],"Psionics (Dream Glimpse)":["INT"],"Psionics (Echo Read)":["INT"],"Psionics (Storm Veil)":["INT"],"Psionics (Surge)":["INT"],"Psionics (Void Whisper)":["INT"],"Ranged Combat":["DEX"],"Ranged Combat (Archaic)":["STR"],"Ranged Combat (Energy)":["DEX"],"Ranged Combat (Projectile)":["DEX"],"Ranged Combat (Launcher)":["INT"],"Ranged Combat (Heavy)":["STR"],"Recon":["INT"],"Recon (Passive Scan)":["INT"],"Recon (Pattern Reading)":["INT"],"Recon (Prospector)":["INT"],"Recon (Streetwise)":["INT"],"Recon (Surveillance)":["INT"],"Recon (Tactical Sight)":["INT"],"Science":["EDU"],"Science (Applied)":["EDU"],"Science (Behavioral)":["EDU"],"Science (Biology)":["EDU"],"Science (Chemistry)":["EDU"],"Science (Cryptology)":["EDU"],"Science (Material)":["EDU"],"Science (Medical)":["EDU"],"Science (Physics)":["EDU"],"Science (Planetology)":["EDU"],"Science (Space)":["EDU"],"Science (Warp Theory)":["EDU"],"Survival":["DIS"],"Survival (Frontier)":["DIS","DEX"],"Survival (Hostile)":["DIS","INT"],"Survival (The Blue)":["DIS","INT"],"Survival (Vacuum)":["DIS","DEX"],"Survival (Planetary Ruin)":["DIS"],"Vacc Suit":["AGI"],"Vacc Suit (Basic Ship Suit)":["AGI"],"Vacc Suit (Crimson Plate)":["AGI"],"Vacc Suit (Heavy Duty Exosuit)":["AGI"],"Vacc Suit (Standard Work Suit)":["AGI"],"Vacc Suit (Tactical Boarding Suit)":["AGI"]};
+
+  /* ---------- Stat Modifier Table: MP and MC ---------- */
+  function statMods(value) {
+    if (value == null || value === "" || isNaN(value)) return { mp: null, mc: null };
+    var v = Number(value);
+    var mp;
+    if (v <= -5) return { mp: -50, mc: -7 };
+    if (v <= 5) return { mp: -40, mc: -6 };
+    if (v <= 15) return { mp: -30, mc: -5 };
+    if (v <= 125) {
+      mp = Math.floor((v - 56) / 10) * 5;
+      if (v < 56) mp = -Math.ceil((56 - v) / 10) * 5;
+      return { mp: mp, mc: mp / 5 };
+    }
+    if (v <= 250) mp = 30 + 5 * Math.ceil((v - 125) / 25);
+    else mp = 55 + 5 * Math.ceil((v - 250) / 100);
+    return { mp: mp, mc: mp / 5 };
+  }
+
+  /* ---------- state ---------- */
+  function blankState() {
+    var attrs = {};
+    ATTR_KEYS.forEach(function (k) { attrs[k] = { base: null, damage: 0 }; });
+    return {
+      format: FORMAT, version: 1,
+      kind: "operator", mode: "edit",
+      name: "", origin: "", alliance: "", home: "", age: "", year: "", height: "", weight: "", posting: "",
+      attributes: attrs,
+      skills: [],
+      equipmentNotes: "",
+      service: [], serviceExtra: "",
+      description: "", narrative: "",
+      careers: [], careerSummaryText: "",
+      source: null
+    };
+  }
+  var S = blankState();
+  var uid = 0;
+  function nextId() { uid += 1; return "r" + uid + "-" + Date.now().toString(36); }
+
+  /* ---------- helpers ---------- */
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function num(v) { if (v == null || v === "") return null; var n = Number(v); return isNaN(n) ? null : n; }
+  function signed(n) { if (n == null) return "—"; return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n); }
+  function cls(n) { return n == null ? "" : n < 0 ? "neg" : n > 0 ? "pos" : ""; }
+  function str(v) { return v == null ? "" : String(v); }
+  function fmtAmount(v) {
+    if (v == null || v === "") return "";
+    if (typeof v === "number") return v.toLocaleString("en-US");
+    return String(v);
+  }
+  function firstOf() {
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      if (v != null && v !== "") return v;
+    }
+    return "";
+  }
+
+  var toastTimer = null;
+  function toast(msg, isError) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.toggle("error", !!isError);
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, isError ? 6000 : 3500);
+  }
+
+  /* ---------- derived values ---------- */
+  function currentOf(k) {
+    var a = S.attributes[k] || { base: null, damage: 0 };
+    if (a.base == null) return null;
+    return a.base - (num(a.damage) || 0);
+  }
+  function parseSkill(name) {
+    var m = /^(.+?)\s*\((.+)\)\s*$/.exec(String(name || ""));
+    if (m) return { parent: m[1].trim(), child: m[2].trim() };
+    return { parent: String(name || "").trim(), child: null };
+  }
+  function lookupSkillStats(name) {
+    var n = String(name || "").trim();
+    if (SKILL_STATS[n]) return SKILL_STATS[n].slice();
+    var lower = n.toLowerCase();
+    var keys = Object.keys(SKILL_STATS);
+    for (var i = 0; i < keys.length; i++) if (keys[i].toLowerCase() === lower) return SKILL_STATS[keys[i]].slice();
+    var p = parseSkill(n);
+    if (p.child && SKILL_STATS[p.parent]) return SKILL_STATS[p.parent].slice();
+    return [];
+  }
+  function autoRankBonus(sk) {
+    var p = parseSkill(sk.name);
+    var r = num(sk.ranks) || 0;
+    if (p.child) return r * 10;
+    var childSum = 0;
+    S.skills.forEach(function (o) {
+      var q = parseSkill(o.name);
+      if (q.child && q.parent.toLowerCase() === p.parent.toLowerCase()) childSum += num(o.ranks) || 0;
+    });
+    return r * 5 + childSum * 2;
+  }
+  function rankBonusOf(sk) {
+    if (sk.rbManual && num(sk.rankBonus) != null) return num(sk.rankBonus);
+    return autoRankBonus(sk);
+  }
+  function statMPOf(sk) {
+    var st = String(sk.stat || "").toUpperCase();
+    if (ATTR_KEYS.indexOf(st) < 0) return null;
+    var cur = currentOf(st);
+    if (cur == null) return null;
+    return statMods(cur).mp;
+  }
+
+  /* ---------- rendering ---------- */
+  function isPlay() { return S.mode === "play"; }
+
+  function renderAttrs() {
+    var body = $("#attr-body");
+    var html = "";
+    ATTRS.forEach(function (a) {
+      var k = a[0], at = S.attributes[k];
+      html += "<tr data-attr='" + k + "'>" +
+        "<td class='attr-name'><b>" + k + "</b><span>" + a[1] + "</span></td>" +
+        "<td class='num'><input type='number' class='ro-play' step='1' data-attr-base='" + k + "' aria-label='" + k + " base' value='" + (at.base == null ? "" : at.base) + "'></td>" +
+        "<td class='num'><div class='dmg-cell'><button type='button' class='btn step' data-dmg-step='" + k + "' data-by='-1' aria-label='" + k + " damage down 1' title='Damage −1 (heal 1)'>−</button>" +
+        "<input type='number' step='1' min='0' data-attr-dmg='" + k + "' aria-label='" + k + " damage' value='" + (num(at.damage) || 0) + "'>" +
+        "<button type='button' class='btn step' data-dmg-step='" + k + "' data-by='1' aria-label='" + k + " damage up 1' title='Damage +1'>+</button></div></td>" +
+        "<td class='num cur' data-cur='" + k + "'></td>" +
+        "<td class='num mp-val' data-mp='" + k + "'></td>" +
+        "<td class='num' data-mc='" + k + "'></td></tr>";
+    });
+    body.innerHTML = html;
+    updateDerived();
+  }
+
+  function updateDerived() {
+    ATTR_KEYS.forEach(function (k) {
+      var at = S.attributes[k];
+      var cur = currentOf(k);
+      var m = statMods(cur);
+      var row = $("#attr-body tr[data-attr='" + k + "']");
+      if (!row) return;
+      var dmg = num(at.damage) || 0;
+      var curCell = row.querySelector("[data-cur]");
+      var txt = cur == null ? "—" : String(cur);
+      if (cur != null && cur <= 0) txt += "<span class='flag zero'>0 or less</span>";
+      else if (cur != null && dmg > 0 && cur < at.base) txt += "<span class='flag dmg'>damaged</span>";
+      curCell.innerHTML = txt;
+      row.classList.toggle("damaged", cur != null && dmg > 0 && cur < at.base);
+      row.classList.toggle("zeroed", cur != null && cur <= 0);
+      var mpCell = row.querySelector("[data-mp]");
+      var mcCell = row.querySelector("[data-mc]");
+      mpCell.textContent = signed(m.mp);
+      mpCell.className = "num mp-val " + cls(m.mp);
+      mcCell.textContent = signed(m.mc);
+      mcCell.className = "num " + cls(m.mc);
+      var dmgInput = row.querySelector("[data-attr-dmg]");
+      if (dmgInput && document.activeElement !== dmgInput) dmgInput.value = dmg;
+    });
+    updateSkillDerived();
+  }
+
+  function statOptionsHtml(sk) {
+    var opts = lookupSkillStats(sk.name);
+    var cur = String(sk.stat || "").toUpperCase();
+    var h = "<option value=''>—</option>";
+    ATTR_KEYS.forEach(function (k) { h += "<option value='" + k + "'" + (k === cur ? " selected" : "") + ">" + k + "</option>"; });
+    if (opts.length > 1) h += "<option disabled>Usual: " + opts.join(" / ") + "</option>";
+    return h;
+  }
+
+  function renderSkills() {
+    var body = $("#skills-body");
+    var html = "";
+    if (!S.skills.length) html = "<tr class='empty-row'><td colspan='7'>No skills yet.</td></tr>";
+    S.skills.forEach(function (sk) {
+      var general = !parseSkill(sk.name).child;
+      html += "<tr data-skill='" + sk.id + "' class='" + (general ? "general" : "") + "'>" +
+        "<td class='sk-name'><input type='text' class='ro-play' list='skill-names' data-sk='name' value='" + esc(sk.name) + "' aria-label='Skill'></td>" +
+        "<td class='stat-cell'><select class='ro-play' data-sk='stat' aria-label='Stat for " + esc(sk.name) + "'>" + statOptionsHtml(sk) + "</select></td>" +
+        "<td class='num'><input type='number' class='ranks ro-play' step='1' min='0' data-sk='ranks' value='" + (num(sk.ranks) == null ? "" : num(sk.ranks)) + "' aria-label='Ranks'></td>" +
+        "<td class='num'><input type='number' class='rb ro-play' step='1' data-sk='rankBonus' aria-label='Rank bonus' title='" + (sk.rbManual ? "Entered by hand" : "Calculated from ranks") + "' value='" + rankBonusOf(sk) + "'>" + (sk.rbManual ? "<span class='auto-tag'>manual</span>" : "") + "</td>" +
+        "<td class='num' data-sk-mp></td>" +
+        "<td class='num total' data-sk-total></td>" +
+        "<td class='col-actions edit-only'><button type='button' class='btn small danger' data-sk-del aria-label='Delete " + esc(sk.name) + "'>✕</button></td></tr>";
+    });
+    body.innerHTML = html;
+    updateSkillDerived();
+    applyFilter();
+    applyMode();
+  }
+
+  function updateSkillDerived() {
+    S.skills.forEach(function (sk) {
+      var row = $("#skills-body tr[data-skill='" + sk.id + "']");
+      if (!row) return;
+      var rb = rankBonusOf(sk);
+      var mp = statMPOf(sk);
+      var rbInput = row.querySelector("[data-sk='rankBonus']");
+      if (rbInput && document.activeElement !== rbInput) rbInput.value = rb;
+      var mpCell = row.querySelector("[data-sk-mp]");
+      mpCell.textContent = mp == null ? "—" : signed(mp);
+      mpCell.className = "num " + cls(mp);
+      var total = rb + (mp == null ? 0 : mp);
+      var tCell = row.querySelector("[data-sk-total]");
+      tCell.textContent = signed(total);
+      tCell.className = "num total " + cls(total);
+    });
+  }
+
+  function applyFilter() {
+    var q = ($("#skill-filter").value || "").trim().toLowerCase();
+    $all("#skills-body tr[data-skill]").forEach(function (row) {
+      var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
+      var hay = sk ? (sk.name + " " + (sk.stat || "")).toLowerCase() : "";
+      row.hidden = !!q && hay.indexOf(q) < 0;
+    });
+  }
+
+  function renderService() {
+    var body = $("#service-body");
+    var html = "";
+    if (!S.service.length) html = "<tr class='empty-row'><td colspan='9'>No service record entries.</td></tr>";
+    S.service.forEach(function (e) {
+      html += "<tr data-svc='" + e.id + "'>" +
+        "<td class='term-col ctr'><input type='text' class='ro-play' data-svc-f='term' value='" + esc(e.term) + "' aria-label='Term'></td>" +
+        "<td><input type='text' class='ro-play' data-svc-f='years' value='" + esc(e.years) + "' aria-label='Years'></td>" +
+        "<td><input type='text' class='ro-play' data-svc-f='career' value='" + esc(e.career) + "' aria-label='Career'></td>" +
+        "<td><input type='text' class='ro-play' data-svc-f='discipline' value='" + esc(e.discipline) + "' aria-label='Discipline or post'></td>" +
+        "<td><input type='text' class='ro-play' data-svc-f='title' value='" + esc(e.title) + "' aria-label='Rank or title'></td>" +
+        "<td class='num'><input type='text' class='ro-play' data-svc-f='earnings' value='" + esc(e.earnings) + "' aria-label='Earnings' style='text-align:right'></td>" +
+        "<td class='num'><input type='text' class='ro-play' data-svc-f='savings' value='" + esc(e.savings) + "' aria-label='Running savings' style='text-align:right'></td>" +
+        "<td><textarea class='ro-play' data-svc-f='notes' aria-label='Notes'>" + esc(e.notes) + "</textarea></td>" +
+        "<td class='col-actions edit-only'><button type='button' class='btn small danger' data-svc-del aria-label='Delete entry'>✕</button></td></tr>";
+    });
+    body.innerHTML = html;
+    $("#service-extra").textContent = S.serviceExtra || "";
+    applyMode();
+  }
+
+  function renderCareers() {
+    var body = $("#career-body");
+    var html = "";
+    if (!S.careers.length) html = "<tr class='empty-row'><td colspan='5'>No careers recorded.</td></tr>";
+    S.careers.forEach(function (c) {
+      html += "<tr data-car='" + c.id + "'>" +
+        "<td><input type='text' class='ro-play' data-car-f='career' value='" + esc(c.career) + "' aria-label='Career'></td>" +
+        "<td class='num'><input type='text' class='ro-play' data-car-f='terms' value='" + esc(c.terms) + "' aria-label='Terms' style='text-align:right'></td>" +
+        "<td><input type='text' class='ro-play' data-car-f='rank' value='" + esc(c.rank) + "' aria-label='Rank or title'></td>" +
+        "<td><textarea class='ro-play' data-car-f='notes' aria-label='Notes'>" + esc(c.notes) + "</textarea></td>" +
+        "<td class='col-actions edit-only'><button type='button' class='btn small danger' data-car-del aria-label='Delete career'>✕</button></td></tr>";
+    });
+    body.innerHTML = html;
+    applyMode();
+  }
+
+  function renderFields() {
+    ["name", "origin", "alliance", "home", "age", "year", "height", "weight", "posting", "equipmentNotes", "description", "narrative", "careerSummaryText"].forEach(function (f) {
+      var el = $("[data-field='" + f + "']");
+      if (el) el.value = str(S[f]);
+    });
+    $("#kind-operator").checked = S.kind !== "vehicle";
+    $("#kind-vehicle").checked = S.kind === "vehicle";
+  }
+
+  function renderAll() {
+    renderFields();
+    renderAttrs();
+    renderSkills();
+    renderService();
+    renderCareers();
+    applyMode();
+  }
+
+  function applyMode() {
+    var play = isPlay();
+    document.body.classList.toggle("mode-play", play);
+    document.body.classList.toggle("mode-edit", !play);
+    $("#btn-edit").setAttribute("aria-pressed", play ? "false" : "true");
+    $("#btn-play").setAttribute("aria-pressed", play ? "true" : "false");
+    $("#mode-pill").textContent = play ? "Play mode: only attribute Damage can be changed." : "Edit mode: every field can be changed.";
+    $all(".ro-play").forEach(function (el) { el.disabled = play; });
+    $all(".edit-only").forEach(function (el) { el.hidden = play; });
+    [["#f-equipment", "#v-equipment"], ["#f-description", "#v-description"], ["#f-narrative", "#v-narrative"], ["#f-careersummary", "#v-careersummary"]].forEach(function (pair) {
+      var ta = $(pair[0]), view = $(pair[1]);
+      ta.hidden = play;
+      view.hidden = !play;
+      view.textContent = ta.value;
+    });
+  }
+
+  /* ---------- autosave ---------- */
+  var saveTimer = null;
+  function autosave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+    }, 150);
+  }
+
+  /* ---------- Character Builder import ---------- */
+  function unwrapCB(obj) {
+    if (obj && typeof obj === "object") {
+      if (obj.state && typeof obj.state === "object" && (obj.state.stats || obj.state.name != null)) return obj.state;
+      if (obj.character && typeof obj.character === "object" && (obj.character.stats || obj.character.name != null)) return obj.character;
+    }
+    return obj;
+  }
+  function looksLikeCB(c) {
+    return c && typeof c === "object" && (c.stats || c.skills || c.terms || c.builderVersion || c.origin != null || c.allegiance != null);
+  }
+
+  function cleanNote(n) {
+    n = String(n || "");
+    n = n.replace(/\s*No unit conversion is invented\.?/gi, "");
+    n = n.replace(/\s*;?\s*event no event earnings modifier parsed/gi, "");
+    n = n.replace(/\s*event earnings wording not parsed;[^.]*\.?(\s*How a multiplier applies to debt is TBD[^.]*)\.?/gi, "");
+    return n.replace(/\s{2,}/g, " ").trim();
+  }
+
+  function narrativeText(c) {
+    var out = [];
+    var nav = c.narrative;
+    if (typeof nav === "string") return nav;
+    if (Array.isArray(nav)) {
+      nav.forEach(function (b) {
+        if (typeof b === "string") { if (b.trim()) out.push(b.trim()); return; }
+        if (!b || typeof b !== "object") return;
+        var body = firstOf(b.consult, b.text, b.generic ? "Table result: " + b.generic : "");
+        if (!String(body).trim()) return;
+        out.push((b.heading ? b.heading + "\n" : "") + String(body).trim());
+      });
+    }
+    return out.join("\n\n");
+  }
+
+  function cbSkills(c) {
+    var sk = c.skills;
+    var list = [];
+    function add(name, rank, isParent) {
+      if (!name) return;
+      list.push({ name: String(name), ranks: num(rank) || 0, isParent: !!isParent });
+    }
+    if (Array.isArray(sk)) {
+      sk.forEach(function (x) {
+        if (typeof x === "string") { add(x, 1); return; }
+        if (!x || typeof x !== "object") return;
+        if (x.parent && (x.children || x.parentRank !== undefined)) {
+          if (x.parentRank) add(x.parent, x.parentRank, true);
+          else if (!x.children || !x.children.length) add(x.parent, x.rank || 0, true);
+          (x.children || []).forEach(function (ch) { add(ch.name || ch.fullName, ch.rank); });
+        } else {
+          add(x.name || x.fullName || x.skill, x.rank != null ? x.rank : x.ranks, x.isParent);
+        }
+      });
+    } else if (sk && typeof sk === "object") {
+      Object.keys(sk).forEach(function (k) {
+        var v = sk[k];
+        if (v && typeof v === "object") { if (v.pending && !v.rank) return; add(k, v.rank != null ? v.rank : v.ranks, v.isParent); }
+        else add(k, v);
+      });
+    }
+    /* Add the general (parent) line for every parent that has disciplines, as the Builder sheet does. */
+    var have = {};
+    list.forEach(function (x) { have[x.name.toLowerCase()] = true; });
+    var extra = [];
+    list.forEach(function (x) {
+      var p = parseSkill(x.name);
+      if (p.child && !have[p.parent.toLowerCase()]) { have[p.parent.toLowerCase()] = true; extra.push({ name: p.parent, ranks: 0, isParent: true }); }
+    });
+    list = list.concat(extra);
+    /* Order: by parent, general line first, then disciplines alphabetically. */
+    var parents = [];
+    list.forEach(function (x) { var p = parseSkill(x.name).parent; if (parents.indexOf(p) < 0) parents.push(p); });
+    var ordered = [];
+    parents.forEach(function (p) {
+      var gen = list.filter(function (x) { return x.name.toLowerCase() === p.toLowerCase(); });
+      var kids = list.filter(function (x) { var q = parseSkill(x.name); return q.child && q.parent === p; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      ordered = ordered.concat(gen, kids);
+    });
+    return ordered.map(function (x) {
+      var opts = lookupSkillStats(x.name);
+      return { id: nextId(), name: x.name, stat: opts.length ? opts[0] : "", statOptions: opts, ranks: x.ranks, rbManual: false, rankBonus: null };
+    });
+  }
+
+  function importCB(raw) {
+    var c = unwrapCB(raw);
+    if (!looksLikeCB(c)) throw new Error("This file does not look like a Character Builder JSON.");
+    var n = blankState();
+    n.kind = S.kind;
+    n.mode = S.mode;
+    n.name = str(firstOf(c.name, c.operatorName, c.characterName));
+    if (c.nickname && n.name.indexOf(c.nickname) < 0) n.name = n.name ? n.name : str(c.nickname);
+    n.origin = str(firstOf(c.origin, c.originName));
+    n.alliance = str(firstOf(c.allegiance, c.alliance));
+    n.home = str(firstOf(c.location, c.home, c.notableLocation));
+    var terms = Array.isArray(c.terms) ? c.terms : [];
+    var accepted = Array.isArray(c.acceptedSteps) ? c.acceptedSteps : null;
+    var statsReady = !accepted || accepted.indexOf("stats") >= 0 || terms.length > 0;
+    n.age = str(firstOf(c.age, statsReady ? 18 + terms.length * 2 : ""));
+    n.year = str(firstOf(c.currentYear, c.year));
+    n.height = str(firstOf(c.height, c.description && typeof c.description === "object" ? c.description.height : ""));
+    n.weight = str(firstOf(c.weight, c.description && typeof c.description === "object" ? c.description.weight : ""));
+    n.posting = str(c.currentPosting);
+
+    var finals = {};
+    if (c.stats && typeof c.stats === "object") {
+      finals = c.stats.final && typeof c.stats.final === "object" ? c.stats.final : (c.stats.assignment && Object.keys(c.stats.assignment).length ? c.stats.assignment : c.stats);
+    } else if (c.attributes && typeof c.attributes === "object") finals = c.attributes;
+    ATTR_KEYS.forEach(function (k) {
+      var v = finals[k];
+      if (v && typeof v === "object") v = firstOf(v.value, v.base, v.final);
+      n.attributes[k] = { base: num(v), damage: 0 };
+    });
+
+    n.skills = cbSkills(c);
+
+    n.service = terms.map(function (t, i) {
+      t = t || {};
+      var title = str(t.title);
+      if (!title && !t.drifter && t.tier) title = "Grade " + t.tier;
+      return {
+        id: nextId(), term: str(firstOf(t.term, i + 1)), years: str(firstOf(t.yearsLabel, t.years)),
+        career: str(t.career), discipline: str(t.discipline), title: title,
+        earnings: fmtAmount(t.earnings), savings: fmtAmount(t.runningSavings), notes: cleanNote(t.notes)
+      };
+    });
+    var extra = [];
+    if (c.savings != null && c.savings !== "") extra.push("Running savings: " + fmtAmount(c.savings));
+    if (c.credits) extra.push("Credits: " + fmtAmount(c.credits));
+    if (c.debt) extra.push("Debt: " + fmtAmount(c.debt));
+    if (c.universityDebt) extra.push("University debt: " + fmtAmount(c.universityDebt));
+    if (c.endReason) extra.push("End of career: " + c.endReason);
+    n.serviceExtra = extra.join(" · ");
+
+    n.description = typeof c.description === "string" ? c.description : (c.description && c.description.text) || "";
+    n.narrative = narrativeText(c);
+
+    var groups = [];
+    terms.forEach(function (t) {
+      t = t || {};
+      var name = str(t.career) || "—";
+      var g = groups.find(function (x) { return x.career === name; });
+      if (!g) { g = { id: nextId(), career: name, terms: 0, rank: "", notes: "", disciplines: [] }; groups.push(g); }
+      g.terms += 1;
+      if (t.discipline && g.disciplines.indexOf(t.discipline) < 0) g.disciplines.push(t.discipline);
+      var title = str(t.title) || (!t.drifter && t.tier ? "Grade " + t.tier : "");
+      if (title) g.rank = title;
+      else if (t.discipline) g.rank = str(t.discipline);
+    });
+    groups.forEach(function (g) {
+      g.notes = g.disciplines.length ? "Disciplines / posts: " + g.disciplines.join(", ") : "";
+      delete g.disciplines;
+      g.terms = String(g.terms);
+    });
+    n.careers = groups;
+    n.careerSummaryText = typeof c.careerSummary === "string" ? c.careerSummary : "";
+    if (c.vision) n.careerSummaryText = (n.careerSummaryText ? n.careerSummaryText + "\n\n" : "") + "Vision: " + c.vision;
+
+    n.source = { type: "character-builder", builderVersion: str(c.builderVersion), charId: str(c.charId), exportedAt: str(c.exportedAt), playerFacing: !!c.playerFacing };
+    return n;
+  }
+
+  /* ---------- Character Sheet save / load ---------- */
+  function exportCS() {
+    var out = JSON.parse(JSON.stringify(S));
+    out.format = FORMAT;
+    out.version = 1;
+    out.savedAt = new Date().toISOString();
+    return out;
+  }
+  function importCS(raw) {
+    if (!raw || typeof raw !== "object" || (raw.format !== FORMAT && !(raw.attributes && raw.skills && raw.mode))) {
+      throw new Error("This file is not a Character Sheet save (cs.*.json). Use Load CB for Character Builder files.");
+    }
+    var n = blankState();
+    ["name", "origin", "alliance", "home", "age", "year", "height", "weight", "posting", "equipmentNotes", "serviceExtra", "description", "narrative", "careerSummaryText"].forEach(function (f) {
+      if (raw[f] != null) n[f] = str(raw[f]);
+    });
+    n.kind = raw.kind === "vehicle" ? "vehicle" : "operator";
+    n.mode = raw.mode === "play" ? "play" : "edit";
+    ATTR_KEYS.forEach(function (k) {
+      var a = raw.attributes && raw.attributes[k];
+      if (a && typeof a === "object") n.attributes[k] = { base: num(a.base), damage: num(a.damage) || 0 };
+      else if (a != null) n.attributes[k] = { base: num(a), damage: 0 };
+    });
+    n.skills = (Array.isArray(raw.skills) ? raw.skills : []).map(function (s) {
+      s = s || {};
+      return { id: nextId(), name: str(s.name), stat: str(s.stat).toUpperCase(), statOptions: Array.isArray(s.statOptions) ? s.statOptions : lookupSkillStats(s.name), ranks: num(s.ranks) == null ? 0 : num(s.ranks), rbManual: !!s.rbManual, rankBonus: num(s.rankBonus) };
+    });
+    n.service = (Array.isArray(raw.service) ? raw.service : []).map(function (e) {
+      e = e || {};
+      return { id: nextId(), term: str(e.term), years: str(e.years), career: str(e.career), discipline: str(e.discipline), title: str(e.title), earnings: str(e.earnings), savings: str(e.savings), notes: str(e.notes) };
+    });
+    n.careers = (Array.isArray(raw.careers) ? raw.careers : []).map(function (c) {
+      c = c || {};
+      return { id: nextId(), career: str(c.career), terms: str(c.terms), rank: str(c.rank), notes: str(c.notes) };
+    });
+    n.source = raw.source || null;
+    return n;
+  }
+
+  function sanitizeName(name) {
+    var s = String(name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    s = s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return s || "operator";
+  }
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+
+  function readFile(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      try { cb(null, JSON.parse(String(r.result).replace(/^\uFEFF/, ""))); }
+      catch (e) { cb(new Error("The file is not valid JSON.")); }
+    };
+    r.onerror = function () { cb(new Error("The file could not be read.")); };
+    r.readAsText(file);
+  }
+
+  /* ---------- events ---------- */
+  function bind() {
+    $("#btn-load-cb").addEventListener("click", function () { $("#file-cb").value = ""; $("#file-cb").click(); });
+    $("#btn-load-cs").addEventListener("click", function () { $("#file-cs").value = ""; $("#file-cs").click(); });
+    $("#file-cb").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      readFile(f, function (err, obj) {
+        if (err) { toast(err.message, true); return; }
+        try {
+          if (obj && obj.format === FORMAT) throw new Error("This is a Character Sheet save. Use Load CS for it.");
+          S = importCB(obj);
+          renderAll();
+          autosave();
+          toast("Loaded Character Builder file: " + (S.name || "unnamed Operator"));
+        } catch (e) { toast(e.message, true); }
+      });
+    });
+    $("#file-cs").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      readFile(f, function (err, obj) {
+        if (err) { toast(err.message, true); return; }
+        try {
+          S = importCS(obj);
+          renderAll();
+          autosave();
+          toast("Loaded Character Sheet: " + (S.name || "unnamed Operator"));
+        } catch (e) { toast(e.message, true); }
+      });
+    });
+    $("#btn-save-cs").addEventListener("click", function () {
+      var fn = "cs." + sanitizeName(S.name) + ".json";
+      downloadText(fn, JSON.stringify(exportCS(), null, 2));
+      toast("Saved " + fn);
+    });
+    $("#btn-print").addEventListener("click", function () { window.print(); });
+    $("#btn-edit").addEventListener("click", function () { S.mode = "edit"; applyMode(); autosave(); });
+    $("#btn-play").addEventListener("click", function () { S.mode = "play"; applyMode(); autosave(); });
+
+    $all("input[name=sheet-kind]").forEach(function (r) {
+      r.addEventListener("change", function () {
+        S.kind = r.value === "vehicle" ? "vehicle" : "operator";
+        if (S.kind === "vehicle") toast("Vehicle sheet layout coming later. The Operator layout stays in use for now.");
+        autosave();
+      });
+    });
+
+    /* simple fields */
+    document.addEventListener("input", function (ev) {
+      var t = ev.target;
+      var f = t.getAttribute && t.getAttribute("data-field");
+      if (f) { S[f] = t.value; autosave(); return; }
+      var b = t.getAttribute && t.getAttribute("data-attr-base");
+      if (b) { S.attributes[b].base = num(t.value); updateDerived(); autosave(); return; }
+      var d = t.getAttribute && t.getAttribute("data-attr-dmg");
+      if (d) { S.attributes[d].damage = Math.max(0, num(t.value) || 0); updateDerived(); autosave(); return; }
+      var row = t.closest && t.closest("tr[data-skill]");
+      if (row && t.hasAttribute("data-sk")) {
+        var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
+        if (!sk) return;
+        var key = t.getAttribute("data-sk");
+        if (key === "rankBonus") { sk.rbManual = t.value !== ""; sk.rankBonus = num(t.value); }
+        else if (key === "ranks") { sk.ranks = num(t.value) == null ? 0 : num(t.value); }
+        else sk[key] = t.value;
+        updateSkillDerived();
+        autosave();
+        return;
+      }
+      var srow = t.closest && t.closest("tr[data-svc]");
+      if (srow && t.hasAttribute("data-svc-f")) {
+        var e = S.service.find(function (x) { return x.id === srow.getAttribute("data-svc"); });
+        if (e) { e[t.getAttribute("data-svc-f")] = t.value; autosave(); }
+        return;
+      }
+      var crow = t.closest && t.closest("tr[data-car]");
+      if (crow && t.hasAttribute("data-car-f")) {
+        var c = S.careers.find(function (x) { return x.id === crow.getAttribute("data-car"); });
+        if (c) { c[t.getAttribute("data-car-f")] = t.value; autosave(); }
+      }
+    });
+    document.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (t.matches && t.matches("select[data-sk='stat']")) {
+        var row = t.closest("tr[data-skill]");
+        var sk = S.skills.find(function (s) { return s.id === row.getAttribute("data-skill"); });
+        if (sk) { sk.stat = t.value; updateSkillDerived(); autosave(); }
+      }
+      if (t.matches && t.matches("input[data-sk='name']")) {
+        var row2 = t.closest("tr[data-skill]");
+        var sk2 = S.skills.find(function (s) { return s.id === row2.getAttribute("data-skill"); });
+        if (sk2) {
+          var opts = lookupSkillStats(sk2.name);
+          if (opts.length && (!sk2.stat || (sk2.statOptions && sk2.statOptions.indexOf(sk2.stat) >= 0 && opts.indexOf(sk2.stat) < 0))) sk2.stat = opts[0];
+          sk2.statOptions = opts;
+          renderSkills();
+          autosave();
+        }
+      }
+      if (t.matches && t.matches("input[data-attr-dmg]")) { t.value = Math.max(0, num(t.value) || 0); }
+    });
+
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest("button");
+      if (!t) return;
+      if (t.hasAttribute("data-dmg-step")) {
+        var k = t.getAttribute("data-dmg-step");
+        var by = Number(t.getAttribute("data-by"));
+        S.attributes[k].damage = Math.max(0, (num(S.attributes[k].damage) || 0) + by);
+        updateDerived();
+        autosave();
+        return;
+      }
+      if (t.hasAttribute("data-sk-del") && !isPlay()) {
+        var id = t.closest("tr").getAttribute("data-skill");
+        S.skills = S.skills.filter(function (s) { return s.id !== id; });
+        renderSkills(); autosave(); return;
+      }
+      if (t.hasAttribute("data-svc-del") && !isPlay()) {
+        var sid = t.closest("tr").getAttribute("data-svc");
+        S.service = S.service.filter(function (s) { return s.id !== sid; });
+        renderService(); autosave(); return;
+      }
+      if (t.hasAttribute("data-car-del") && !isPlay()) {
+        var cid = t.closest("tr").getAttribute("data-car");
+        S.careers = S.careers.filter(function (s) { return s.id !== cid; });
+        renderCareers(); autosave(); return;
+      }
+    });
+
+    $("#btn-heal-all").addEventListener("click", function () {
+      ATTR_KEYS.forEach(function (k) { S.attributes[k].damage = 0; });
+      updateDerived(); autosave();
+      toast("All attribute damage cleared.");
+    });
+    $("#btn-add-skill").addEventListener("click", function () {
+      S.skills.push({ id: nextId(), name: "", stat: "", statOptions: [], ranks: 1, rbManual: false, rankBonus: null });
+      renderSkills(); autosave();
+      var inputs = $all("#skills-body input[data-sk='name']");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+    $("#btn-add-service").addEventListener("click", function () {
+      S.service.push({ id: nextId(), term: String(S.service.length + 1), years: "", career: "", discipline: "", title: "", earnings: "", savings: "", notes: "" });
+      renderService(); autosave();
+    });
+    $("#btn-add-career").addEventListener("click", function () {
+      S.careers.push({ id: nextId(), career: "", terms: "", rank: "", notes: "" });
+      renderCareers(); autosave();
+    });
+    $("#skill-filter").addEventListener("input", applyFilter);
+
+    /* tabs */
+    var tabBtns = $all(".tabs [role=tab]");
+    function selectTab(btn) {
+      tabBtns.forEach(function (b) {
+        var on = b === btn;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener("click", function () { selectTab(b); });
+      b.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+          var j = (i + (ev.key === "ArrowRight" ? 1 : tabBtns.length - 1)) % tabBtns.length;
+          tabBtns[j].focus(); selectTab(tabBtns[j]);
+        }
+      });
+    });
+  }
+
+  /* datalist of known skill names */
+  function addSkillList() {
+    var dl = document.createElement("datalist");
+    dl.id = "skill-names";
+    dl.innerHTML = Object.keys(SKILL_STATS).map(function (k) { return "<option value='" + esc(k) + "'></option>"; }).join("");
+    document.body.appendChild(dl);
+  }
+
+  /* Print: form controls don't wrap text, so print a plain-text copy beside each one. */
+  function addPrintCopies() {
+    removePrintCopies();
+    $all("main input[type=text], main input[type=number], main select, main textarea").forEach(function (el) {
+      var txt = el.tagName === "SELECT" ? (el.value || "—") : el.value;
+      var span = document.createElement("span");
+      span.className = "print-copy";
+      span.textContent = txt;
+      el.parentNode.insertBefore(span, el.nextSibling);
+      el.classList.add("print-hide");
+    });
+  }
+  function removePrintCopies() {
+    $all(".print-copy").forEach(function (s) { s.remove(); });
+    $all(".print-hide").forEach(function (e) { e.classList.remove("print-hide"); });
+  }
+  function fitTextareas() {
+    $all("textarea").forEach(function (ta) {
+      if (ta.hidden || ta.offsetParent === null) return;
+      ta.style.height = "auto";
+      ta.style.height = (ta.scrollHeight + 2) + "px";
+    });
+  }
+  function unfitTextareas() { $all("textarea").forEach(function (ta) { ta.style.height = ""; }); }
+  window.addEventListener("beforeprint", function () { addPrintCopies(); fitTextareas(); });
+  window.addEventListener("afterprint", function () { unfitTextareas(); removePrintCopies(); });
+
+  function boot() {
+    addSkillList();
+    bind();
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.format === FORMAT) S = importCS(o);
+      }
+    } catch (e) { /* ignore */ }
+    renderAll();
+    /* Expose a small read-only view for testing and integration. */
+    window.PARSEC_SHEET = {
+      getState: function () { return JSON.parse(JSON.stringify(S)); },
+      statMods: statMods,
+      importCB: importCB
+    };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
