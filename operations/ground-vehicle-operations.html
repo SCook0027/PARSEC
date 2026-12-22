@@ -111,7 +111,7 @@ tr.derived th { color: var(--gold); }
       <h1 class="page-title">Ground Vehicle Operations</h1>
 <article class="attr-page gv-page">
 
-<p class="gv-lead">Ground Vehicle Operations covers driving, handling, pursuing, tracking and running vehicles on the surface of a world. Most travel is driver-assist; you roll when the drive becomes risky. Outside combat, time is kept in minutes and hours as usual. When vehicle operations turn into a pursuit, time is kept in <strong>1-minute pursuit rounds</strong>. Combat on the hex grid, movement, armor and damage are covered in <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a>.</p>
+<p class="gv-lead">Ground Vehicle Operations covers driving, handling, pursuing, tracking and running vehicles on the surface of a world. Most travel is driver-assist; you roll when the drive becomes risky. Outside combat, time is kept in minutes and hours as usual. When vehicle operations turn into a pursuit, time is kept in <strong>1-minute pursuit rounds</strong>. Combat on the hex grid, movement, crew stations, darts, armor and damage are covered in <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a>.</p>
 
 <nav class="gv-toc" aria-label="On this page">
   <p class="gv-toc-title">On this page</p>
@@ -201,7 +201,7 @@ tr.derived th { color: var(--gold); }
 
 <!-- ===================== §2 ===================== -->
 <h2 id="s2">§2 Vehicle Stat Block &amp; Extended Modifier Table</h2>
-<p>A vehicle stat block lists its three axes (§1), its 9 characteristics, its hardpoints, its mobility block, its Armor DR by location and its component pools. All checks stay on PARSEC's d100 scale and the Stat Modifier Table. Only STR and VIT are uncapped. See <a href="ground-vehicle-combat.html#s3">Ground Vehicle Combat §3</a> for how damage to these stats and pools is resolved.</p>
+<p>A vehicle stat block lists its three axes (§1), its 9 characteristics, its hardpoints, its mobility block, its Armor DR by location and its component pools. All checks stay on PARSEC's d100 scale and the Stat Modifier Table. Only STR and VIT are uncapped. See <a href="ground-vehicle-combat.html#s5">Ground Vehicle Combat §5</a> for how damage to these stats and pools is resolved.</p>
 
 <h3>2.1 The 9 vehicle characteristics</h3>
 <div class="attr-table-wrap attr-table-wrap--wide">
@@ -221,7 +221,7 @@ tr.derived th { color: var(--gold); }
 <ul>
 <li>Vehicle stats are set by design, not rolled.</li>
 <li><strong>VIT is a distinct Frame stat</strong>, designed to carry the components and hardpoints built for the vehicle. It is not derived from STR and AGI. Build class is a word-only frame-quality label.</li>
-<li><strong>STR is Drive Output.</strong> A large, heavy vehicle needs a much higher STR to move. Damage that cascades into STR lowers Drive Output, so the vehicle slows (<a href="ground-vehicle-combat.html#s3-2">Ground Vehicle Combat §3.2</a>).</li>
+<li><strong>STR is Drive Output.</strong> A large, heavy vehicle needs a much higher STR to move. Damage that cascades into STR lowers Drive Output, so the vehicle slows (<a href="ground-vehicle-combat.html#s5-2">Ground Vehicle Combat §5.2</a>).</li>
 <li><strong>Frame baseline by Scale:</strong> Personal VIT 40–90 (open buggies, quads); heavier Scales follow the §6 examples.</li>
 <li>Database packs: Basic +5, Extended +10, Military / Survey archive +15. A half rounds up (58.5 → 59).</li>
 </ul>
@@ -283,8 +283,9 @@ tr.derived th { color: var(--gold); }
 <ul>
 <li><strong>Low gravity:</strong> lower traction means braking and cornering take longer, so a vehicle's Max→0 may be slower than its 0→Max (see the gravity tiers in <a href="ground-vehicle-combat.html#s2-8">Ground Vehicle Combat §2.8</a>).</li>
 <li><strong>Over-braking:</strong> braking or turning harder than the safe rate forces a Handling check (§3.2).</li>
-<li><strong>Damage:</strong> frame damage that cascades into STR lowers Drive Output, so Accel falls and Vmax may fall with it (<a href="ground-vehicle-combat.html#s3-2">Ground Vehicle Combat §3.2</a>).</li>
+<li><strong>Damage:</strong> frame damage that cascades into STR lowers Drive Output, so Accel falls and Vmax may fall with it (<a href="ground-vehicle-combat.html#s5-2">Ground Vehicle Combat §5.2</a>).</li>
 <li><strong>G-limits:</strong> acceleration and vector changes are bounded by how many G the crew or the hardware can endure.</li>
+<li><strong>Maneuver &amp; surface-contact thrusters:</strong> some vehicles add thrusters that push the vehicle sideways or press it down onto its wheels or tracks. On Earth-like and high-G worlds they are an optional extra; on low-gravity moons and asteroids, especially below 0.3 G, downforce thrusters are vital to keep the wheels or tracks on the surface, to brake, and to stop a crest or bump from sending the vehicle drifting off. They bolster the vehicle's AGI, and their output and reaction-mass burn grow with Mass (VIT) and Drive Output (STR). See <a href="ground-vehicle-combat.html#s2-10">Ground Vehicle Combat §2.10</a>.</li>
 </ul>
 
 <h3>2.4 Vehicle hardpoints</h3>
@@ -300,8 +301,12 @@ tr.derived th { color: var(--gold); }
 <tr><th scope="row">Super-Heavy / Mobile Habitat</th><td class="attr-col-num">12+</td><td>+1 at +25% of base price</td></tr>
 </tbody></table></div>
 <ul>
-<li>Hardpoints are mount points, not damage pools; a mounted fitting can be a component (<a href="ground-vehicle-combat.html#s3-4">Ground Vehicle Combat §3.4</a>).</li>
+<li>Hardpoints are mount points, not damage pools; a mounted fitting can be a component (<a href="ground-vehicle-combat.html#s5-4">Ground Vehicle Combat §5.4</a>).</li>
+<li><strong>Dart launchers:</strong> a dart launcher rack can be fitted to a hardpoint. A vehicle without one can still use darts: an Operator can release a dart by hand, for example from the open bed of a mining skiff, and task it with a handheld controller (<a href="ground-vehicle-combat.html#s4-2">Ground Vehicle Combat §4.2</a>).</li>
 </ul>
+
+<h3 id="s2-5">2.5 Crew and system interfaces</h3>
+<p>A larger vehicle has more than one seat, and every Operator aboard should have something to do. Each seat that reaches a <strong>system interface</strong> (driving, gunnery, sensors and ECW, dart control, engine and power) is a crew station. How many interfaces a vehicle has is part of that vehicle's own write-up; a 90 t mining prospector with a crew of 4 can have all 4 Operators taking actions each round. In a pursuit, crew other than the driver can Assist the driver, work the scanners, jam or spoof, launch darts, or push the engine and power systems. The crew stations and their combat actions are in <a href="ground-vehicle-combat.html#s3">Ground Vehicle Combat §3</a>.</p>
 
 <!-- ===================== §3 ===================== -->
 <h2 id="s3">§3 Handling Checks, Terrain, Driver-Assist &amp; Mishaps</h2>
@@ -447,7 +452,7 @@ tr.derived th { color: var(--gold); }
 <h3>5.1 Skill and hardware</h3>
 <ul>
 <li><strong>Skill:</strong> Electronics (Comms &amp; Sensors), Average, −20 untrained. Electronic warfare belongs to the same skill. Live sweeps and tracking are rolled with INT MP; prepared sensor setups use EDU MP.</li>
-<li><strong>Hardware:</strong> the vehicle's built-in sensor pod, or a scanner mast on a hardpoint. Masts, optics and sensor pods are exposed soft components (<a href="ground-vehicle-combat.html#s3-4">Ground Vehicle Combat §3.4</a>), so knocking one out blinds that sensor.</li>
+<li><strong>Hardware:</strong> the vehicle's built-in sensor pod, or a scanner mast on a hardpoint. Masts, optics and sensor pods are exposed soft components (<a href="ground-vehicle-combat.html#s5-4">Ground Vehicle Combat §5.4</a>), so knocking one out blinds that sensor.</li>
 <li><strong>Vehicle INT:</strong> a survey or industrial vehicle running several parallel sensor and guidance computers can have a higher INT than a simple bike, within the Treaty of Charon Regulations.</li>
 </ul>
 
@@ -477,11 +482,12 @@ tr.derived th { color: var(--gold); }
 <li><strong>Cyber states:</strong> DIS 0 = systems degraded (−10 to the vehicle's computer assists); INT 0 = computing lost (driver-assist and databases offline; EDU bonuses lost); CHR 0 = controls and displays unusable (−20 to Drive/Pilot).</li>
 <li>A controller under electronic attack counts as hacked, so driver-assist drops out and a human drives by hand.</li>
 <li>Hardened military vehicles ignore EMP; civilian vehicles may buy hardening at +40%.</li>
+<li><strong>Darts as extra eyes, decoys and jammers:</strong> a dart can scout ahead, look over a ridge or around a bend and relay what it sees; broadcast a decoy signature to pull a pursuer's lock away; or loiter as a jammer, so the jamming gives away the dart's bearing rather than the vehicle's. In a pursuit, a recon dart can help re-acquire a quarry that broke line of sight, and a decoy or jamming dart can help a quarry break a scanner lock at Lost (§4.4). See <a href="ground-vehicle-combat.html#s4">Ground Vehicle Combat §4</a>.</li>
 </ul>
 
 <!-- ===================== §6 ===================== -->
 <h2 id="s6">§6 Sample Ground &amp; Pursuit Vehicle Stat Blocks</h2>
-<p>Five sample vehicles, from a Light pressurized rover to a Super-Heavy mobile habitat. MP and MC come from the Extended Stat Modifier Table (§2.2). STR is Drive Output; VIT is the distinct structural Frame stat. Hexes per round are for the 1-minute combat round: round(band speed in km/h ÷ 6), with Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax (<a href="ground-vehicle-combat.html#s2-3">Ground Vehicle Combat §2.3</a>). Armor DR and component pools are explained in <a href="ground-vehicle-combat.html#s3">Ground Vehicle Combat §3</a>.</p>
+<p>Five sample vehicles, from a Light pressurized rover to a Super-Heavy mobile habitat. MP and MC come from the Extended Stat Modifier Table (§2.2). STR is Drive Output; VIT is the distinct structural Frame stat. Hexes per round are for the 1-minute combat round: round(band speed in km/h ÷ 6), with Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax (<a href="ground-vehicle-combat.html#s2-3">Ground Vehicle Combat §2.3</a>). Armor DR and component pools are explained in <a href="ground-vehicle-combat.html#s5">Ground Vehicle Combat §5</a>.</p>
 
 <section class="veh-card" id="v1">
 <h3>Pressurized Long Hauler Rover — Light · Commercial · Drive (4-Wheel)</h3>
@@ -648,7 +654,7 @@ tr.derived th { color: var(--gold); }
 
 </div>
 
-<p class="gv-nav-foot">See also: <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a> — the 1-minute combat round, hex grid and altitude, movement and maneuvers, armor and damage.</p>
+<p class="gv-nav-foot">See also: <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a> — the 1-minute combat round, hex grid and altitude, movement and maneuvers, crew stations, maneuver thrusters, darts, armor and damage.</p>
 
 </article>
     </div>

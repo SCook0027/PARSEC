@@ -111,15 +111,17 @@ tr.derived th { color: var(--gold); }
       <h1 class="page-title">Ground Vehicle Combat</h1>
 <article class="attr-page gv-page">
 
-<p class="gv-lead">Ground Vehicle Combat covers fights between vehicles on the surface of a world, including pursuits by air or space craft. Vehicle combat uses the <strong>1-minute combat round of 5 phases, 12 seconds each</strong>, on a hex grid with altitude levels. Ground combat is assumed to take place above <strong>0.3 G</strong>; below that, surface driving gives way to ballistic hops (§2.8). Vehicle classification, stat blocks, Handling checks and Flee &amp; Pursue are covered in <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a>.</p>
+<p class="gv-lead">Ground Vehicle Combat covers fights between vehicles on the surface of a world, including pursuits by air or space craft. Vehicle combat uses the <strong>1-minute combat round of 5 phases, 12 seconds each</strong>, on a hex grid with altitude levels. Crew stations, maneuver thrusters and darts are covered here too. Ground combat is assumed to take place above <strong>0.3 G</strong>; below that, surface driving gives way to ballistic hops (§2.8). Vehicle classification, stat blocks, Handling checks and Flee &amp; Pursue are covered in <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a>.</p>
 
 <nav class="gv-toc" aria-label="On this page">
   <p class="gv-toc-title">On this page</p>
   <ol>
     <li><a href="#s1">Combat Time: The 1-Minute Round of 5 Phases</a></li>
-    <li><a href="#s2">Hex Grid, Altitude &amp; 5-Phase Movement</a></li>
-    <li><a href="#s3">Armor DR, Frame Damage, Cascades &amp; Component Pools</a></li>
-    <li><a href="#s4">Worked Play Example: Mars Canyon Pursuit &amp; Combat (0.38 G)</a></li>
+    <li><a href="#s2">Hex Grid, Altitude &amp; 5-Phase Movement</a> (including <a href="#s2-10">Maneuver &amp; Surface-Contact Thrusters</a>)</li>
+    <li><a href="#s3">Crew Stations &amp; Multi-Crew Actions</a></li>
+    <li><a href="#s4">Darts: Force Multipliers &amp; Range-Busters</a></li>
+    <li><a href="#s5">Armor DR, Frame Damage, Cascades &amp; Component Pools</a></li>
+    <li><a href="#s6">Worked Play Example: Mars Canyon Pursuit &amp; Combat, 5 Rounds (0.38 G)</a></li>
   </ol>
 </nav>
 
@@ -283,22 +285,164 @@ tr.derived th { color: var(--gold); }
 <li>Crashes in air or on the ground use the mishap ladder (<a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3.4</a>).</li>
 </ul>
 
+<h3 id="s2-10">2.10 Maneuver &amp; surface-contact thrusters</h3>
+<p>Some ground vehicles carry <strong>maneuver thrusters</strong>: small thrusters that push the vehicle sideways, forward or backward, or <strong>downforce thrusters</strong> that press it down onto its wheels or tracks. A vehicle's write-up says whether it has them and how many minutes of reaction mass it carries.</p>
+<ul>
+<li><strong>Earth-normal and High-G worlds (0.6 G and up):</strong> thrusters are a nice-to-have. They sharpen one corner, help a jump, or add an emergency stop, but wheels and tracks grip well enough without them.</li>
+<li><strong>Low-traction ground (above 0.3 to under 0.6 G, such as Mars 0.38 G):</strong> thrusters are a strong advantage. They restore the grip the ground cannot give (§2.8).</li>
+<li><strong>Below 0.3 G (Luna, Ceres, small moons and asteroids):</strong> thrusters are <strong>vital</strong>. Without them, wheel traction breaks down and fast driving becomes ballistic hops (§2.8). Downforce thrusters keep the wheels or tracks in contact with the surface, give real braking where the brakes cannot bite, and stop a hard bump, crest or ramp from throwing the vehicle off the surface and, on a small body, out toward escape.</li>
+</ul>
+<p><strong>How they work.</strong> Thrusters bolster the vehicle's <strong>AGI</strong> (handling, cornering and braking control). How well they work, and how fast they burn reaction mass, depends on the vehicle's <strong>Mass</strong> (carried by the VIT frame) and its <strong>Drive Output (STR)</strong>: a 90 t mining prospector needs far heavier thruster output, and burns far more reaction mass, than a 4.5 t rover.</p>
+<ul>
+<li><strong>Firing:</strong> the driver fires the thrusters as part of driving; it is not a separate station action. Thrusters work only while they have reaction mass.</li>
+<li><strong>Rating by mass:</strong> thrusters are fitted to the vehicle's mass. A vehicle carrying a heavy load (more than a quarter over its normal mass) treats its thrusters as one step weaker for that trip.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Maneuver and surface-contact thruster effects">
+<thead><tr><th scope="col">Use</th><th scope="col">Low-traction ground (above 0.3 to under 0.6 G)</th><th scope="col">Below 0.3 G</th><th scope="col">Earth-normal / High-G</th></tr></thead>
+<tbody>
+<tr><th scope="row">Downforce: stay planted</th><td>cancels the low-traction penalties: braking back to the listed Max→0 rate, and straight hexes before a 60° turn back to the listed number</td><td>lets the vehicle use the ground menu instead of ballistic hops while the thrusters fire</td><td>no change needed</td></tr>
+<tr><th scope="row">Handling</th><td><strong>+10</strong> to Handling checks while firing (the vehicle's effective AGI)</td><td><strong>+10</strong> to Handling checks, and cancels the low-g Handling modifier (+10 to +20, <a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3.1</a>)</td><td><strong>+5</strong> to one Handling check</td></tr>
+<tr><th scope="row">Tighter turns</th><td>allows one tighter turn or one step more turn than the Speed Band allows, with a Handling check at +10</td><td>as low-traction ground</td><td>allows one tighter turn with a Handling check at +5</td></tr>
+<tr><th scope="row">Vector arrest (braking burst)</th><td>shed <strong>1 extra Speed Band</strong> this round beyond the braking rate</td><td>shed 1 extra Speed Band, or kill a bounce and settle back onto the surface</td><td>shed 1 extra Speed Band this round</td></tr>
+<tr><th scope="row">Crest, bump or ramp at Cruise or Max</th><td>no lift-off check while downforce is firing</td><td>no lift-off; without thrusters, a crest at Cruise or Max sends the vehicle into a ballistic hop, and a miss on the mishap ladder can send it drifting off the surface</td><td>no change</td></tr>
+</tbody></table></div>
+<p><strong>Reaction mass.</strong> Thrusters burn reaction mass, so they are not free.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Thruster reaction mass by Scale">
+<thead><tr><th scope="col">Scale</th><th scope="col" class="attr-col-num">Typical reaction mass carried</th><th scope="col">Burn</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personal</th><td class="attr-col-num">4 minutes</td><td rowspan="5">Downforce or maneuvering for a whole round burns <strong>1 minute</strong>. A vector arrest burst burns <strong>1 extra minute</strong>. A vehicle whose STR is more than twice its VIT (a very powerful drive for its frame) burns 1 extra minute per round of use.</td></tr>
+<tr><th scope="row">Light</th><td class="attr-col-num">6 minutes</td></tr>
+<tr><th scope="row">Medium</th><td class="attr-col-num">6 minutes</td></tr>
+<tr><th scope="row">Heavy</th><td class="attr-col-num">8 minutes</td></tr>
+<tr><th scope="row">Super-Heavy</th><td class="attr-col-num">10 minutes</td></tr>
+</tbody></table></div>
+<ul>
+<li>Reaction mass is refilled at a base or tender; it is not recovered in the field.</li>
+<li>An engineer can reroute power to the thrusters (§3.3) so that a round of thruster use burns no reaction mass.</li>
+<li>Thrusters are exposed fittings and can be components (§5.4). A damaged thruster gives no bonus.</li>
+</ul>
+
 <!-- ===================== §3 ===================== -->
-<h2 id="s3">§3 Armor DR, Frame Damage, Cascades &amp; Component Pools</h2>
+<h2 id="s3">§3 Crew Stations &amp; Multi-Crew Actions</h2>
+<p>A larger vehicle has more than one seat, and every Operator aboard should have something to do. Each seat that can reach a <strong>system interface</strong> (a driving station, gunnery console, sensor mast controls, dart control, engine or power panel) is a <strong>crew station</strong>. How many stations a vehicle has, and which systems each one reaches, is part of that vehicle's own write-up. A 90 t mining prospector with a crew of 4 and four interfaces gives all 4 Operators an action every round. A single-seat buggy has one station, and its driver does everything.</p>
+
+<h3 id="s3-1">3.1 Actions in the 1-minute round</h3>
+<ul>
+<li><strong>One station action per Operator per round.</strong> Each Operator at a station takes one station action in each 1-minute round. The action is declared for a phase and resolves in that phase, in initiative order.</li>
+<li><strong>Movement is the driver's.</strong> Choosing maneuver codes and Speed Band changes across the 5 phases (§2.4) is the driver's station action; the driver does not spend extra actions to keep driving.</li>
+<li><strong>Long actions:</strong> an action that takes 2 phases (a Called Shot, §5.4; a manual dart release, §4.2) uses that Operator's one station action for the round.</li>
+<li><strong>Changing stations</strong> costs an Operator's station action for that round.</li>
+<li><strong>Doubling up:</strong> an Operator can work a second station in the same round only at <strong>−20</strong> on both actions. This keeps a big crew useful without letting one Operator run the whole vehicle.</li>
+<li><strong>Uncrewed stations</strong> do nothing. A gun without a gunner does not fire; a dart without an operator flies only a mission it was already given (§4.3).</li>
+</ul>
+
+<h3 id="s3-2">3.2 The crew stations</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Crew stations and their actions">
+<thead><tr><th scope="col">Station</th><th scope="col">Skill</th><th scope="col">Station actions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Driver / Pilot</th><td>Drive (the discipline of the ground gear) or Pilot</td><td>Change Speed Band; pick a maneuver code each moving phase (§2.5); climb or dive (§2.6); Handling checks (§2.8, <a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3</a>); evasive driving; ramming; fire maneuver or downforce thrusters (§2.10).</td></tr>
+<tr><th scope="row">Gunner</th><td>Gunnery (the weapon's discipline); Point Defense</td><td>Fire a hardpoint weapon (§5.1); make a Called Shot on a component (+15 DC, 2 phases, §5.4); fire a point-defense mount against incoming darts (§4.3).</td></tr>
+<tr><th scope="row">Scanners &amp; ECW</th><td>Electronics (Comms &amp; Sensors)</td><td>Passive or active tracking; hold or break a sensor lock (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5</a>); jam or spoof enemy sensors and dart links; Assist the driver in dust or darkness; <strong>designate</strong> a target for a gunner or dart.</td></tr>
+<tr><th scope="row">Dart / Drone Operator</th><td>Gunnery (Dart Guidance) to launch and for fire-and-forget; Pilot (or Drive) at −10 remote to fly live, the −10 removed by a drone rig</td><td>Launch, guide and retask darts as recon eyes, spoofers, jammers or guided missiles; give a fire-and-forget dart its mission; fly a manually released dart from a handheld controller (§4).</td></tr>
+<tr><th scope="row">Engine &amp; Power (Engineering)</th><td>Mechanic (Machinery) for the drive; Mechanic (Power Systems) for the power plant</td><td><strong>Overdrive</strong> the drive, <strong>reroute power</strong> to another system, or make combat repairs (§3.3).</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Target designation:</strong> a Scanners &amp; ECW Operator who holds a lock on a target may spend the station action to designate it. The designation gives one gunner or fire-and-forget dart an Assist by the sensor Operator's MN (the attack's one Assist), and lets a dart be launched at a target the gunner cannot see (§4.5).</li>
+</ul>
+
+<h3 id="s3-3">3.3 Engineering: Overdrive, power rerouting and combat repairs</h3>
+<p>An engineer at the drive or power interface can push the vehicle past its nominal design for a short time, at a risk.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Engineering actions">
+<thead><tr><th scope="col">Action</th><th scope="col">Check</th><th scope="col">Success</th><th scope="col">Failure</th></tr></thead>
+<tbody>
+<tr><th scope="row">Overdrive</th><td>Mechanic (Machinery), INT MP, vs <strong>DC 55</strong> + 10 if the drive is already damaged (STR below its starting value, §5.2)</td><td>For this round the drive runs hot: the vehicle may climb <strong>1 extra Speed Band</strong> beyond its Accel rate, or adds <strong>+2 hexes</strong> to this round's movement at its current band.</td><td><strong>Heat spike:</strong> no bonus, and next round the vehicle's Accel drops by 1 band/round. Miss by 3+ MN or natural 01–05: <strong>drive strain</strong>, the vehicle loses 10 STR until repaired.</td></tr>
+<tr><th scope="row">Reroute power</th><td>Mechanic (Power Systems), INT MP, vs <strong>DC 55</strong></td><td>For this round one chosen system (a weapon, sensors/EW, maneuver thrusters or shields, if fitted) gains <strong>+10</strong> to its checks; thrusters instead burn no reaction mass that round (§2.10).</td><td><strong>Power dip:</strong> the chosen system is −10 this round. Miss by 3+ MN or natural 01–05: a breaker trips and the chosen system is offline for the next round.</td></tr>
+<tr><th scope="row">Combat repair</th><td>Mechanic (Machinery) or Mechanic (Power Systems), INT MP, vs <strong>DC 70</strong></td><td>Clears one drive strain, or restores 10 STR lost to strain. It does not restore VIT or battle damage in combat.</td><td>No repair. Miss by 3+ MN: the fault gets worse and the vehicle loses another 10 STR.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Limits:</strong> a vehicle can be under only <strong>one</strong> Overdrive or reroute at a time, however many engineers it has. After an Overdrive (successful or not) the drive must <strong>cool for 1 round</strong> before it can be overdriven again.</li>
+<li><strong>Damaged drive:</strong> Overdrive on a drive that has lost STR is +10 DC, so pushing a damaged engine is a real gamble.</li>
+</ul>
+<div class="gv-example">
+<p><strong>Example.</strong> The mechanic of a 90 t mining prospector overdrives: Mechanic (Machinery) +25, INT MP 0, rolls 44: 69 vs 55, margin 14, MN 1. The prospector climbs 1 extra Speed Band this round. If the roll had been 22: 47, short by 8, MN −1, the heat spike costs 1 band/round of Accel next round. A roll of 08: 33, short by 22, MN −2, is still only a heat spike; a miss of 3+ MN would cost 10 STR.</p>
+</div>
+
+<!-- ===================== §4 ===================== -->
+<h2 id="s4">§4 Darts: Force Multipliers &amp; Range-Busters</h2>
+<p>A <strong>dart</strong> is a small launcher-fired or hand-released craft that carries a payload: sensors, a relay, a decoy, a jammer or a warhead. In ground vehicle combat, darts are <strong>vehicle force multipliers</strong>. A vehicle that launches darts sees farther, hides better and strikes farther than its own hull can, and darts are a <strong>range-busting</strong> tool: they reach targets beyond the vehicle's line of sight, behind ridges, around canyon bends and inside jamming.</p>
+
+<h3 id="s4-1">4.1 Four dart roles</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Dart roles">
+<thead><tr><th scope="col">Role</th><th scope="col">What it does</th><th scope="col">Resolution</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Extra eyes</strong> (recon / relay)</th><td>Scouts ahead of the vehicle, looks over a ridge or around a canyon bend, spots hidden targets, and relays line of sight and targeting telemetry back to the crew.</td><td>The dart operator (or the Scanners &amp; ECW Operator reading the relay) rolls Electronics (Comms &amp; Sensors), INT MP, against the §5.2 detection DC in <a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations</a>, ignoring terrain masking between the vehicle and the target. A relayed target can be designated (§3.2).</td></tr>
+<tr><th scope="row"><strong>Spoofing</strong> (decoy)</th><td>Broadcasts false returns or a decoy signature to pull enemy sensors, locks or incoming guided darts off the real vehicle.</td><td>Opposed Electronics (Comms &amp; Sensors): the dart operator against the enemy sensor operator (or the incoming dart's Dart Guidance or Pilot). If the dart wins, the enemy lock or guided dart shifts to the decoy; each MN of the win is one round the enemy spends on the false target.</td></tr>
+<tr><th scope="row"><strong>Jamming</strong></th><td>Loiters near an enemy or between vehicles and degrades enemy sensor locks, comms or remote dart links.</td><td>As active jamming (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5.3</a>): opposed Electronics (Comms &amp; Sensors), INT MP; each MN adds +10 DC to enemy tracking, comms and remote dart links. The jamming dart, not the vehicle, gives away its bearing.</td></tr>
+<tr><th scope="row"><strong>Guided missile</strong> (weapon dart)</th><td>Strikes a target, including one beyond direct line of sight: a <strong>blind shot</strong> into a jammed sector, or a <strong>corner-pursuing shot</strong> launched before a target ducks around a bend or ridge (§4.5).</td><td>Fire-and-forget or live control (§4.3), then damage as a hit on a vehicle (§5.1) with the dart's warhead.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A dart keeps one role at a time. Retasking a dart (for example from recon to jamming) is a station action by its operator, if the dart carries the payload for the new role.</li>
+<li>Darts are small and hard to hit, but a point-defense mount or a lucky shot can destroy one. A dart is destroyed when it takes any hit that beats its light casing; treat it as a soft target with no Armor DR.</li>
+</ul>
+
+<h3 id="s4-2">4.2 Launching darts</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Dart launch methods">
+<thead><tr><th scope="col"></th><th scope="col">Hardpoint &amp; launcher rack</th><th scope="col">Manual release &amp; handheld controller</th></tr></thead>
+<tbody>
+<tr><th scope="row">Needs</th><td>a dart launcher on a vehicle hardpoint, with a rack of darts</td><td>no hardpoint or rack: an Operator releases the dart by hand, for example from the open bed of a mining skiff or a cargo hatch, and tasks it with a handheld controller</td></tr>
+<tr><th scope="row">Who</th><td>the Dart / Drone Operator at the station, from inside the crew compartment</td><td>any Operator holding the controller; the Operator who releases it may be exposed outside the hull</td></tr>
+<tr><th scope="row">Launch</th><td>1 phase; Gunnery (Dart Guidance) vs <strong>DC 55</strong>. A failed launch still fires, but gives the dart a negative Assist by the margin. Natural 01–05: hang-fire, the dart stays in the tube.</td><td>2 phases to release and link; Gunnery (Dart Guidance) vs <strong>DC 55</strong>, or the live-control skill (§4.3) if flown live from the start</td></tr>
+<tr><th scope="row">Advantages</th><td>salvo launch (more than one dart in one action, if the rack holds them), rapid reload from the rack, and integrated sensor handoff from the vehicle's scanners</td><td>works on any vehicle, even one with no launcher; cheap; the dart can be a survey or utility dart pressed into service</td></tr>
+<tr><th scope="row">Trade-offs</th><td>uses a hardpoint; the launcher is a component that can be damaged</td><td>slower launch; the releasing Operator may be exposed to fire; the handheld link reaches less far than a vehicle mast, so a dart flown live loses its link sooner and falls back to its mission; few spare darts can be carried by hand</td></tr>
+</tbody></table></div>
+
+<h3 id="s4-3">4.3 Controlling darts: fire-and-forget or live</h3>
+<ul>
+<li><strong>Fire-and-forget:</strong> the dart flies the mission it was given. A weapon dart attacks at its <strong>Mission Rating</strong> (the rating coded into it before launch). The launch roll's margin gives that attack an Assist by MN; this is the attack's one Assist. No Operator is tied up after launch.</li>
+<li><strong>Live control:</strong> the operator flies the dart in real time with Pilot (or Drive, for a ground drone) at <strong>−10</strong> for remote control; a drone rig removes the −10. An Operator with Gunnery (Dart Guidance) may Assist a live run. Live control lets the operator change the dart's target or path as the fight changes, but it uses the operator's attention: a live-flown dart is that operator's station action each round it is flown.</li>
+<li><strong>Lost link:</strong> if jamming, terrain or range cuts the link, a live dart falls back to its last mission or returns to the vehicle, as its programming says.</li>
+<li><strong>Point defense:</strong> a defender's point-defense gunner rolls Point Defense against the range DC. The dart's side rolls Dart Guidance (fire-and-forget) or Pilot (live). The larger margin wins; a <strong>tie goes to the defender</strong> and the dart is killed. Against a salvo, a point-defense win kills one dart plus one more per MN of the winning margin; the survivors attack as normal.</li>
+</ul>
+
+<h3 id="s4-4">4.4 Handheld controllers</h3>
+<ul>
+<li>A handheld controller is a portable drone rig: it removes the −10 remote penalty for live control while the dart is in link range.</li>
+<li>Its link range is shorter than a vehicle mast's. Past that range, or behind heavy terrain, the dart falls back to its mission (fire-and-forget at its Mission Rating) or returns.</li>
+<li>An Operator using a handheld controller can still be the driver only at the doubling-up penalty (§3.1).</li>
+</ul>
+
+<h3 id="s4-5">4.5 Blind shots and corner-pursuing shots</h3>
+<ul>
+<li><strong>Blind shot:</strong> when a target jams the vehicle's sensor lock, a weapon dart can still be launched into the jammed sector. It homes on the jammer's own emissions or follows the target's last-known vector. The dart attacks at its Mission Rating (or the live operator's roll) at <strong>−10</strong>, because it has no lock. If the target is the jammer, the jammer's emissions guide the dart and there is no −10.</li>
+<li><strong>Corner-pursuing shot:</strong> a weapon dart launched while the target is in sight, or while a relay dart or the sensors hold its vector, keeps following that vector after the target ducks around a canyon bend, ridge or crater rim. Line of sight from the launcher is not needed after launch. When the dart rounds the cover it tries to re-acquire: fire-and-forget uses its Mission Rating, live control uses the operator's roll, against the target's detection DC (raised by terrain masking). On a success the dart attacks; on a failure it overshoots and is lost.</li>
+<li><strong>Relayed targeting:</strong> a recon dart that can see the target (§4.1) lets a gunner or weapon dart attack it without line of sight from the vehicle, at −10 unless the Scanners &amp; ECW Operator designates it (§3.2).</li>
+</ul>
+<div class="gv-example">
+<p><strong>Example.</strong> A gunship drops behind a Level 2 ridge. The rover's dart operator releases a weapon dart by hand from the cargo hatch (2 phases) and launches it on the gunship's last vector: Gunnery (Dart Guidance) +20, rolls 52: 72 vs 55, margin 17, MN 1, an Assist of +5. The dart is fire-and-forget with Mission Rating 60: it rounds the ridge and re-acquires against DC 55, rolling 48: 48 + 60 + 5 = 113, success. It attacks at 60 + 5 = 65 against the gunship's defense.</p>
+</div>
+
+<!-- ===================== §5 ===================== -->
+<h2 id="s5">§5 Armor DR, Frame Damage, Cascades &amp; Component Pools</h2>
 <p>This section covers how a hit on a vehicle is resolved: armor, the frame, damage cascades and component pools. Vehicle Armor DR is listed by location on each vehicle's stat block (<a href="ground-vehicle-operations.html#s6">Ground Vehicle Operations §6</a>).</p>
 
-<h3 id="s3-1">3.1 How a hit on a vehicle is resolved</h3>
+<h3 id="s5-1">5.1 How a hit on a vehicle is resolved</h3>
 <ol>
 <li>Roll the attack against the range band DC. A Called Shot adds +15 DC and costs 2 phases.</li>
 <li><strong>W = MN + weapon class steps − Armor DR</strong> of the location hit. Pistol W+0, Carbine W+0, Rifle W+1, Heavy W+2.</li>
 <li>If W is below 0, the hit <strong>glances off with no damage</strong>.</li>
 <li>Otherwise roll dice by band: W 0–3 → 1 die, W 4 → 2, W 5 → 3, W 6 or more → 4.</li>
 <li>Subtract the Armor DR from <strong>each die</strong>, floor 0. A Called Shot ignores 1 DR on W and on each die.</li>
-<li>The damage goes to the location's pool (§3.4); hull damage goes to vehicle VIT (§3.2).</li>
+<li>The damage goes to the location's pool (§5.4); hull damage goes to vehicle VIT (§5.2).</li>
 </ol>
 <p>A burst is 1 roll, so a burst does not add dice against armor.</p>
 
-<h3 id="s3-2">3.2 Frame-first damage order and damage cascades</h3>
+<h3 id="s5-2">5.2 Frame-first damage order and damage cascades</h3>
 <p>Physical damage hits VIT (Frame) first, then cascades into STR and AGI. Electronic stress goes to DIS first, then to INT or CHR (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5.3</a>).</p>
 <ul>
 <li>Rolled damage goes to VIT first. Once VIT is 0, further damage goes to STR or AGI, picked by a d6 (1–3 STR, 4–6 AGI).</li>
@@ -306,7 +450,7 @@ tr.derived th { color: var(--gold); }
 <li><strong>Vehicle states:</strong> VIT at half or less = <strong>Damaged</strong> (−10 to Drive/Pilot); VIT 0 = <strong>Disabled</strong>; STR 0 = <strong>Immobilized</strong>; AGI 0 = <strong>Uncontrollable</strong>; STR and AGI both 0 = <strong>Wrecked</strong>.</li>
 </ul>
 
-<h3 id="s3-3">3.3 Vehicle Armor DR</h3>
+<h3 id="s5-3">5.3 Vehicle Armor DR</h3>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Vehicle Armor DR">
 <thead><tr><th scope="col">Vehicle</th><th scope="col">Scale</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Running gear DR</th><th scope="col" class="attr-col-num">Exposed soft parts DR</th></tr></thead>
@@ -324,14 +468,14 @@ tr.derived th { color: var(--gold); }
 <li>Kinetic and energy DR use the same value on vehicles.</li>
 </ul>
 
-<h3 id="s3-4">3.4 Component (“limb”) pools and Called Shots</h3>
+<h3 id="s5-4">5.4 Component (“limb”) pools and Called Shots</h3>
 <p>Hard parts have a pool of round(VIT / 4) and soft parts a pool of round(VIT / 10). Components are hit by a Called Shot and tracked separately from VIT.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Component pools">
 <thead><tr><th scope="col">Component type</th><th scope="col">Examples</th><th scope="col">DR</th><th scope="col">Pool</th></tr></thead>
 <tbody>
 <tr><th scope="row">Hard structural</th><td>tracks, wheels, legs, hull plates, engine block, turret ring</td><td>the location's Armor DR; inherits the vehicle's uncapped VIT</td><td><strong>round(VIT / 4)</strong></td></tr>
-<tr><th scope="row">Exposed soft</th><td>optics, radar masts, comm dishes, sensor pods, EW emitters, external fuel or coolant lines</td><td>soft-part DR (§3.3)</td><td><strong>round(VIT / 10)</strong></td></tr>
+<tr><th scope="row">Exposed soft</th><td>optics, radar masts, comm dishes, sensor pods, EW emitters, external fuel or coolant lines</td><td>soft-part DR (§5.3)</td><td><strong>round(VIT / 10)</strong></td></tr>
 <tr><th scope="row">Hull</th><td>the vehicle body</td><td>hull DR</td><td>vehicle VIT</td></tr>
 </tbody></table></div>
 <ul>
@@ -339,16 +483,16 @@ tr.derived th { color: var(--gold); }
 <li>Component damage is taken from the component's own pool and does not also reduce vehicle VIT. At 0 the component is destroyed: a destroyed track or wheel immobilizes or slows the vehicle; a destroyed optic or mast blinds that sensor.</li>
 </ul>
 
-<h3 id="s3-5">3.5 Anti-Armor weapons</h3>
+<h3 id="s5-5">5.5 Anti-Armor weapons</h3>
 <p>A weapon with a dedicated Anti-Armor warhead (for example the Thunderhead gyrojet rocket tube, Corvane Defense, or a vehicle-mounted gun) <strong>ignores 4 Armor DR</strong> on W and on each die. This leaves rifles useless against tanks while anti-armor weapons still hurt APCs and tracks. Vehicle-mounted guns may also roll more dice, as their weapon entry states.</p>
 
-<h3 id="s3-6">3.6 Hominid vs. vehicle rifle scaling</h3>
+<h3 id="s5-6">5.6 Hominid vs. vehicle rifle scaling</h3>
 <p>It takes more rifle shots to disable a vehicle than a hominid. Rifle (d8, W+1), ordinary hits on the hull; each cell is the average number of hits that land needed to bring VIT to 0.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide" aria-label="Rifle hits to disable">
 <thead><tr><th scope="col">Target</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Rifle MN 1</th><th scope="col" class="attr-col-num">Rifle MN 3</th><th scope="col" class="attr-col-num">Rifle MN 5</th><th scope="col" class="attr-col-num">Rifle MN 6</th></tr></thead>
 <tbody>
-<tr><th scope="row">Unarmored hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">0</td><td class="attr-col-num">13.3</td><td class="attr-col-num">6.7</td><td class="attr-col-num">3.3</td><td class="attr-col-num">3.3</td></tr>
+<tr><th scope="row">Unarmored hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">0</td><td class="attr-col-num">13.3</td><td class="attr-col-num">6.7</td><td class="attr-col-num">5.3</td><td class="attr-col-num">5.3</td></tr>
 <tr><th scope="row">Tactical-suited hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">2</td><td class="attr-col-num">22.9</td><td class="attr-col-num">22.9</td><td class="attr-col-num">11.4</td><td class="attr-col-num">7.6</td></tr>
 <tr><th scope="row">Pressurized rover (Long Hauler type)</th><td class="attr-col-num">120</td><td class="attr-col-num">3</td><td class="attr-col-num">∞ (bounces)</td><td class="attr-col-num">64.0</td><td class="attr-col-num">64.0</td><td class="attr-col-num">32.0</td></tr>
 <tr><th scope="row">Colonial Security APC</th><td class="attr-col-num">200</td><td class="attr-col-num">6</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">533.3</td><td class="attr-col-num">533.3</td></tr>
@@ -359,15 +503,36 @@ tr.derived th { color: var(--gold); }
 <li>Open rovers and quads (Personal scale, DR 0–1) can stay closer to a suited hominid, because they are unpressurized open frames.</li>
 </ul>
 
-<!-- ===================== §4 ===================== -->
-<h2 id="s4">§4 Worked Play Example: Mars Canyon Pursuit &amp; Combat (0.38 G)</h2>
+<h3 id="s5-7">5.7 How STR and AGI damage slows and unsteadies a vehicle</h3>
+<p>Once damage cascades past VIT into STR and AGI (§5.2), the loss shows up in the vehicle's speed, acceleration and handling.</p>
+<ul>
+<li><strong>STR is horsepower.</strong> Drive Output scales with current STR. <strong>Current Vmax = listed Vmax × current STR ÷ starting STR</strong>, rounded to the nearest km/h. Hexes per round are then worked out from the current Vmax and Speed Band as usual (§2.3).</li>
+<li><strong>STR loss and acceleration:</strong> for each full <strong>25%</strong> of starting STR lost, Accel (0→Max) drops by 1 band/round, to a minimum of 1 until STR reaches 0.</li>
+<li><strong>STR 0:</strong> Immobilized.</li>
+<li><strong>AGI is maneuverability.</strong> Handling checks take the <strong>change in the vehicle's AGI MP</strong>: if AGI damage drops the vehicle's AGI MP from 0 to −10, the driver takes −10 on Handling checks.</li>
+<li><strong>AGI at half its starting value or less:</strong> the vehicle can no longer make 120° turns, and needs 1 extra straight hex before a 60° turn.</li>
+<li><strong>AGI 0:</strong> Uncontrollable.</li>
+<li><strong>Drive strain</strong> from a failed Overdrive (§3.3) counts as STR loss for these effects.</li>
+</ul>
 <div class="gv-example">
-<p><strong>Scene.</strong> Mars, 0.38 G (Low-traction ground tier, §2.8), thin air. Survey driver <strong>Ysolde Brakka</strong> drives the pressurized Long Hauler rover (STR 160, VIT 120, Vmax 40 km/h, 0→Max 2 bands/round, Max→0 2 bands/round; <a href="ground-vehicle-operations.html#v1">Ground Vehicle Operations §6</a>) north along a canyon floor, with <strong>Ondine Sarrow</strong> working the rover's sensors. A rival claim crew's atmospheric gunship (Vmax 400 km/h, slowed to 72 km/h to follow the canyon) dives in behind them to strafe. Hexes are 100 m, levels 100 m. The canyon walls are Level 2.</p>
+<p><strong>Example.</strong> A rover starts at STR 160, Vmax 40 km/h, AGI 65 (MP 0). After cascade damage it is at STR 120 and AGI 20. STR 120 ÷ 160 = 0.75, so Vmax = 30 km/h; Max = round(30 ÷ 6) = 5 hexes a round. It has lost 40 of 160 STR, a full 25%, so Accel drops by 1 band/round. AGI 20 has MP −20, so Handling checks take −20; 20 is less than half of 65, so it also loses 120° turns and needs 1 extra straight hex before a 60° turn.</p>
+</div>
+
+<!-- ===================== §6 ===================== -->
+<h2 id="s6">§6 Worked Play Example: Mars Canyon Pursuit &amp; Combat, 5 Rounds (0.38 G)</h2>
+<div class="gv-example">
+<p><strong>Scene.</strong> Mars, 0.38 G (Low-traction ground tier, §2.8), thin air. Survey driver <strong>Ysolde Brakka</strong> drives the pressurized Long Hauler rover (STR 160, AGI 65, VIT 120, Vmax 40 km/h, 0→Max 2 bands/round, Max→0 2 bands/round; <a href="ground-vehicle-operations.html#v1">Ground Vehicle Operations §6</a>) north along a canyon floor. <strong>Ondine Sarrow</strong> works the rover's sensors and darts, and <strong>the mechanic</strong> rides at the engine and power panel. The rover carries downforce thrusters with 6 minutes of reaction mass, and two survey darts with a handheld controller, but no dart launcher. A rival claim crew's atmospheric gunship (Vmax 400 km/h, slowed to 72 km/h to follow the canyon) dives in behind them to strafe. The gunship's rockets are Heavy class (W+2) anti-armor warheads (ignore 4 Armor DR, §5.5) with d10 damage dice, and its gunner has +25 to hit. Hexes are 100 m, levels 100 m. The canyon walls are Level 2.</p>
+<p><strong>Crew skills.</strong> Ysolde: Drive (4-Wheel) +30 from ranks and gear, DEX MP 0. Ondine: Electronics (Comms &amp; Sensors) +20, Gunnery (Dart Guidance) +20, INT MP 0. The mechanic: Mechanic (Machinery) +25, INT MP 0.</p>
 <p><strong>Bands to hexes (1-minute round, §1).</strong> Rover: Slow 2, Cruise 4, Max 7 hexes per round (40 ÷ 6 = 6.67 → 7). At Cruise the rover moves 1 hex in 4 of the 5 phases (phases 2–5). Gunship slowed to 72 km/h: 72 ÷ 6 = 12 hexes per round, 2 or 3 hexes per phase (2, 2, 3, 2, 3).</p>
-<p><strong>Round start.</strong> Rover at Cruise (4 hexes this round), Level 0, facing north, at hex R0. The canyon runs north from R0 for 2 hexes, then bends 60° right. The gunship enters from the south edge, Level 3, 9 hexes due south of R0, flying north. The round is 1 minute with 5 phases of 12 seconds.</p>
+<p><strong>Round 1 start.</strong> Rover at Cruise (4 hexes this round), Level 0, facing north, at hex R0. The canyon runs north from R0 for 2 hexes, then bends 60° right. The gunship enters from the south edge, Level 3, 9 hexes due south of R0, flying north. The round is 1 minute with 5 phases of 12 seconds.</p>
+</div>
+
+<h3 id="s6-1">Round 1: The first pass</h3>
+<div class="gv-example">
+<p><em>The canyon walls slide past the Long Hauler's windows, red dust pluming behind its wheels. Ondine leans over the sensor mast display. "Something's coming up behind us. Fast."</em></p>
 </div>
 <div class="attr-table-wrap attr-table-wrap--wide">
-<table class="attr-table attr-table--wide" aria-label="Phase by phase pursuit">
+<table class="attr-table attr-table--wide" aria-label="Round 1 phase by phase">
 <thead><tr><th scope="col">Phase (12 s)</th><th scope="col">Rover (Level 0)</th><th scope="col">Gunship</th><th scope="col" class="attr-col-num">Gap H / V</th><th scope="col" class="attr-col-num">3D range</th></tr></thead>
 <tbody>
 <tr><th scope="row">Start</th><td>at R0, Cruise, facing north</td><td>9 hexes south of R0, Level 3</td><td class="attr-col-num">9 / 3</td><td class="attr-col-num">max 9 + floor(3 ÷ 2) = <strong>10</strong></td></tr>
@@ -378,18 +543,138 @@ tr.derived th { color: var(--gold); }
 <tr><th scope="row">5</th><td><strong>1S1</strong>: 1 hex further along the new heading, deeper behind the bend</td><td>moves 3 hexes north (3 hexes past R0), climbs to Level 3 (U2) and leaves the north edge</td><td class="attr-col-num">—</td><td class="attr-col-num">—</td></tr>
 </tbody></table></div>
 <div class="gv-example">
-<p><strong>Scanner and EW beat, Phase 1.</strong> Ondine runs the rover's mast passive, listening for the gunship's approach. The Administrator sets the detection DC at 40 for a fast, loud atmospheric craft. Ondine rolls Electronics (Comms &amp; Sensors) +20 with INT MP 0: 38 + 20 = 58, margin 18, MN 2, so the crew knows the gunship is diving in before it fires. The gunship then switches on active jamming; the jamming announces its bearing to the rover's passive mast, and the rover's driver-assist, already off-road in a canyon, stays out of it.</p>
-<p><strong>Handling check, Phase 3.</strong> Ysolde turns 60° right at Cruise after 1 straight hex. Cruise needs 1 straight hex before a 60° turn, and low-traction ground adds 1, so 2 are needed. Turning after 1 is a tight turn.</p>
+<p><strong>Scanner and EW beat, Phase 1 (Ondine, Scanners &amp; ECW).</strong> Ondine runs the rover's mast passive, listening for the gunship's approach. The Administrator sets the detection DC at 40 for a fast, loud atmospheric craft. Ondine rolls Electronics (Comms &amp; Sensors) +20 with INT MP 0: 38 + 20 = 58, margin 18, MN 2, so the crew knows the gunship is diving in before it fires. The gunship then switches on active jamming; the jamming announces its bearing to the rover's passive mast, and the rover's driver-assist, already off-road in a canyon, stays out of it.</p>
+<p><strong>Handling check, Phase 3 (Ysolde, Driver).</strong> Ysolde turns 60° right at Cruise after 1 straight hex. Cruise needs 1 straight hex before a 60° turn, and low-traction ground adds 1, so 2 are needed. Turning after 1 is a tight turn. The thrusters are still cold; Ysolde trusts her hands.</p>
 <ul>
 <li>Target: terrain DC 55 (loose dust, Average) + Mars low-g +0 + Cruise +10 = <strong>DC 65</strong>.</li>
 <li>Ysolde: Drive (4-Wheel) +30 from ranks and gear, DEX MP 0. She rolls 41: 41 + 30 = <strong>71</strong>, beats 65 by 6, MN 1. The <strong>3S1</strong> turn succeeds and the rover follows the bend.</li>
 <li>If she had rolled 30: 30 + 30 = 60, short of 65 by 5, <strong>MN 0</strong>. The roll still misses the DC, but by less than 1 MN, so it falls short of the mishap ladder's first step (a miss by 1–2 MN: drift, skid or lose a band). The rover does not make the turn cleanly, and the Administrator decides whether it scrapes through the bend or slides wide. A miss by 3+ MN would be a rollover.</li>
 </ul>
+<p><strong>Engineering, Phase 2 (the mechanic).</strong> The mechanic brings the downforce thrusters online and checks the drive: no roll needed, the thrusters are ready for Round 2.</p>
 <p><strong>Shot, Phase 4.</strong> The gunship fires from Level 1 at H = 3, V = 1: range 3 hexes (true distance √(300² + 100²) = 316 m). But the rover has turned behind the bend, and the Level 2 canyon wall stands between a Level 1 gunship and the rover, so there is no line of sight and the shot is lost. If the rover had slid straight on past the bend, it would still be in the open, in the gunship's line.</p>
 <p><strong>After the pass.</strong> The gunship needs at least 1 round to come around for another pass.</p>
 <p><strong>Braking note.</strong> If the rover had to stop at the bend from Cruise on Mars, its Max→0 of 2 bands/round drops by 1 on low-traction ground to 1 band/round, so Cruise → Slow → Stopped takes 2 rounds instead of 1 (Earth-normal: 1 round). That is why turning into the bend beats stopping in it.</p>
-<p><strong>Result.</strong> One 1-minute round, five phases of 12 seconds, one Handling roll. The rover used a chart maneuver (3S1), the gunship used altitude levels, the 3D formula gave the range, the scanner gave warning, and the canyon wall did the rest.</p>
+<p><strong>End of Round 1.</strong> No hits. Rover: VIT 120 / STR 160 / AGI 65, Vmax 40 km/h, thruster reaction mass 6 minutes.</p>
 </div>
+
+<h3 id="s6-2">Round 2: Eyes over the wall, and the first hit</h3>
+<div class="gv-example">
+<p><em>"It'll come back around," Ysolde says. Ondine is already pulling a survey dart from its case. The mechanic cracks the cargo hatch a hand's width, shoves the dart out into the thin air, and slams it shut. Ondine thumbs the handheld controller, and the little dart climbs over the canyon wall.</em></p>
+<p><strong>Dart / Drone Operator, Phases 1–2 (Ondine, with the mechanic releasing).</strong> Manual release from the cargo hatch takes 2 phases (§4.2). Ondine tasks the dart as <strong>extra eyes</strong> and flies it live over the Level 2 wall. With the handheld controller the −10 remote penalty is removed (§4.4). The Administrator sets DC 40 to hold the dart steady in the thin wind: Ondine rolls 55 + 20 = 75, margin 35, MN 3. The dart looks back down the canyon and relays the gunship's approach: the crew sees it turn in from the south 2 phases before it arrives.</p>
+<p><strong>Engineering, Phase 3 (the mechanic): Overdrive.</strong> <em>"Give me more," Ysolde calls.</em> Mechanic (Machinery) +25, INT MP 0, vs DC 55. The mechanic rolls 46: 46 + 25 = 71, margin 16, MN 2. The rover adds <strong>+2 hexes</strong> this round (§3.3). At Cruise (4 hexes) that makes <strong>6 hexes</strong>, spread over the phases as 1, 1, 1, 1, 2. The drive must cool for 1 round, so it cannot be overdriven in Round 3.</p>
+<p><strong>Driver, Phase 3.</strong> Ysolde fires the downforce thrusters through a rough stretch of broken slabs. Downforce cancels the low-traction penalties and gives +10 on Handling (§2.10). It burns 1 minute of reaction mass: 6 → <strong>5 minutes</strong>. The stretch needs no roll because the thrusters hold the wheels down.</p>
+<p><strong>Gunship attack, Phase 4.</strong> Warned by the dart, Ysolde has the rover tucked close to the canyon wall, but the gunship comes in high, at Level 3, and looks down over the Level 2 wall. Its gunner rolls 52 + 25 = 77 vs DC 40, margin 37, <strong>MN 4</strong>.</p>
+<ul>
+<li><strong>W</strong> = MN 4 + Heavy W+2 − hull DR 3 + 4 (anti-armor ignores 4 DR) = <strong>7</strong> → 4 dice.</li>
+<li>Each die subtracts the effective DR, 3 − 4 = 0. Dice: 6, 5, 8, 4 = <strong>23</strong>.</li>
+<li>Hull damage goes to VIT: 120 − 23 = <strong>97</strong>.</li>
+</ul>
+<p><em>The rocket bursts against the rear hull. The rover lurches, warning lights bloom across the dash, and a pressure alarm chirps once before the seals catch.</em></p>
+<p><strong>End of Round 2.</strong> VIT 97 / STR 160 / AGI 65. Vmax 40 km/h; Max 7, Cruise 4 hexes. Thruster reaction mass 5 minutes.</p>
+</div>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rover tracker end of Round 2">
+<thead><tr><th scope="col">End of round</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">STR</th><th scope="col" class="attr-col-num">AGI</th><th scope="col" class="attr-col-num">Vmax</th><th scope="col" class="attr-col-num">Max / Cruise hexes</th><th scope="col">Handling modifier</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>+0</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">97</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>+0</td></tr>
+</tbody></table></div>
+
+<h3 id="s6-3">Round 3: The rover is Damaged</h3>
+<div class="gv-example">
+<p><em>The gunship climbs away again, but the dart's relay shows it banking hard to the north. It is not leaving. Smoke curls from the rover's rear panels, and the mechanic is already under the console with a hand light.</em></p>
+<p><strong>Scanners &amp; ECW, Phase 1 (Ondine).</strong> Ondine tries to jam the gunship's targeting: opposed Electronics (Comms &amp; Sensors), INT MP 0. Ondine rolls 61 + 20 = 81. The gunship's sensor operator (+20) rolls 42 + 20 = 62. Opposed margin 19, MN 2: the jamming adds +20 DC to the gunship's tracking and targeting.</p>
+<p><strong>Driver, Round 3 (Ysolde).</strong> Ysolde keeps the rover at Cruise and holds the downforce thrusters on over the broken floor: 1 more minute of reaction mass, 5 → <strong>4 minutes</strong>. With the canyon bending, the crew heads for a side ravine.</p>
+<p><strong>Gunship attack, Phase 3.</strong> The gunship dives back in. Its gunner rolls 58 + 25 − 20 (jamming) = 63 vs DC 40, margin 23, <strong>MN 2</strong>.</p>
+<ul>
+<li><strong>W</strong> = 2 + 2 − 3 + 4 = <strong>5</strong> → 3 dice.</li>
+<li>Dice: 7, 9, 6 = <strong>22</strong> (effective DR 0). VIT 97 − 22 = <strong>75</strong>.</li>
+</ul>
+<p><strong>Gunship attack, Phase 5.</strong> A second rocket follows before the gunship pulls up. The gunner rolls 66 + 25 − 20 = 71 vs DC 40, margin 31, <strong>MN 3</strong>.</p>
+<ul>
+<li><strong>W</strong> = 3 + 2 − 3 + 4 = <strong>6</strong> → 4 dice.</li>
+<li>Dice: 5, 3, 8, 6 = <strong>22</strong>. VIT 75 − 22 = <strong>53</strong>.</li>
+<li>VIT 53 is less than half of 120 (60), so the rover is <strong>Damaged</strong>: −10 to Drive/Pilot (§5.2).</li>
+</ul>
+<p><em>The second blast punches through into the engine bay. Something in the drive train shrieks, and the rover's hum drops half a tone.</em></p>
+<p><strong>End of Round 3.</strong> VIT 53 / STR 160 / AGI 65. Vmax 40 km/h. Damaged: Ysolde's Drive is +30 − 10 = +20. Thruster reaction mass 4 minutes.</p>
+</div>
+
+<h3 id="s6-4">Round 4: A dart around the corner, and the frame gives way</h3>
+<div class="gv-example">
+<p><em>"Side ravine, two hundred meters," Ondine says. "If we can get in there, it can't follow." Behind them the gunship drops low, sliding behind a spur of rock to line up its next shot.</em></p>
+<p><strong>Dart / Drone Operator, Phases 1–2 (Ondine): corner-pursuing shot.</strong> The mechanic releases the second survey dart from the cargo hatch, this one with a small breaching charge fitted: a weapon dart by improvisation. Ondine launches it on the gunship's last vector before it slips behind the spur (§4.5). Launch: Gunnery (Dart Guidance) +20 vs DC 55. Ondine rolls 47 + 20 = 67, margin 12, MN 1, an Assist of +5. The dart is fire-and-forget with Mission Rating 60.</p>
+<ul>
+<li>The dart rounds the spur and re-acquires the gunship against DC 55: it rolls 44 + 60 + 5 = 109, success.</li>
+<li>Attack: 60 + 5 = 65 vs the gunship's defense of 58, margin 7, MN 1. The small charge hits the gunship's rocket pod.</li>
+</ul>
+<p><em>The dart whips around the spur and bursts against the gunship's flank. It is not a killing blow, but the gunship's next rocket goes wide.</em></p>
+<p><strong>Engineering, Phase 3 (the mechanic).</strong> The drive has cooled. The mechanic overdrives again to reach the ravine: Mechanic (Machinery) +25 vs DC 55. Rolls 39 + 25 = 64, margin 9, MN 1. The rover adds +2 hexes this round.</p>
+<p><strong>Gunship attack, Phase 4.</strong> The damaged pod spoils the gunship's aim: its gunner is −10. Rolls 49 + 25 − 10 = 64 vs DC 40, margin 24, <strong>MN 2</strong>.</p>
+<ul>
+<li><strong>W</strong> = 2 + 2 − 3 + 4 = <strong>5</strong> → 3 dice.</li>
+<li>Dice: 9, 7, 8 = <strong>24</strong>. VIT 53 − 24 = <strong>29</strong>.</li>
+</ul>
+<p><strong>Gunship attack, Phase 5.</strong> The pod recovers for one last shot. Rolls 71 + 25 = 96 vs DC 40, margin 56, <strong>MN 6</strong>.</p>
+<ul>
+<li><strong>W</strong> = 6 + 2 − 3 + 4 = <strong>9</strong> → 4 dice.</li>
+<li>Dice: 10, 8, 9, 7 = <strong>34</strong>. VIT 29 − 34 = 0, with <strong>5</strong> damage left over.</li>
+<li>VIT is 0, so the rover is <strong>Disabled</strong>, and the leftover 5 cascades: d6 = 2 (1–3 STR), so <strong>STR 160 − 5 = 155</strong>.</li>
+</ul>
+<p><em>The frame groans as the last rocket caves in the rear hull. The drive coughs, catches, and keeps turning, but the rover feels heavier now, slower to answer.</em></p>
+<p><strong>STR loss.</strong> Vmax = 40 × 155 ÷ 160 = 38.75 → <strong>39 km/h</strong>. Max = round(39 ÷ 6) = round(6.5) = <strong>7</strong> hexes (6.5 rounds up to 7). Cruise ≈ ⅔ × 39 = 26 km/h, round(26 ÷ 6) = round(4.33) = <strong>4</strong> hexes. STR lost: 5 of 160 = 3%, less than 25%, so Accel stays 2 bands/round.</p>
+<p><strong>End of Round 4.</strong> VIT 0 (Disabled) / STR 155 / AGI 65. Vmax 39 km/h; Max 7, Cruise 4 hexes. Thruster reaction mass 4 minutes.</p>
+</div>
+
+<h3 id="s6-5">Round 5: Horsepower and handling bleed away</h3>
+<div class="gv-example">
+<p><em>The side ravine opens on the right, a dark slot in the canyon wall. Ysolde aims for it. The gunship, trailing smoke from its pod, lines up one more run.</em></p>
+<p><strong>Gunship attack, Phase 2.</strong> Rolls 62 + 25 = 87 vs DC 40, margin 47, <strong>MN 5</strong>.</p>
+<ul>
+<li><strong>W</strong> = 5 + 2 − 3 + 4 = <strong>8</strong> → 4 dice.</li>
+<li>Dice: 6, 9, 5, 8 = <strong>28</strong>. VIT is already 0, so all 28 cascade: d6 = 5 (4–6 AGI), <strong>AGI 65 − 28 = 37</strong>.</li>
+<li>AGI 37 is MP −10 (36–45), so Handling checks take <strong>−10</strong>. AGI 37 is more than half of 65 (32.5), so no turn limits yet.</li>
+</ul>
+<p><strong>Gunship attack, Phase 3.</strong> Rolls 55 + 25 = 80 vs DC 40, margin 40, <strong>MN 4</strong>.</p>
+<ul>
+<li><strong>W</strong> = 4 + 2 − 3 + 4 = <strong>7</strong> → 4 dice.</li>
+<li>Dice: 9, 10, 6, 8 = <strong>33</strong>, cascading: d6 = 3 (STR), <strong>STR 155 − 33 = 122</strong>.</li>
+<li>Vmax = 40 × 122 ÷ 160 = 30.5 → <strong>31 km/h</strong>. Max = round(31 ÷ 6) = round(5.17) = <strong>5</strong> hexes. Cruise ≈ ⅔ × 31 = 20.67 km/h, round(20.67 ÷ 6) = round(3.44) = <strong>3</strong> hexes.</li>
+<li>STR lost: 38 of 160 = 23.75%, less than 25%, so Accel stays 2 bands/round.</li>
+</ul>
+<p><strong>Gunship attack, Phase 4.</strong> Rolls 45 + 25 = 70 vs DC 40, margin 30, <strong>MN 3</strong>.</p>
+<ul>
+<li><strong>W</strong> = 3 + 2 − 3 + 4 = <strong>6</strong> → 4 dice.</li>
+<li>Dice: 7, 4, 9, 5 = <strong>25</strong>, cascading: d6 = 6 (AGI), <strong>AGI 37 − 25 = 12</strong>.</li>
+<li>AGI 12 is MP −30 (6–15), so Handling checks take <strong>−30</strong>. AGI 12 is less than half of 65, so the rover can no longer make 120° turns and needs 1 extra straight hex before a 60° turn.</li>
+</ul>
+<p><em>The steering shudders in Ysolde's gloves. The rover answers late, swinging wide, and the drive's note is a tired growl.</em></p>
+<p><strong>Driver, Phase 5 (Ysolde): the ravine turn.</strong> Ysolde turns 60° right into the ravine at Cruise. Cruise needs 1 straight hex before a 60° turn, low-traction ground adds 1, and AGI below half adds 1, so 3 are needed. Ysolde fires the downforce thrusters, which cancel the low-traction +1 and give +10 (§2.10), but she has only 1 straight hex, so it is still a tight turn. Reaction mass 4 → <strong>3 minutes</strong>.</p>
+<ul>
+<li>Target: loose dust 55 + Mars +0 + Cruise +10 = <strong>DC 65</strong>.</li>
+<li>Ysolde: Drive +30 − 10 (Damaged) − 30 (AGI MP loss) + 10 (thrusters) = +0. She rolls 72: 72 + 0 = <strong>72</strong>, beats 65 by 7, MN 1. The rover swings into the ravine.</li>
+<li>Without the thrusters, the same roll of 72 would give 72 − 10 = 62, short of 65 by 3: the thrusters make the difference.</li>
+</ul>
+<p><em>The downforce thrusters hiss, pressing the wheels into the dust, and the battered rover slides into the ravine just as the gunship roars overhead. The Level 2 walls close over them. The gunship cannot follow into the slot, and its rockets cannot find them.</em></p>
+<p><strong>End of Round 5.</strong> VIT 0 (Disabled) / STR 122 / AGI 12. Vmax 31 km/h; Max 5, Cruise 3 hexes. Handling −10 (Damaged) − 30 (AGI) = −40, before thrusters. Thruster reaction mass 3 minutes. The rover is hidden in the ravine, but it will need repairs before it drives anywhere fast.</p>
+</div>
+
+<h3 id="s6-6">Round-by-round tracker</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Five-round rover tracker">
+<thead><tr><th scope="col">End of round</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">STR</th><th scope="col" class="attr-col-num">AGI</th><th scope="col" class="attr-col-num">Vmax</th><th scope="col" class="attr-col-num">Max / Cruise hexes</th><th scope="col">State and Handling</th><th scope="col" class="attr-col-num">Thruster reaction mass</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>undamaged, +0</td><td class="attr-col-num">6 min</td></tr>
+<tr><th scope="row">1</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>undamaged, +0</td><td class="attr-col-num">6 min</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">97</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>damaged hull, +0</td><td class="attr-col-num">5 min</td></tr>
+<tr><th scope="row">3</th><td class="attr-col-num">53</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td><strong>Damaged</strong> (VIT at half or less), −10</td><td class="attr-col-num">4 min</td></tr>
+<tr><th scope="row">4</th><td class="attr-col-num">0</td><td class="attr-col-num">155</td><td class="attr-col-num">65</td><td class="attr-col-num">39 km/h</td><td class="attr-col-num">7 / 4</td><td><strong>Disabled</strong>, −10</td><td class="attr-col-num">4 min</td></tr>
+<tr><th scope="row">5</th><td class="attr-col-num">0</td><td class="attr-col-num">122</td><td class="attr-col-num">12</td><td class="attr-col-num">31 km/h</td><td class="attr-col-num">5 / 3</td><td>Disabled; AGI below half: −40 Handling, no 120° turns, +1 straight hex before a 60° turn</td><td class="attr-col-num">3 min</td></tr>
+</tbody></table></div>
+<div class="gv-example">
+<p><strong>Result.</strong> Five 1-minute rounds. Three crew stations each had work: Ysolde drove and fired the thrusters, Ondine scanned, jammed and flew darts, and the mechanic released darts and overdrove the engine. The recon dart gave warning, the weapon dart spoiled the gunship's aim, and the downforce thrusters kept the rover planted in 0.38 G and saved the last turn. The hits ate through VIT first; once the frame was gone, damage cascaded into STR and AGI, and the rover lost horsepower (Vmax 40 → 31 km/h, Max 7 → 5 hexes) and maneuverability (AGI 65 → 12, −30 Handling, no 120° turns).</p>
+</div>
+
 
 </div>
 
