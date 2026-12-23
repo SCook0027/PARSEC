@@ -132,7 +132,7 @@ tr[hidden], section[hidden] { display: none !important; }
       <h1 class="page-title">Vacc Suits</h1>
 <article class="attr-page eq-page">
 <p class="eq-lead">Vacc suits are personal life support as well as EVA gear. This page covers vaccsuits and EVA suits, the armor built into them, worn EVA mobility and respirators, and suit modules, hardpoint upgrades and consumables, laid out as four marketplace aisles sorted A–Z. Each item lists its price in scrip, its weight in kg, and the suit stats players need at the table. Carried EVA items such as tethers, gecko pads and climbing kits are on <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a>.</p>
-<div class="eq-note"><p>Prices and weights are catalog values. Where an item has no listed price or weight, the table says so or shows a dash.</p></div>
+<div class="eq-note"><p>Prices and weights are catalog values: each item has one price in scrip and one weight in kg. Suits have a single price per model; suit upgrades are the hardpoint features in Aisle 4, each at a flat scrip price.</p></div>
 <nav class="eq-toc" aria-label="On this page">
   <p class="eq-toc-title">On this page</p>
   <ol>
@@ -146,9 +146,9 @@ tr[hidden], section[hidden] { display: none !important; }
     <li><a href="#s-hardpoints">Suit Hardpoints</a></li>
     <li><a href="#s-legal">Legality and Prices</a></li>
     <li><a href="#aisle-1">Aisle 1 · Vaccsuits & EVA Suits (28 items)</a></li>
-    <li><a href="#aisle-2">Aisle 2 · Personal & Combat Armor (12 items)</a></li>
+    <li><a href="#aisle-2">Aisle 2 · Personal & Combat Armor (9 items)</a></li>
     <li><a href="#aisle-3">Aisle 3 · Worn EVA Mobility & Respirators (23 items)</a></li>
-    <li><a href="#aisle-4">Aisle 4 · Suit Modules, Hardpoint Upgrades & Consumables (19 items)</a></li>
+    <li><a href="#aisle-4">Aisle 4 · Suit Modules, Hardpoint Upgrades & Consumables (23 items)</a></li>
     <li><a href="#example">Example: Boarding a Derelict</a></li>
   </ol>
 </nav>
@@ -193,6 +193,7 @@ tr[hidden], section[hidden] { display: none !important; }
   <li><strong>EMP-locked powered suits</strong> become dead weight: the suit's mass counts against STR load until restart.</li>
   <li><strong>Unpowered soft suits</strong> are exempt from STR load, because the suit class already sets movement.</li>
   <li><strong>Which suits are powered:</strong> all Heavy Duty Exosuit, Tactical Boarding Suit and Crimson Plate models are powered: they support their own mass while powered and are dead weight if EMP-locked. Basic Ship Suits, Standard Work Suits and pre-tier gear are unpowered soft suits, exempt from STR load.</li>
+  <li><strong>Rigid Dive Suits:</strong> both Rigid Dive Suits are powered exo: they support their own mass while powered and are dead weight if EMP-locked or failed.</li>
   <li>Gear carried in addition to the suit still counts toward load. See <a href="gizmos-and-gadgets.html#carry">Gizmos &amp; Gadgets</a> for the STR carrying capacity rules.</li>
   <li>Suit masses are listed in kg for the EMP-locked case and for hauling a suit.</li>
 </ul>
@@ -209,10 +210,11 @@ tr[hidden], section[hidden] { display: none !important; }
 <tbody>
 <tr><th scope="row">Clothing, breach wear, Day skin</th><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
 <tr><th scope="row">Pre-tier (Lifebag, skinsuits), Basic Ship Suit, Standard Work Suit, Bodyprint</th><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Concierge (concealed armor)</th><td class="attr-col-num">1</td><td class="attr-col-num">1</td></tr>
 <tr><th scope="row">Heavy Duty Exosuit base</th><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
-<tr><th scope="row">Kinetic armor feature (1 HP, +60%)</th><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
-<tr><th scope="row">Energy armor feature (1 HP, +40%)</th><td class="attr-col-num">0</td><td class="attr-col-num">1</td></tr>
-<tr><th scope="row">Heavy kinetic armor feature (2 HP, +120%; Tactical/Crimson only)</th><td class="attr-col-num">3</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Kinetic armor feature (1 HP, 24,000 scrip)</th><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Energy armor feature (1 HP, 16,000 scrip)</th><td class="attr-col-num">0</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Heavy kinetic armor feature (2 HP, 48,000 scrip; Tactical/Crimson only)</th><td class="attr-col-num">3</td><td class="attr-col-num">1</td></tr>
 <tr><th scope="row">Tactical Boarding Suit base</th><td class="attr-col-num">2</td><td class="attr-col-num">1</td></tr>
 <tr><th scope="row">Crimson Plate</th><td class="attr-col-num">3</td><td class="attr-col-num">2</td></tr>
 </tbody></table></div>
@@ -243,9 +245,9 @@ tr[hidden], section[hidden] { display: none !important; }
 
 <h2 id="s-leaks">Leaks, Breaches, Patches and Limb Cuffs</h2>
 <ul>
-  <li>A small leak lasts 60 rounds; a big breach is flat in 2 rounds, and its patch is rolled vs 70. Leak sizes: small ≤ ~2 mm; big ≥ ~5 mm or a tear.</li>
+  <li>A small leak lasts 60 rounds; a big breach is flat in 2 rounds, and its patch is rolled vs 70. Leak sizes: small ≤ 2 mm; big ≥ 5 mm or a tear.</li>
   <li>A Serious or worse hit on a suit leaks, and a slap patch seals it in 1 phase; any hit that does damage after armor leaks the suit.</li>
-  <li><strong>Slap patches:</strong> 4 per suit, each sealing one hole up to ~5–10 mm; a tear needs two or more or a wrap.</li>
+  <li><strong>Slap patches:</strong> 4 per suit, each sealing one hole up to 5–10 mm; a tear needs two or more or a wrap.</li>
   <li><strong>Limb cuffs</strong> (Medical Module M1) seal off a limb and act as a tourniquet; pressure is lost below the cuff. Medic handles the person; patching a suit breach is a Vacc Suit roll.</li>
 </ul>
 
@@ -253,7 +255,7 @@ tr[hidden], section[hidden] { display: none !important; }
 <ul>
   <li>A vacc suit hit by EMP shuts down and restarts after 1d6 rounds. During the shutdown, heating, comms and servos are out, and powered suits lock until restart; an EMP-locked powered suit is dead weight for STR load.</li>
   <li>While EMP has a suit shut down in vacuum, the suit's air reserve holds.</li>
-  <li>Hardened gear ignores EMP; military issue is hardened. Civilian suits or gear can buy EMP hardening at +40% cost.</li>
+  <li>Hardened gear ignores EMP; military issue is hardened. A civilian suit can buy EMP Hardening for a flat 16,000 scrip; it uses no hardpoint. Non-suit civilian electronics can buy EMP hardening at +40% cost.</li>
 </ul>
 
 <h2 id="s-hud">HUD and Suit-Interface Port</h2>
@@ -266,9 +268,9 @@ tr[hidden], section[hidden] { display: none !important; }
 
 <h2 id="s-hardpoints">Suit Hardpoints</h2>
 <ul>
-  <li>Suit hardpoints by class: <strong>Basic 1, Work 2, Heavy 3, Tactical 4, Crimson Plate 5</strong>. Extra scrip can be paid to add <strong>+1 hardpoint</strong>, at <strong>+25% of the suit's base price</strong>, with a <strong>maximum of +1 extra hardpoint per suit</strong>, on any class.</li>
+  <li>Suit hardpoints by class: <strong>Basic 1, Work 2, Heavy 3, Tactical 4, Crimson Plate 5</strong>. Extra scrip can be paid to add <strong>+1 hardpoint</strong>, for a flat <strong>10,000 scrip</strong>, with a <strong>maximum of +1 extra hardpoint per suit</strong>, on any class.</li>
   <li>Pre-tier gear has no hardpoints. Magboots are standard on every suit class and use no hardpoint.</li>
-  <li>Features use 1 HP each unless noted: cold +25%, heat +30%, rad-hardened +40%, long endurance +25%, comms +15%, advanced scanners +35%, certified computer +20%, low signature +50%, medical (M1) +30%, energy armor +40%, hostile-air seals +20%, kinetic armor +60%; heavy kinetic armor 2 HP, +120%.</li>
+  <li>Features use 1 HP each unless noted, at flat scrip prices: cold 10,000, heat 12,000, rad-hardened 16,000, long endurance 10,000, comms 6,000, advanced scanners 14,000, certified computer 8,000, low signature 20,000, medical (M1) 12,000, energy armor 16,000, hostile-air seals 8,000, kinetic armor 24,000; heavy kinetic armor 2 HP, 48,000. EMP Hardening uses no hardpoint and costs a flat 16,000.</li>
   <li>Maneuvering packs: Lifeline 0 HP (harness); Spindle 1 HP; Longreach and Strider-X 2 HP (Heavy, Tactical or Crimson suits).</li>
   <li><strong>Tool and gear hardpoints:</strong> tool and gear attachment is separate from suit feature hardpoints. Small tools clip to a suit freely and use no suit hardpoint; each heavy tool or rig takes 1 suit hardpoint. Borderline items are for the Administrator to judge.</li>
 </ul>
@@ -276,7 +278,7 @@ tr[hidden], section[hidden] { display: none !important; }
 <h2 id="s-legal">Legality and Prices</h2>
 <ul>
   <li>Legality tiers are Open, Licensed, Restricted and Illegal. <strong>Legal standards are not uniform across Sol:</strong> the tier listed for an item is a general baseline, and legality varies by polity, station, corporate charter and jurisdiction. Where a location differs from the listed tier, the Administrator decides by location.</li>
-  <li>Prices are catalog scrip prices, for example Lockerline 5,000, Drifter 40,000, Bodyprint 60,000–90,000, Tortoise 150,000, Mule-4 300,000 and Breaker 500,000.</li>
+  <li>Prices are catalog scrip prices, for example Lockerline 5,000, Drifter 40,000, Bodyprint 75,000, Tortoise 150,000, Mule-4 300,000 and Breaker 500,000. Each suit model has one price; suit upgrades are bought as Aisle 4 features at flat scrip prices.</li>
 </ul>
 
 <section class="eq-items" id="aisle-1">
@@ -284,36 +286,36 @@ tr[hidden], section[hidden] { display: none !important; }
 <p class="eq-aisle-intro">Vaccsuits, EVA suits and rigid dive suits, including pre-tier rescue and skinsuit gear. Tactical Boarding Suits and Crimson Plate are listed in <a href="#aisle-2">Aisle 2</a>. All Aisle 1 Heavy Duty models are powered. The base Heavy Duty models (Tortoise, Tortoise Deep, Kiln, Mule-4, Titanhaus) are goggles-only unless fitted with the certified computer or a scanner module.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide eq-table" aria-label="Aisle 1 · Vaccsuits &amp; EVA Suits">
-<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Class / Endurance</th><th scope="col">Armor (Kinetic / Energy) &amp; Stun Raises</th><th scope="col">HUD / Interface &amp; Hardpoints</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<thead><tr><th scope="col">Item</th><th scope="col">Price (Scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Hardpoints</th><th scope="col">Class / Endurance</th><th scope="col">Armor (Kinetic / Energy) &amp; Stun Raises</th><th scope="col">HUD / Interface</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
 <tbody>
-<tr><th scope="row">Bodyprint</th><td class="eq-nowrap">60,000–90,000</td><td class="eq-nowrap">10–15</td><td>Standard Work Suit; 6–8 h</td><td>0/0; 1 + 1 (MCP) = 2</td><td>Goggles only; 2 HP</td><td>Fitted mechanical counter-pressure; only the helmet holds gas; a puncture is a bruise; one owner, no resale</td><td>Open</td></tr>
-<tr><th scope="row">Bodyprint Lumen</th><td class="eq-nowrap">120,000</td><td class="eq-nowrap">10–15</td><td>Standard Work Suit (MCP); 6–8 h</td><td>0/0; 2</td><td>HUD + interface (certified computer); 2 HP (computer, scanners)</td><td>As Bodyprint</td><td>Open</td></tr>
-<tr><th scope="row">Brightbox</th><td class="eq-nowrap">8,000–9,000</td><td class="eq-nowrap">8–12</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only; 2 HP (medical, comms; extra hardpoint)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Concierge</th><td class="eq-nowrap">120,000</td><td class="eq-nowrap">8–12</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only; 1 HP (comms)</td><td>Locker suit in white enamel and silk, monogrammed</td><td>Open</td></tr>
-<tr><th scope="row">Drifter</th><td class="eq-nowrap">40,000 (used 10,000–30,000)</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP</td><td>Layered soft suit ~30 kPa, needs prebreathe</td><td>Open</td></tr>
-<tr><th scope="row">Drifter Polar</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP (extreme cold, endurance)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Greyfield</th><td class="eq-nowrap">70,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP (rad-hardened, medical)</td><td>As Drifter</td><td>Open</td></tr>
-<tr><th scope="row">Hullguard</th><td class="eq-nowrap">8,000–9,000</td><td class="eq-nowrap">8–12</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only; 2 HP (comms, endurance; extra hardpoint)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Icebreaker</th><td class="eq-nowrap">330,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit; —</td><td>1/0; 2</td><td>HUD + interface (scanners); 3 HP (cold, scanners, endurance)</td><td>For moon surfaces</td><td>Open</td></tr>
-<tr><th scope="row">Kiln</th><td class="eq-nowrap">230,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit; —</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module; 3 HP (heat)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Lifebag</th><td class="eq-nowrap">200–800</td><td class="eq-nowrap">5–8</td><td>Pre-tier rescue ball; 30 min</td><td>0/0; —</td><td>None; no HP</td><td>Single-use, wait for rescue; internal ~30–35 kPa pure O2</td><td>Open</td></tr>
-<tr><th scope="row">Lockerline</th><td class="eq-nowrap">5,000</td><td class="eq-nowrap">8–12</td><td>Basic Ship Suit; 2–4 h pack</td><td>0/0; 0</td><td>Goggles only; 1 HP (+1)</td><td>One-size soft suit, beacon, don &lt;1 min</td><td>Open</td></tr>
-<tr><th scope="row">Lockerline Frost</th><td class="eq-nowrap">6,000–7,000</td><td class="eq-nowrap">8–12</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only; 1 HP (extreme cold)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Longwatch Rigger</th><td class="eq-nowrap">95,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>HUD + interface (certified computer); 3 HP (comms, scanners, computer; extra hardpoint)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Mirewalker</th><td class="eq-nowrap">50,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP (hostile-air seals)</td><td>For poison or acid air</td><td>Open</td></tr>
-<tr><th scope="row">Mule-4</th><td class="eq-nowrap">300,000</td><td class="eq-nowrap">100+</td><td>Heavy Duty Exosuit (exoframe); umbilical, unlimited</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module; 3 HP</td><td>Powered frame, manipulators; umbilical power, air, cooling</td><td>Open</td></tr>
-<tr><th scope="row">Mule-4X</th><td class="eq-nowrap">600,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit (exoframe); umbilical</td><td>1/0 (kinetic plate); 2</td><td>HUD + interface (scanners, certified computer); 3 HP</td><td>Powered frame</td><td>Open</td></tr>
-<tr><th scope="row">Opaline</th><td class="eq-nowrap">2,500,000</td><td class="eq-nowrap">10–15</td><td>Standard Work Suit (MCP); 6–8 h</td><td>0/0; 2</td><td>HUD + interface (certified computer); 3 HP (comms, computer, medical)</td><td>Hand-woven counter-pressure, mother-of-pearl helmet</td><td>Open</td></tr>
-<tr><th scope="row">Rigid Dive Suit — Heavy 600 m</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">~40–60</td><td>Rigid dive suit rated ~600 m water equivalent (~6 MPa); —</td><td>0/0; —</td><td>—</td><td>Holds 1 atm inside; beyond rating = crush</td><td>Open</td></tr>
-<tr><th scope="row">Rigid Dive Suit — Standard 300 m</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">~30–50</td><td>Rigid dive suit rated ~300 m water equivalent (~3 MPa); —</td><td>0/0; —</td><td>—</td><td>Holds 1 atm inside; beyond rating = crush</td><td>Open</td></tr>
-<tr><th scope="row">Salvor</th><td class="eq-nowrap">300,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit; —</td><td>1/0; 2</td><td>HUD + interface (scanners); 3 HP (scanners, medical)</td><td>Hardsuit with cutting gear (chassis, no HP)</td><td>Open</td></tr>
-<tr><th scope="row">Second Skin</th><td class="eq-nowrap">2,000–8,000</td><td class="eq-nowrap">3–5</td><td>Pre-tier skinsuit; 2–4 h</td><td>0/0; —</td><td>None; no HP</td><td>Elastic counter-pressure, hood, worn under clothes</td><td>Open</td></tr>
-<tr><th scope="row">Shadecloth</th><td class="eq-nowrap">70,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP (low signature, endurance)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Silkveil</th><td class="eq-nowrap">90,000</td><td class="eq-nowrap">3–5</td><td>Pre-tier skinsuit; 2–4 h</td><td>0/0; —</td><td>None; no HP</td><td>Spider-silk fashion version of Second Skin</td><td>Open</td></tr>
-<tr><th scope="row">Sunward</th><td class="eq-nowrap">52,000</td><td class="eq-nowrap">15–25</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only; 2 HP (extreme heat)</td><td>—</td><td>Open</td></tr>
-<tr><th scope="row">Titanhaus</th><td class="eq-nowrap">6,000,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit; —</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module; 4 HP (cold, heat, comms, medical)</td><td>Gold-plated hardsuit, crystal visor</td><td>Open</td></tr>
-<tr><th scope="row">Tortoise</th><td class="eq-nowrap">150,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit (hardsuit); 10–12 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module; 3 HP</td><td>Rigid shell, bearing joints; full ship pressure, no prebreathe</td><td>Open</td></tr>
-<tr><th scope="row">Tortoise Deep</th><td class="eq-nowrap">250,000</td><td class="eq-nowrap">100–150</td><td>Heavy Duty Exosuit (hardsuit); 10–12 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module; 3 HP (cold, rad-hardened)</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Bodyprint</th><td class="eq-nowrap">75,000</td><td class="eq-nowrap">11</td><td class="eq-nowrap">2</td><td>Standard Work Suit (MCP); 6–8 h</td><td>0/0; 1 + 1 (MCP) = 2</td><td>Goggles only</td><td>Fitted mechanical counter-pressure (MCP): no bulky-suit penalty to AGI, fine dexterity or tight-space maneuvering; a limb or torso puncture bruises rather than blowing suit pressure, and only a helmet breach loses air; one owner, no resale</td><td>Open</td></tr>
+<tr><th scope="row">Bodyprint Lumen</th><td class="eq-nowrap">120,000</td><td class="eq-nowrap">13</td><td class="eq-nowrap">3</td><td>Standard Work Suit (MCP); 6–8 h</td><td>0/0; 2</td><td>HUD + interface (certified computer)</td><td>Elite MCP specialist and recon suit: all Bodyprint MCP benefits, plus +10 to sensor and EVA situational awareness. Hardpoints: certified computer, integrated scanner suite, and comms or 1 open hardpoint</td><td>Open</td></tr>
+<tr><th scope="row">Brightbox</th><td class="eq-nowrap">8,500</td><td class="eq-nowrap">10</td><td class="eq-nowrap">2</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Concierge</th><td class="eq-nowrap">120,000</td><td class="eq-nowrap">15</td><td class="eq-nowrap">3</td><td>Standard Work Suit (VIP); 8 h</td><td>1/1; 2</td><td>HUD + interface (encrypted comms)</td><td>State-of-the-art executive and VIP survival and protection suit in white enamel and silk, monogrammed. Hardpoints: Medical Module M1, encrypted comms + HUD, and 1 open hardpoint or EMP-hardened auto-seal. Concealed armor 1/1. Easy-seal: rapid or assisted seal, half donning time, and −10 less non-proficiency Vacc Suit penalty for untrained wearers. +10 social/status presence</td><td>Open</td></tr>
+<tr><th scope="row">Drifter</th><td class="eq-nowrap">40,000</td><td class="eq-nowrap">20</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>Layered soft suit 30 kPa, needs prebreathe</td><td>Open</td></tr>
+<tr><th scope="row">Drifter Polar</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap">22</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Greyfield</th><td class="eq-nowrap">70,000</td><td class="eq-nowrap">23</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>As Drifter</td><td>Open</td></tr>
+<tr><th scope="row">Hullguard</th><td class="eq-nowrap">8,500</td><td class="eq-nowrap">10</td><td class="eq-nowrap">2</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Icebreaker</th><td class="eq-nowrap">330,000</td><td class="eq-nowrap">125</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit; 12 h</td><td>1/0; 2</td><td>HUD + interface (scanners)</td><td>For moon surfaces</td><td>Open</td></tr>
+<tr><th scope="row">Kiln</th><td class="eq-nowrap">230,000</td><td class="eq-nowrap">125</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit; 10 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Lifebag</th><td class="eq-nowrap">500</td><td class="eq-nowrap">6</td><td class="eq-nowrap">0</td><td>Pre-tier rescue ball; 30 min</td><td>0/0; 0</td><td>None</td><td>Single-use, wait for rescue; internal 30–35 kPa pure O2</td><td>Open</td></tr>
+<tr><th scope="row">Lockerline</th><td class="eq-nowrap">5,000</td><td class="eq-nowrap">10</td><td class="eq-nowrap">1</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only</td><td>One-size soft suit, beacon, don &lt;1 min</td><td>Open</td></tr>
+<tr><th scope="row">Lockerline Frost</th><td class="eq-nowrap">6,500</td><td class="eq-nowrap">10</td><td class="eq-nowrap">1</td><td>Basic Ship Suit; 2–4 h</td><td>0/0; 0</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Longwatch Rigger</th><td class="eq-nowrap">95,000</td><td class="eq-nowrap">22</td><td class="eq-nowrap">3</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>HUD + interface (certified computer)</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Mirewalker</th><td class="eq-nowrap">50,000</td><td class="eq-nowrap">20</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>For poison or acid air</td><td>Open</td></tr>
+<tr><th scope="row">Mule-4</th><td class="eq-nowrap">300,000</td><td class="eq-nowrap">120</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit (exoframe); umbilical</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module</td><td>Powered frame, manipulators; umbilical power, air, cooling</td><td>Open</td></tr>
+<tr><th scope="row">Mule-4X</th><td class="eq-nowrap">600,000</td><td class="eq-nowrap">135</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit (exoframe); umbilical</td><td>1/0; 2</td><td>HUD + interface (scanners, certified computer)</td><td>Powered frame</td><td>Open</td></tr>
+<tr><th scope="row">Opaline</th><td class="eq-nowrap">2,500,000</td><td class="eq-nowrap">12</td><td class="eq-nowrap">3</td><td>Standard Work Suit (MCP); 6–8 h</td><td>0/0; 2</td><td>HUD + interface (certified computer)</td><td>Hand-woven counter-pressure, mother-of-pearl helmet</td><td>Open</td></tr>
+<tr><th scope="row">Rigid Dive Suit — Heavy 600 m</th><td class="eq-nowrap">220,000</td><td class="eq-nowrap">55</td><td class="eq-nowrap">3</td><td>Rigid Dive Suit (600 m); powered exo</td><td>1/0; 2</td><td>HUD + interface</td><td>Rigid 1 atm shell for deep dives; holds 1 atm inside; beyond rating = crush; powered exo</td><td>Open</td></tr>
+<tr><th scope="row">Rigid Dive Suit — Standard 300 m</th><td class="eq-nowrap">100,000</td><td class="eq-nowrap">40</td><td class="eq-nowrap">2</td><td>Rigid Dive Suit (300 m); powered exo</td><td>1/0; 1</td><td>Goggles only</td><td>Rigid 1 atm shell for dives; holds 1 atm inside; beyond rating = crush; powered exo</td><td>Open</td></tr>
+<tr><th scope="row">Salvor</th><td class="eq-nowrap">300,000</td><td class="eq-nowrap">125</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit; 10 h</td><td>1/0; 2</td><td>HUD + interface (scanners)</td><td>Hardsuit with cutting gear (chassis, no HP)</td><td>Open</td></tr>
+<tr><th scope="row">Second Skin</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">4</td><td class="eq-nowrap">0</td><td>Pre-tier skinsuit; 2–4 h</td><td>0/0; 0</td><td>None</td><td>Elastic counter-pressure, hood, worn under clothes</td><td>Open</td></tr>
+<tr><th scope="row">Shadecloth</th><td class="eq-nowrap">70,000</td><td class="eq-nowrap">22</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Silkveil</th><td class="eq-nowrap">90,000</td><td class="eq-nowrap">4</td><td class="eq-nowrap">0</td><td>Pre-tier skinsuit; 2–4 h</td><td>0/0; 0</td><td>None</td><td>Spider-silk fashion version of Second Skin</td><td>Open</td></tr>
+<tr><th scope="row">Sunward</th><td class="eq-nowrap">52,000</td><td class="eq-nowrap">21</td><td class="eq-nowrap">2</td><td>Standard Work Suit; 8 h</td><td>0/0; 1</td><td>Goggles only</td><td>—</td><td>Open</td></tr>
+<tr><th scope="row">Titanhaus</th><td class="eq-nowrap">6,000,000</td><td class="eq-nowrap">130</td><td class="eq-nowrap">4</td><td>Heavy Duty Exosuit; 12 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module</td><td>Gold-plated hardsuit, crystal visor</td><td>Open</td></tr>
+<tr><th scope="row">Tortoise</th><td class="eq-nowrap">150,000</td><td class="eq-nowrap">120</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit (hardsuit); 10–12 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module</td><td>Rigid shell, bearing joints; full ship pressure, no prebreathe</td><td>Open</td></tr>
+<tr><th scope="row">Tortoise Deep</th><td class="eq-nowrap">250,000</td><td class="eq-nowrap">130</td><td class="eq-nowrap">3</td><td>Heavy Duty Exosuit (hardsuit); 10–12 h</td><td>1/0; 2</td><td>Goggles only unless fitted with certified computer or scanner module</td><td>—</td><td>Open</td></tr>
 </tbody></table></div>
 </section>
 
@@ -322,83 +324,84 @@ tr[hidden], section[hidden] { display: none !important; }
 <p class="eq-aisle-intro">Built-in armor packages and tactical and combat armored suits. Armor exists only as built-in suit features; there is no standalone unsuited personal armor. An armor feature stacks on a suit's base armor by taking the higher of the two, capped at 3. All Tactical Boarding Suits and Crimson Plate are powered. Armor is shown as kinetic steps / energy steps, followed by the raises a stun needle needs to penetrate.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide eq-table" aria-label="Aisle 2 · Personal &amp; Combat Armor">
-<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Class / Endurance</th><th scope="col">Armor (Kinetic / Energy) &amp; Stun Raises</th><th scope="col">HUD / Interface &amp; Hardpoints</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<thead><tr><th scope="col">Item</th><th scope="col">Price (Scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Hardpoints</th><th scope="col">Class / Endurance</th><th scope="col">Armor (Kinetic / Energy) &amp; Stun Raises</th><th scope="col">HUD / Interface</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
 <tbody>
-<tr><th scope="row">Bastion</th><td class="eq-nowrap">1,000,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; ~8 h combat, 24 h with packs</td><td>3/1 (heavy kinetic); 3 + 2 = 5</td><td>HUD + interface (Tactical default); 4 HP (heavy kinetic 2, rad-hardened, medical)</td><td>—</td><td>Licensed, serialized</td></tr>
-<tr><th scope="row">Breaker</th><td class="eq-nowrap">500,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; ~8 h combat, 24 h with packs</td><td>2/1 (kinetic plate, higher of base 2 and feature 1); 3 + 1 = 4</td><td>HUD + interface (Tactical default); 4 HP (kinetic plate, low signature, comms)</td><td>Hardsuit or MCP base + ceramic/composite plate</td><td>Licensed, serialized</td></tr>
-<tr><th scope="row">Breaker-E</th><td class="eq-nowrap">700,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; ~8 h combat, 24 h with packs</td><td>2/2; 3 + 1 = 4</td><td>HUD + interface; 4 HP</td><td>—</td><td>Licensed, serialized</td></tr>
-<tr><th scope="row">Crimson Plate</th><td class="eq-nowrap">Not sold</td><td class="eq-nowrap">60–90</td><td>Specialized Tactical Boarding Suit; —</td><td>3/2; 4 + 2 (heavy kinetic) = 6</td><td>HUD + interface; 5 HP (extra built in)</td><td>Crimson Guard only; powered; thick ablative belly; integrated maneuvering (0 HP)</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Ember Replica</th><td class="eq-nowrap">40,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Display shell, not vacuum-rated</td><td>0/0</td><td>None</td><td>Display only; not a suit</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Energy Armor Feature</th><td class="eq-nowrap">+40% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Built-in feature</td><td>+1 energy step</td><td>1 HP</td><td>Mirror + ablative; poor vs slugs</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Heavy Kinetic Armor Feature</th><td class="eq-nowrap">+120% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Built-in feature; Tactical/Crimson only</td><td>3/1 (full plate)</td><td>2 HP</td><td>—</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Honor Plate</th><td class="eq-nowrap">Gift only</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Ceremonial set for retired Guard, unpowered</td><td>—</td><td>None</td><td>Not a working suit</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Kinetic Armor Feature</th><td class="eq-nowrap">+60% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Built-in feature</td><td>+1 kinetic step</td><td>1 HP</td><td>Ceramic/composite plate</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Parade Sentinel</th><td class="eq-nowrap">8,000,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; —</td><td>2/2</td><td>HUD + interface (certified computer); 5 HP (kinetic and energy armor, comms, computer, medical)</td><td>Gold-chased officer&#x27;s suit</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Sentinel</th><td class="eq-nowrap">900,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; ~8 h combat, 24 h with packs</td><td>2/2; 3 + 1 = 4</td><td>HUD + interface (certified computer); 4 HP</td><td>—</td><td>Licensed</td></tr>
-<tr><th scope="row">Wraith</th><td class="eq-nowrap">1,000,000</td><td class="eq-nowrap">40–70</td><td>Tactical Boarding Suit; —</td><td>2/2; 3</td><td>HUD + interface; 4 HP (low signature, energy armor, scanners)</td><td>Stealth boarding suit; cold-skinned, quiet</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Bastion</th><td class="eq-nowrap">1,000,000</td><td class="eq-nowrap">65</td><td class="eq-nowrap">4</td><td>Tactical Combat Suit; 12 h</td><td>3/1; 5</td><td>HUD + interface (Tactical default)</td><td>—</td><td>Licensed, serialized</td></tr>
+<tr><th scope="row">Breaker</th><td class="eq-nowrap">500,000</td><td class="eq-nowrap">55</td><td class="eq-nowrap">4</td><td>Tactical Combat Suit; 10 h</td><td>2/1; 4</td><td>HUD + interface (Tactical default)</td><td>Hardsuit or MCP base + ceramic/composite plate</td><td>Licensed, serialized</td></tr>
+<tr><th scope="row">Breaker-E</th><td class="eq-nowrap">700,000</td><td class="eq-nowrap">58</td><td class="eq-nowrap">4</td><td>Tactical Combat Suit; 10 h</td><td>2/2; 4</td><td>HUD + interface</td><td>—</td><td>Licensed, serialized</td></tr>
+<tr><th scope="row">Crimson Plate</th><td class="eq-nowrap">Not sold</td><td class="eq-nowrap">75</td><td class="eq-nowrap">5</td><td>Elite Military Plate; 12 h</td><td>3/2; 6</td><td>HUD + interface</td><td>Crimson Guard only; powered; thick ablative belly; integrated maneuvering (0 HP)</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Ember Replica</th><td class="eq-nowrap">40,000</td><td class="eq-nowrap">30</td><td class="eq-nowrap">0</td><td>Ceremonial replica</td><td>0/0; 0</td><td>None</td><td>Display only; not a suit</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Honor Plate</th><td class="eq-nowrap">Gift only</td><td class="eq-nowrap">45</td><td class="eq-nowrap">0</td><td>Ceremonial armor</td><td>0/0; 0</td><td>None</td><td>Not a working suit</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Parade Sentinel</th><td class="eq-nowrap">8,000,000</td><td class="eq-nowrap">55</td><td class="eq-nowrap">5</td><td>Ceremonial Combat Suit; 12 h</td><td>2/2; 4</td><td>HUD + interface (certified computer)</td><td>Gold-chased officer's suit</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Sentinel</th><td class="eq-nowrap">900,000</td><td class="eq-nowrap">58</td><td class="eq-nowrap">4</td><td>Tactical Combat Suit; 12 h</td><td>2/2; 4</td><td>HUD + interface (certified computer)</td><td>—</td><td>Licensed</td></tr>
+<tr><th scope="row">Wraith</th><td class="eq-nowrap">1,000,000</td><td class="eq-nowrap">50</td><td class="eq-nowrap">4</td><td>Tactical Recon Suit; 12 h</td><td>2/2; 3</td><td>HUD + interface</td><td>Stealth boarding suit; cold-skinned, quiet</td><td><span class="eq-na">—</span></td></tr>
 </tbody></table></div>
 </section>
 
 <section class="eq-items" id="aisle-3">
 <h2 id="aisle-3-h">Aisle 3 · Worn EVA Mobility &amp; Respirators</h2>
-<p class="eq-aisle-intro">Magboots and soles, maneuvering packs, drift wings, respirators and breach wear. Breach wear buys time only; it has no vacuum rating and gives no help in zero-g. Respirators do not work in hard vacuum or below ~15–20 kPa.</p>
+<p class="eq-aisle-intro">Magboots and soles, maneuvering packs, drift wings, respirators and breach wear. Breach wear buys time only; it has no vacuum rating and gives no help in zero-g. Respirators do not work in hard vacuum or below 15–20 kPa.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide eq-table" aria-label="Aisle 3 · Worn EVA Mobility &amp; Respirators">
-<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Type</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<thead><tr><th scope="col">Item</th><th scope="col">Price (Scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Type</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
 <tbody>
-<tr><th scope="row">Breach Jacket</th><td class="eq-nowrap">2,000–6,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Breach wear</td><td class="eq-desc">Buys time to reach a suit or sealed refuge. No vacuum rating</td><td>Open</td></tr>
-<tr><th scope="row">Breach Set</th><td class="eq-nowrap">5,000–12,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Breach wear</td><td class="eq-desc">As Breach Jacket, full set. No vacuum rating</td><td>Open</td></tr>
-<tr><th scope="row">Collar Hood</th><td class="eq-nowrap">80–300</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Breach wear</td><td class="eq-desc">Buys time. No vacuum rating</td><td>Open</td></tr>
-<tr><th scope="row">Day Skin</th><td class="eq-nowrap">6,000–15,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Breach wear</td><td class="eq-desc">Buys time. Not vacuum-rated on its own</td><td>Open</td></tr>
-<tr><th scope="row">Deckwalker Shield Sole</th><td class="eq-nowrap">+8,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Magboot sole swap</td><td class="eq-desc">Shielded, computer-timed release, chrome-safe. Ferromagnetic steel only</td><td>Open</td></tr>
-<tr><th scope="row">Dust Mask</th><td class="eq-nowrap">5–15</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator; one shift</td><td class="eq-desc">Filters dust. No vacuum; no zero-g help</td><td>Open</td></tr>
-<tr><th scope="row">Escape Hood</th><td class="eq-nowrap">150–400</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator with O2; ~15 min, single use</td><td class="eq-desc">Emergency breathing. No vacuum</td><td>Open</td></tr>
-<tr><th scope="row">Filter Half-Mask</th><td class="eq-nowrap">60–250</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator; cartridge hours</td><td class="eq-desc">Filters contaminants. No vacuum</td><td>Open</td></tr>
-<tr><th scope="row">Full-Face Respirator</th><td class="eq-nowrap">300–900</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator; hours</td><td class="eq-desc">Filters contaminants, protects eyes. No vacuum</td><td>Open</td></tr>
-<tr><th scope="row">Hubwings</th><td class="eq-nowrap">600</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. Air only; no spin decks; clumsy over a vacc suit</td><td>Open</td></tr>
-<tr><th scope="row">Ice/Regolith Soles</th><td class="eq-nowrap">400</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Sole swap</td><td class="eq-desc">Non-magnetic grip for rock and ice</td><td>Open</td></tr>
-<tr><th scope="row">Kitewing</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
-<tr><th scope="row">Lifeline Harness</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">~10 dry</td><td>Maneuvering pack, harness-mounted; 0 HP</td><td class="eq-desc">Cold N2, Δv ~3 m/s. Vacuum only</td><td>Open</td></tr>
-<tr><th scope="row">Longreach Pack</th><td class="eq-nowrap">60,000–120,000</td><td class="eq-nowrap">~60 dry</td><td>Maneuvering pack; 2 HP (Heavy, Tactical or Crimson)</td><td class="eq-desc">HTP or hydrazine, ~140–200 m/s; in open space may push a glide up to 2 steps past Sprint. Vacuum only</td><td><span class="eq-na">—</span></td></tr>
-<tr><th scope="row">Magboots (Standard)</th><td class="eq-nowrap">Included</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Worn, built into suit soles; no HP</td><td class="eq-desc">~150–400 N per sole on clean steel ≥5 mm; mag-boots unlock on a shove net MN 3+. Ferromagnetic only; dead on aluminium, titanium, composite, ice, rock, regolith; re-grip at Run/Sprint skids ~5–10 m</td><td>Open</td></tr>
-<tr><th scope="row">Overcleats</th><td class="eq-nowrap">~300</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Strap-on spare</td><td class="eq-desc">Weak grip, no controlled release</td><td>Open</td></tr>
-<tr><th scope="row">Rebreather</th><td class="eq-nowrap">1,200</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator, closed loop; 2–4 h</td><td class="eq-desc">Recycles breath. No vacuum</td><td>Open</td></tr>
-<tr><th scope="row">Rescue Kitewing</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
-<tr><th scope="row">Seraph</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
-<tr><th scope="row">Sip Collar</th><td class="eq-nowrap">400–1,500</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Breach wear with supplied O2</td><td class="eq-desc">Buys time. No vacuum rating</td><td>Open</td></tr>
-<tr><th scope="row">Sip Mask</th><td class="eq-nowrap">800–2,000</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td>Respirator, supplied O2; 15–60 min</td><td class="eq-desc">Breathing in bad air. No vacuum</td><td>Open</td></tr>
-<tr><th scope="row">Spindle Pack</th><td class="eq-nowrap">8,000–25,000</td><td class="eq-nowrap">~50 dry</td><td>Maneuvering pack, backpack; 1 HP (+15%)</td><td class="eq-desc">Cold N2, ~20–25 m/s; cannot stop a Run/Sprint glide in one phase. Vacuum only</td><td>Open</td></tr>
-<tr><th scope="row">Strider-X Pack</th><td class="eq-nowrap">~250,000</td><td class="eq-nowrap">~70 dry</td><td>Maneuvering pack; 2 HP</td><td class="eq-desc">Methalox, ~250–300 m/s. Vacuum only</td><td>Military; licensed</td></tr>
+<tr><th scope="row">Breach Jacket</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">2</td><td>Breach wear</td><td class="eq-desc">Buys time to reach a suit or sealed refuge. No vacuum rating</td><td>Open</td></tr>
+<tr><th scope="row">Breach Set</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">3.5</td><td>Breach wear</td><td class="eq-desc">As Breach Jacket, full set. No vacuum rating</td><td>Open</td></tr>
+<tr><th scope="row">Collar Hood</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.2</td><td>Breach wear</td><td class="eq-desc">Buys time. No vacuum rating</td><td>Open</td></tr>
+<tr><th scope="row">Day Skin</th><td class="eq-nowrap">10,000</td><td class="eq-nowrap">1.2</td><td>Breach wear</td><td class="eq-desc">Buys time. Not vacuum-rated on its own</td><td>Open</td></tr>
+<tr><th scope="row">Deckwalker Shield Sole</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">1.5</td><td>Magboot sole swap</td><td class="eq-desc">Shielded, computer-timed release, chrome-safe. Ferromagnetic steel only</td><td>Open</td></tr>
+<tr><th scope="row">Dust Mask</th><td class="eq-nowrap">10</td><td class="eq-nowrap">0.02</td><td>Respirator; one shift</td><td class="eq-desc">Filters dust. No vacuum; no zero-g help</td><td>Open</td></tr>
+<tr><th scope="row">Escape Hood</th><td class="eq-nowrap">250</td><td class="eq-nowrap">0.5</td><td>Respirator with O2; 15 min, single use</td><td class="eq-desc">Emergency breathing. No vacuum</td><td>Open</td></tr>
+<tr><th scope="row">Filter Half-Mask</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.2</td><td>Respirator; cartridge hours</td><td class="eq-desc">Filters contaminants. No vacuum</td><td>Open</td></tr>
+<tr><th scope="row">Full-Face Respirator</th><td class="eq-nowrap">500</td><td class="eq-nowrap">0.7</td><td>Respirator; hours</td><td class="eq-desc">Filters contaminants, protects eyes. No vacuum</td><td>Open</td></tr>
+<tr><th scope="row">Hubwings</th><td class="eq-nowrap">600</td><td class="eq-nowrap">1.5</td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. Air only; no spin decks; clumsy over a vacc suit</td><td>Open</td></tr>
+<tr><th scope="row">Ice/Regolith Soles</th><td class="eq-nowrap">400</td><td class="eq-nowrap">1</td><td>Sole swap</td><td class="eq-desc">Non-magnetic grip for rock and ice</td><td>Open</td></tr>
+<tr><th scope="row">Kitewing</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">2.5</td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
+<tr><th scope="row">Lifeline Harness</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">10</td><td>Maneuvering pack, harness-mounted; 0 HP</td><td class="eq-desc">Cold N2, Δv 3 m/s. Vacuum only</td><td>Open</td></tr>
+<tr><th scope="row">Longreach Pack</th><td class="eq-nowrap">90,000</td><td class="eq-nowrap">60</td><td>Maneuvering pack; 2 HP (Heavy, Tactical or Crimson)</td><td class="eq-desc">HTP or hydrazine, 140–200 m/s; in open space may push a glide up to 2 steps past Sprint. Vacuum only</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Magboots (Standard, spare pair)</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">2</td><td>Worn soles; built into suit soles, no HP</td><td class="eq-desc">Built into every suit for free; this row is a standalone spare pair. 150–400 N per sole on clean steel ≥5 mm; mag-boots unlock on a shove net MN 3+. Ferromagnetic only; dead on aluminium, titanium, composite, ice, rock, regolith; re-grip at Run/Sprint skids 5–10 m</td><td>Open</td></tr>
+<tr><th scope="row">Overcleats</th><td class="eq-nowrap">300</td><td class="eq-nowrap">1</td><td>Strap-on spare</td><td class="eq-desc">Weak grip, no controlled release</td><td>Open</td></tr>
+<tr><th scope="row">Rebreather</th><td class="eq-nowrap">1,200</td><td class="eq-nowrap">3</td><td>Respirator, closed loop; 2–4 h</td><td class="eq-desc">Recycles breath. No vacuum</td><td>Open</td></tr>
+<tr><th scope="row">Rescue Kitewing</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">3</td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
+<tr><th scope="row">Seraph</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap">2</td><td>Drift wings</td><td class="eq-desc">Air-only gliding in zero-g. As Hubwings</td><td>Open</td></tr>
+<tr><th scope="row">Sip Collar</th><td class="eq-nowrap">800</td><td class="eq-nowrap">0.6</td><td>Breach wear with supplied O2</td><td class="eq-desc">Buys time. No vacuum rating</td><td>Open</td></tr>
+<tr><th scope="row">Sip Mask</th><td class="eq-nowrap">1,200</td><td class="eq-nowrap">1.5</td><td>Respirator, supplied O2; 15–60 min</td><td class="eq-desc">Breathing in bad air. No vacuum</td><td>Open</td></tr>
+<tr><th scope="row">Spindle Pack</th><td class="eq-nowrap">15,000</td><td class="eq-nowrap">50</td><td>Maneuvering pack, backpack; 1 HP</td><td class="eq-desc">Cold N2, 20–25 m/s; cannot stop a Run/Sprint glide in one phase. Vacuum only</td><td>Open</td></tr>
+<tr><th scope="row">Strider-X Pack</th><td class="eq-nowrap">250,000</td><td class="eq-nowrap">70</td><td>Maneuvering pack; 2 HP</td><td class="eq-desc">Methalox, 250–300 m/s. Vacuum only</td><td>Military; licensed</td></tr>
 </tbody></table></div>
 <p class="eq-see">Carried EVA items (tethers, gecko pads, grab-bag, climbing kits, Kicker fan pack) are listed in <a href="gizmos-and-gadgets.html#aisle-5">Gizmos &amp; Gadgets, Aisle 5 · Expedition Gear</a>.</p>
 </section>
 
 <section class="eq-items" id="aisle-4">
 <h2 id="aisle-4-h">Aisle 4 · Suit Modules, Hardpoint Upgrades &amp; Consumables</h2>
-<p class="eq-aisle-intro">Suit hardpoint features, upgrades and consumables. Feature prices are a percentage of the suit's base price.</p>
+<p class="eq-aisle-intro">Suit hardpoint features, upgrades and consumables. Each feature has a flat scrip price. The kinetic, energy and heavy kinetic armor features are listed in this aisle.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide eq-table" aria-label="Aisle 4 · Suit Modules, Hardpoint Upgrades &amp; Consumables">
-<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Hardpoints</th><th scope="col">Description</th></tr></thead>
+<thead><tr><th scope="col">Item</th><th scope="col">Price (Scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Hardpoints</th><th scope="col">Description</th></tr></thead>
 <tbody>
-<tr><th scope="row">+1 Extra Hardpoint</th><td class="eq-nowrap">+25% of base suit price</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">+1</td><td class="eq-desc">Adds one suit hardpoint. Maximum +1 extra hardpoint per suit, any class</td></tr>
-<tr><th scope="row">Certified Computer Feature</th><td class="eq-nowrap">+20% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Compliant suit computer; gives HUD + interface. Air-gapped, inputs firewalled</td></tr>
-<tr><th scope="row">Cold Protection Feature</th><td class="eq-nowrap">+25% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Extreme-cold protection</td></tr>
-<tr><th scope="row">Comms Feature</th><td class="eq-nowrap">+15% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Suit communications</td></tr>
-<tr><th scope="row">EMP Hardening</th><td class="eq-nowrap">+40%</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">—</td><td class="eq-desc">Civilian suits buy EMP hardening. Hardened gear ignores EMP; military issue is hardened</td></tr>
-<tr><th scope="row">Endurance Feature</th><td class="eq-nowrap">+25% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Longer life support</td></tr>
-<tr><th scope="row">Energy Armor Feature</th><td class="eq-nowrap">+40% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">+1 energy step; see <a href="#aisle-2">Aisle 2</a></td></tr>
-<tr><th scope="row">Heat Protection Feature</th><td class="eq-nowrap">+30% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Extreme-heat protection</td></tr>
-<tr><th scope="row">Heavy Kinetic Armor Feature</th><td class="eq-nowrap">+120% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">2</td><td class="eq-desc">3/1 full plate; see <a href="#aisle-2">Aisle 2</a></td></tr>
-<tr><th scope="row">Hostile-Air Seals Feature</th><td class="eq-nowrap">+20% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Corrosion-proof seals and outer skin, decon-ready. Poison or acid air</td></tr>
-<tr><th scope="row">Kinetic Armor Feature</th><td class="eq-nowrap">+60% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">+1 kinetic step; see <a href="#aisle-2">Aisle 2</a></td></tr>
-<tr><th scope="row">Low Signature Feature</th><td class="eq-nowrap">+50% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Reduced detectability</td></tr>
-<tr><th scope="row">Maneuvering Pack Propellant Refill</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">—</td><td class="eq-desc">Refills a maneuvering pack. Consumable</td></tr>
-<tr><th scope="row">Medical Module M1</th><td class="eq-nowrap">+30% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Biomonitor, limb cuffs (seal + tourniquet), autoinjector, outer self-seal patches. Cannot treat wounds inside the suit; no hypoxia drug</td></tr>
-<tr><th scope="row">Rad-Hardened Feature</th><td class="eq-nowrap">+40% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Water vest, lining, dosimetry. Never stops gamma or storms</td></tr>
-<tr><th scope="row">Scanner Feature</th><td class="eq-nowrap">+35% of base</td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">1</td><td class="eq-desc">Advanced suit scanners; gives HUD + interface on base Heavy Duty models</td></tr>
-<tr><th scope="row">Scrubber Canister</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">—</td><td class="eq-desc">Replacement CO2 scrubber. Consumable</td></tr>
-<tr><th scope="row">Slap Patch Pack</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap"><span class="eq-na">—</span></td><td class="eq-nowrap">—</td><td class="eq-desc">4 slap patches per suit. Each seals one hole up to ~5–10 mm</td></tr>
-<tr><th scope="row">Suit Power Pack</th><td class="eq-nowrap">3,000–8,000</td><td class="eq-nowrap">6–12</td><td class="eq-nowrap">—</td><td class="eq-desc">Suit power; 2–5 kWh</td></tr>
+<tr><th scope="row">+1 Extra Hardpoint</th><td class="eq-nowrap">10,000</td><td class="eq-nowrap">1</td><td class="eq-nowrap">+1</td><td class="eq-desc">Adds one suit hardpoint. Maximum +1 extra hardpoint per suit, any class</td></tr>
+<tr><th scope="row">Certified Computer Feature</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">1</td><td class="eq-nowrap">1</td><td class="eq-desc">Compliant suit computer; gives HUD + interface. Air-gapped, inputs firewalled</td></tr>
+<tr><th scope="row">Cold Protection Feature</th><td class="eq-nowrap">10,000</td><td class="eq-nowrap">2</td><td class="eq-nowrap">1</td><td class="eq-desc">Extreme-cold protection</td></tr>
+<tr><th scope="row">Comms Feature</th><td class="eq-nowrap">6,000</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">1</td><td class="eq-desc">Suit communications</td></tr>
+<tr><th scope="row">EMP Hardening</th><td class="eq-nowrap">16,000</td><td class="eq-nowrap">1</td><td class="eq-nowrap">0</td><td class="eq-desc">Hardens a civilian suit against EMP; uses no hardpoint. Hardened gear ignores EMP; military issue is hardened</td></tr>
+<tr><th scope="row">Endurance Feature</th><td class="eq-nowrap">10,000</td><td class="eq-nowrap">5</td><td class="eq-nowrap">1</td><td class="eq-desc">Longer life support</td></tr>
+<tr><th scope="row">Energy Armor Feature</th><td class="eq-nowrap">16,000</td><td class="eq-nowrap">4</td><td class="eq-nowrap">1</td><td class="eq-desc">+1 energy step</td></tr>
+<tr><th scope="row">Heat Protection Feature</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">3</td><td class="eq-nowrap">1</td><td class="eq-desc">Extreme-heat protection</td></tr>
+<tr><th scope="row">Heavy Kinetic Armor Feature</th><td class="eq-nowrap">48,000</td><td class="eq-nowrap">15</td><td class="eq-nowrap">2</td><td class="eq-desc">3/1 full plate; Tactical Boarding Suits and Crimson Plate only. Legality: Restricted</td></tr>
+<tr><th scope="row">Hostile-Air Seals Feature</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">1</td><td class="eq-nowrap">1</td><td class="eq-desc">Corrosion-proof seals and outer skin, decon-ready. Poison or acid air</td></tr>
+<tr><th scope="row">Kinetic Armor Feature</th><td class="eq-nowrap">24,000</td><td class="eq-nowrap">6</td><td class="eq-nowrap">1</td><td class="eq-desc">+1 kinetic step</td></tr>
+<tr><th scope="row">Low Signature Feature</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">3</td><td class="eq-nowrap">1</td><td class="eq-desc">Reduced detectability. Legality: Licensed</td></tr>
+<tr><th scope="row">Medical Module M1</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">2</td><td class="eq-nowrap">1</td><td class="eq-desc">Biomonitor, limb cuffs (seal + tourniquet), autoinjector, outer self-seal patches. Cannot treat wounds inside the suit; no hypoxia drug</td></tr>
+<tr><th scope="row">Rad-Hardened Feature</th><td class="eq-nowrap">16,000</td><td class="eq-nowrap">5</td><td class="eq-nowrap">1</td><td class="eq-desc">Water vest, lining, dosimetry. Never stops gamma or storms</td></tr>
+<tr><th scope="row">Scanner Feature</th><td class="eq-nowrap">14,000</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">1</td><td class="eq-desc">Advanced suit scanners; gives HUD + interface on base Heavy Duty models</td></tr>
+<tr><th scope="row">Propellant Refill — N2 (Lifeline/Spindle)</th><td class="eq-nowrap">40</td><td class="eq-nowrap">7</td><td class="eq-nowrap">0</td><td class="eq-desc">Refills a Lifeline/Spindle maneuvering pack with cold nitrogen. Consumable; 7 kg for Spindle, 1 kg for Lifeline</td></tr>
+<tr><th scope="row">Propellant Refill — HTP (Longreach civil)</th><td class="eq-nowrap">300</td><td class="eq-nowrap">20</td><td class="eq-nowrap">0</td><td class="eq-desc">Refills a Longreach civil maneuvering pack with HTP. Consumable; sold at licensed docks. Legality: Licensed</td></tr>
+<tr><th scope="row">Propellant Refill — Hydrazine (Longreach)</th><td class="eq-nowrap">800</td><td class="eq-nowrap">20</td><td class="eq-nowrap">0</td><td class="eq-desc">Refills a Longreach maneuvering pack with hydrazine. Consumable; outboard hazmat bay only. Legality: Restricted</td></tr>
+<tr><th scope="row">Propellant Refill — Methalox (Strider-X)</th><td class="eq-nowrap">500</td><td class="eq-nowrap">20</td><td class="eq-nowrap">0</td><td class="eq-desc">Refills a Strider-X maneuvering pack with methalox. Consumable; ship stores only. Legality: Military</td></tr>
+<tr><th scope="row">Scrubber Canister (1 shift, 8 h)</th><td class="eq-nowrap">250</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">0</td><td class="eq-desc">Replacement CO2 scrubber canister for one suit shift (8 h). Consumable</td></tr>
+<tr><th scope="row">Slap Patch Pack (4 patches)</th><td class="eq-nowrap">250</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">0</td><td class="eq-desc">4 slap patches per suit. Each seals one hole up to 5–10 mm</td></tr>
+<tr><th scope="row">Suit Power Pack (Standard, 2 kWh)</th><td class="eq-nowrap">3,000</td><td class="eq-nowrap">6</td><td class="eq-nowrap">0</td><td class="eq-desc">Spare suit power pack; 2 kWh</td></tr>
+<tr><th scope="row">Suit Power Pack (Heavy, 5 kWh)</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">12</td><td class="eq-nowrap">0</td><td class="eq-desc">Spare suit power pack; 5 kWh</td></tr>
 </tbody></table></div>
 </section>
 
@@ -408,7 +411,7 @@ tr[hidden], section[hidden] { display: none !important; }
 <p><strong>Scanner feed.</strong> The Mule-4X has HUD and interface, so the scanner his partner carries feeds straight to his faceplate through the Suit-Interface Port: a firewalled, point-to-point display feed. The Bodyprint has no certified computer, so she cannot take the feed; she checks the doorway with her own eyes.</p>
 <p><strong>Untrained suit.</strong> She is jumped by a defender in the lock. She is trained only on the Basic Ship Suit, so her Melee roll to parry takes the Bodyprint's class penalty, the Standard Work Suit's −20. He trained on Heavy Duty suits, so he takes no such penalty.</p>
 <p><strong>Stun needle vs Bodyprint.</strong> The defender fires a stun needler at her. A Standard Work Suit needs 1 raise, and Bodyprint's mechanical counter-pressure adds +1, so the needle needs 2 raises to get through. The defender hits with 2 raises; the needle goes in, and her suit starts leaking. The needle hole is a small leak: the 60-round clock starts. Her partner slaps a patch from her forearm kit over the hole, sealing it in 1 phase.</p>
-<p><strong>EMP and dead weight.</strong> A defender sets off an EMP. The Mule-4X shuts down for 1d6 rounds. Its servos lock, and the 100+ kg frame is now dead weight on his back: it counts against his STR load, and with STR 60 his Heavy Load is 60 kg, so he is pinned in place until the suit restarts. The Bodyprint is an unpowered soft suit, so its mass never counted against her load, and her air reserve holds through any shutdown. She crawls to her partner, hooks a tether to his frame, and waits for the servos to come back.</p>
+<p><strong>EMP and dead weight.</strong> A defender sets off an EMP. The Mule-4X shuts down for 1d6 rounds. Its servos lock, and the 135 kg frame is now dead weight on his back: it counts against his STR load, and with STR 60 his Heavy Load is 60 kg, so he is pinned in place until the suit restarts. The Bodyprint is an unpowered soft suit, so its mass never counted against her load, and her air reserve holds through any shutdown. She crawls to her partner, hooks a tether to his frame, and waits for the servos to come back.</p>
 </div>
 
 <p class="eq-nav-foot">See also: <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a> — carried gear, kits, electronics, drones, power, expedition, medical and extraction equipment.</p>
