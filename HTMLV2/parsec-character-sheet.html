@@ -186,6 +186,7 @@ tr.zeroed td.cur { color: var(--danger); }
   .card { background: #fff; border: 1px solid #999; break-inside: avoid; }
   .card h2, .card h3, thead th, .detail .k, .namebar label { color: #000; }
   .tabpanel[hidden] { display: block !important; }
+  #tab-5, #tab-5[hidden] { display: none !important; }
   .tabpanel::before { content: attr(data-print-title); display: block; font-weight: 700; font-size: 14pt; margin: 10px 0 6px; border-bottom: 1px solid #000; }
   input, select, textarea { color: #000 !important; -webkit-text-fill-color: #000 !important; background: transparent !important; border-color: transparent !important; }
   th, td, .detail, .details-grid { border-color: #999; }
@@ -203,6 +204,15 @@ tr.zeroed td.cur { color: var(--danger); }
   .attr-table td input { width: 60px; }
   textarea { overflow: hidden; }
 }
+/* JSON In / Out tab */
+.json-area { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12.5px; line-height: 1.45; min-height: 280px; white-space: pre; overflow: auto; tab-size: 2; }
+.json-area[readonly] { color: var(--text); }
+.json-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.json-status { margin: 10px 0 0; font-size: 13px; color: var(--cyan); min-height: 1.2em; }
+.json-status:empty { display: none; }
+.json-status.ok { color: #7ee0a3; }
+.json-status.error { color: var(--danger); }
+.json-intro { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
 </style>
 </head>
 <body class="mode-edit">
@@ -245,6 +255,7 @@ tr.zeroed td.cur { color: var(--danger); }
     <button type="button" role="tab" id="tab-btn-2" aria-controls="tab-2" aria-selected="false">2 · Equipment</button>
     <button type="button" role="tab" id="tab-btn-3" aria-controls="tab-3" aria-selected="false">3 · Service Record &amp; Narrative</button>
     <button type="button" role="tab" id="tab-btn-4" aria-controls="tab-4" aria-selected="false">4 · Career Summary</button>
+    <button type="button" role="tab" id="tab-btn-5" aria-controls="tab-5" aria-selected="false">5 · JSON In / Out</button>
   </div>
 
   <!-- TAB 1 -->
@@ -354,6 +365,32 @@ tr.zeroed td.cur { color: var(--danger); }
       <h2>Career Summary Notes</h2>
       <textarea id="f-careersummary" class="ro-play" data-field="careerSummaryText" rows="10"></textarea>
       <div class="prose prose-view" id="v-careersummary" hidden></div>
+    </div>
+  </section>
+
+  <!-- TAB 5 -->
+  <section class="tabpanel" id="tab-5" role="tabpanel" aria-labelledby="tab-btn-5" data-print-title="JSON In / Out" hidden>
+    <div class="card">
+      <h2>JSON Out</h2>
+      <p class="json-intro">The window below holds this Operator's complete sheet as JSON. Press <b>Cut to Clipboard</b>, then paste it into the JSON In tab of the Roll20 sheet to fill that sheet. The window refreshes with the current sheet each time this tab is opened.</p>
+      <textarea id="json-out" class="json-area" readonly spellcheck="false" aria-label="Sheet JSON output"></textarea>
+      <div class="json-tools">
+        <button type="button" class="btn primary" id="btn-json-cut">Cut to Clipboard</button>
+        <button type="button" class="btn" id="btn-json-refresh">Generate / Refresh JSON</button>
+        <button type="button" class="btn" id="btn-json-copy">Copy to Clipboard</button>
+      </div>
+      <p class="json-status" id="json-out-status" role="status" aria-live="polite"></p>
+      <p class="note">Tip: the Roll20 version of the sheet will paste this JSON into its JSON In tab. The sheet itself is never changed by cutting or copying.</p>
+    </div>
+    <div class="card">
+      <h2>JSON In</h2>
+      <p class="json-intro">Paste sheet JSON into the window below and press <b>Import JSON</b> to fill in the whole sheet. JSON saved by this sheet, by Save CS, or by the PARSEC Operator Builder can be imported.</p>
+      <textarea id="json-in" class="json-area" spellcheck="false" aria-label="Sheet JSON input" placeholder="Paste sheet JSON here"></textarea>
+      <div class="json-tools">
+        <button type="button" class="btn primary" id="btn-json-import">Import JSON</button>
+        <button type="button" class="btn" id="btn-json-clear">Clear</button>
+      </div>
+      <p class="json-status" id="json-in-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
@@ -1133,6 +1170,93 @@ tr.zeroed td.cur { color: var(--danger); }
     r.readAsText(file);
   }
 
+
+  /* ---------- JSON In / Out tab ---------- */
+  function setJsonStatus(sel, msg, kind) {
+    var el = $(sel);
+    el.textContent = msg || "";
+    el.classList.toggle("ok", kind === "ok");
+    el.classList.toggle("error", kind === "error");
+  }
+  function refreshJsonOut(note) {
+    var ta = $("#json-out");
+    ta.value = JSON.stringify(exportCS(), null, 2);
+    setJsonStatus("#json-out-status", note || "JSON generated from the current sheet.", "ok");
+  }
+  function fallbackCopy(text) {
+    var helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.top = "0";
+    helper.style.left = "-9999px";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    var ok = false;
+    try {
+      helper.focus();
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    helper.remove();
+    return ok;
+  }
+  function copyJsonText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+      } else {
+        resolve(fallbackCopy(text));
+      }
+    });
+  }
+  function jsonOutText() {
+    var ta = $("#json-out");
+    if (!ta.value) ta.value = JSON.stringify(exportCS(), null, 2);
+    return ta.value;
+  }
+  function cutJsonOut() {
+    var ta = $("#json-out");
+    var text = jsonOutText();
+    copyJsonText(text).then(function (ok) {
+      if (!ok) { setJsonStatus("#json-out-status", "The clipboard could not be reached. Select the JSON above and copy it with Ctrl+C (Cmd+C on Mac).", "error"); return; }
+      ta.value = "";
+      setJsonStatus("#json-out-status", "Cut to clipboard — click Generate / Refresh JSON to regenerate.", "ok");
+      toast("JSON cut to clipboard");
+    });
+  }
+  function copyJsonOut() {
+    var text = jsonOutText();
+    copyJsonText(text).then(function (ok) {
+      if (!ok) { setJsonStatus("#json-out-status", "The clipboard could not be reached. Select the JSON above and copy it with Ctrl+C (Cmd+C on Mac).", "error"); return; }
+      setJsonStatus("#json-out-status", "Copied to clipboard. The JSON stays in the window.", "ok");
+    });
+  }
+  function isSheetSave(o) {
+    return o && typeof o === "object" && !Array.isArray(o) && (o.format === FORMAT || (o.attributes && o.skills && o.mode));
+  }
+  function importJsonText() {
+    var text = String($("#json-in").value || "").replace(/^\uFEFF/, "").trim();
+    if (!text) { setJsonStatus("#json-in-status", "Nothing to import. Paste sheet JSON into the window first.", "error"); return; }
+    var obj;
+    try { obj = JSON.parse(text); }
+    catch (e) { setJsonStatus("#json-in-status", "Import failed: the pasted text is not valid JSON (" + e.message + "). The sheet was not changed.", "error"); return; }
+    try {
+      var kind;
+      if (isSheetSave(obj)) { S = importCS(obj); kind = "sheet"; }
+      else if (looksLikeCB(unwrapCB(obj))) { S = importCB(obj); kind = "builder"; }
+      else throw new Error("this JSON is not a PARSEC Operator Sheet or Operator Builder save");
+      renderAll();
+      autosave();
+      var who = S.name || "unnamed Operator";
+      setJsonStatus("#json-in-status", "Imported " + (kind === "builder" ? "Operator Builder" : "sheet") + " JSON: " + who + ". The sheet has been filled in.", "ok");
+      toast("Imported JSON: " + who);
+    } catch (e) {
+      setJsonStatus("#json-in-status", "Import failed: " + e.message + ". The sheet was not changed.", "error");
+    }
+  }
+
   /* ---------- events ---------- */
   function bind() {
     $("#btn-load-cb").addEventListener("click", function () { $("#file-cb").value = ""; $("#file-cb").click(); });
@@ -1315,6 +1439,14 @@ tr.zeroed td.cur { color: var(--danger); }
       renderSkills();
     });
 
+
+    /* JSON In / Out tab */
+    $("#btn-json-refresh").addEventListener("click", function () { refreshJsonOut("JSON refreshed from the current sheet."); });
+    $("#btn-json-cut").addEventListener("click", cutJsonOut);
+    $("#btn-json-copy").addEventListener("click", copyJsonOut);
+    $("#btn-json-import").addEventListener("click", importJsonText);
+    $("#btn-json-clear").addEventListener("click", function () { $("#json-in").value = ""; setJsonStatus("#json-in-status", ""); });
+
     /* tabs */
     var tabBtns = $all(".tabs [role=tab]");
     function selectTab(btn) {
@@ -1323,6 +1455,7 @@ tr.zeroed td.cur { color: var(--danger); }
         b.setAttribute("aria-selected", on ? "true" : "false");
         document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
       });
+      if (btn.getAttribute("aria-controls") === "tab-5") refreshJsonOut();
     }
     tabBtns.forEach(function (b, i) {
       b.addEventListener("click", function () { selectTab(b); });
