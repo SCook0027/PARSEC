@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Gizmos &amp; Gadgets · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the equipment pages; built on the parsec.css tokens. */
+.eq-page h2[id], .eq-page h3[id], .eq-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.eq-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.eq-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eq-page ul, .eq-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.eq-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.eq-page li > ul { margin: 0.3em 0 0.3em; }
+.eq-page p { line-height: 1.55; }
+.eq-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.eq-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eq-toc ol { margin: 0; padding-left: 1.4em; }
+.eq-toc li { margin: 0 0 3px; }
+.eq-note {
+  margin: 0 0 0.9em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-note p { margin: 0 0 0.5em; }
+.eq-note p:last-child { margin-bottom: 0; }
+.eq-example {
+  margin: 0 0 0.9em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-example p { margin: 0 0 0.55em; }
+.eq-example p:last-child { margin-bottom: 0; }
+.eq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 1.2em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.eq-filter label { font-weight: 700; color: var(--cyan); }
+.eq-filter input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter select {
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter .eq-count { color: var(--muted); font-size: 0.92em; }
+.eq-aisle-intro { color: var(--text); }
+.eq-see { color: var(--muted); font-size: 0.95em; }
+.eq-sub { margin-top: 4px; font-size: 0.93em; color: var(--muted); }
+.eq-table td.eq-desc { min-width: 18rem; }
+.eq-table td.eq-nowrap, .eq-table th.eq-nowrap { white-space: normal; }
+.eq-table td.eq-desc { min-width: 14rem; }
+.eq-table th[scope="row"] { min-width: 7rem; }
+@media (max-width: 720px) { .eq-table td.eq-desc { min-width: 12rem; } }
+.eq-na { color: var(--muted); }
+tr[hidden], section[hidden] { display: none !important; }
+.eq-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body data-root=".." data-page="operations/gizmos-and-gadgets.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Gizmos &amp; Gadgets</span>
+      </nav>
+      <h1 class="page-title">Gizmos &amp; Gadgets</h1>
+<article class="attr-page eq-page">
+<p class="eq-lead">Gizmos and Gadgets are the items an Operator can carry, from a button-sized comm to a dufflebag-sized kit. They are laid out as an Operator's G&amp;G Marketplace with seven aisles, sorted A–Z within each aisle. Each item lists its price in scrip, its weight in kg, a description, and a baseline legality. Suits, weapons, clothing and personal armor have their own equipment pages; worn EVA mobility (magboots, maneuvering packs, drift wings) and respirators and breach wear are on <a href="vacc-suits.html">Vacc Suits</a>, while carried EVA items (tethers, grab-bag, lifebag, gecko pads, climbing kits, kicker) are listed here.</p>
+<div class="eq-note"><p>Prices and weights are catalog values. Where an item has no listed price or weight, the table says so.</p></div>
+<nav class="eq-toc" aria-label="On this page">
+  <p class="eq-toc-title">On this page</p>
+  <ol>
+    <li><a href="#rules">How Gizmos Work in Play</a></li>
+    <li><a href="#carry">Carrying Capacity (STR)</a></li>
+    <li><a href="#aisle-1">Aisle 1 · Hardware (26 items)</a></li>
+    <li><a href="#aisle-2">Aisle 2 · Electronics (51 items)</a></li>
+    <li><a href="#aisle-3">Aisle 3 · Drones (16 items)</a></li>
+    <li><a href="#aisle-4">Aisle 4 · Power (12 items)</a></li>
+    <li><a href="#aisle-5">Aisle 5 · Expedition Gear (25 items)</a></li>
+    <li><a href="#aisle-6">Aisle 6 · Medical Gear (15 items)</a></li>
+    <li><a href="#aisle-7">Aisle 7 · Extraction (11 items)</a></li>
+    <li><a href="#example">Example: Into the Ice Cave</a></li>
+  </ol>
+</nav>
+<div class="eq-filter" role="search">
+  <label for="eq-search">Find an item</label>
+  <input type="search" id="eq-search" placeholder="Type a name, skill or keyword" autocomplete="off">
+  <label for="eq-aisle">Aisle</label>
+  <select id="eq-aisle">
+      <option value="">All</option>
+      <option value="aisle-1">Aisle 1 · Hardware</option>
+      <option value="aisle-2">Aisle 2 · Electronics</option>
+      <option value="aisle-3">Aisle 3 · Drones</option>
+      <option value="aisle-4">Aisle 4 · Power</option>
+      <option value="aisle-5">Aisle 5 · Expedition Gear</option>
+      <option value="aisle-6">Aisle 6 · Medical Gear</option>
+      <option value="aisle-7">Aisle 7 · Extraction</option>
+  </select>
+  <span class="eq-count" id="eq-count" aria-live="polite"></span>
+</div>
+
+<div class="attr-prose attr-prose--single">
+
+<h2 id="rules">How Gizmos Work in Play</h2>
+
+<h3 id="tiers">Gear tiers</h3>
+<p>Every gizmo or kit has a gear tier, and the tier sets its modifier:</p>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Gear tiers">
+<thead><tr><th scope="col">Tier</th><th scope="col" class="attr-col-num">Modifier</th></tr></thead>
+<tbody>
+<tr><th scope="row">Improvised</th><td class="attr-col-num">−10</td></tr>
+<tr><th scope="row">Market</th><td class="attr-col-num">+0</td></tr>
+<tr><th scope="row">Line</th><td class="attr-col-num">+10</td></tr>
+<tr><th scope="row">Premium</th><td class="attr-col-num">+20</td></tr>
+<tr><th scope="row">Military</th><td class="attr-col-num">+30</td></tr>
+</tbody></table></div>
+
+<h3 id="kits">Toolkits and profession kits</h3>
+<ul>
+  <li>Toolkits and profession kits are required for specialized tasks. Without the kit, the task is at <strong>−20</strong> or is <strong>impossible</strong>, and the kit's tier gives −10 to +30.</li>
+  <li>A task is <strong>−20</strong> without the kit when hands or improvised tools could still try it, such as basic mechanical work or first aid. It is <strong>impossible</strong> without the kit when it needs a function only the kit provides, such as genetic sequencing, a GPR survey, plasma cutting, slicer intrusion or forensic trace analysis. Which case applies is the Administrator's call.</li>
+  <li>Improvised tools count as a kit at −10.</li>
+</ul>
+
+<h3 id="assists">Gear and the Assist cap</h3>
+<p>All Gizmos and Gadgets skill gear sits on top of the +30 Assist cap, just as Investigation and Medic gear do. Gear tier bonuses are not Assists.</p>
+
+<h3 id="emp">EMP hardening</h3>
+<p>Any electronic gizmo (comms, slates, scanners, drones) can buy EMP hardening at <strong>+40%</strong> of its price unless noted. Hardened gear ignores EMP, and military issue is hardened. Hardening is all-or-nothing.</p>
+
+<h3 id="legality">Legality</h3>
+<ul>
+  <li>Legality tiers are <strong>Open</strong>, <strong>Licensed</strong>, <strong>Restricted</strong> and <strong>Illegal</strong>.</li>
+  <li>Legal standards are not uniform across Sol. The tier listed for an item is a general baseline. Legality varies by polity, station, corporate charter and jurisdiction; where a location differs from the listed tier, the Administrator decides by location.</li>
+</ul>
+
+<h3 id="limits">What gear cannot do</h3>
+<ul>
+  <li><strong>No "tricorder":</strong> no handheld device reads life signs through bulkheads, identifies people at range, or diagnoses at a glance.</li>
+  <li><strong>No "sonic screwdriver":</strong> no device opens locks remotely or commands machines at a distance.</li>
+  <li><strong>Light-lag applies everywhere.</strong> There are no FTL comms; data moves between systems on courier slates, and there are no comms from warp.</li>
+  <li><strong>No mesh or squad networks, and no remote hacking.</strong> Systems are air-gapped and ports are firewalled, so intrusion needs physical access.</li>
+  <li>Steel compartments act as Faraday cages, and rock and water block radio. Sniffers need air.</li>
+  <li>Answering a distress beacon is mandatory, and jamming the emergency channel is a serious crime.</li>
+  <li>Pre-Severance hardware must never be powered.</li>
+</ul>
+
+<h2 id="carry">Carrying Capacity (STR)</h2>
+<ul>
+  <li><strong>Normal Load</strong> = STR ÷ 2 kg. Carried up to this: no penalty.</li>
+  <li><strong>Heavy Load</strong> = up to STR kg. Above Normal Load: <strong>−10</strong> to Athletics, AGI-based movement, and DEX checks that need free movement; <strong>−1 movement step</strong> in combat.</li>
+  <li><strong>Max Lift/Drag</strong> = STR × 2 kg. Above Heavy Load up to this: you can lift or drag, move at a crawl, and cannot fight effectively. Above Max: you cannot lift it.</li>
+  <li>Round each limit to the nearest kg.</li>
+  <li>Load is the total mass of everything carried, including bags. Worn clothing, suits and armor add their mass when those categories give it; see <a href="vacc-suits.html#s-mass">Vacc Suits</a> for how worn suits count.</li>
+</ul>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Carrying capacity by STR">
+<thead><tr><th scope="col">STR</th><th scope="col" class="attr-col-num">Normal Load (no penalty), kg</th><th scope="col" class="attr-col-num">Heavy Load (up to), kg</th><th scope="col" class="attr-col-num">Max Lift/Drag, kg</th></tr></thead>
+<tbody>
+<tr><th scope="row">20 (low)</th><td class="attr-col-num">10</td><td class="attr-col-num">20</td><td class="attr-col-num">40</td></tr>
+<tr><th scope="row">30</th><td class="attr-col-num">15</td><td class="attr-col-num">30</td><td class="attr-col-num">60</td></tr>
+<tr><th scope="row">40</th><td class="attr-col-num">20</td><td class="attr-col-num">40</td><td class="attr-col-num">80</td></tr>
+<tr><th scope="row">50</th><td class="attr-col-num">25</td><td class="attr-col-num">50</td><td class="attr-col-num">100</td></tr>
+<tr><th scope="row">60 (average roll)</th><td class="attr-col-num">30</td><td class="attr-col-num">60</td><td class="attr-col-num">120</td></tr>
+<tr><th scope="row">70</th><td class="attr-col-num">35</td><td class="attr-col-num">70</td><td class="attr-col-num">140</td></tr>
+<tr><th scope="row">80 (strong)</th><td class="attr-col-num">40</td><td class="attr-col-num">80</td><td class="attr-col-num">160</td></tr>
+<tr><th scope="row">90</th><td class="attr-col-num">45</td><td class="attr-col-num">90</td><td class="attr-col-num">180</td></tr>
+<tr><th scope="row">100 (peak roll)</th><td class="attr-col-num">50</td><td class="attr-col-num">100</td><td class="attr-col-num">200</td></tr>
+<tr><th scope="row">110</th><td class="attr-col-num">55</td><td class="attr-col-num">110</td><td class="attr-col-num">220</td></tr>
+<tr><th scope="row">120 (above peak, enhanced)</th><td class="attr-col-num">60</td><td class="attr-col-num">120</td><td class="attr-col-num">240</td></tr>
+</tbody></table></div>
+
+<h3 id="gravity">Gravity and zero-g</h3>
+<ul>
+  <li><strong>Weight scales with gravity; inertia does not.</strong> In gravity below 1 g, multiply the weight limits by (1 g ÷ local g): on the Moon (about 0.16 g) an STR 60 Operator can lift about 6× the table. The <strong>inertia limit</strong> stays at the 1 g table values: carried mass above the 1 g Heavy Load gives −10 to stopping, turning or changing direction (Athletics (Agility) in low g, Athletics (Zero-G) in free fall), and mass above the 1 g Max must be tethered and hauled, not carried.</li>
+  <li><strong>High gravity</strong> (above 1 g): multiply all three limits by (1 g ÷ local g).</li>
+  <li><strong>Zero-g:</strong> no weight limit; the inertia limit applies as above. Every loose item is tethered.</li>
+  <li>Spin gravity and thrust count as local g.</li>
+</ul>
+
+<section class="eq-items" id="aisle-1">
+<h2 id="aisle-1-h">Aisle 1 · Hardware</h2>
+<p class="eq-aisle-intro">Welders, wrenches, power tools and kits for building and repairing, plus the consumables and wear parts that break long before the tool does.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 1 · Hardware">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abrasive Wheel Pack</th><td class="eq-nowrap">60</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Replacement cutting and grinding wheels for angle grinders and cutters; a wear consumable. Wears out long before the tool; a worn wheel slows or stops the work. No air cooling in vacuum, so wheels overheat and glaze faster.</td><td>Open</td></tr>
+<tr><th scope="row">Air-and-Water Case (profession kit)</th><td class="eq-nowrap">3,000 (2,000–8,000)</td><td class="eq-nowrap">6</td><td class="eq-desc">Mechanic (Environmental). Specialized tasks −20 or impossible without a kit; tier −10 to +30. Life-support repair: scrubbers, lines, seals. Leak hound pairs with it.</td><td>Open</td></tr>
+<tr><th scope="row">Armorer&#x27;s Case (profession kit)</th><td class="eq-nowrap">4,000 (2,500–10,000)</td><td class="eq-nowrap">8</td><td class="eq-desc">Mechanic (Weapons); Mechanic (Environmental). Toolkits are required for specialized tasks; the tier gives −10 to +30. Weapon and suit-hardware repair.</td><td>Open</td></tr>
+<tr><th scope="row">Breaker&#x27;s Case (demolitions)</th><td class="eq-nowrap">6,000–25,000; Line tier 10,000</td><td class="eq-nowrap">10</td><td class="eq-desc">Demolition (−30 untrained, INT). Kit required; the kit&#x27;s tier gives −10 to +30. Holds snakes, candles, chalk, beads/rosary, sweepers. Disposal-kit step penalty −10 per tier the device exceeds the kit.</td><td>Licensed and logged</td></tr>
+<tr><th scope="row">Burnrod (thermic lance)</th><td class="eq-nowrap">300 per rod</td><td class="eq-nowrap">1.5 per rod</td><td class="eq-desc">Cutting and breaching by heat. Not a weapon entry. Single use; hot work is a fire risk in 30% O2 air; molten spatter in 0-G.</td><td>Licensed</td></tr>
+<tr><th scope="row">Buzzdriver Multitool (Tidewater)</th><td class="eq-nowrap">2,000</td><td class="eq-nowrap">1.2</td><td class="eq-desc">Mechanic (Hull &amp; Frame) and general repair. Gear tier applies. Induction head useless on rock and ice; ultrasonic cuts ice.</td><td>Open</td></tr>
+<tr><th scope="row">Buzzdriver Pro</th><td class="eq-nowrap">9,000</td><td class="eq-nowrap">1.8</td><td class="eq-desc">As Buzzdriver, Premium tier +20. As Buzzdriver.</td><td>Open</td></tr>
+<tr><th scope="row">Cutter Nozzle/Tip Pack</th><td class="eq-nowrap">80</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Replacement nozzles and tips for the Cutter-9 Plasma Cutter, Hand Laser Cutter and Burnrod holders. Consumable; a worn nozzle gives a rough cut or −10 to the cutting task.</td><td>Open</td></tr>
+<tr><th scope="row">Cutter-9 Gas-Bottle Consumable</th><td class="eq-nowrap">150</td><td class="eq-nowrap">~0.5–1</td><td class="eq-desc">Replacement gas bottle for the Cutter-9 Plasma Cutter; a consumable. The Cutter-9 carries its own gas in vacuum; the bottle is used up long before the cutter.</td><td>Open</td></tr>
+<tr><th scope="row">Cutter-9 Plasma Cutter</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">6</td><td class="eq-desc">Cutting hull plate and structure. Needs gas and kW power (in vacuum, its own gas bottle; see Cutter-9 Gas-Bottle Consumable); bright UV; molten spatter in 0-G; fire risk in 30% O2 air. A tool, not a weapon.</td><td>Licensed (hot-work licence)</td></tr>
+<tr><th scope="row">Dome Patch Kit</th><td class="eq-nowrap">500</td><td class="eq-nowrap">2.0</td><td class="eq-desc">Seals and patches habitat domes and inflatable enclosures. Patches dome fabric and inflatable enclosure panels; for rigid hull and habitat breaches see Pressure Patch Kit and Seal-Foam Can.</td><td>Open</td></tr>
+<tr><th scope="row">Drill &amp; Driver Bit Pack</th><td class="eq-nowrap">120</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Replacement drill bits, driver bits and sockets for Buzzdrivers and power drills. Consumable; worn or wrong bits are −10 or cannot do the job. No air cooling in vacuum, so bits overheat faster; ice-moon work needs cryo-rated bits.</td><td>Open</td></tr>
+<tr><th scope="row">Drive and Power Kit (profession kit)</th><td class="eq-nowrap">8,000 (5,000–20,000)</td><td class="eq-nowrap">12</td><td class="eq-desc">Mechanic (Power Systems). Toolkits are required for specialized tasks; the tier gives −10 to +30. Crystal/superconducting circuits stay dangerous ~10 min after isolation.</td><td>Open</td></tr>
+<tr><th scope="row">Electronics Toolkit</th><td class="eq-nowrap">Improvised free; Market 1,500; Line 6,000; Premium 25,000; Military 90,000</td><td class="eq-nowrap">Improvised 0.5; Market 2; Line 6; Premium 15; Military 25</td><td class="eq-desc">Electronics (Hardware) repair, fabrication, modification. Toolkits are required for specialized tasks; the tier gives −10 to +30. Printed parts top out at Market (Line on a Premium bench).</td><td>Open; Premium high-end fabs may be license-logged; Military military-only</td></tr>
+<tr><th scope="row">Fastener &amp; Patch Assortment</th><td class="eq-nowrap">150</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Bolts, rivets, clips, seals and patch stock for repairs; pairs with the Pressure Patch Kit. Consumable; ice-moon work needs cryo-rated fasteners.</td><td>Open</td></tr>
+<tr><th scope="row">Hand Laser Cutter</th><td class="eq-nowrap">~25,000</td><td class="eq-nowrap">3</td><td class="eq-desc">Precision cutting. Line of sight; reflective and ablative surfaces slow it; heat limited.</td><td>Licensed</td></tr>
+<tr><th scope="row">Hull Rigger&#x27;s Case (profession kit)</th><td class="eq-nowrap">5,000 (3,000–12,000)</td><td class="eq-nowrap">9</td><td class="eq-desc">Mechanic (Hull &amp; Frame). Toolkits are required for specialized tasks; the tier gives −10 to +30.</td><td>Open</td></tr>
+<tr><th scope="row">Picker&#x27;s Kit (salvager)</th><td class="eq-nowrap">1,500 (800–4,000)</td><td class="eq-nowrap">4</td><td class="eq-desc">Mechanic (Machinery). Toolkits are required for specialized tasks; the tier gives −10 to +30.</td><td>Open</td></tr>
+<tr><th scope="row">Pressure Patch Kit (patches, patch plates)</th><td class="eq-nowrap">Plate ~80</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Hull and habitat breach repair; breach foam is standard for boarding.</td><td>Open</td></tr>
+<tr><th scope="row">Rigger&#x27;s Roll</th><td class="eq-nowrap">~700</td><td class="eq-nowrap">3</td><td class="eq-desc">Basic mechanical work.</td><td>Open</td></tr>
+<tr><th scope="row">Seal-Foam Can</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Seals leaks and breaches.</td><td>Open</td></tr>
+<tr><th scope="row">Shipwright&#x27;s Case</th><td class="eq-nowrap">6,000</td><td class="eq-nowrap">9</td><td class="eq-desc">Mechanic (Hull &amp; Frame). Toolkits are required for specialized tasks; the tier gives −10 to +30.</td><td>Open</td></tr>
+<tr><th scope="row">Systems Tech Case (profession kit)</th><td class="eq-nowrap">7,000 (4,000–18,000)</td><td class="eq-nowrap">7</td><td class="eq-desc">Electronics (Hardware); Electronics (Computers). Toolkits are required for specialized tasks; the tier gives −10 to +30.</td><td>Open</td></tr>
+<tr><th scope="row">Vacuum / Cryo Structural Epoxy (Adhesive)</th><td class="eq-nowrap">120</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Two-part vacuum/cryo-rated structural epoxy for hull cracks, non-ferrous plates and rigid joints. Cures slowly in cold; cures faster with an induction head. A joint repair, not a fast breach seal.</td><td>Open</td></tr>
+<tr><th scope="row">Vacuum Duct Tape (vac-grade)</th><td class="eq-nowrap">30</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Improvised fixes.</td><td>Open</td></tr>
+<tr><th scope="row">Weld Wire &amp; Flux Spool</th><td class="eq-nowrap">200</td><td class="eq-nowrap">2</td><td class="eq-desc">Welding consumables: wire and flux for welders. Consumable; weld spatter floats in 0-G; hot work is a fire risk in 30% O2 air.</td><td>Open</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="aisle-2">
+<h2 id="aisle-2-h">Aisle 2 · Electronics</h2>
+<p class="eq-aisle-intro">Scanners, communications devices, emergency beacons, illumination in assorted wavelengths, and accessories such as the Scanner Goggle Accessory and the Comm Suit-Interface Port Module. Slates, optics, countermeasures, intrusion gear and forensic and case electronics are shelved here.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 2 · Electronics">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ambassador Slate</th><td class="eq-nowrap">200,000</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Ledger slate functions; status display, no skill bonus unless the Administrator rules otherwise. Standalone certified slate; no mesh.</td><td>Open</td></tr>
+<tr><th scope="row">Bound Log (write-once)</th><td class="eq-nowrap">200</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Legal record keeping; Investigation (Records) evidence. Write-once; tamper-evident.</td><td>Open</td></tr>
+<tr><th scope="row">Breadcrumb Repeaters (drop repeaters)</th><td class="eq-nowrap">900 per 6</td><td class="eq-nowrap">0.3 each</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Extends radio around bends. Line of sight bend to bend; cave-comms standard. Simple relays, compliant parts of the comms network.</td><td>Open; capability by sector</td></tr>
+<tr><th scope="row">Bulkhead Slate (hardened, rugged)</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Slate work; Electronics (Computers). Hardened as sold. Standalone certified; 2 of 2 hardpoints; no mesh.</td><td>Open</td></tr>
+<tr><th scope="row">Button Comm (Micro-Transceiver)</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.02</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Short voice or click-code between wearers; can be worn as a lapel button or hidden. ~1–5 km to larger receiver in open LOS; ~0.3–1 km button-to-button; much less indoors; 8–12 h typical use; blocked by steel; vacuum requires helmet placement, throat mic/bone conduction, or suit-interface port. No relay access by itself.</td><td>Open</td></tr>
+<tr><th scope="row">Case System (Records)</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">4</td><td class="eq-desc">Investigation (Records). Gear tier applies; sits on top of the +30 Assist cap. Charon Compliant sorting and cross-referencing assistant on a local box; sorts, matches and flags but never concludes.</td><td>Open</td></tr>
+<tr><th scope="row">Comm Suit-Interface Port Module</th><td class="eq-nowrap">300</td><td class="eq-nowrap">0.1</td><td class="eq-desc">Connects an external or enhanced comms device or scanner through the suit's comms port, carrying both audio and sensor/data feeds, so a suit wearer can use it hands-free. Point-to-point through the suit's comms port, firewalled; no mesh; steel blocks radio as usual. Some vaccsuits have a HUD and interface, and some do not; this module serves suits that have the interface. See <a href="vacc-suits.html#s-hud">Vacc Suits</a> for which suit models have a HUD and interface.</td><td>Open</td></tr>
+<tr><th scope="row">Company Slate (HCL)</th><td class="eq-nowrap">Issued</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Issued work slate. Logs everything.</td><td>Issued</td></tr>
+<tr><th scope="row">Courier Slate (sealed)</th><td class="eq-nowrap">200</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Carries sealed data between systems by courier ship. Tamper-evident, logged; no FTL comms exist.</td><td>Open</td></tr>
+<tr><th scope="row">Credential Card / Papers Wallet</th><td class="eq-nowrap">50</td><td class="eq-nowrap">0.05</td><td class="eq-desc">Administration checks identity. Checked against port logs updated by courier.</td><td>Open</td></tr>
+<tr><th scope="row">Customs Wand (mm-wave + sniffer, Selene)</th><td class="eq-nowrap">18,000</td><td class="eq-nowrap">0.9</td><td class="eq-desc">Security searches; Recon. Defeated by metal and water; sniffer needs air.</td><td>Licensed</td></tr>
+<tr><th scope="row">Darkwatch Thermal/Night Viewer</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">0.7</td><td class="eq-desc">Recon (Surveillance, Tactical Sight). Thermal sees surfaces only, not through walls.</td><td>Open</td></tr>
+<tr><th scope="row">Deep Beacon (VLF/rocket)</th><td class="eq-nowrap">1,400</td><td class="eq-nowrap">3</td><td class="eq-desc">Distress signal through rock or from depth. VLF reaches through rock; answering distress is mandatory.</td><td>Open</td></tr>
+<tr><th scope="row">False-Floor Case</th><td class="eq-nowrap">5,000</td><td class="eq-nowrap">5 (empty)</td><td class="eq-desc">Hides contents from sniffers. Defeats sniffers; shows on mm-wave and X-ray.</td><td>Illegal</td></tr>
+<tr><th scope="row">Forensic Kit</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">3</td><td class="eq-desc">Investigation (Forensics): sampling, imaging, trace scanners. Gear tier applies; on top of the Assist cap. Field genetic sequencer gives a profile, not a name; a match needs a physical reference.</td><td>Open</td></tr>
+<tr><th scope="row">Forger&#x27;s Inkwell</th><td class="eq-nowrap">15,000</td><td class="eq-nowrap">2</td><td class="eq-desc">Forgery; Investigation (Records) traces the maker.</td><td>Illegal</td></tr>
+<tr><th scope="row">Glowsticks (10)</th><td class="eq-nowrap">20</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Light with no power. No spark, sealed for vacuum, dim in cold.</td><td>Open</td></tr>
+<tr><th scope="row">Handset with Earpiece (Halloran)</th><td class="eq-nowrap">250</td><td class="eq-nowrap">0.4</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Voice. 1–2 W; 20–100 km open; bone-conduction earpiece, throat mic; steel blocks it.</td><td>Open</td></tr>
+<tr><th scope="row">Hullspeaker / Pennant Handheld Laser Link</th><td class="eq-nowrap">1,800</td><td class="eq-nowrap">1.2</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Point-to-point link. 10–100 mW; to ~1,000 km with a ship receiver; needs aiming and a window or port; radio jamming can&#x27;t touch it.</td><td>Open</td></tr>
+<tr><th scope="row">IR Beacon/Illuminator</th><td class="eq-nowrap">200</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Infrared light for night viewers and IR-marked positions; invisible to the unaided eye. Needs an IR-capable viewer (for example Darkwatch); line of sight.</td><td>Open</td></tr>
+<tr><th scope="row">Keyhole Store-and-Retrieve Bug</th><td class="eq-nowrap">1,000</td><td class="eq-nowrap">0.05</td><td class="eq-desc">Surveillance; recovered later. Can&#x27;t use a ship&#x27;s network (air gaps).</td><td>Illegal</td></tr>
+<tr><th scope="row">Lantern-Eye Multispectral + Thermal + Radiation</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap">2.5</td><td class="eq-desc">Recon; Science. Thermal sees surfaces only; 3 of 3 hardpoints.</td><td>Licensed</td></tr>
+<tr><th scope="row">Laser Tracker (auto-aim, Pennant)</th><td class="eq-nowrap">6,500</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Holds a laser link&#x27;s aim. Needs line of sight.</td><td>Open</td></tr>
+<tr><th scope="row">Leak Hound Ultrasonic Leak Detector</th><td class="eq-nowrap">900</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Mechanic (Environmental). Pressurized side, in air.</td><td>Open</td></tr>
+<tr><th scope="row">Ledger Slate (Carlton)</th><td class="eq-nowrap">500</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Notebook, reader, calculator, camera, ID. Hand-sized; 0 of 1 hardpoints; standalone certified; no mesh.</td><td>Open</td></tr>
+<tr><th scope="row">Longsight Stabilized Binocular Rangefinder</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">1.1</td><td class="eq-desc">Recon; range finding. Needs light; haze and dust scatter optics.</td><td>Open</td></tr>
+<tr><th scope="row">Modular Handset + Sensor Heads</th><td class="eq-nowrap">Head +25% each</td><td class="eq-nowrap">0.8 + 0.3 per head</td><td class="eq-desc">Electronics (Comms &amp; Sensors); Recon. Heads: thermal, GPR, sniffer, rad spectroscopy, XRF, ultrasound, mm-wave. Head count limited by hardpoints; sensor heads are firewalled inputs.</td><td>Open</td></tr>
+<tr><th scope="row">Multi-Spectrum Work Lamp (Visible-IR-UV)</th><td class="eq-nowrap">400</td><td class="eq-nowrap">1.2</td><td class="eq-desc">Work light switchable between visible, infrared and ultraviolet. Powered by a standard cell (see Aisle 4).</td><td>Open</td></tr>
+<tr><th scope="row">Mumbler RF Jammer</th><td class="eq-nowrap">6,000</td><td class="eq-nowrap">2</td><td class="eq-desc">Electronics (Comms &amp; Sensors), electronic warfare. Close-in only; reveals itself; can&#x27;t jam lasers; jamming the emergency channel is a serious crime.</td><td>Illegal on ships</td></tr>
+<tr><th scope="row">One-Time Pad Slate</th><td class="eq-nowrap">50</td><td class="eq-nowrap">0.2</td><td class="eq-desc">Encryption keys. Hand-carried keys.</td><td>Navy or licensed</td></tr>
+<tr><th scope="row">Override Cables</th><td class="eq-nowrap">Included in bypass kit up to 4,000</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Electronics (Security). Spoof a hatch controller&#x27;s maintenance port. Needs physical contact at the port.</td><td>Restricted</td></tr>
+<tr><th scope="row">Personal Beacon (Kestrel)</th><td class="eq-nowrap">200; spare ~250</td><td class="eq-nowrap">0.2</td><td class="eq-desc">Distress signal. Guard-channel pulse with ID and position, plus strobe; 72 h to weeks on a primary cell. A 1 W beacon reaches across a moon system with a good dish, not across the Belt. Answering distress is mandatory.</td><td>Open</td></tr>
+<tr><th scope="row">Personal Dosimeter</th><td class="eq-nowrap">Included in every wristlet and suit</td><td class="eq-nowrap">0.05</td><td class="eq-desc">Reads radiation dose. Dead time in very high fields reads LOW.</td><td>Open</td></tr>
+<tr><th scope="row">Phrasebook Slate</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Linguistics: lets an untrained user handle Local slang only; never interprets a drifted dialect live. Phrasebook level only.</td><td>Open</td></tr>
+<tr><th scope="row">Quiet Line Subdermal</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">0.02</td><td class="eq-desc">Discreet comms. Wired or near-field ≤ ~2 cm to a pocket unit; not an independent radio.</td><td>Regulated</td></tr>
+<tr><th scope="row">Reference Slate</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">0.4</td><td class="eq-desc">Linguistics: helps take-50 work at the gear tiers; sits on top of any Assist cap. No live translator.</td><td>Open</td></tr>
+<tr><th scope="row">Scanner Goggle Accessory</th><td class="eq-nowrap">600</td><td class="eq-nowrap">0.2</td><td class="eq-desc">Hands-free display goggles that overlay a linked scanner's readout in the wearer's view. Display only: adds no scan capability (no tricorder). Links to one scanner at a time, point-to-point, each input firewalled. Some vaccsuits have a HUD and interface that take the scanner feed directly, and some do not; Operators in suits without a HUD/interface, or out of a suit, use these goggles. See <a href="vacc-suits.html#s-hud">Vacc Suits</a> for which suit models have a HUD and interface.</td><td>Open</td></tr>
+<tr><th scope="row">Scrip Card</th><td class="eq-nowrap">10</td><td class="eq-nowrap">0.01</td><td class="eq-desc">Holds scrip. Logged media.</td><td>Open</td></tr>
+<tr><th scope="row">Second-Face Disguise Kit</th><td class="eq-nowrap">2,000</td><td class="eq-nowrap">1</td><td class="eq-desc">Disguise. Makeup can&#x27;t fake a logged credential.</td><td>Open</td></tr>
+<tr><th scope="row">Shim Kit / Bypass</th><td class="eq-nowrap">1,000; up to 4,000 with override cables</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Electronics (Security). Shims, induction pickers for magnetic locks. Needs physical access.</td><td>Restricted</td></tr>
+<tr><th scope="row">Slicer</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Electronics (Security/Computers). Intrusion. Needs physical touch at a firewalled port; one box only; no remote hacking.</td><td>Restricted</td></tr>
+<tr><th scope="row">Sniffer (Kestrel)</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Detects gases and traces. Needs air; useless in vacuum except at a leak plume; saturates on a big leak.</td><td>Open</td></tr>
+<tr><th scope="row">Sound-Powered Phone Set</th><td class="eq-nowrap">2,000</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Wired ship comms. Works with no power; wired.</td><td>Open</td></tr>
+<tr><th scope="row">Spool Line (2 km fiber)</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">4</td><td class="eq-desc">Wired comms. Highest bandwidth; can be cut. Cave-comms standard.</td><td>Open</td></tr>
+<tr><th scope="row">Spotting Scope</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">1.5</td><td class="eq-desc">Recon. Needs light.</td><td>Open</td></tr>
+<tr><th scope="row">Sweeper (RF + nonlinear junction)</th><td class="eq-nowrap">9,000</td><td class="eq-nowrap">1.2</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Finds hidden electronics. Finds hidden electronics even when off.</td><td>Licensed</td></tr>
+<tr><th scope="row">Throat-Mic Headset</th><td class="eq-nowrap">120</td><td class="eq-nowrap">0.1</td><td class="eq-desc">Hands-free voice. Works with a handset or suit radio.</td><td>Open</td></tr>
+<tr><th scope="row">Through-Rock VLF Set (Deepvoice / Tidewater)</th><td class="eq-nowrap">3,000</td><td class="eq-nowrap">8</td><td class="eq-desc">Electronics (Comms &amp; Sensors). Cave comms. 5–20 W; 100 m–2 km of rock; slow voice or text; big loop antennas.</td><td>Open</td></tr>
+<tr><th scope="row">Tick Wristlet (Kestrel)</th><td class="eq-nowrap">300</td><td class="eq-nowrap">0.1</td><td class="eq-desc">Clock, dosimeter, beacon, short-range radio. 0.1–0.5 W; 5–20 km open; the room, then repeaters, in a steel ship.</td><td>Open</td></tr>
+<tr><th scope="row">UV Leak/Forensic Lamp</th><td class="eq-nowrap">150</td><td class="eq-nowrap">0.2</td><td class="eq-desc">Ultraviolet lamp that makes tracer dyes and some residues fluoresce; pairs with the Leak Hound and Forensic Kit. Needs darkness; shows what fluoresces, nothing else. UV-A only unless noted; UV-C harms eyes and skin, so protect the eyes.</td><td>Open</td></tr>
+<tr><th scope="row">Voicebender Voice Masker</th><td class="eq-nowrap">700</td><td class="eq-nowrap">0.1</td><td class="eq-desc">Disguises voice. Won&#x27;t beat a voiceprint.</td><td>Open</td></tr>
+</tbody></table></div>
+<p class="eq-see">See also <a href="#aisle-7">Aisle 7 · Extraction</a>: Prospector GPR + XRF, Corer, Geophone String, Sample Case. See also <a href="#aisle-6">Aisle 6 · Medical Gear</a>: Organic-Tissue Diagnostic Scanner / Bio-Monitor Probe, Medic's Kit with Fieldkey sequencer.</p>
+</section>
+
+<section class="eq-items" id="aisle-3">
+<h2 id="aisle-3-h">Aisle 3 · Drones</h2>
+<p class="eq-aisle-intro">Complete drones and drone rigs, plus the drone components a field fabricator cannot replicate. A Field Fabricator (Aisle 5) can print structural shells and arms, but not certified avionics, optics or motors.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 3 · Drones">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Certified Flight Core/Controller</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">0.4</td><td class="eq-desc">Certified drone flight computer; chips, processors and AI cores cannot be printed. Each drone is its own certified box; no swarms.</td><td>Open</td></tr>
+<tr><th scope="row">Drone Rig</th><td class="eq-nowrap">Market 1,500; Line 8,000; Premium 25,000; Military 70,000</td><td class="eq-nowrap">1.5 (Market gloves and visor lighter; Premium immersion couch is not carried)</td><td class="eq-desc">Live drone control is Pilot/Drive at −10 remote; a Line or better rig removes the −10. Premium and Military add +10. No rig fixes light-lag beyond about a light-second.</td><td>Military rig military-only</td></tr>
+<tr><th scope="row">Drone: Burrow crawler</th><td class="eq-nowrap">35,000</td><td class="eq-nowrap">10</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried. The tether reel is not included in the mass; allow ~3–6 kg per reel.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Crawler</th><td class="eq-nowrap">40,000</td><td class="eq-nowrap">12</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Diver ROV</th><td class="eq-nowrap">60,000</td><td class="eq-nowrap">25</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried. The tether reel is not included in the mass; allow ~3–6 kg per reel.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Moth</th><td class="eq-nowrap">25,000</td><td class="eq-nowrap">2</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Packmule</th><td class="eq-nowrap">30,000</td><td class="eq-nowrap">40 empty</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried. Payload is carried on top of its 40 kg.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Rotor flier</th><td class="eq-nowrap">~30,000</td><td class="eq-nowrap">5</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Rover drone</th><td class="eq-nowrap">~45,000</td><td class="eq-nowrap">30</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Scripted sub</th><td class="eq-nowrap">~90,000</td><td class="eq-nowrap">45</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Open</td></tr>
+<tr><th scope="row">Drone: Storm crawler</th><td class="eq-nowrap">150,000</td><td class="eq-nowrap">35</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Licensed</td></tr>
+<tr><th scope="row">Drone: Wisp EVA free-flyer</th><td class="eq-nowrap">70,000</td><td class="eq-nowrap">10</td><td class="eq-desc">Portable drone model. Electronics (Robotics); each drone is its own certified box, and drones do not work in swarms. Most drones are hauled, not carried.</td><td>Licensed</td></tr>
+<tr><th scope="row">Hardened Telemetry &amp; Command Module</th><td class="eq-nowrap">3,000 (hardened as sold); 2,200 base</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Drone command and telemetry link. Like any electronic gizmo, it can buy EMP hardening at +40%; military issue is hardened. Light-lag applies; no control from warp.</td><td>Open</td></tr>
+<tr><th scope="row">High-Output Thruster/Rotor Motor Pack</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Replacement drive motors, rotors or cold-gas thrusters for drones. Bought for precision (windings, magnets, bearings); sized to the drone model.</td><td>Open</td></tr>
+<tr><th scope="row">Modular Optical/Sensor Pod</th><td class="eq-nowrap">5,000</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Swappable precision optics/imagers and sensor pod for drones (simple sensors can be printed; precision optics/imagers are bought). Sensor limits of the head it carries; steel blocks GPR, radar and mm-wave.</td><td>Open</td></tr>
+<tr><th scope="row">Precision Actuator &amp; Servo Pack</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Replacement servos and actuators for drone arms, legs and gimbals. Not fabricatable in the field.</td><td>Open</td></tr>
+</tbody></table></div>
+<p class="eq-see">See also <a href="#aisle-5">Aisle 5 · Expedition Gear</a>: Field Fabricator (Portable), Alloy Field Fabricator Sled and Fabricator Feedstock Spool, which print basic structural parts.</p>
+</section>
+
+<section class="eq-items" id="aisle-4">
+<h2 id="aisle-4-h">Aisle 4 · Power</h2>
+<p class="eq-aisle-intro">Power supplies, cells, generators, cables and parts, from powering a single tool up to the power infrastructure of a temporary habitat.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 4 · Power">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Crystal Cell (personal)</th><td class="eq-nowrap">2,000–5,000</td><td class="eq-nowrap">0.25</td><td class="eq-desc">Powers gear; about 0.5 kWh. Crystal cascade on shock or penetration; circuits stay dangerous about 10 min after isolation.</td><td>Licensed/rare</td></tr>
+<tr><th scope="row">Habitat Power Distribution &amp; Regulator Box</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">6</td><td class="eq-desc">Splits and regulates power from generators, arrays and cells to tools and a temporary habitat. Sized output; overload trips it.</td><td>Open</td></tr>
+<tr><th scope="row">Habitat Power Sled</th><td class="eq-nowrap">120,000 (90,000–180,000)</td><td class="eq-nowrap">150–400</td><td class="eq-desc">Full power for a temporary 4-person habitat; sled/vehicle scale. Sled or vehicle, not carried; no RTGs, portable fission or portable fusion.</td><td>Open</td></tr>
+<tr><th scope="row">Heated Case / Contact Pads</th><td class="eq-nowrap">150 / 50</td><td class="eq-nowrap">1 / 0.1</td><td class="eq-desc">Protects cells and slates from cold. Cold cuts cell capacity.</td><td>Open</td></tr>
+<tr><th scope="row">Heavy Power Trunk Cable (20 m)</th><td class="eq-nowrap">600</td><td class="eq-nowrap">8</td><td class="eq-desc">Carries power from a generator or array to a distribution box or heavy tool. 20 m; can be joined.</td><td>Open</td></tr>
+<tr><th scope="row">Multi-Cell Charge Manifold</th><td class="eq-nowrap">800</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Charges several cells or suit packs from one power source. Needs a generator, array or habitat power.</td><td>Open</td></tr>
+<tr><th scope="row">Portable Generator (Chemical/Fuel-Cell)</th><td class="eq-nowrap">8,000</td><td class="eq-nowrap">25</td><td class="eq-desc">Tool/charger generator: powers tools and chargers away from a ship. ~1–3 kW; ~1–1.5 kWh per kg of H2+O2 reactants; combustion generators need air. Not a habitat generator; see Habitat Power Sled. Two-person carry in gravity.</td><td>Open</td></tr>
+<tr><th scope="row">Portable Solar Array (Fold-Out)</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">10</td><td class="eq-desc">Fold-out solar panels for habitat and tool power. ~1.5–2.5 kW peak at 1 AU; ~1/27 at Jupiter; useless at Uranus; dust and shadow cut output.</td><td>Open</td></tr>
+<tr><th scope="row">Standard Cell (Tidewater)</th><td class="eq-nowrap">60</td><td class="eq-nowrap">0.25</td><td class="eq-desc">Powers gear; ~0.1 kWh. Cold cuts capacity.</td><td>Open</td></tr>
+<tr><th scope="row">Suit Pack (power)</th><td class="eq-nowrap">3,000–8,000</td><td class="eq-nowrap">6–12</td><td class="eq-desc">Suit power; 2–5 kWh. Cold cuts capacity.</td><td>Open</td></tr>
+<tr><th scope="row">Transistor, Relay &amp; Inverter Repair Pack</th><td class="eq-nowrap">500</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Spare power-electronics parts for repairing power supplies, regulators and chargers. Consumable parts; Electronics (Hardware) repair with an Electronics Toolkit.</td><td>Open</td></tr>
+<tr><th scope="row">Weapon Cell</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">1</td><td class="eq-desc">Powers energy weapons; ~0.25 kWh. Weapon use itself is in the Weapons category.</td><td>Licensed</td></tr>
+</tbody></table></div>
+<p class="eq-see">See also <a href="#aisle-1">Aisle 1 · Hardware</a>: Drive and Power Kit (profession kit, Mechanic (Power Systems)).</p>
+</section>
+
+<section class="eq-items" id="aisle-5">
+<h2 id="aisle-5-h">Aisle 5 · Expedition Gear</h2>
+<p class="eq-aisle-intro">Survival in assorted environments: shelters, the hull-attachable airlock bag, water purification, field fabricators, navigation, climbing and carried EVA gear.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 5 · Expedition Gear">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alloy Field Fabricator Sled</th><td class="eq-nowrap">90,000</td><td class="eq-nowrap">50–150</td><td class="eq-desc">Sled/vehicle-scale fabricator that prints alloy parts in the field; 50–150 kg, lighter than the 150–400 kg habitat power and refinery sleds. Printed parts capped at Market +0. Cannot print certified avionics, optics or chips.</td><td>Open; high-end fabs may be license-logged</td></tr>
+<tr><th scope="row">Deployable Airlock Bag (Hull-Attachable)</th><td class="eq-nowrap">15,000</td><td class="eq-nowrap">20</td><td class="eq-desc">Attaches to a hull or habitat wall to make a partially pressurized shelter or temporary airlock. Needs a seal against the surface and a gas supply; partial pressure only. Two-person carry or haul.</td><td>Open</td></tr>
+<tr><th scope="row">Dustbrush</th><td class="eq-nowrap">1,000</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Cleans dust from suits and gear before airlock entry.</td><td>Open</td></tr>
+<tr><th scope="row">Fabricator Feedstock Spool (Polymer/Composite/Alloy)</th><td class="eq-nowrap">Polymer 300; composite 600; alloy 1,200</td><td class="eq-nowrap">5</td><td class="eq-desc">Feedstock for the Field Fabricator (Portable) and the Alloy Field Fabricator Sled. Consumable; one spool per material family. The portable fabricator uses polymer/composite spools; alloy spools need the sled.</td><td>Open</td></tr>
+<tr><th scope="row">Field Fabricator (Portable)</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">22</td><td class="eq-desc">Assembles basic structural parts, tools and drone shells or arms in polymer/composite in the field; output lacks factory quality but can be tailored to the moment. Polymer/composite only; printed parts capped at Market +0. Power ~0.5–2 kW. Cannot print certified avionics, optics or chips. Two-person carry.</td><td>Open; high-end fabs may be license-logged</td></tr>
+<tr><th scope="row">Gecko Pads</th><td class="eq-nowrap">800</td><td class="eq-nowrap">0.4</td><td class="eq-desc">Athletics climbing on smooth surfaces. Modest hold.</td><td>Open</td></tr>
+<tr><th scope="row">Grab-Bag Suit Survival Pack</th><td class="eq-nowrap">1,200</td><td class="eq-nowrap">2</td><td class="eq-desc">Survival (Vacuum). CO2 runs out first.</td><td>Open</td></tr>
+<tr><th scope="row">Hab Duffel</th><td class="eq-nowrap">80</td><td class="eq-nowrap">1.5 (empty)</td><td class="eq-desc">Carries gear; counts toward load.</td><td>Open</td></tr>
+<tr><th scope="row">Hardshell EVA Pack</th><td class="eq-nowrap">900</td><td class="eq-nowrap">3 (empty)</td><td class="eq-desc">Carries gear outside.</td><td>Open</td></tr>
+<tr><th scope="row">Ice Kit</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">4</td><td class="eq-desc">Athletics climbing on ice. Gloves; cold embrittles nylon.</td><td>Open</td></tr>
+<tr><th scope="row">Inertial Unit</th><td class="eq-nowrap">~2,000</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Navigation. Phone-grade drifts metres in seconds; nav-grade ~1 km/h.</td><td>Open</td></tr>
+<tr><th scope="row">Keepcan</th><td class="eq-nowrap">300</td><td class="eq-nowrap">1.5 (empty)</td><td class="eq-desc">Sealed storage.</td><td>Open</td></tr>
+<tr><th scope="row">Kicker Fan Pack</th><td class="eq-nowrap">3,000</td><td class="eq-nowrap">4</td><td class="eq-desc">Athletics (Zero-G) flight in air. ~5 N, 20 min cell, 1 hook; intake hazard; air only.</td><td>Open</td></tr>
+<tr><th scope="row">Lifebag Rescue Ball</th><td class="eq-nowrap">200–800</td><td class="eq-nowrap">3</td><td class="eq-desc">Survival (Vacuum); gives pressure to a casualty. Carries a beacon.</td><td>Open</td></tr>
+<tr><th scope="row">Patchcuff Leak Cuffs and Slap Patches</th><td class="eq-nowrap">300–1,000</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Suit leak repair. Buys time.</td><td>Open</td></tr>
+<tr><th scope="row">Pop Dome</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">30</td><td class="eq-desc">Portable pressurized shelter. Two-person carry or haul.</td><td>Open</td></tr>
+<tr><th scope="row">Portable Shielding (Zone C storms)</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap"><span class="eq-na">Not listed</span></td><td class="eq-desc">Radiation storm protection (see the storm rules).</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Restraint Cuffs</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">0.2</td><td class="eq-desc">Secures a prisoner; restraint must follow a stun at once in 0-G.</td><td>Open</td></tr>
+<tr><th scope="row">Springline Cargo Tether</th><td class="eq-nowrap">250</td><td class="eq-nowrap">0.5</td><td class="eq-desc">Secures cargo in 0-G.</td><td>Open</td></tr>
+<tr><th scope="row">Starfix Star Tracker + IMU</th><td class="eq-nowrap">6,000</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Navigation (Labyrinth). Needs clear sky.</td><td>Open</td></tr>
+<tr><th scope="row">Tethers (&quot;two hooks&quot;)</th><td class="eq-nowrap">~100</td><td class="eq-nowrap">0.6</td><td class="eq-desc">Safety in 0-G and EVA. Always two.</td><td>Open</td></tr>
+<tr><th scope="row">Tunnel-Eye Lidar Mapper (helmet or hand)</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">1</td><td class="eq-desc">Navigation (Labyrinth). Tens of m; fails in dust, fog, smooth ice.</td><td>Open</td></tr>
+<tr><th scope="row">Vertical Kit</th><td class="eq-nowrap">3,000</td><td class="eq-nowrap">5</td><td class="eq-desc">Athletics climbing. Gloves.</td><td>Open</td></tr>
+<tr><th scope="row">Water Purification Unit (Field)</th><td class="eq-nowrap">2,500</td><td class="eq-nowrap">8</td><td class="eq-desc">Filters and treats water for drinking in the field. Handles ordinary contamination; ammonia-laced brine needs the Mini-Refinery (Aisle 7).</td><td>Open</td></tr>
+<tr><th scope="row">Waymark Beacons (6)</th><td class="eq-nowrap">3,000</td><td class="eq-nowrap">0.3 each</td><td class="eq-desc">Navigation (Labyrinth) by trilateration. Line of sight.</td><td>Open</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="aisle-6">
+<h2 id="aisle-6-h">Aisle 6 · Medical Gear</h2>
+<p class="eq-aisle-intro">From sealing an incision to injecting repair nanites that seek and seal internal bleeding, specialized electronic devices for organic tissue, and emergency field drug synthesis with its precursors and supplies. See Medical Care for treatment rules.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 6 · Medical Gear">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Apothecary Roll</th><td class="eq-nowrap">4,000</td><td class="eq-nowrap">2.5</td><td class="eq-desc">Medic (Nurse); Science (Medical). Kit required for specialized tasks; the kit&#x27;s tier gives −10 to +30. See Medical Care. Prepares compounds; does not restore lasting damage.</td><td>Licensed</td></tr>
+<tr><th scope="row">Bench-in-a-Box Field Lab</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">18</td><td class="eq-desc">Science (Biology/Chemistry). Specialized analysis impossible without a lab; the kit&#x27;s tier gives −10 to +30. Dufflebag-plus size; bench work, not field scanning.</td><td>Open</td></tr>
+<tr><th scope="row">Bends Tabs</th><td class="eq-nowrap">50–200 per dose; strip of 6 ~300–1,000</td><td class="eq-nowrap">0.05</td><td class="eq-desc">Decompression sickness prep (Medical Care bends rules). With 10 minutes of prep, no check up to R 2.6; with no prep, the DC is 20 lower (Medical Care).</td><td>Open</td></tr>
+<tr><th scope="row">Drug Synthesizer Precursor &amp; Reagent Pack</th><td class="eq-nowrap">800</td><td class="eq-nowrap">1</td><td class="eq-desc">Precursors and supplies for the Emergency Field Drug Synthesizer. Consumable; without it the synthesizer cannot make anything.</td><td>Licensed</td></tr>
+<tr><th scope="row">Emergency Field Drug Synthesizer</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">4</td><td class="eq-desc">Makes simple field meds only: saline, simple analgesics, antiseptics, oral/topical field-grade. They lack the specialization of purchased drugs but fill a life-saving gap. No biologics, nanite programs or bends tabs. Sterile injectables need sterile filtration. Needs a Precursor &amp; Reagent Pack, power and clean water; cold slows reactions. Sits beside the Apothecary Roll. Science (Medical) or Medic.</td><td>Licensed</td></tr>
+<tr><th scope="row">Field Cold Bag</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">3</td><td class="eq-desc">Bridge to stasis (Medical Care). Short-term only.</td><td>Open</td></tr>
+<tr><th scope="row">Incision Sealer / Stitchkit</th><td class="eq-nowrap">150 per dose</td><td class="eq-nowrap">0.2</td><td class="eq-desc">Seals an incision or wound closure. Crewpack med pack allows stitchkit closure (Medical Care tier 2).</td><td>Open</td></tr>
+<tr><th scope="row">Med Pack / Crewpack</th><td class="eq-nowrap">400 (200–600 elsewhere)</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Medic; Market tier +0. See Medical Care. Stabilizes; does not restore lasting damage.</td><td>Open</td></tr>
+<tr><th scope="row">Medic&#x27;s Kit (with Fieldkey sequencer)</th><td class="eq-nowrap">15,000; sequencer 5,000–15,000</td><td class="eq-nowrap">5</td><td class="eq-desc">Medic; Line tier +10 with sequencer and certified diagnostic slate. Recovery 2/day with field kit. See Medical Care. Diagnostic slate lists, measures and flags but never diagnoses.</td><td>Open</td></tr>
+<tr><th scope="row">Medical O2 Cylinder (Portable)</th><td class="eq-nowrap">300 filled; 150 refill</td><td class="eq-nowrap">3</td><td class="eq-desc">Medical oxygen for treatment, including bends recompression on 100% oxygen (Medical Care). Limited duration; oxygen toxicity limits apply (Medical Care).</td><td>Open</td></tr>
+<tr><th scope="row">Organic-Tissue Diagnostic Scanner / Bio-Monitor Probe</th><td class="eq-nowrap">6,000</td><td class="eq-nowrap">0.8</td><td class="eq-desc">Specialized electronic device for organic tissue; lists, measures and flags, and can assist a Medic. Contact or close range only; lists, measures and flags, never diagnoses or ranks causes; ultrasound needs contact and cannot read through a suit. Gear sits on top of the +30 Assist cap. Overlaps Electronics.</td><td>Open</td></tr>
+<tr><th scope="row">Personal Pocket Kit (medical)</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">0.3</td><td class="eq-desc">Medic (First Aid). See Medical Care. First aid only.</td><td>Open</td></tr>
+<tr><th scope="row">Portable Stasis Pod</th><td class="eq-nowrap"><span class="eq-na">Price not listed</span></td><td class="eq-nowrap">80–150 loaded</td><td class="eq-desc">Holds a patient in stasis. See Medical Care. Stretcher-sized ~2.1–2.3 m × 0.6–0.7 m; internal cells run hours; external power holds indefinitely; two-person carry in gravity.</td><td>Licensed</td></tr>
+<tr><th scope="row">Pressure Tent</th><td class="eq-nowrap">12,000</td><td class="eq-nowrap">15</td><td class="eq-desc">Field medlocker with medic&#x27;s kit; recompresses Serious bends only, Critical needs a medbay.</td><td>Open</td></tr>
+<tr><th scope="row">Repair-Nanite Injector</th><td class="eq-nowrap">1,500 per injector</td><td class="eq-nowrap">0.3</td><td class="eq-desc">Injects repair nanites that seek and seal internal bleeding: internal-bleed hemostasis only. Does not restore lasting damage; cannot reach through a suit; stalls in starved or hypothermic casualties; hidden 0-G bleeds need ultrasound. Buys time to reach a pod or medbay.</td><td>Licensed</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="aisle-7">
+<h2 id="aisle-7-h">Aisle 7 · Extraction</h2>
+<p class="eq-aisle-intro">Mining devices, gas processing devices, and the mini-refinery that extracts potable water from ammonia-laced brine and generates O<sub>2</sub>, N<sub>2</sub> and habitat gases for a temporary habitat.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Aisle 7 · Extraction">
+<thead><tr><th scope="col">Item</th><th scope="col">Price (scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
+<tbody>
+<tr><th scope="row">Claim Stakes with Beacons (20)</th><td class="eq-nowrap">1,000</td><td class="eq-nowrap">3</td><td class="eq-desc">Marks a claim; Navigation. Beacon signal; line of sight or relay.</td><td>Open</td></tr>
+<tr><th scope="row">Corer (5 m rotary-percussive)</th><td class="eq-nowrap">15,000</td><td class="eq-nowrap">25</td><td class="eq-desc">Science (Planetology) sampling. 5 m rated; Apollo reached about 3 m with effort. Two-person carry in gravity.</td><td>Open</td></tr>
+<tr><th scope="row">Gas Processing Unit (Portable)</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">30</td><td class="eq-desc">Small-scale gas separator for local sources; not habitat-scale. Hauled, not carried, in gravity; power from Aisle 4.</td><td>Open</td></tr>
+<tr><th scope="row">Geophone String (12) + Thumper</th><td class="eq-nowrap">9,000</td><td class="eq-nowrap">12</td><td class="eq-desc">Science (Planetology). Needs interpretation.</td><td>Open</td></tr>
+<tr><th scope="row">Habitat Mini-Refinery Sled</th><td class="eq-nowrap">150,000 (100,000–220,000)</td><td class="eq-nowrap">150–400</td><td class="eq-desc">Full ammonia-brine processing for a 4-person temporary habitat: melts ice, strips ammonia, cracks NH3 to N2 + H2, electrolyses water for O2, and polishes out residual ammonia, giving water, O2 and N2. Sled or vehicle scale; ~1–3 kW continuous from Aisle 4; uses Refinery Catalyst &amp; Membrane Cartridges.</td><td>Open</td></tr>
+<tr><th scope="row">Hand Mining Laser</th><td class="eq-nowrap">20,000</td><td class="eq-nowrap">6</td><td class="eq-desc">Ice/thin-rock cutter for mining, run on external power. An Operator using a Mining Laser is assumed to know its targeting sensors and control software. Line of sight; heat limited; a tool, not listed as a weapon.</td><td>Licensed</td></tr>
+<tr><th scope="row">Mini-Refinery (Portable)</th><td class="eq-nowrap">35,000</td><td class="eq-nowrap">60</td><td class="eq-desc">Portable refinery: potable water plus small amounts of O2 for 1–2 people. Hauled or two-person in gravity; needs power (Aisle 4) and Refinery Catalyst &amp; Membrane Cartridges. Full habitat refining needs the Habitat Mini-Refinery Sled.</td><td>Open</td></tr>
+<tr><th scope="row">Portable Mining Drill / Breaker Rig</th><td class="eq-nowrap">18,000</td><td class="eq-nowrap">35</td><td class="eq-desc">Drills and breaks rock for mining and excavation. Hauled, not carried, in gravity; power from Aisle 4.</td><td>Open</td></tr>
+<tr><th scope="row">Prospector GPR + XRF (Boreal)</th><td class="eq-nowrap">25,000</td><td class="eq-nowrap">3.5</td><td class="eq-desc">Recon (Prospector); Science (Planetology). GPR fails in metal, salty ice, wet rock; handheld tens of m in dry regolith, deeper in clean ice. Steel blocks GPR.</td><td>Open</td></tr>
+<tr><th scope="row">Refinery Catalyst &amp; Membrane Cartridge Pack</th><td class="eq-nowrap">1,500</td><td class="eq-nowrap">3</td><td class="eq-desc">Replacement catalyst and membrane cartridges for the Mini-Refinery and Gas Processing Unit. Consumable; spent cartridges stop or degrade output.</td><td>Open</td></tr>
+<tr><th scope="row">Sample Case with Custody Log</th><td class="eq-nowrap">800</td><td class="eq-nowrap">1.5</td><td class="eq-desc">Investigation (Forensics) evidence handling.</td><td>Open</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="example">Example: Into the Ice Cave</h2>
+<div class="eq-example">
+<p>Two Operators are chasing a lost survey team into an ice cave on a Kuiper moonlet: a surveyor with STR 60 and a mechanic with STR 40.</p>
+<p><strong>Carrying.</strong> The surveyor's Normal Load is 30 kg and Heavy Load 60 kg. He carries a Breaker's Case (10), a Through-Rock VLF Set (8), Breadcrumbs (10 × 0.3 = 3), a Spool Line (4), a Medic's Kit (5), glowsticks, tethers and a handset: about 32 kg. That is over 30 kg, so he is at Heavy Load, −10 to Athletics and AGI movement and −1 movement step in combat. He hands the Spool Line (4 kg) to the mechanic, dropping to about 28 kg: Normal Load. The mechanic (STR 40) has a Normal Load of 20 kg and a Heavy Load up to 40 kg, so the extra 4 kg still leaves her unpenalized if she carried 16 kg or less before.</p>
+<p><strong>Gear limits.</strong> Inside, the surveyor's Tick Wristlet goes dead within metres of rock, and the steel hatch of the buried survey shelter blocks it completely (Faraday cage). The mechanic sets the VLF Set's loop antenna and sends slow text through the rock; the surveyor drops breadcrumbs at each bend so the radio can follow the tunnel.</p>
+<p><strong>Toolkit roll.</strong> The shelter's air recycler is failing. The mechanic, Mechanic (Environmental) with a skill of +25 and INT MP +5, opens her Line Air-and-Water Case (+10). Without a kit this specialized repair would be −20, because hands or improvised tools could still try it. An ally's earlier diagnosis Assists +10, within the +30 cap. Repair vs broken 55: roll 48 + 25 + 5 + 10 (Line) + 10 (Assist) = 98, margin 43. The case's tier sits on top of the Assist cap, so it counts even if Assists were already at +30.</p>
+<p><strong>Scanner limit.</strong> Outside, the surveyor sweeps with the Prospector, but the shelter's steel wall blocks the GPR; he reads the ice beside it instead.</p>
+<p><strong>Shopping the marketplace.</strong> Before leaving, the crew shops the Operator's G&amp;G Marketplace: the Through-Rock VLF Set, Breadcrumbs and Spool Line from Aisle 2 · Electronics, the Breaker's Case from Aisle 1 · Hardware, spare Standard Cells from Aisle 4 · Power, the Medic's Kit from Aisle 6 · Medical Gear, and a Deployable Airlock Bag from Aisle 5 · Expedition Gear in case the shelter cannot be sealed. The airlock bag (20 kg) stays on the sled outside.</p>
+</div>
+
+<p class="eq-nav-foot">See also: <a href="vacc-suits.html">Vacc Suits</a> — vaccsuits and EVA suits, armor, worn EVA mobility, respirators, suit modules and hardpoint upgrades.</p>
+
+</div>
+
+</article>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("eq-search");
+  var select = document.getElementById("eq-aisle");
+  var count = document.getElementById("eq-count");
+  if (!input || !select) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.eq-items"));
+  var total = document.querySelectorAll("section.eq-items tbody tr").length;
+  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function apply() {
+    var q = norm(input.value);
+    var words = q ? q.split(" ") : [];
+    var aisle = select.value;
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var inAisle = !aisle || sec.id === aisle;
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll("tbody tr"), function (tr) {
+        var text = norm(tr.textContent);
+        var ok = inAisle && words.every(function (w) { return text.indexOf(w) !== -1; });
+        tr.hidden = !ok;
+        if (ok) visible++;
+      });
+      sec.hidden = visible === 0;
+      shown += visible;
+    });
+    if (count) {
+      count.textContent = (q || aisle) ? ("Showing " + shown + " of " + total + " items") : (total + " items");
+    }
+  }
+  input.addEventListener("input", apply);
+  select.addEventListener("change", apply);
+  apply();
+})();
+</script>
+</body>
+</html>
