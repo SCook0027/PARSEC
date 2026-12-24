@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Clothing, Armor &amp; Accessories · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the equipment pages; built on the parsec.css tokens. */
+.eq-page h2[id], .eq-page h3[id], .eq-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.eq-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.eq-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eq-page ul, .eq-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.eq-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.eq-page li > ul { margin: 0.3em 0 0.3em; }
+.eq-page p { line-height: 1.55; }
+.eq-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.eq-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eq-toc ol { margin: 0; padding-left: 1.4em; }
+.eq-toc li { margin: 0 0 3px; }
+.eq-note {
+  margin: 0 0 0.9em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-note p { margin: 0 0 0.5em; }
+.eq-note p:last-child { margin-bottom: 0; }
+.eq-example {
+  margin: 0 0 0.9em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-example p { margin: 0 0 0.55em; }
+.eq-example p:last-child { margin-bottom: 0; }
+.eq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 1.2em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.eq-filter label { font-weight: 700; color: var(--cyan); }
+.eq-filter input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter select {
+  max-width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter .eq-count { color: var(--muted); font-size: 0.92em; }
+.eq-aisle-intro { color: var(--text); }
+.eq-see { color: var(--muted); font-size: 0.95em; }
+.eq-sub { margin-top: 4px; font-size: 0.93em; color: var(--muted); }
+.eq-table td.eq-desc { min-width: 18rem; }
+.eq-table td.eq-nowrap, .eq-table th.eq-nowrap { white-space: normal; }
+.eq-table td.eq-desc { min-width: 14rem; }
+.eq-table th[scope="row"] { min-width: 7rem; }
+@media (max-width: 720px) { .eq-table td.eq-desc { min-width: 12rem; } }
+.eq-na { color: var(--muted); }
+tr[hidden], section[hidden] { display: none !important; }
+.eq-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body data-root=".." data-page="operations/clothing-armor-and-accessories.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Clothing, Armor &amp; Accessories</span>
+      </nav>
+      <h1 class="page-title">Clothing, Armor &amp; Accessories</h1>
+<article class="attr-page eq-page">
+<p class="eq-lead">Clothing, standalone personal and combat armor, and the belts, harnesses, packs, holsters and pouches an Operator carries gear on. This page is the clothing, armor and carry catalog: every item lists its price in scrip, its weight in kg, and the carry details players need at the table. Armor built into vacc suits is on <a href="vacc-suits.html">Vacc Suits</a>; breach wear (Breach Jacket, Breach Set, Collar Hood, Sip Collar), Day Skin and respirators are listed in <a href="vacc-suits.html#aisle-3">Vacc Suits, Aisle 3</a> and are not repeated here. Weapons are on <a href="weapons.html">Weapons</a>, and carried kits and gear on <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a>.</p>
+<div class="eq-note"><p>Prices and weights are catalog values: each item has one price in scrip and one weight in kg. Clothing, armor and carry items are sold at a flat price.</p></div>
+<nav class="eq-toc" aria-label="On this page">
+  <p class="eq-toc-title">On this page</p>
+  <ol>
+    <li><a href="#s-clothing">Clothing and Hardpoints</a></li>
+    <li><a href="#s-armor">Standalone Personal and Combat Armor</a></li>
+    <li><a href="#s-carry">Field Carry and the 8 Quick-Access Locations</a></li>
+    <li><a href="#s-slower">Slower-Access Carry</a></li>
+    <li><a href="#s-packs">Backpacks and Vacc Suit Clearance</a></li>
+    <li><a href="#s-timing">Combat Access Phase Costs</a></li>
+    <li><a href="#table-1">Table 1 · Clothing (9 items)</a></li>
+    <li><a href="#table-2">Table 2 · Standalone Personal &amp; Combat Armor (6 items)</a></li>
+    <li><a href="#table-3">Table 3 · Harnesses &amp; Belts (4 items)</a></li>
+    <li><a href="#table-4">Table 4 · Backpacks (3 items)</a></li>
+    <li><a href="#table-5">Table 5 · Quick-Access Holsters, Sheaths &amp; Containers (8 items)</a></li>
+    <li><a href="#table-6">Table 6 · Slower-Access Carry (2 items)</a></li>
+    <li><a href="#example">Example: Nadia Okafor on the Docking Ring</a></li>
+  </ol>
+</nav>
+<div class="eq-filter" role="search">
+  <label for="eq-search">Find an item</label>
+  <input type="search" id="eq-search" placeholder="Type a name, slot or keyword" autocomplete="off">
+  <label for="eq-aisle">Table</label>
+  <select id="eq-aisle">
+      <option value="">All</option>
+      <option value="table-1">Table 1 · Clothing</option>
+      <option value="table-2">Table 2 · Standalone Personal &amp; Combat Armor</option>
+      <option value="table-3">Table 3 · Harnesses &amp; Belts</option>
+      <option value="table-4">Table 4 · Backpacks</option>
+      <option value="table-5">Table 5 · Quick-Access Holsters, Sheaths &amp; Containers</option>
+      <option value="table-6">Table 6 · Slower-Access Carry</option>
+  </select>
+  <span class="eq-count" id="eq-count" aria-live="polite"></span>
+</div>
+
+<div class="attr-prose attr-prose--single">
+
+<h2 id="s-clothing">Clothing and Hardpoints</h2>
+<ul>
+  <li><strong>Clothing is always 0 kinetic / 0 energy armor</strong> and has <strong>0 base hardpoints</strong>.</li>
+  <li><strong>Harnesses and belts give clothing 1–2 hardpoints:</strong> a Utility Belt gives <strong>1 HP</strong>, a Load-Bearing Harness gives <strong>2 HP</strong>. Clothing never has more than <strong>2 HP</strong>, even if a belt and a harness are both worn.</li>
+  <li><strong>Vacc Suit armor or standalone armor, never both:</strong> an Operator relying on a Vacc Suit uses the suit's armor. An Operator in Clothing may wear standalone Personal/Combat Armor. The two never stack. To use standalone armor, the Operator must not be in an armored Vacc Suit setup; to use suit armor, standalone armor comes off. See <a href="vacc-suits.html#s-armor">Vacc Suits</a> for suit armor.</li>
+</ul>
+<h4>Fabrics</h4>
+<ul>
+  <li><strong>FR weave:</strong> standard duty wear, because ship air is about 30% oxygen. On duty, crew wear a ship suit or flight suit.</li>
+  <li><strong>Cinch weave:</strong> active fibers that seal cuffs and snug the garment on a pressure drop. A sealing aid with 0 armor and no vacuum rating; it can make cheap chrome twitch.</li>
+  <li><strong>Smart fabric:</strong> color shift, thermal regulation, cinch/stiffening and display-only biometrics on a sewn-in cell. It works only on the wearer and does not network.</li>
+  <li><strong>Natural fibers:</strong> an expensive luxury off Earth, used for prestige wear.</li>
+  <li><strong>Breach wear</strong> buys time only (no vacuum rating, no zero-g help); see <a href="vacc-suits.html#aisle-3">Vacc Suits, Aisle 3</a>. Storm and rad linings are likely a marketing gimmick.</li>
+</ul>
+<p>Frontier clothing gives comfort and time, not armor or vacuum protection.</p>
+
+<h2 id="s-armor">Standalone Personal and Combat Armor</h2>
+<ul>
+  <li><strong>What it is:</strong> non-vacc armor worn with or over Clothing: concealed soft armor, kinetic vests, ablative/energy jackets, tactical and heavy plate rigs, and the combat helmet. It <strong>never stacks with Vacc Suit armor</strong>.</li>
+  <li><strong>Armor math:</strong> armor subtracts its steps from W and from each weapon die, and no die drops below 0. Kinetic and energy steps are separate. Armor is capped at 3 steps. A called shot ignores 1 armor step. A hit where armor drives W below 0 glances off with no damage. Suit leak rules do not apply because no suit is worn.</li>
+  <li><strong>Unpowered and carried:</strong> every standalone armor item is unpowered, so its full mass counts toward STR Carrying Capacity: Normal Load <strong>STR ÷ 2 kg</strong>, Heavy Load up to <strong>STR kg</strong> (−10 to Athletics, AGI/DEX movement and −1 combat step), Max Lift/Drag <strong>STR × 2 kg</strong>. In other gravity, limits scale by 1 g ÷ local g, and the 1 g limits still cap stopping, turning and hauling in low-g and zero-g. See <a href="gizmos-and-gadgets.html#carry">Gizmos &amp; Gadgets</a> for the carrying capacity rules.</li>
+  <li><strong>Armor hardpoints:</strong> vests and rigs list their own hardpoints (0–2). These are mounting points on the armor, separate from the 1–2 hardpoints that belts and harnesses give clothing.</li>
+  <li><strong>Legality:</strong> armor is Licensed by default. Legal standards are not uniform across Sol.</li>
+</ul>
+<h4>Stun Needle Raises for Standalone Armor</h4>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Stun needle raises for standalone armor">
+<thead><tr><th scope="col">Target</th><th scope="col" class="attr-col-num">Stun raises</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unarmored, unsuited</th><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Kinetic standalone armor (1–2 kinetic steps)</th><td class="attr-col-num">+1</td></tr>
+<tr><th scope="row">Heavy plate rig (3 kinetic steps)</th><td class="attr-col-num">+2</td></tr>
+<tr><th scope="row">Energy-only standalone armor</th><td class="attr-col-num">+0</td></tr>
+</tbody></table></div>
+<p>There is no suit class base, because there is no suit.</p>
+<p><strong>Combat Helmet &amp; Visor:</strong> a standalone item (head only, 1/1, 1.8 kg, 3,000 scrip) that can be worn with any armor. <strong>Without a helmet, body armor steps do not apply to a called head shot.</strong> With the helmet, the head uses the helmet's 1/1, and a called shot still ignores 1 step.</p>
+<p><strong>Heavy Composite Plate Rig movement:</strong> while the wearer is in Normal Load, top movement is <strong>−1 step</strong> and the wearer <strong>cannot Sprint in High gravity</strong>, matching heavy suits. Under Heavy Load, the Heavy Load penalty governs and the two penalties do not stack. Lighter armor has no movement effect beyond load. In zero-g and low-g, plate inertia makes spins slower to stop.</p>
+
+<h2 id="s-carry">Field Carry and the 8 Quick-Access Locations</h2>
+<h4>The 8 Quick-Access Locations</h4>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="The 8 quick-access locations">
+<thead><tr><th scope="col">Location</th><th scope="col" class="attr-col-num">Slots</th><th scope="col">Each slot holds</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chest</th><td class="attr-col-num">2</td><td>1 medium-sized container <strong>or</strong> 2 quick-access items</td></tr>
+<tr><th scope="row">Waist</th><td class="attr-col-num">2</td><td>1 medium-sized container <strong>or</strong> 2 quick-access items</td></tr>
+<tr><th scope="row">Limbs (1 per arm, 1 per leg)</th><td class="attr-col-num">4</td><td>1 small-sized container <strong>or</strong> 1 small quick-access item</td></tr>
+</tbody></table></div>
+<h4>Size Classes</h4>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Size classes">
+<thead><tr><th scope="col">Size class</th><th scope="col">Where it fits</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Small Quick-Access Item</th><td>1 Limb slot (1:1), or a Chest/Waist slot (2:1, two per slot)</td><td>Single magazine or power cell, med-patch, knife/blade in sheath, flare, stun probe, compact comms handset, holstered sidearm</td></tr>
+<tr><th scope="row">Small Container</th><td>1 Limb slot</td><td>Small Quick-Access Pouch, Med / Patch Pouch, compact patch roll</td></tr>
+<tr><th scope="row">Medium Container / Self-Contained Field Kit</th><td>1 Chest slot or 1 Waist slot</td><td>Mag / Power-Cell Pouch, Utility / Canister Carrier, Waist Pouch; <strong>or</strong> a self-contained cased kit (First-Aid / Med Kit such as Med Pack / Crewpack, compact field toolkit, breaching kit) that clips directly to the Chest or Waist slot with <strong>no extra pouch required</strong></td></tr>
+</tbody></table></div>
+<ul>
+  <li>A self-contained field kit is its own Medium container. It uses 1 Chest or Waist slot and cannot go on a Limb slot.</li>
+  <li><strong>Size limit:</strong> a cased kit counts as a Medium container only if it is compact, up to <strong>3 kg</strong> (the Waist Pouch's capacity). Larger kits go in a Shoulder Satchel, Backpack, or onto a hardpoint: for example the Electronics Toolkit (6 kg), Medic's Kit (5 kg) and Apothecary Roll (2.5 kg, a roll rather than a case) are carried, not slotted.</li>
+  <li>The cased kits themselves stay in their own catalogs, such as <a href="gizmos-and-gadgets.html#aisle-6">Med Pack / Crewpack on Gizmos &amp; Gadgets</a>. This page sets only how they mount.</li>
+</ul>
+<h4>Unlocking and Mounting</h4>
+<ul>
+  <li>Everyday clothing pockets alone give <strong>no</strong> quick-access slots.</li>
+  <li>A <strong>Utility Belt</strong> (1 HP) mounts the <strong>2 Waist slots</strong>, and drop-leg Limb slots with straps (Limb Strap Kit).</li>
+  <li>A <strong>Load-Bearing Harness</strong> (2 HP) mounts <strong>all 8 locations</strong> (Chest, Waist, Limbs).</li>
+  <li><strong>Armored vests and rigs with 1–2 HP</strong> include built-in Chest/Waist mounting.</li>
+  <li><strong>Vacc Suits</strong> mount quick-access rigs through suit hardpoints; small tools and clips use no suit hardpoint.</li>
+  <li>Quick-access holsters, sheaths and pouches occupy their body-location slot <strong>without consuming clothing hardpoints</strong>. Clothing hardpoints stay free for mounted gear.</li>
+</ul>
+
+<h2 id="s-slower">Slower-Access Carry</h2>
+<ul>
+  <li>Up to <strong>2 Waist Pouches</strong>, 3 kg capacity each. Each occupies 1 Waist slot as a Medium container.</li>
+  <li>Up to <strong>2 Shoulder Satchels</strong>, 8 kg capacity each. Slung cross-body, <strong>outside</strong> the 8 slots.</li>
+</ul>
+
+<h2 id="s-packs">Backpacks and Vacc Suit Clearance</h2>
+<ul>
+  <li>Backpacks work with Clothing or a Vacc Suit. Their dry mass and contents count toward load.</li>
+  <li>A backpack <strong>never</strong> goes over a maneuvering pack (Spindle, Longreach, Strider-X are backpacks themselves).</li>
+  <li>Over a soft-suit back PLSS, only the <strong>Light Daypack</strong> fits, slung low or worn on the chest. Larger packs mount on the chest, hip or side, or clip to a suit hardpoint or tether.</li>
+  <li>A load behind the PLSS moves the center of mass aft: it changes rotation in zero-g and pulls the wearer backward on a surface. Loose straps snag hatches and tethers.</li>
+  <li>Zero-g needs closed zippers, mag-flap retention and a tether point.</li>
+</ul>
+
+<h2 id="s-timing">Combat Access Phase Costs</h2>
+<p>A combat round lasts 30 seconds and has 5 phases.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Combat access phase costs">
+<thead><tr><th scope="col">Access</th><th scope="col" class="attr-col-num">Extra phases</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bare Quick-Access item (holstered sidearm, sheathed blade, bare mag/cell/patch in its slot)</th><td class="attr-col-num"><strong>0</strong></td><td>Drawn or readied as part of the action. Pressurized-glove reload rules still apply.</td></tr>
+<tr><th scope="row">Quick-Access container (Small on a Limb; Medium on Chest/Waist, including a self-contained field kit)</th><td class="attr-col-num"><strong>1</strong></td><td>Open and retrieve 1 item, or open the kit.</td></tr>
+<tr><th scope="row">Slower-Access carry (Waist Pouch, Shoulder Satchel)</th><td class="attr-col-num"><strong>2</strong></td><td>Retrieve a specific item; 1 phase to drop or unclip.</td></tr>
+<tr><th scope="row">Backpack</th><td class="attr-col-num"><strong>3</strong></td><td>While worn; or 1 phase to drop + 2 phases to retrieve.</td></tr>
+</tbody></table></div>
+
+<section class="eq-items" id="table-1">
+<h2 id="table-1-h">Table 1 · Clothing (0/0 Armor, 0 Base Hardpoints)</h2>
+<p class="eq-aisle-intro">Everyday and frontier wear. Clothing is always 0/0 armor with 0 base hardpoints.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 1 · Clothing (0/0 Armor, 0 Base Hardpoints)">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Armor (K/E)</th>
+<th scope="col" class="attr-col-num">Base Hardpoints</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Shipboard Everyday Set</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">250</td><td>Open</td><td class="eq-desc">FR aramid/modacrylic jumpsuit or flight suit, liner and base layer; sealed mag-flap pockets; fits under a vacc suit</td></tr>
+<tr><th scope="row">Rugged Utility Workwear Set</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">2.5</td><td class="eq-nowrap">400</td><td>Open</td><td class="eq-desc">Heavy FR coverall and work jacket; abrasion panels, cut-resistant knees and cuffs, tool loops</td></tr>
+<tr><th scope="row">Frontier Cold Set</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">4</td><td class="eq-nowrap">2,000</td><td>Open</td><td class="eq-desc">Heated undersuit, insulated parka and boots, heating on a cell</td></tr>
+<tr><th scope="row">Frontier Heat Set</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">600</td><td>Open</td><td class="eq-desc">Reflective overlayer, wicking base and cooling collar</td></tr>
+<tr><th scope="row">Frontier Dust/Storm Set</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">2</td><td class="eq-nowrap">500</td><td>Open</td><td class="eq-desc">Tight-weave anti-static overlayer, sealed cuffs and hood; respirator separate (see <a href="vacc-suits.html#aisle-3">Vacc Suits, Aisle 3</a>)</td></tr>
+<tr><th scope="row">Formal Set (Faction Dress)</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">1,500</td><td>Open</td><td class="eq-desc">Printed/synthetic formal tailoring</td></tr>
+<tr><th scope="row">Prestige Set (Natural Fiber)</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">2</td><td class="eq-nowrap">12,000</td><td>Open</td><td class="eq-desc">Real wool, silk or cotton; a luxury off Earth</td></tr>
+<tr><th scope="row">Cinch Weave Liner</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">300</td><td>Open</td><td class="eq-desc">Sealing-aid liner; snugs cuffs on a pressure drop; no vacuum rating</td></tr>
+<tr><th scope="row">Smart-Fabric Base Layer</th><td>0/0</td><td class="eq-nowrap">0</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">800</td><td>Open</td><td class="eq-desc">Wearer-only color, thermal and display layer on a sewn-in cell; does not network</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="table-2">
+<h2 id="table-2-h">Table 2 · Standalone Personal &amp; Combat Armor (Non-Vacc; Never Stacks with Vacc Suit Armor)</h2>
+<p class="eq-aisle-intro">Non-vacc armor worn with or over clothing. Standalone armor never stacks with Vacc Suit armor.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2 · Standalone Personal &amp; Combat Armor (Non-Vacc; Never Stacks with Vacc Suit Armor)">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Armor (K/E)</th>
+<th scope="col" class="attr-col-num">Stun Raises</th>
+<th scope="col" class="attr-col-num">Hardpoints</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Concealed Undershirt Vest</th><td>1/0</td><td class="eq-nowrap">1</td><td class="eq-nowrap">0</td><td class="eq-nowrap">2.5</td><td class="eq-nowrap">6,000</td><td>Licensed</td><td class="eq-desc">Flexible UHMWPE/aramid soft panel worn under clothing; stops pistol slugs and blades</td></tr>
+<tr><th scope="row">Patrol Kinetic Vest</th><td>2/0</td><td class="eq-nowrap">1</td><td class="eq-nowrap">1</td><td class="eq-nowrap">7</td><td class="eq-nowrap">14,000</td><td>Licensed</td><td class="eq-desc">Soft armor with ceramic/composite front, back and side plates; built-in Chest/Waist mounting</td></tr>
+<tr><th scope="row">Ablative Energy Jacket</th><td>0/1</td><td class="eq-nowrap">0</td><td class="eq-nowrap">1</td><td class="eq-nowrap">4</td><td class="eq-nowrap">12,000</td><td>Licensed</td><td class="eq-desc">Mirror and ablative skin over a light carrier; poor against slugs; built-in Chest/Waist mounting</td></tr>
+<tr><th scope="row">Balanced Tactical Armor</th><td>2/1</td><td class="eq-nowrap">1</td><td class="eq-nowrap">2</td><td class="eq-nowrap">10</td><td class="eq-nowrap">30,000</td><td>Licensed</td><td class="eq-desc">Ceramic plate carrier with ablative outer layer and groin/shoulder panels; built-in Chest/Waist mounting</td></tr>
+<tr><th scope="row">Heavy Composite Plate Rig</th><td>3/1</td><td class="eq-nowrap">2</td><td class="eq-nowrap">2</td><td class="eq-nowrap">18</td><td class="eq-nowrap">45,000</td><td>Licensed, serialized</td><td class="eq-desc">Full unpowered plate: front/back/side plates, pauldrons, groin and thigh guards; −1 top movement step and no Sprint in High gravity while in Normal Load</td></tr>
+<tr><th scope="row">Combat Helmet &amp; Visor</th><td>1/1 (head only)</td><td><span class="eq-na">—</span></td><td class="eq-nowrap">0</td><td class="eq-nowrap">1.8</td><td class="eq-nowrap">3,000</td><td>Licensed</td><td class="eq-desc">Composite shell and ballistic visor; protects the head on called head shots</td></tr>
+</tbody></table></div>
+<p class="eq-see">Armor built into vacc suits is listed on <a href="vacc-suits.html#aisle-2">Vacc Suits, Aisle 2</a>.</p>
+</section>
+
+<section class="eq-items" id="table-3">
+<h2 id="table-3-h">Table 3 · Harnesses &amp; Belts</h2>
+<p class="eq-aisle-intro">Belts and harnesses give clothing its 1–2 hardpoints and mount quick-access slots.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 3 · Harnesses &amp; Belts">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col" class="attr-col-num">Hardpoints Given</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Utility Belt</th><td class="eq-nowrap">1</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">150</td><td>Open</td><td class="eq-desc">Belt and buckles; mounts the 2 Waist quick-access slots</td></tr>
+<tr><th scope="row">Load-Bearing Harness</th><td class="eq-nowrap">2</td><td class="eq-nowrap">1.2</td><td class="eq-nowrap">400</td><td>Open</td><td class="eq-desc">Belt plus shoulder straps with webbing; spreads load and mounts all 8 quick-access locations</td></tr>
+<tr><th scope="row">Limb Strap Kit (Arm/Thigh)</th><td class="eq-nowrap">0</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">60</td><td>Open</td><td class="eq-desc">Straps that mount a Limb quick-access slot on an arm or thigh</td></tr>
+<tr><th scope="row">Zero-G Tether &amp; Mag-Retention Rig</th><td class="eq-nowrap">0</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">120</td><td>Open</td><td class="eq-desc">Tether point and mag-flap retention for packs, satchels and pouches in zero-g</td></tr>
+</tbody></table></div>
+<p class="eq-see">A belt and a harness worn together still cap at 2 HP on clothing.</p>
+</section>
+
+<section class="eq-items" id="table-4">
+<h2 id="table-4-h">Table 4 · Backpacks</h2>
+<p class="eq-aisle-intro">Packs for clothing or a Vacc Suit; dry weight and contents count toward load.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 4 · Backpacks">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col" class="attr-col-num">Dry Weight (kg)</th>
+<th scope="col" class="attr-col-num">Capacity (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Light Daypack</th><td class="eq-nowrap">0.6</td><td class="eq-nowrap">10</td><td class="eq-nowrap">100</td><td>Open</td><td class="eq-desc">Compact pack (about 20 L); the only pack that fits over a soft-suit PLSS, slung low or on the chest</td></tr>
+<tr><th scope="row">Field Rucksack</th><td class="eq-nowrap">1.8</td><td class="eq-nowrap">25</td><td class="eq-nowrap">300</td><td>Open</td><td class="eq-desc">Field pack (about 50 L); over a suit, chest-, hip- or side-mounted or clipped to a hardpoint or tether</td></tr>
+<tr><th scope="row">Heavy Expedition Frame Pack</th><td class="eq-nowrap">3.5</td><td class="eq-nowrap">45</td><td class="eq-nowrap">800</td><td>Open</td><td class="eq-desc">Internal frame and hip belt (about 80 L); same suit-mounting limits as the rucksack</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="table-5">
+<h2 id="table-5-h">Table 5 · Quick-Access Holsters, Sheaths &amp; Containers</h2>
+<p class="eq-aisle-intro">Holsters, sheaths and pouches for the 8 quick-access locations.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 5 · Quick-Access Holsters, Sheaths &amp; Containers">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Size Class</th>
+<th scope="col">Slot / Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Sidearm Holster</th><td>Small Quick-Access Item</td><td>1 Limb slot, or 1 of 2 in a Chest/Waist slot</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">80</td><td>Open</td><td class="eq-desc">Belt or thigh holster for a pistol-form sidearm</td></tr>
+<tr><th scope="row">Concealed Holster</th><td>Small Quick-Access Item</td><td>1 of 2 in a Waist slot, worn under clothing</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">120</td><td>Open</td><td class="eq-desc">Low-profile inside-waistband holster</td></tr>
+<tr><th scope="row">Two-Point Weapon Sling</th><td>Worn carry (outside the 8 slots)</td><td>Slung across the body; uses no slot</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">100</td><td>Open</td><td class="eq-desc">Keeps a carbine or rifle on the body, ready to shoulder</td></tr>
+<tr><th scope="row">Blade Sheath</th><td>Small Quick-Access Item</td><td>1 Limb slot, or 1 of 2 in a Chest/Waist slot</td><td class="eq-nowrap">0.15</td><td class="eq-nowrap">40</td><td>Open</td><td class="eq-desc">Sheath for a knife or blade</td></tr>
+<tr><th scope="row">Small Quick-Access Pouch</th><td>Small Container</td><td>1 Limb slot</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">30</td><td>Open</td><td class="eq-desc">Holds small items such as a flare, med-patch or compact comms handset</td></tr>
+<tr><th scope="row">Mag / Power-Cell Pouch</th><td>Medium Container</td><td>1 Chest or Waist slot</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">30</td><td>Open</td><td class="eq-desc">Holds 2 magazines or power cells</td></tr>
+<tr><th scope="row">Med / Patch Pouch</th><td>Small Container</td><td>1 Limb slot</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">30</td><td>Open</td><td class="eq-desc">Holds a Personal Pocket Kit or slap patches</td></tr>
+<tr><th scope="row">Utility / Canister Carrier</th><td>Medium Container</td><td>1 Chest or Waist slot</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">60</td><td>Open</td><td class="eq-desc">Holds a canister, tool or small utility items</td></tr>
+</tbody></table></div>
+<p class="eq-see">Self-contained field kits (Med Pack / Crewpack and similar cased kits up to 3 kg) mount as Medium containers with no pouch; see the Size Classes above.</p>
+</section>
+
+<section class="eq-items" id="table-6">
+<h2 id="table-6-h">Table 6 · Slower-Access Carry</h2>
+<p class="eq-aisle-intro">Waist pouches and shoulder satchels for items that do not need to be reached in a hurry.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 6 · Slower-Access Carry">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Limit</th>
+<th scope="col">Slot / Size</th>
+<th scope="col" class="attr-col-num">Dry Weight (kg)</th>
+<th scope="col" class="attr-col-num">Capacity (kg)</th>
+<th scope="col" class="attr-col-num">Price (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Waist Pouch</th><td>Max 2</td><td>1 Waist slot, as a Medium container</td><td class="eq-nowrap">0.25</td><td class="eq-nowrap">3</td><td class="eq-nowrap">50</td><td>Open</td><td class="eq-desc">Belt pouch for slower-access items; 2 phases to retrieve a specific item</td></tr>
+<tr><th scope="row">Shoulder Satchel</th><td>Max 2</td><td>Cross-body, outside the 8 slots</td><td class="eq-nowrap">0.7</td><td class="eq-nowrap">8</td><td class="eq-nowrap">120</td><td>Open</td><td class="eq-desc">Sling satchel; 2 phases to retrieve a specific item; needs closure in zero-g</td></tr>
+</tbody></table></div>
+</section>
+
+
+<h2 id="example">Example: Nadia Okafor on the Docking Ring</h2>
+<div class="eq-example">
+<p><strong>Nadia Okafor</strong>, STR 50: Normal Load <strong>25 kg</strong>, Heavy Load up to <strong>50 kg</strong>. She is a station security contractor on a docking ring, wearing Rugged Utility Workwear, a Patrol Kinetic Vest and a Load-Bearing Harness.</p>
+</div>
+<h4>Her 8 Quick-Access Locations</h4>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Nadia Okafor's quick-access locations">
+<thead><tr><th scope="col">Location</th><th scope="col">Contents</th><th scope="col" class="attr-col-num">kg</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chest 1</th><td>Med Pack / Crewpack 1.5 kg, a self-contained Medium field kit clipped straight to the slot</td><td class="attr-col-num">1.5</td></tr>
+<tr><th scope="row">Chest 2</th><td>Mag / Power-Cell Pouch 0.1 kg + Weapon Power Cell 1 kg</td><td class="attr-col-num">1.1</td></tr>
+<tr><th scope="row">Waist 1</th><td>Waist Pouch 0.25 kg + Personal Pocket Kit 0.3 kg</td><td class="attr-col-num">0.55</td></tr>
+<tr><th scope="row">Waist 2</th><td>Sidearm Holster 0.3 kg (sidearm's own weight not included; see note)</td><td class="attr-col-num">0.3</td></tr>
+<tr><th scope="row">Right arm</th><td>Med / Patch Pouch 0.1 kg</td><td class="attr-col-num">0.1</td></tr>
+<tr><th scope="row">Left arm</th><td>Small Quick-Access Pouch 0.1 kg</td><td class="attr-col-num">0.1</td></tr>
+<tr><th scope="row">Right leg</th><td>Limb Strap Kit 0.2 kg + Blade Sheath 0.15 kg (blade's own weight not included; see note)</td><td class="attr-col-num">0.35</td></tr>
+<tr><th scope="row">Left leg</th><td>Empty</td><td class="attr-col-num">0</td></tr>
+</tbody></table></div>
+
+<h4>1. Carried Weight</h4>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Nadia Okafor's carried weight">
+<thead><tr><th scope="col">Item</th><th scope="col" class="attr-col-num">kg</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rugged Utility Workwear</th><td class="attr-col-num">2.5</td></tr>
+<tr><th scope="row">Patrol Kinetic Vest (2/0, 1 HP)</th><td class="attr-col-num">7</td></tr>
+<tr><th scope="row">Load-Bearing Harness (2 HP)</th><td class="attr-col-num">1.2</td></tr>
+<tr><th scope="row">Quick-access contents (table above)</th><td class="attr-col-num">4</td></tr>
+<tr><th scope="row">Shoulder Satchel 0.7 kg dry + 4 kg cargo</th><td class="attr-col-num">4.7</td></tr>
+<tr><th scope="row">Light Daypack 0.6 kg dry + 5 kg cargo</th><td class="attr-col-num">5.6</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td class="attr-col-num"><strong>25.0</strong></td></tr>
+</tbody></table></div>
+<p>25.0 kg is exactly her Normal Load of 25 kg, so she has no load penalty. One more kilogram would put her into Heavy Load.</p>
+<p class="eq-see"><strong>Note:</strong> the sidearm and blade are not included in this total. Their weapon-only weights are listed on <a href="weapons.html">Weapons</a>; adding them would most likely push Nadia over 25 kg into Heavy Load.</p>
+
+<h4>2. Phase-by-Phase Combat Flow</h4>
+<p>5 phases this round.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Nadia Okafor's combat flow">
+<thead><tr><th scope="col">Phase</th><th scope="col">Action</th><th scope="col">Access cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Draws her sidearm from the Waist 2 holster and fires</td><td>0 extra phases; the draw is part of the attack</td></tr>
+<tr><th scope="row">2</th><td>Opens the Chest 2 Mag / Power-Cell Pouch and takes the Weapon Power Cell</td><td>1 phase</td></tr>
+<tr><th scope="row">3</th><td>Reloads with the cell</td><td>Coil cell swap: 2 phases bare, so this runs through Phase 4</td></tr>
+<tr><th scope="row">4</th><td>Reload completes</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">5</th><td>Reaches into her Shoulder Satchel for a specific item</td><td>2 phases, so this finishes in Phase 1 of the next round</td></tr>
+</tbody></table></div>
+<p>If she needed the Med Pack on Chest 1, opening the kit would cost 1 phase, the same as any Medium container.</p>
+
+<h4>3. Armor Math</h4>
+<ul>
+  <li>A kinetic hit on Nadia meets her Patrol Kinetic Vest: <strong>2 steps</strong> are subtracted from W and from each weapon die, and no die drops below 0. Example: a hit of W 3 with dice 4 and 2 becomes W 1 with dice 2 and 0, for 3 damage.</li>
+  <li>An energy hit meets <strong>0</strong> energy steps, so it takes full effect.</li>
+  <li>A called head shot: she wears no helmet, so the vest's 2 steps do not apply.</li>
+  <li>Stun needle: her vest adds +1 raise.</li>
+  <li>If she later dons a Vacc Suit, the <strong>Patrol Kinetic Vest must come off</strong>. She then uses the suit's armor, and her daypack must respect suit clearance.</li>
+</ul>
+
+<p class="eq-nav-foot">See also: <a href="vacc-suits.html">Vacc Suits</a> — vaccsuits, suit armor, breach wear, Day Skin and respirators; <a href="weapons.html">Weapons</a> — energy, projectile, heavy, launcher, archaic and melee weapons; <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a> — carried gear, kits, electronics, drones, power and medical equipment.</p>
+
+</div>
+
+</article>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("eq-search");
+  var select = document.getElementById("eq-aisle");
+  var count = document.getElementById("eq-count");
+  if (!input || !select) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.eq-items"));
+  var total = document.querySelectorAll("section.eq-items tbody tr").length;
+  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function apply() {
+    var q = norm(input.value);
+    var words = q ? q.split(" ") : [];
+    var aisle = select.value;
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var inAisle = !aisle || sec.id === aisle;
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll("tbody tr"), function (tr) {
+        var text = norm(tr.textContent);
+        var ok = inAisle && words.every(function (w) { return text.indexOf(w) !== -1; });
+        tr.hidden = !ok;
+        if (ok) visible++;
+      });
+      sec.hidden = visible === 0;
+      shown += visible;
+    });
+    if (count) {
+      count.textContent = (q || aisle) ? ("Showing " + shown + " of " + total + " items") : (total + " items");
+    }
+  }
+  input.addEventListener("input", apply);
+  select.addEventListener("change", apply);
+  apply();
+})();
+</script>
+</body>
+</html>

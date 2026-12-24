@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Weapons · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the equipment pages; built on the parsec.css tokens. */
+.eq-page h2[id], .eq-page h3[id], .eq-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.eq-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.eq-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eq-page ul, .eq-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.eq-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.eq-page li > ul { margin: 0.3em 0 0.3em; }
+.eq-page p { line-height: 1.55; }
+.eq-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.eq-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eq-toc ol { margin: 0; padding-left: 1.4em; }
+.eq-toc li { margin: 0 0 3px; }
+.eq-note {
+  margin: 0 0 0.9em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-note p { margin: 0 0 0.5em; }
+.eq-note p:last-child { margin-bottom: 0; }
+.eq-example {
+  margin: 0 0 0.9em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-example p { margin: 0 0 0.55em; }
+.eq-example p:last-child { margin-bottom: 0; }
+.eq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 1.2em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.eq-filter label { font-weight: 700; color: var(--cyan); }
+.eq-filter input[type="search"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter select {
+  max-width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-filter .eq-count { color: var(--muted); font-size: 0.92em; }
+.eq-aisle-intro { color: var(--text); }
+.eq-see { color: var(--muted); font-size: 0.95em; }
+.eq-sub { margin-top: 4px; font-size: 0.93em; color: var(--muted); }
+.eq-table td.eq-desc { min-width: 18rem; }
+.eq-table td.eq-nowrap, .eq-table th.eq-nowrap { white-space: normal; }
+.eq-table td.eq-desc { min-width: 14rem; }
+.eq-table th[scope="row"] { min-width: 7rem; }
+@media (max-width: 720px) { .eq-table td.eq-desc { min-width: 12rem; } }
+.eq-na { color: var(--muted); }
+tr[hidden], section[hidden] { display: none !important; }
+.eq-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+/* Wide weapon tables keep readable columns and scroll sideways inside their wrapper. */
+section.eq-items .eq-table { min-width: 1180px; }
+.eq-family { margin-top: 1.6em; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
+</style>
+</head>
+<body data-root=".." data-page="operations/weapons.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Weapons</span>
+      </nav>
+      <h1 class="page-title">Weapons</h1>
+<article class="attr-page eq-page">
+<p class="eq-lead">Weapons are the energy, projectile, heavy, launcher, archaic and melee arms an Operator buys and carries. This page is the unified weapons catalog, laid out as three families and ten tables. Each manufactured weapon lists a Base Price (the Market tier) and an Upgrade step, so a buyer can spend more for a bonus or spend less for something cheap but less effective. Weights are in kg. Holsters, sheaths, slings and pouches are on <a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a>; carried kits, tools and power cells are on <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a>; suit armor is on <a href="vacc-suits.html">Vacc Suits</a>.</p>
+<div class="eq-note"><p><strong>Reading the tables:</strong> <strong>Weight (kg)</strong> is the weapon as carried, ready to fire: fitted internal cell included, <strong>no</strong> magazine, belt, drum, canister, rocket or steam mag. Magazines, steam mags and external power packs are separate rows. <strong>Base Price (Scrip)</strong> is the Market (+0) price. Every cell is a single value, <strong>—</strong> (not applicable or flat-priced) or <strong>Not sold</strong>.</p></div>
+<nav class="eq-toc" aria-label="On this page">
+  <p class="eq-toc-title">On this page</p>
+  <ol>
+    <li><a href="#s-tiers">Tier Pricing Ladder and the +30 Assist Cap</a></li>
+    <li><a href="#s-forms">Weapon Form Factors</a></li>
+    <li><a href="#s-weight">Weight, Reloads and Carry</a></li>
+    <li><a href="#s-physics">Special Physics and Damage Notes</a></li>
+    <li><a href="#t-1a">Table 1A · Directed-Energy Weapons (20 items)</a></li>
+    <li><a href="#t-1b">Table 1B · Energy Power Cells, Steam Mags &amp; Consumables (8 items)</a></li>
+    <li><a href="#t-1c">Table 1C · Energy Weapon Modules &amp; Hardpoint Upgrades (9 items)</a></li>
+    <li><a href="#t-2a">Table 2A · Pistols, Carbines, Rifles &amp; Less-Lethal (25 items)</a></li>
+    <li><a href="#t-2b">Table 2B · Heavy &amp; Launchers (12 items)</a></li>
+    <li><a href="#t-2c">Table 2C · Archaic Ranged (5 items)</a></li>
+    <li><a href="#t-2d">Table 2D · Magazines, Ammunition, Canisters &amp; Consumables (18 items)</a></li>
+    <li><a href="#t-2e">Table 2E · Projectile Weapon Modules &amp; Sights (5 items)</a></li>
+    <li><a href="#t-3a">Table 3A · Melee Weapons (24 items)</a></li>
+    <li><a href="#t-3b">Table 3B · Melee Modules (3 items)</a></li>
+    <li><a href="#example">Example: Rina Morales Kits Out</a></li>
+  </ol>
+</nav>
+<div class="eq-filter" role="search">
+  <label for="eq-search">Find an item</label>
+  <input type="search" id="eq-search" placeholder="Type a name, discipline or keyword" autocomplete="off">
+  <label for="eq-aisle">Table</label>
+  <select id="eq-aisle">
+      <option value="">All</option>
+      <option value="t-1a">Table 1A · Directed-Energy Weapons</option>
+      <option value="t-1b">Table 1B · Energy Power Cells, Steam Mags &amp; Consumables</option>
+      <option value="t-1c">Table 1C · Energy Weapon Modules &amp; Hardpoint Upgrades</option>
+      <option value="t-2a">Table 2A · Pistols, Carbines, Rifles &amp; Less-Lethal</option>
+      <option value="t-2b">Table 2B · Heavy &amp; Launchers</option>
+      <option value="t-2c">Table 2C · Archaic Ranged</option>
+      <option value="t-2d">Table 2D · Magazines, Ammunition, Canisters &amp; Consumables</option>
+      <option value="t-2e">Table 2E · Projectile Weapon Modules &amp; Sights</option>
+      <option value="t-3a">Table 3A · Melee Weapons</option>
+      <option value="t-3b">Table 3B · Melee Modules</option>
+  </select>
+  <span class="eq-count" id="eq-count" aria-live="polite"></span>
+</div>
+
+<div class="attr-prose attr-prose--single">
+
+<h2 id="s-tiers">Tier Pricing Ladder and the +30 Assist Cap</h2>
+<p>Every manufactured weapon uses the same tier ladder, worked from its Base price and Upgrade step:</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Weapon tier pricing ladder">
+<thead><tr><th scope="col">Tier</th><th scope="col" class="attr-col-num">Assist to the attack</th><th scope="col">Price (Scrip)</th><th scope="col">Where listed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cheap / Improvised</th><td class="attr-col-num">−10</td><td>Base − Upgrade</td><td>Worked from the base row</td></tr>
+<tr><th scope="row">Market</th><td class="attr-col-num">+0</td><td>Base = <strong>Base Price (Scrip)</strong></td><td>The base row</td></tr>
+<tr><th scope="row">Line</th><td class="attr-col-num">+10</td><td>Base + Upgrade</td><td>Worked from the base row</td></tr>
+<tr><th scope="row">Premium</th><td class="attr-col-num">+20</td><td>Base + 2 × Upgrade</td><td>Worked from the base row</td></tr>
+<tr><th scope="row">Elite</th><td class="attr-col-num">+30</td><td>Its own listed price</td><td>Separate <strong>… (Elite)</strong> row right after the base row, Upgrade <strong>—</strong>, Military availability</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>Flat-priced rows</strong> (Upgrade <strong>—</strong>, no Elite row): ammunition, magazines, canisters, power cells and other consumables; energy and projectile modules and sights; melee modules; archaic weapons; and the status showpieces <strong>Duelist</strong> and <strong>Courtier</strong>. The military-issue <strong>Lunar Pattern</strong> and corporate <strong>Breaker-C</strong> carbines are also flat-priced.</li>
+  <li><strong>Forge Blade:</strong> Crimson Guard issue, <strong>Not sold</strong>, no ladder.</li>
+  <li><strong>Weapon tier and the +30 Assist cap:</strong> aiming's +10 and the weapon's tier both count, together, under the +30 cap. A Line weapon (+10) with Aim (+10) gives +20; a Premium weapon (+20) with Aim gives +30; an Elite weapon (+30) with Aim would reach +40 and is capped at +30, so aiming adds nothing more. A Cheap weapon (−10) penalizes the roll; the penalty is not an Assist.</li>
+  <li><strong>Feints:</strong> when a ranged feint Assist and the weapon-tier Assist both apply, the shooter takes the better of the two, not the sum, and the feint Assist applies to the next shot only.</li>
+  <li><strong>Melee:</strong> a melee weapon's gear tier counts as an Assist to the attack, on the same ladder.</li>
+  <li><strong>Paid extra hardpoint:</strong> any ranged weapon may buy at most +1 extra hardpoint, at +25% of its base price. The Elite row's price already stands for a top-grade weapon; the paid extra hardpoint is a separate purchase.</li>
+  <li><strong>Legality:</strong> Open, Licensed, Restricted and Illegal are kept, and legal standards are not uniform across Sol; the listed tier is a baseline and the Administrator decides by location. "Military" in a Legality cell means military or service issue or contract. Elite rows carry Military availability.</li>
+</ul>
+
+<h2 id="s-forms">Weapon Form Factors</h2>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Weapon form factors">
+<thead><tr><th scope="col">Form factor</th><th scope="col">Range modifier to the attack roll</th><th scope="col">Damage</th><th scope="col" class="attr-col-num">Hardpoints</th><th scope="col">Concealability</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pistol</th><td><strong>+10</strong> at Band 1; <strong>−10</strong> at Bands 4 and 5; Bands 2 and 3: 0</td><td>d6, W+0</td><td class="attr-col-num"><strong>1</strong></td><td>Easiest</td></tr>
+<tr><th scope="row">Carbine</th><td>0 in every band</td><td>d8, W+0</td><td class="attr-col-num"><strong>2</strong></td><td>Moderate</td></tr>
+<tr><th scope="row">Rifle</th><td><strong>−10</strong> at Band 1; <strong>+10</strong> at Bands 4 and 5; Bands 2 and 3: 0</td><td>d8, W+1</td><td class="attr-col-num"><strong>3</strong></td><td>Hard</td></tr>
+<tr><th scope="row">Heavy</th><td>Standard Heavy range rules; no form-factor modifier</td><td>d10, W+2</td><td class="attr-col-num"><strong>4</strong></td><td>Cannot be concealed on one's person</td></tr>
+</tbody></table></div>
+<ul>
+  <li>The range modifiers apply on top of the band DC (DC 40/55/70/85/100); they do not change the DC or the rank requirements (Band 3 needs 2 ranks, Band 4 needs 4, Band 5 needs 6).</li>
+  <li>Any form factor may buy at most <strong>+1 extra hardpoint at +25%</strong> of its base price.</li>
+  <li><strong>Launchers and archaic weapons:</strong> the form factors above are Pistol, Carbine, Rifle and Heavy. Launchers keep their catalog hardpoints and the Launcher reload of 4 phases. Archaic weapons are mapped by size: sling and bow as light (d6, W+0), crossbow as carbine-sized (d8, W+0), black-powder smoothbore as carbine-sized (d8, W+0), black-powder rifle as rifle (d8, W+1).</li>
+  <li><strong>Less-lethal ranged weapons:</strong> the Hush needler and the Snap stun pistols are Pistol form. Stun is a lock, not damage; stun probes and sleep needlers fail against any sealed suit.</li>
+</ul>
+
+<h2 id="s-weight">Weight, Reloads and Carry</h2>
+<p><strong>Weight convention:</strong> <strong>Weight (kg)</strong> is the weapon alone, ready to fire, with its fitted internal cell. A loaded weapon weighs the weapon plus its loaded magazine, steam mag or canister. External packs (Backpack Laser Power Cell, Heavy Laser Power Pack, Rattlebrace Cell Pack) are carried separately.</p>
+
+<h4>Reloads</h4>
+<p>A bare-handed reload is 2 phases, or 4 for Launcher and Heavy. Pressurized suit gloves use the gloved times below.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Reload phases">
+<thead><tr><th scope="col">Reload</th><th scope="col" class="attr-col-num">Bare hands (phases)</th><th scope="col" class="attr-col-num">Pressurized gloves (phases)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Magazine swap (powder, coil, gyrojet, shotgun)</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Needler magazine (Hush)</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Stun-probe cartridge (Snap, Snap Wireless)</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Weapon cell swap (1 kg)</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Steam mag swap (laser)</th><td class="attr-col-num">2</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Crossbow, lever / goat's-foot</th><td class="attr-col-num">2</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Black-powder muzzle-load</th><td class="attr-col-num">4</td><td class="attr-col-num">7</td></tr>
+<tr><th scope="row">Grenade launcher, per round</th><td class="attr-col-num">4</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Grenade launcher drum</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Gyrojet tube, per rocket</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Heavy coilgun belt or drum</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Laser backpack cell swap</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Heavy laser cell + heat pack</th><td class="attr-col-num">7</td><td class="attr-col-num">10</td></tr>
+<tr><th scope="row">Bow: nock and draw</th><td class="attr-col-num">Part of the shot</td><td class="attr-col-num">Part of the shot</td></tr>
+</tbody></table></div>
+<ul>
+  <li>A bow has no separate reload: nocking is part of the snap shot (1 phase) or aimed shot (2 phases). The sling's whirl is likewise part of the throw.</li>
+  <li>A reload over 5 phases is a multi-phase action and can cross a round boundary.</li>
+</ul>
+
+<h4>Carry and Quick-Access Draw Timing</h4>
+<p>Weapons and ammunition mount on the 8 quick-access locations described on <a href="clothing-armor-and-accessories.html#s-carry">Clothing, Armor &amp; Accessories</a>.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Carry and quick-access draw timing">
+<thead><tr><th scope="col">Carry / QA Size (tables)</th><th scope="col">Where it goes</th><th scope="col">Extra phases to draw or retrieve</th></tr></thead>
+<tbody>
+<tr><th scope="row">Small QA Item</th><td>1 Limb slot, or 1 of 2 in a Chest/Waist slot (holstered sidearm, sheathed blade, single magazine, cell or cartridge)</td><td><strong>0</strong> bare in its slot</td></tr>
+<tr><th scope="row">Medium Container</th><td>1 Chest or Waist slot (Mag / Power-Cell Pouch holding 2 magazines or cells; a 6-round drum or canister in a Utility / Canister Carrier)</td><td><strong>1</strong> to open and retrieve</td></tr>
+<tr><th scope="row">Two-Point Sling</th><td>Carbine or rifle slung across the body, outside the 8 slots</td><td><strong>0</strong> (worn ready, like a bare quick-access item)</td></tr>
+<tr><th scope="row">Two-Handed / Slung</th><td>Heavy weapons, launchers, bows, long blades and chains carried in hand or on a sling, outside the 8 slots</td><td><strong>0</strong> if in hand or slung</td></tr>
+<tr><th scope="row">Backpack / Hardpoint</th><td>External power packs, heavy belts and drums on a pack or suit hardpoint</td><td><strong>3</strong> from a Backpack (or 1 to drop + 2 to retrieve)</td></tr>
+<tr><th scope="row">Waist Pouch or Shoulder Satchel</th><td>Slower-access carry</td><td><strong>2</strong></td></tr>
+</tbody></table></div>
+<ul>
+  <li>Quick-access holsters, sheaths and pouches occupy their body-location slot without spending clothing's 1 or 2 hardpoints. Gloved reload rules still apply after the draw.</li>
+  <li><strong>STR load:</strong> weapons, ammunition and packs count toward carried mass. Normal Load is STR ÷ 2 kg; Heavy Load up to STR kg gives −10 to Athletics and AGI/DEX movement and −1 combat step; Max Lift/Drag is STR × 2 kg. See <a href="gizmos-and-gadgets.html#carry">Gizmos &amp; Gadgets</a>.</li>
+</ul>
+
+<h2 id="s-physics">Special Physics and Damage Notes</h2>
+<ul>
+  <li><strong>Lasers, steam mags and pulse bursts:</strong> heat is tracked by the steam mag: Glint 6 shots, Laser Carbine 9, Brazier 12, Furnace 20. A burst of laser pulses is one burst roll, and each pulse uses 1 steam-mag shot. A steam mag vents a visible plume. Lasers have essentially zero recoil.</li>
+  <li><strong>Vacuum:</strong> only Band 5 of a laser stretches, to its vacuum maximum. Microwave and EMP Band 5 do not stretch. Coil rifle and heavy coilgun slugs also fly farther without drag.</li>
+  <li><strong>Handheld EMP:</strong> EMP uses Ranged Combat (Energy); EMP Pistol bands end 2/5/8/10 m. A suit hit by EMP shuts down and restarts after 1d6 rounds; heating, comms and servos go out and powered suits lock; air reserve holds; hardened gear ignores EMP. See <a href="vacc-suits.html#s-emp">Vacc Suits</a>.</li>
+  <li><strong>Microwave:</strong> pain and flinch, superficial burns on unsuited skin after seconds; not a deep-wound weapon. A sealed vacc suit's metallized layers strongly block it; judge microwaves against energy armor steps.</li>
+  <li><strong>Dazzler:</strong> blinds eyes and sensors temporarily; filtered visors defeat it.</li>
+  <li><strong>Doorknocker:</strong> the Doorknocker (breaching coilgun) ignores 1 kinetic armor step, on W and on each die. It does not change energy steps and applies to no other weapon.</li>
+  <li><strong>Armor:</strong> armor subtracts its steps from W and from each die; no die drops below 0; armor is capped at 3. Kinetic and energy steps are separate. A called shot ignores 1 step.</li>
+  <li><strong>Melee armor and suits:</strong> kinetic plate stops blades except at joints, hoses and seals. Any cut to a soft suit is a leak hazard, separate from wound damage. Stun batons, the Stinger and stun modules cannot stun through any sealed suit or insulated gloves; against a suited target a baton hits like a light club and the Stinger like a weak lash. The vibro edge cuts soft suits, foam and composites but not armor or steel. "Molecular edge" is a diamond/ceramic coating: very sharp, chips on hard targets.</li>
+  <li><strong>Recoil in free fall:</strong> an unbraced shooter drifts; bracing (magboots on steel, handhold, tether, suit weapon mount) stops drift. Heavy weapons need bracing in zero-g.</li>
+</ul>
+
+<h2 class="eq-family" id="fam-0">Family 1 · Ranged — Energy</h2>
+<section class="eq-items" id="t-1a">
+<h3 id="t-1a-h">Table 1A · Directed-Energy Weapons</h3>
+<p class="eq-aisle-intro">Lasers, the dazzler, microwave and EMP weapons. Each Elite version is its own row right after the base row.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 1A · Directed-Energy Weapons">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Discipline</th>
+<th scope="col">Damage</th>
+<th scope="col">Range Bands (m)</th>
+<th scope="col">Ammo / Reload</th>
+<th scope="col" class="attr-col-num">HP</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Glint Laser Pistol</th><td>Energy</td><td>Pistol: d6, W+0</td><td>10 / 30 / 60 / 120 / 250; vacuum Band 5 300</td><td>6 shots per steam mag; steam mag 2 bare / 3 gloved</td><td class="eq-nowrap">1 (2 with paid extra)</td><td>Small QA Item</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">40,000</td><td class="eq-nowrap">15,000</td><td>Restricted</td><td class="eq-desc">Laser pistol; steam mag vents a visible plume.</td></tr>
+<tr><th scope="row">Glint Laser Pistol (Elite)</th><td>Energy</td><td>Pistol: d6, W+0</td><td>10 / 30 / 60 / 120 / 250; vacuum Band 5 300</td><td>6 shots per steam mag; steam mag 2 bare / 3 gloved</td><td class="eq-nowrap">1 (2 with paid extra)</td><td>Small QA Item</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">100,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Laser pistol; steam mag vents a visible plume.</td></tr>
+<tr><th scope="row">Laser Carbine</th><td>Energy</td><td>Carbine: d8, W+0</td><td>15 / 50 / 150 / 350 / 700; vacuum Band 5 1,000</td><td>9 shots per steam mag; steam mag 2 bare / 3 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.8</td><td class="eq-nowrap">120,000</td><td class="eq-nowrap">40,000</td><td>Restricted</td><td class="eq-desc">Laser carbine between the Glint and the Brazier.</td></tr>
+<tr><th scope="row">Laser Carbine (Elite)</th><td>Energy</td><td>Carbine: d8, W+0</td><td>15 / 50 / 150 / 350 / 700; vacuum Band 5 1,000</td><td>9 shots per steam mag; steam mag 2 bare / 3 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.8</td><td class="eq-nowrap">280,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Laser carbine between the Glint and the Brazier.</td></tr>
+<tr><th scope="row">Brazier Laser Rifle</th><td>Energy</td><td>Rifle: d8, W+1</td><td>25 / 100 / 400 / 1,000 / 2,000; vacuum Band 5 3,000</td><td>12 shots per steam mag; steam mag 2 bare / 3 gloved; backpack cell 4 bare / 5 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">6.5</td><td class="eq-nowrap">250,000</td><td class="eq-nowrap">80,000</td><td>Restricted / Military</td><td class="eq-desc">Laser rifle powered by the Backpack Laser Power Cell (separate row).</td></tr>
+<tr><th scope="row">Brazier Laser Rifle (Elite)</th><td>Energy</td><td>Rifle: d8, W+1</td><td>25 / 100 / 400 / 1,000 / 2,000; vacuum Band 5 3,000</td><td>12 shots per steam mag; steam mag 2 bare / 3 gloved; backpack cell 4 bare / 5 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">6.5</td><td class="eq-nowrap">550,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Laser rifle powered by the Backpack Laser Power Cell (separate row).</td></tr>
+<tr><th scope="row">Furnace Heavy Laser Projector</th><td>Heavy</td><td>Heavy: d10, W+2</td><td>50 / 150 / 600 / 1,500 / 3,000; vacuum Band 5 5,000</td><td>20 shots per steam mag; steam mag 2 bare / 3 gloved; heavy pack 7 bare / 10 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">20</td><td class="eq-nowrap">600,000</td><td class="eq-nowrap">200,000</td><td>Military</td><td class="eq-desc">Heavy laser; powered by the Heavy Laser Power Pack; brace for Heavy bracing in zero-g.</td></tr>
+<tr><th scope="row">Furnace Heavy Laser Projector (Elite)</th><td>Heavy</td><td>Heavy: d10, W+2</td><td>50 / 150 / 600 / 1,500 / 3,000; vacuum Band 5 5,000</td><td>20 shots per steam mag; steam mag 2 bare / 3 gloved; heavy pack 7 bare / 10 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">20</td><td class="eq-nowrap">1,400,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Heavy laser; powered by the Heavy Laser Power Pack; brace for Heavy bracing in zero-g.</td></tr>
+<tr><th scope="row">Handheld Optical Dazzler</th><td>Energy</td><td>Pistol form; no damage, blinds eyes and sensors</td><td>10 / 30 / 60 / 120 / 250</td><td>Internal cell</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">12,000</td><td class="eq-nowrap">4,000</td><td>Licensed</td><td class="eq-desc">Watt-class laser; filtered visors defeat it.</td></tr>
+<tr><th scope="row">Handheld Optical Dazzler (Elite)</th><td>Energy</td><td>Pistol form; no damage, blinds eyes and sensors</td><td>10 / 30 / 60 / 120 / 250</td><td>Internal cell</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">28,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Watt-class laser; filtered visors defeat it.</td></tr>
+<tr><th scope="row">Microwave Pistol</th><td>Energy</td><td>Pistol: d6, W+0; pain effect</td><td>3 / 10 / 20 / 40 / 70; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">3</td><td class="eq-nowrap">50,000</td><td class="eq-nowrap">15,000</td><td>Restricted</td><td class="eq-desc">Millimeter-wave pain weapon; sealed suits strongly block it.</td></tr>
+<tr><th scope="row">Microwave Pistol (Elite)</th><td>Energy</td><td>Pistol: d6, W+0; pain effect</td><td>3 / 10 / 20 / 40 / 70; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">3</td><td class="eq-nowrap">110,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Millimeter-wave pain weapon; sealed suits strongly block it.</td></tr>
+<tr><th scope="row">Microwave Carbine</th><td>Energy</td><td>Carbine: d8, W+0; pain effect</td><td>5 / 15 / 35 / 70 / 120; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">6</td><td class="eq-nowrap">100,000</td><td class="eq-nowrap">30,000</td><td>Restricted</td><td class="eq-desc">Bulky flat emitter; effect falls with range.</td></tr>
+<tr><th scope="row">Microwave Carbine (Elite)</th><td>Energy</td><td>Carbine: d8, W+0; pain effect</td><td>5 / 15 / 35 / 70 / 120; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">6</td><td class="eq-nowrap">220,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Bulky flat emitter; effect falls with range.</td></tr>
+<tr><th scope="row">Microwave Rifle</th><td>Energy</td><td>Rifle: d8, W+1; pain effect</td><td>8 / 25 / 60 / 120 / 200; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">9</td><td class="eq-nowrap">180,000</td><td class="eq-nowrap">60,000</td><td>Restricted</td><td class="eq-desc">Millimeter-wave pain weapon; weight includes the fitted internal cell.</td></tr>
+<tr><th scope="row">Microwave Rifle (Elite)</th><td>Energy</td><td>Rifle: d8, W+1; pain effect</td><td>8 / 25 / 60 / 120 / 200; no vacuum stretch</td><td>Internal cell; cell swap 2 / 2</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">9</td><td class="eq-nowrap">400,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Millimeter-wave pain weapon; weight includes the fitted internal cell.</td></tr>
+<tr><th scope="row">EMP Pistol</th><td>Energy</td><td>Pistol form; no damage, disables electronics</td><td>2 / 5 / 8 / 10; Band 5 out to 10</td><td>Internal cell, up to 20 shots; cell swap 2 / 2</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">2</td><td class="eq-nowrap">35,000</td><td class="eq-nowrap">10,000</td><td>Restricted</td><td class="eq-desc">Directed pulse; suit shutdown 1d6 rounds.</td></tr>
+<tr><th scope="row">EMP Pistol (Elite)</th><td>Energy</td><td>Pistol form; no damage, disables electronics</td><td>2 / 5 / 8 / 10; Band 5 out to 10</td><td>Internal cell, up to 20 shots; cell swap 2 / 2</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">2</td><td class="eq-nowrap">75,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Directed pulse; suit shutdown 1d6 rounds.</td></tr>
+<tr><th scope="row">EMP Carbine</th><td>Energy</td><td>Carbine form; no damage, disables electronics</td><td>3 / 7 / 12 / 18; Band 5 out to 18</td><td>Internal cell, up to 20 shots; cell swap 2 / 2</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">4</td><td class="eq-nowrap">70,000</td><td class="eq-nowrap">20,000</td><td>Restricted</td><td class="eq-desc">Directed pulse carbine.</td></tr>
+<tr><th scope="row">EMP Carbine (Elite)</th><td>Energy</td><td>Carbine form; no damage, disables electronics</td><td>3 / 7 / 12 / 18; Band 5 out to 18</td><td>Internal cell, up to 20 shots; cell swap 2 / 2</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">4</td><td class="eq-nowrap">150,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Directed pulse carbine.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="t-1b">
+<h3 id="t-1b-h">Table 1B · Energy Power Cells, Steam Mags &amp; Consumables</h3>
+<p class="eq-aisle-intro">Flat-priced power and heat consumables for energy weapons.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 1B · Energy Power Cells, Steam Mags &amp; Consumables">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Fits</th>
+<th scope="col">Contents / Shots</th>
+<th scope="col">Reload (bare / gloved, phases)</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Pistol Steam Mag</th><td>Glint</td><td>6 shots</td><td>2 / 3</td><td>Small QA Item</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">300</td><td><span class="eq-na">—</span></td><td>Follows weapon</td><td class="eq-desc">Heat-sink cartridge; hot when spent; vents a visible plume.</td></tr>
+<tr><th scope="row">Carbine Steam Mag</th><td>Laser Carbine</td><td>9 shots</td><td>2 / 3</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">300</td><td><span class="eq-na">—</span></td><td>Follows weapon</td><td class="eq-desc">Larger heat-sink cartridge for the Laser Carbine.</td></tr>
+<tr><th scope="row">Rifle Steam Mag</th><td>Brazier</td><td>12 shots</td><td>2 / 3</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">300</td><td><span class="eq-na">—</span></td><td>Follows weapon</td><td class="eq-desc">Heat-sink cartridge for the Brazier laser rifle.</td></tr>
+<tr><th scope="row">Heavy Steam Mag</th><td>Furnace</td><td>20 shots</td><td>2 / 3</td><td>Small QA Item</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">300</td><td><span class="eq-na">—</span></td><td>Follows weapon</td><td class="eq-desc">Heat-sink cartridge for the Furnace.</td></tr>
+<tr><th scope="row">Weapon Power Cell</th><td>Coil weapons, general weapon power</td><td>100 coil shots</td><td>2 / 2</td><td>Small QA Item</td><td class="eq-nowrap">1</td><td class="eq-nowrap">1,500</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">One-kilo cell; also in Gizmos and Gadgets, Aisle 4 · Power.</td></tr>
+<tr><th scope="row">Backpack Laser Power Cell</th><td>Brazier</td><td>Up to 140 Brazier shots</td><td>4 / 5</td><td>Backpack / Hardpoint</td><td class="eq-nowrap">5</td><td class="eq-nowrap">12,000</td><td><span class="eq-na">—</span></td><td>Restricted</td><td class="eq-desc">Cell and harness; worn as a backpack.</td></tr>
+<tr><th scope="row">Heavy Laser Power Pack</th><td>Furnace</td><td>Cell plus heat reservoir</td><td>7 / 10</td><td>Backpack / Hardpoint</td><td class="eq-nowrap">16</td><td class="eq-nowrap">40,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Cell and heat pack; military supply item.</td></tr>
+<tr><th scope="row">Suit Power-Tap Cable</th><td>Any laser with a suit</td><td>Draws from the suit battery; 1 h suit endurance per 20 laser shots</td><td><span class="eq-na">—</span></td><td>Small QA Item</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">800</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">Shielded cable with suit hardpoint plug and weapon plug.</td></tr>
+</tbody></table></div>
+<p class="eq-see">The Weapon Power Cell is also listed on <a href="gizmos-and-gadgets.html#aisle-4">Gizmos &amp; Gadgets, Aisle 4 · Power</a>.</p>
+</section>
+
+<section class="eq-items" id="t-1c">
+<h3 id="t-1c-h">Table 1C · Energy Weapon Modules &amp; Hardpoint Upgrades</h3>
+<p class="eq-aisle-intro">Flat-priced modules fitted to weapon hardpoints. The +1 Extra Hardpoint costs +25% of the weapon's base price.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 1C · Energy Weapon Modules &amp; Hardpoint Upgrades">
+<thead><tr>
+<th scope="col">Module</th>
+<th scope="col" class="attr-col-num">Hardpoints</th>
+<th scope="col">Effect</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">+1 Extra Hardpoint</th><td class="eq-nowrap">Adds 1</td><td>At most +1 extra hardpoint per weapon</td><td>Fitted</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">+25% of base price</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Brace / Suit-Mount Link</th><td class="eq-nowrap">1</td><td>Heavy bracing only; lasers have about zero recoil</td><td>Fitted</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">8,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Dazzler Module</th><td class="eq-nowrap">1</td><td>Blinds sensors and unfiltered eyes</td><td>Fitted</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">10,000</td><td><span class="eq-na">—</span></td><td>Licensed</td></tr>
+<tr><th scope="row">EMP Hardening</th><td class="eq-nowrap">0</td><td>Hardened gear ignores EMP</td><td>Fitted</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">16,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Extended Cell</th><td class="eq-nowrap">1</td><td>More shots, or a suit power tap</td><td>Fitted</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">8,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Heat Sink Upgrade</th><td class="eq-nowrap">1</td><td>Longer sustained fire</td><td>Fitted</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">10,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Optical Scope</th><td class="eq-nowrap">1</td><td>Magnified, frost-proofed optics</td><td>Fitted</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">6,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Smart Sight</th><td class="eq-nowrap">1</td><td>HUD aim only with suit HUD and interface and no EMP; else plain sight, no bonus</td><td>Fitted</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">16,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+<tr><th scope="row">Under-Barrel Mount</th><td class="eq-nowrap">1</td><td>Foam, needler, mini-launcher or cutter</td><td>Fitted</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">12,000</td><td><span class="eq-na">—</span></td><td>Follows weapon</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 class="eq-family" id="fam-3">Family 2 · Ranged — Projectile / Kinetic, Heavy, Launcher &amp; Archaic</h2>
+<section class="eq-items" id="t-2a">
+<h3 id="t-2a-h">Table 2A · Pistols, Carbines, Rifles &amp; Less-Lethal</h3>
+<p class="eq-aisle-intro">Powder, coil and gyrojet small arms and less-lethal pistols. Each Elite version is its own row right after the base row.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2A · Pistols, Carbines, Rifles &amp; Less-Lethal">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Discipline</th>
+<th scope="col">Damage</th>
+<th scope="col">Range Bands (m)</th>
+<th scope="col">Ammo / Reload</th>
+<th scope="col" class="attr-col-num">HP</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Deckhand (Powder Pistol)</th><td>Projectile</td><td>Pistol: d6, W+0</td><td>5 / 15 / 30 / 50 / 80</td><td>Pistol magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">800</td><td class="eq-nowrap">300</td><td>Licensed</td><td class="eq-desc">Frangible powder pistol with glove guard.</td></tr>
+<tr><th scope="row">Deckhand (Powder Pistol) (Elite)</th><td>Projectile</td><td>Pistol: d6, W+0</td><td>5 / 15 / 30 / 50 / 80</td><td>Pistol magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">2,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Frangible powder pistol with glove guard.</td></tr>
+<tr><th scope="row">Lockerline Sidearm (Coil Pistol)</th><td>Projectile</td><td>Pistol: d6, W+0</td><td>5 / 15 / 30 / 50 / 80</td><td>Pistol magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">1.1</td><td class="eq-nowrap">3,000</td><td class="eq-nowrap">1,000</td><td>Licensed</td><td class="eq-desc">Coil pistol with DECK/HULL selector.</td></tr>
+<tr><th scope="row">Lockerline Sidearm (Coil Pistol) (Elite)</th><td>Projectile</td><td>Pistol: d6, W+0</td><td>5 / 15 / 30 / 50 / 80</td><td>Pistol magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">1.1</td><td class="eq-nowrap">7,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Coil pistol with DECK/HULL selector.</td></tr>
+<tr><th scope="row">Duelist (Engraved Coil Pistol)</th><td>Projectile</td><td>Pistol: d6, W+0</td><td>5 / 15 / 30 / 50 / 80</td><td>Pistol magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">1.1</td><td class="eq-nowrap">400,000</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Status showpiece; flat price, no ladder.</td></tr>
+<tr><th scope="row">Powder Carbine</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3</td><td class="eq-nowrap">2,500</td><td class="eq-nowrap">1,000</td><td>Licensed</td><td class="eq-desc">Generic modern powder carbine.</td></tr>
+<tr><th scope="row">Powder Carbine (Elite)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3</td><td class="eq-nowrap">6,500</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Generic modern powder carbine.</td></tr>
+<tr><th scope="row">Boarder (Coil Carbine)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">12,000</td><td class="eq-nowrap">4,000</td><td>Licensed</td><td class="eq-desc">Coil carbine with selector.</td></tr>
+<tr><th scope="row">Boarder (Coil Carbine) (Elite)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">28,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Coil carbine with selector.</td></tr>
+<tr><th scope="row">Lunar Pattern (Military Coil Carbine)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.8</td><td class="eq-nowrap">20,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">IPC marine coil carbine with selector and scope; military-issue model, flat price.</td></tr>
+<tr><th scope="row">Breaker-C (Corporate Coil Carbine)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Carbine magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.8</td><td class="eq-nowrap">25,000</td><td><span class="eq-na">—</span></td><td>Military / Corporate</td><td class="eq-desc">Corporate boarding carbine with selector and smart sight; flat price.</td></tr>
+<tr><th scope="row">Kickless (Gyrojet Carbine)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Kickless gyrojet magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.2</td><td class="eq-nowrap">15,000</td><td class="eq-nowrap">5,000</td><td>Restricted</td><td class="eq-desc">Gyrojet carbine; near-zero recoil at launch; the rocket is still accelerating at close range.</td></tr>
+<tr><th scope="row">Kickless (Gyrojet Carbine) (Elite)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>Kickless gyrojet magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.2</td><td class="eq-nowrap">35,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Gyrojet carbine; near-zero recoil at launch; the rocket is still accelerating at close range.</td></tr>
+<tr><th scope="row">Deck Shotgun</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>8-shell pack or 20-round drum; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">3,000</td><td class="eq-nowrap">1,000</td><td>Licensed</td><td class="eq-desc">Shotgun for shipboard and deck fighting; uses carbine range bands.</td></tr>
+<tr><th scope="row">Deck Shotgun (Elite)</th><td>Projectile</td><td>Carbine: d8, W+0</td><td>10 / 40 / 120 / 250 / 400</td><td>8-shell pack or 20-round drum; reload 2 bare / 2 gloved</td><td class="eq-nowrap">2</td><td>Two-Point Sling</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">7,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Shotgun for shipboard and deck fighting; uses carbine range bands.</td></tr>
+<tr><th scope="row">Ironside (Powder Rifle)</th><td>Projectile</td><td>Rifle: d8, W+1</td><td>15 / 75 / 250 / 500 / 800</td><td>Rifle magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">4</td><td class="eq-nowrap">6,000</td><td class="eq-nowrap">2,000</td><td>Licensed (CRC); Restricted elsewhere</td><td class="eq-desc">Powder surface rifle, easy to field-strip.</td></tr>
+<tr><th scope="row">Ironside (Powder Rifle) (Elite)</th><td>Projectile</td><td>Rifle: d8, W+1</td><td>15 / 75 / 250 / 500 / 800</td><td>Rifle magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">4</td><td class="eq-nowrap">14,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Powder surface rifle, easy to field-strip.</td></tr>
+<tr><th scope="row">Longreach (Long Coil Rifle)</th><td>Projectile</td><td>Rifle: d8, W+1</td><td>15 / 100 / 350 / 800 / 1,500</td><td>Rifle magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">6</td><td class="eq-nowrap">60,000</td><td class="eq-nowrap">20,000</td><td>Restricted</td><td class="eq-desc">Long coil rifle with capacitor booster and scope.</td></tr>
+<tr><th scope="row">Longreach (Long Coil Rifle) (Elite)</th><td>Projectile</td><td>Rifle: d8, W+1</td><td>15 / 100 / 350 / 800 / 1,500</td><td>Rifle magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">3</td><td>Two-Point Sling</td><td class="eq-nowrap">6</td><td class="eq-nowrap">140,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Long coil rifle with capacitor booster and scope.</td></tr>
+<tr><th scope="row">Hush (Coil Needler)</th><td>Projectile</td><td>Pistol form; sleep-dope flechettes, no wound damage; fails vs sealed suit</td><td>3 / 8 / 15 / 25 / 40</td><td>Needler magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.7</td><td class="eq-nowrap">2,000</td><td class="eq-nowrap">800</td><td>Open / station-varied</td><td class="eq-desc">Coil needler firing sedative flechettes.</td></tr>
+<tr><th scope="row">Hush (Coil Needler) (Elite)</th><td>Projectile</td><td>Pistol form; sleep-dope flechettes, no wound damage; fails vs sealed suit</td><td>3 / 8 / 15 / 25 / 40</td><td>Needler magazine; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.7</td><td class="eq-nowrap">5,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Coil needler firing sedative flechettes.</td></tr>
+<tr><th scope="row">Snap (Wired Stun Probe Pistol)</th><td>Projectile</td><td>Pistol form; stun lock, no damage; fails vs sealed suit</td><td>2 / 5 / 8; no Bands 4 and 5</td><td>1 stun-probe cartridge; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">1,500</td><td class="eq-nowrap">500</td><td>Licensed</td><td class="eq-desc">Wired probes reach up to 8 m.</td></tr>
+<tr><th scope="row">Snap (Wired Stun Probe Pistol) (Elite)</th><td>Projectile</td><td>Pistol form; stun lock, no damage; fails vs sealed suit</td><td>2 / 5 / 8; no Bands 4 and 5</td><td>1 stun-probe cartridge; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">3,500</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Wired probes reach up to 8 m.</td></tr>
+<tr><th scope="row">Snap Wireless (Stun Probe Pistol)</th><td>Projectile</td><td>Pistol form; stun lock, no damage; fails vs sealed suit</td><td>3 / 6 / 10 / 15; no Band 5</td><td>1 stun-probe cartridge; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">6,000</td><td class="eq-nowrap">2,000</td><td>Licensed</td><td class="eq-desc">Self-powered wireless probes; less reliable than wired.</td></tr>
+<tr><th scope="row">Snap Wireless (Stun Probe Pistol) (Elite)</th><td>Projectile</td><td>Pistol form; stun lock, no damage; fails vs sealed suit</td><td>3 / 6 / 10 / 15; no Band 5</td><td>1 stun-probe cartridge; reload 2 bare / 2 gloved</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">14,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Self-powered wireless probes; less reliable than wired.</td></tr>
+</tbody></table></div>
+<p class="eq-see"><strong>Lunar Pattern</strong> and <strong>Breaker-C</strong> are military and corporate coil carbines at flat catalog prices, not the Boarder's Elite row. The Crimson Guard <strong>Forge Carbine</strong> is issue only and is not sold.</p>
+</section>
+
+<section class="eq-items" id="t-2b">
+<h3 id="t-2b-h">Table 2B · Heavy &amp; Launchers</h3>
+<p class="eq-aisle-intro">Heavy weapons and launchers. Each Elite version is its own row right after the base row.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2B · Heavy &amp; Launchers">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Discipline</th>
+<th scope="col">Damage</th>
+<th scope="col">Range Bands (m)</th>
+<th scope="col">Ammo / Reload</th>
+<th scope="col" class="attr-col-num">HP</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Doorknocker (Heavy Breaching Coilgun)</th><td>Heavy</td><td>Heavy: d10, W+2; ignores 1 kinetic armor step</td><td>25 / 100 / 500 / 1,200 / 2,000</td><td>Breaching-slug magazine; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">8</td><td class="eq-nowrap">90,000</td><td class="eq-nowrap">30,000</td><td>Military / Corporate</td><td class="eq-desc">Breaching coilgun for doors and walls; not a shotgun.</td></tr>
+<tr><th scope="row">Doorknocker (Heavy Breaching Coilgun) (Elite)</th><td>Heavy</td><td>Heavy: d10, W+2; ignores 1 kinetic armor step</td><td>25 / 100 / 500 / 1,200 / 2,000</td><td>Breaching-slug magazine; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">8</td><td class="eq-nowrap">210,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Breaching coilgun for doors and walls; not a shotgun.</td></tr>
+<tr><th scope="row">Rattlebrace (Heavy Support Coilgun)</th><td>Heavy</td><td>Heavy: d10, W+2</td><td>25 / 100 / 500 / 1,200 / 2,000</td><td>Belt or drum; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">14</td><td class="eq-nowrap">180,000</td><td class="eq-nowrap">60,000</td><td>Military</td><td class="eq-desc">Support coilgun; Rattlebrace Cell Pack (6 kg) carried separately.</td></tr>
+<tr><th scope="row">Rattlebrace (Heavy Support Coilgun) (Elite)</th><td>Heavy</td><td>Heavy: d10, W+2</td><td>25 / 100 / 500 / 1,200 / 2,000</td><td>Belt or drum; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">14</td><td class="eq-nowrap">420,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Support coilgun; Rattlebrace Cell Pack (6 kg) carried separately.</td></tr>
+<tr><th scope="row">Gaffer-P (Low-Velocity Coil Grenade Launcher)</th><td>Launcher</td><td>Grenade round effect</td><td>10 / 40 / 120 / 250 / 375</td><td>Single 40 mm round or 6-round drum; reload 4 bare / 2 gloved per round, 4 / 5 drum</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">30,000</td><td class="eq-nowrap">10,000</td><td>Restricted</td><td class="eq-desc">Low-velocity coil grenade launcher; grenades fly straight and bounce in free fall.</td></tr>
+<tr><th scope="row">Gaffer-P (Low-Velocity Coil Grenade Launcher) (Elite)</th><td>Launcher</td><td>Grenade round effect</td><td>10 / 40 / 120 / 250 / 375</td><td>Single 40 mm round or 6-round drum; reload 4 bare / 2 gloved per round, 4 / 5 drum</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">70,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Low-velocity coil grenade launcher; grenades fly straight and bounce in free fall.</td></tr>
+<tr><th scope="row">Thunderhead (Gyrojet Rocket Tube)</th><td>Launcher</td><td>Rocket effect</td><td>20 / 75 / 250 / 500 / 1,000</td><td>1 gyrojet rocket; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">7</td><td class="eq-nowrap">120,000</td><td class="eq-nowrap">40,000</td><td>Military</td><td class="eq-desc">Shoulder rocket tube; wild at very close range (under 20 m); back-blast behind.</td></tr>
+<tr><th scope="row">Thunderhead (Gyrojet Rocket Tube) (Elite)</th><td>Launcher</td><td>Rocket effect</td><td>20 / 75 / 250 / 500 / 1,000</td><td>1 gyrojet rocket; reload 4 bare / 5 gloved</td><td class="eq-nowrap">4</td><td>Two-Handed / Slung</td><td class="eq-nowrap">7</td><td class="eq-nowrap">280,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Shoulder rocket tube; wild at very close range (under 20 m); back-blast behind.</td></tr>
+<tr><th scope="row">Foamer (Foam / Tangle Launcher)</th><td>Launcher</td><td>No wound damage; restraint foam or tangle</td><td>3 / 8 / 15 / 25 / 40</td><td>1 foam canister; reload 4 bare / 5 gloved</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">4.5</td><td class="eq-nowrap">8,000</td><td class="eq-nowrap">3,000</td><td>Licensed</td><td class="eq-desc">Breach foam and tangle launcher; weight empty of canister.</td></tr>
+<tr><th scope="row">Foamer (Foam / Tangle Launcher) (Elite)</th><td>Launcher</td><td>No wound damage; restraint foam or tangle</td><td>3 / 8 / 15 / 25 / 40</td><td>1 foam canister; reload 4 bare / 5 gloved</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">4.5</td><td class="eq-nowrap">20,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Breach foam and tangle launcher; weight empty of canister.</td></tr>
+<tr><th scope="row">Mistcaster (Smoke / Mist / Chaff Launcher)</th><td>Launcher</td><td>No wound damage; mist screen gives −20 to hit through mist</td><td>3 / 8 / 15 / 25 / 40</td><td>1 mist/chaff canister; reload 4 bare / 5 gloved</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">5,000</td><td class="eq-nowrap">2,000</td><td>Licensed</td><td class="eq-desc">Anti-laser mist, smoke and chaff; weight empty of canister.</td></tr>
+<tr><th scope="row">Mistcaster (Smoke / Mist / Chaff Launcher) (Elite)</th><td>Launcher</td><td>No wound damage; mist screen gives −20 to hit through mist</td><td>3 / 8 / 15 / 25 / 40</td><td>1 mist/chaff canister; reload 4 bare / 5 gloved</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3.5</td><td class="eq-nowrap">13,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Anti-laser mist, smoke and chaff; weight empty of canister.</td></tr>
+</tbody></table></div>
+<p class="eq-see"><strong>Doorknocker</strong> is a Heavy breaching coilgun, not a shotgun; the <strong>Deck Shotgun</strong> in Table 2A fills the shotgun role. The Crimson Guard <strong>Forge Hammer</strong> is issue only and is not sold.</p>
+</section>
+
+<section class="eq-items" id="t-2c">
+<h3 id="t-2c-h">Table 2C · Archaic Ranged</h3>
+<p class="eq-aisle-intro">Bows, crossbows, slings and black-powder arms, flat-priced.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2C · Archaic Ranged">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Discipline</th>
+<th scope="col">Damage</th>
+<th scope="col">Range Bands (m)</th>
+<th scope="col">Ammo / Reload</th>
+<th scope="col" class="attr-col-num">HP</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Bow</th><td>Archaic</td><td>Light: d6, W+0</td><td>5 / 20 / 45 / 90 / 180</td><td>1 arrow; nocking is part of the shot</td><td class="eq-nowrap">0</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1</td><td class="eq-nowrap">300</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">Recurve or longbow; quiver carried separately.</td></tr>
+<tr><th scope="row">Crossbow (Lever / Goat's-Foot)</th><td>Archaic</td><td>Carbine-sized: d8, W+0</td><td>5 / 25 / 60 / 120 / 250</td><td>1 bolt; reload 2 bare / 3 gloved</td><td class="eq-nowrap">1</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3</td><td class="eq-nowrap">800</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">Lever or goat's-foot span; the windlass crossbow is not listed (reload of 4 or more phases bare).</td></tr>
+<tr><th scope="row">Sling</th><td>Archaic</td><td>Light: d6, W+0</td><td>5 / 20 / 50 / 100 / 200</td><td>1 stone or slug; whirl is part of the throw</td><td class="eq-nowrap">0</td><td>Small QA Item</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">20</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">Simple sling; hard to aim past 50 m.</td></tr>
+<tr><th scope="row">Black-Powder Smoothbore</th><td>Archaic</td><td>Carbine-sized: d8, W+0</td><td>5 / 25 / 60 / 100 / 150</td><td>Muzzle-loaded; reload 4 bare / 7 gloved</td><td class="eq-nowrap">1</td><td>Two-Point Sling</td><td class="eq-nowrap">4</td><td class="eq-nowrap">600</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Smoothbore muzzle-loader; fires in vacuum (own oxidizer).</td></tr>
+<tr><th scope="row">Black-Powder Rifle</th><td>Archaic</td><td>Rifle: d8, W+1</td><td>10 / 50 / 120 / 250 / 400</td><td>Muzzle-loaded; reload 4 bare / 7 gloved</td><td class="eq-nowrap">1</td><td>Two-Point Sling</td><td class="eq-nowrap">4.5</td><td class="eq-nowrap">1,500</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Rifled muzzle-loader.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="t-2d">
+<h3 id="t-2d-h">Table 2D · Magazines, Ammunition, Canisters &amp; Consumables</h3>
+<p class="eq-aisle-intro">Flat-priced magazines, ammunition, canisters and consumables.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2D · Magazines, Ammunition, Canisters &amp; Consumables">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Fits</th>
+<th scope="col">Contents</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Pistol Magazine, Loaded</th><td>Deckhand, Lockerline, Duelist</td><td>15 rounds</td><td>Small QA Item</td><td class="eq-nowrap">0.25</td><td class="eq-nowrap">30</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Loaded pistol magazine, powder or coil.</td></tr>
+<tr><th scope="row">Carbine / Rifle Magazine, Loaded</th><td>Powder Carbine, Boarder, Lunar Pattern, Breaker-C, Ironside, Longreach</td><td>30 rounds</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">60</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Loaded long-gun magazine.</td></tr>
+<tr><th scope="row">Shotgun Shells, 8-Pack</th><td>Deck Shotgun</td><td>8 shells</td><td>Small QA Item</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">60</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Boxed shells for the Deck Shotgun.</td></tr>
+<tr><th scope="row">Shotgun Drum, Loaded, 20 Rounds</th><td>Deck Shotgun</td><td>20 rounds</td><td>Medium Container</td><td class="eq-nowrap">1.2</td><td class="eq-nowrap">150</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Drum magazine for the Deck Shotgun.</td></tr>
+<tr><th scope="row">Doorknocker Breaching-Slug Magazine, Loaded</th><td>Doorknocker</td><td>6 heavy breaching slugs</td><td>Medium Container</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">200</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Heavy breaching slugs.</td></tr>
+<tr><th scope="row">Kickless Gyrojet Magazine, Loaded</th><td>Kickless</td><td>6 micro-rockets</td><td>Small QA Item</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">600</td><td><span class="eq-na">—</span></td><td>Restricted</td><td class="eq-desc">Loaded gyrojet magazine.</td></tr>
+<tr><th scope="row">Needler Magazine, Loaded</th><td>Hush</td><td>20 sedative flechettes</td><td>Small QA Item</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">150</td><td><span class="eq-na">—</span></td><td>Open / station-varied</td><td class="eq-desc">Sedative drives the price.</td></tr>
+<tr><th scope="row">Stun-Probe Cartridge</th><td>Snap, Snap Wireless</td><td>1 shot: twin probes and gas charge</td><td>Small QA Item</td><td class="eq-nowrap">0.1</td><td class="eq-nowrap">50</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Wired or wireless probes.</td></tr>
+<tr><th scope="row">40 mm Grenade Round</th><td>Gaffer-P</td><td>1 round</td><td>Small QA Item</td><td class="eq-nowrap">0.25</td><td class="eq-nowrap">250</td><td><span class="eq-na">—</span></td><td>Restricted</td><td class="eq-desc">Low-velocity 40 mm round.</td></tr>
+<tr><th scope="row">Gaffer-P Drum, Loaded</th><td>Gaffer-P</td><td>6 rounds</td><td>Medium Container</td><td class="eq-nowrap">1.8</td><td class="eq-nowrap">1,500</td><td><span class="eq-na">—</span></td><td>Restricted</td><td class="eq-desc">Optional drum feed.</td></tr>
+<tr><th scope="row">Gyrojet Rocket</th><td>Thunderhead</td><td>1 rocket</td><td>Medium Container</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">1,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Shoulder-fired rocket.</td></tr>
+<tr><th scope="row">Foam Canister</th><td>Foamer</td><td>1 canister</td><td>Medium Container</td><td class="eq-nowrap">1</td><td class="eq-nowrap">150</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Breach foam or tangle.</td></tr>
+<tr><th scope="row">Mist / Chaff Canister</th><td>Mistcaster</td><td>1 canister</td><td>Medium Container</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">100</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Smoke, mist or chaff.</td></tr>
+<tr><th scope="row">Heavy Coilgun Belt or Drum, Loaded</th><td>Rattlebrace</td><td>100 heavy slugs plus links or drum</td><td>Backpack / Hardpoint</td><td class="eq-nowrap">6</td><td class="eq-nowrap">500</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Belt or drum feed.</td></tr>
+<tr><th scope="row">Rattlebrace Cell Pack</th><td>Rattlebrace</td><td>Cell plus capacitor bank</td><td>Backpack / Hardpoint</td><td class="eq-nowrap">6</td><td class="eq-nowrap">9,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">External power pack, carried separately from the weapon.</td></tr>
+<tr><th scope="row">Deck Loads (100)</th><td>Powder and coil weapons</td><td>Box of 100 frangible rounds or slugs</td><td>Medium Container</td><td class="eq-nowrap">1.5</td><td class="eq-nowrap">100</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Bulk ammunition for reloading magazines.</td></tr>
+<tr><th scope="row">Quiver, 12 Arrows or Bolts</th><td>Bow, Crossbow</td><td>12 arrows or bolts, with quiver</td><td>Two-Point Sling</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">60</td><td><span class="eq-na">—</span></td><td>Open</td><td class="eq-desc">Worn quiver.</td></tr>
+<tr><th scope="row">Black-Powder Pouch and Shot</th><td>Black-powder arms</td><td>20 shots of powder, ball and patch</td><td>Medium Container</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">40</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Powder, ball and patch.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="t-2e">
+<h3 id="t-2e-h">Table 2E · Projectile Weapon Modules &amp; Sights</h3>
+<p class="eq-aisle-intro">Flat-priced modules and sights for projectile weapons.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 2E · Projectile Weapon Modules &amp; Sights">
+<thead><tr>
+<th scope="col">Module</th>
+<th scope="col" class="attr-col-num">Hardpoints</th>
+<th scope="col">Effect</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Optical Scope</th><td class="eq-nowrap">1</td><td>Magnified, frost-proofed optics</td><td>Fitted</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">1,500</td><td><span class="eq-na">—</span></td><td>Open</td></tr>
+<tr><th scope="row">Smart Sight</th><td class="eq-nowrap">1</td><td>HUD aim only with suit HUD and interface and no EMP; else plain sight, no bonus</td><td>Fitted</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">4,000</td><td><span class="eq-na">—</span></td><td>Licensed</td></tr>
+<tr><th scope="row">Zero-G Recoil Brace</th><td class="eq-nowrap">1</td><td>Braces the shooter against recoil drift in free fall; Heavy bracing link</td><td>Fitted</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">1,200</td><td><span class="eq-na">—</span></td><td>Open</td></tr>
+<tr><th scope="row">Suppressor / Flash Hider</th><td class="eq-nowrap">1</td><td>Cuts muzzle flash and report in air; no effect in vacuum</td><td>Fitted</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">800</td><td><span class="eq-na">—</span></td><td>Restricted</td></tr>
+<tr><th scope="row">Underbarrel Rail Mount</th><td class="eq-nowrap">1</td><td>Mounts a grip, light, dazzler or underbarrel launcher</td><td>Fitted</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">600</td><td><span class="eq-na">—</span></td><td>Open</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 class="eq-family" id="fam-8">Family 3 · Melee Weapons</h2>
+<section class="eq-items" id="t-3a">
+<h3 id="t-3a-h">Table 3A · Melee Weapons (Blade, Blunt, Chain, Unarmed &amp; Zero-G)</h3>
+<p class="eq-aisle-intro">Blades, blunt weapons, chains, grip gear and zero-g weapons. Each Elite version is its own row right after the base row.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 3A · Melee Weapons (Blade, Blunt, Chain, Unarmed &amp; Zero-G)">
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Discipline</th>
+<th scope="col">Damage</th>
+<th scope="col">Reach / Notes</th>
+<th scope="col" class="attr-col-num">HP</th>
+<th scope="col">Carry / QA Size</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+<th scope="col">Description</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Deck Knife</th><td>Blade</td><td>d6, W+0</td><td>Short utility knife; stopped by kinetic plate</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">150</td><td class="eq-nowrap">50</td><td>Open</td><td class="eq-desc">Blunt-tipped utility knife.</td></tr>
+<tr><th scope="row">Deck Knife (Elite)</th><td>Blade</td><td>d6, W+0</td><td>Short utility knife; stopped by kinetic plate</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.2</td><td class="eq-nowrap">350</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Blunt-tipped utility knife.</td></tr>
+<tr><th scope="row">Suitcutter (Vibro Rescue Knife)</th><td>Blade</td><td>d6, W+0</td><td>Vibro edge cuts soft suits, foam and composites, not armor or steel</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">2,500</td><td class="eq-nowrap">1,000</td><td>Licensed</td><td class="eq-desc">Vibro rescue knife with driver and small cell.</td></tr>
+<tr><th scope="row">Suitcutter (Vibro Rescue Knife) (Elite)</th><td>Blade</td><td>d6, W+0</td><td>Vibro edge cuts soft suits, foam and composites, not armor or steel</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">6,500</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Vibro rescue knife with driver and small cell.</td></tr>
+<tr><th scope="row">Boarding Knife</th><td>Blade</td><td>d6, W+0</td><td>Fighting knife with tether; aims at joints and seals</td><td class="eq-nowrap">2</td><td>Small QA Item</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">5,000</td><td class="eq-nowrap">2,000</td><td>Restricted / Military</td><td class="eq-desc">Molecular-edge (diamond/ceramic coating) fighting knife.</td></tr>
+<tr><th scope="row">Boarding Knife (Elite)</th><td>Blade</td><td>d6, W+0</td><td>Fighting knife with tether; aims at joints and seals</td><td class="eq-nowrap">2</td><td>Small QA Item</td><td class="eq-nowrap">0.4</td><td class="eq-nowrap">13,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Molecular-edge (diamond/ceramic coating) fighting knife.</td></tr>
+<tr><th scope="row">Forge Blade</th><td>Blade</td><td>d8, W+1</td><td>Crimson Guard short blade, one hand</td><td class="eq-nowrap">2</td><td>Small QA Item</td><td class="eq-nowrap">0.8</td><td class="eq-nowrap">Not sold</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Crimson Guard issue only; not sold.</td></tr>
+<tr><th scope="row">Courtier (Dress Sword)</th><td>Blade</td><td>d8, W+1</td><td>Long blade, more reach; awkward in narrow spine corridors and free fall</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1.2</td><td class="eq-nowrap">300,000</td><td><span class="eq-na">—</span></td><td>Licensed</td><td class="eq-desc">Engraved status showpiece; flat price, no ladder.</td></tr>
+<tr><th scope="row">Spanner</th><td>Blunt</td><td>d8, W+1</td><td>Heavy wrench, swung two-handed or with full arm</td><td class="eq-nowrap">1</td><td>Medium Container</td><td class="eq-nowrap">2</td><td class="eq-nowrap">200</td><td class="eq-nowrap">50</td><td>Open</td><td class="eq-desc">Heavy wrench used as a club.</td></tr>
+<tr><th scope="row">Spanner (Elite)</th><td>Blunt</td><td>d8, W+1</td><td>Heavy wrench, swung two-handed or with full arm</td><td class="eq-nowrap">1</td><td>Medium Container</td><td class="eq-nowrap">2</td><td class="eq-nowrap">400</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Heavy wrench used as a club.</td></tr>
+<tr><th scope="row">Hatchbreaker (Pry Bar)</th><td>Blunt</td><td>d8, W+1</td><td>Pry bar; two hands for full force</td><td class="eq-nowrap">1</td><td>Two-Handed / Slung</td><td class="eq-nowrap">2.5</td><td class="eq-nowrap">600</td><td class="eq-nowrap">200</td><td>Open</td><td class="eq-desc">Breaching pry bar with mag-grip.</td></tr>
+<tr><th scope="row">Hatchbreaker (Pry Bar) (Elite)</th><td>Blunt</td><td>d8, W+1</td><td>Pry bar; two hands for full force</td><td class="eq-nowrap">1</td><td>Two-Handed / Slung</td><td class="eq-nowrap">2.5</td><td class="eq-nowrap">1,400</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Breaching pry bar with mag-grip.</td></tr>
+<tr><th scope="row">Peacekeeper (Stun Baton)</th><td>Blunt</td><td>d6, W+0; stun lock vs unsuited targets</td><td>No stun through a sealed suit; vs suits a light club</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">1,200</td><td class="eq-nowrap">400</td><td>Licensed</td><td class="eq-desc">Stun baton with built-in stun module and cell.</td></tr>
+<tr><th scope="row">Peacekeeper (Stun Baton) (Elite)</th><td>Blunt</td><td>d6, W+0; stun lock vs unsuited targets</td><td>No stun through a sealed suit; vs suits a light club</td><td class="eq-nowrap">1</td><td>Small QA Item</td><td class="eq-nowrap">0.6</td><td class="eq-nowrap">2,800</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Stun baton with built-in stun module and cell.</td></tr>
+<tr><th scope="row">Warden (Premium Stun Baton)</th><td>Blunt</td><td>d6, W+0; stun lock vs unsuited targets</td><td>No stun through a sealed suit; insulated</td><td class="eq-nowrap">2</td><td>Small QA Item</td><td class="eq-nowrap">0.7</td><td class="eq-nowrap">4,000</td><td class="eq-nowrap">1,500</td><td>Licensed</td><td class="eq-desc">Premium insulated stun baton.</td></tr>
+<tr><th scope="row">Warden (Premium Stun Baton) (Elite)</th><td>Blunt</td><td>d6, W+0; stun lock vs unsuited targets</td><td>No stun through a sealed suit; insulated</td><td class="eq-nowrap">2</td><td>Small QA Item</td><td class="eq-nowrap">0.7</td><td class="eq-nowrap">10,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Premium insulated stun baton.</td></tr>
+<tr><th scope="row">Grapple Glove</th><td>Unarmed</td><td>No damage of its own; Unarmed</td><td>Grip aid, not a striking weapon</td><td class="eq-nowrap">1</td><td>Worn (hand)</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">3,000</td><td class="eq-nowrap">1,000</td><td>Open</td><td class="eq-desc">Grip gauntlet; 0.5 kg per glove, a pair is 1 kg.</td></tr>
+<tr><th scope="row">Grapple Glove (Elite)</th><td>Unarmed</td><td>No damage of its own; Unarmed</td><td>Grip aid, not a striking weapon</td><td class="eq-nowrap">1</td><td>Worn (hand)</td><td class="eq-nowrap">0.5</td><td class="eq-nowrap">7,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Grip gauntlet; 0.5 kg per glove, a pair is 1 kg.</td></tr>
+<tr><th scope="row">Cargo Chain</th><td>Chain</td><td>d8, W+1</td><td>Reach weapon; poor in tight corridors; stopped by plate</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3</td><td class="eq-nowrap">300</td><td class="eq-nowrap">100</td><td>Open</td><td class="eq-desc">Tie-down chain about 2 m long.</td></tr>
+<tr><th scope="row">Cargo Chain (Elite)</th><td>Chain</td><td>d8, W+1</td><td>Reach weapon; poor in tight corridors; stopped by plate</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">3</td><td class="eq-nowrap">700</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Tie-down chain about 2 m long.</td></tr>
+<tr><th scope="row">Monkey Line</th><td>Chain / Zero-G</td><td>d6, W+0</td><td>Mainly entangle or trip; low damage</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1</td><td class="eq-nowrap">1,500</td><td class="eq-nowrap">500</td><td>Open</td><td class="eq-desc">Weighted tether line.</td></tr>
+<tr><th scope="row">Monkey Line (Elite)</th><td>Chain / Zero-G</td><td>d6, W+0</td><td>Mainly entangle or trip; low damage</td><td class="eq-nowrap">2</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1</td><td class="eq-nowrap">3,500</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Weighted tether line.</td></tr>
+<tr><th scope="row">Stinger (Shock Whip)</th><td>Chain</td><td>d6, W+0; stun vs unsuited targets</td><td>No stun through a sealed suit; vs suits a weak lash</td><td class="eq-nowrap">3</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1.2</td><td class="eq-nowrap">20,000</td><td class="eq-nowrap">7,000</td><td>Restricted</td><td class="eq-desc">Insulated shock whip with built-in cell.</td></tr>
+<tr><th scope="row">Stinger (Shock Whip) (Elite)</th><td>Chain</td><td>d6, W+0; stun vs unsuited targets</td><td>No stun through a sealed suit; vs suits a weak lash</td><td class="eq-nowrap">3</td><td>Two-Handed / Slung</td><td class="eq-nowrap">1.2</td><td class="eq-nowrap">48,000</td><td><span class="eq-na">—</span></td><td>Military</td><td class="eq-desc">Insulated shock whip with built-in cell.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="eq-items" id="t-3b">
+<h3 id="t-3b-h">Table 3B · Melee Modules</h3>
+<p class="eq-aisle-intro">Flat-priced modules for melee weapons. Modules do not change the weapon's die.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table" aria-label="Table 3B · Melee Modules">
+<thead><tr>
+<th scope="col">Module</th>
+<th scope="col">Fits</th>
+<th scope="col">Effect</th>
+<th scope="col">Physics Limits</th>
+<th scope="col" class="attr-col-num">Weight (kg)</th>
+<th scope="col" class="attr-col-num">Base Price (Scrip)</th>
+<th scope="col" class="attr-col-num">Upgrade (Scrip)</th>
+<th scope="col">Legality</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Stun Module</th><td>Blunt, Chain</td><td>Contact stun lock vs unsuited targets</td><td>Needs a cell, pulse generator and spaced contacts; no stun through a sealed suit or insulated gloves; arc-suppressed head in 30% oxygen air</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">800</td><td><span class="eq-na">—</span></td><td>Licensed</td></tr>
+<tr><th scope="row">Vibro Edge</th><td>Blade</td><td>Ultrasonic cutting of soft targets</td><td>Cuts soft material, suit fabric, foam and composites, not armor or steel; needs a cell; hums</td><td class="eq-nowrap">0.3</td><td class="eq-nowrap">1,500</td><td><span class="eq-na">—</span></td><td>Licensed</td></tr>
+<tr><th scope="row">Molecular Edge</th><td>Blade</td><td>Very sharp edge</td><td>Marketing name for a diamond/ceramic coating; chips on hard targets and is re-coated at shops; monofilament wire is rumor only</td><td class="eq-nowrap">0.05</td><td class="eq-nowrap">1,200</td><td><span class="eq-na">—</span></td><td>Restricted</td></tr>
+</tbody></table></div>
+</section>
+
+
+<h2 id="example">Example: Rina Morales Kits Out</h2>
+<div class="eq-example">
+<p><strong>Rina Morales</strong>, STR 50: Normal Load <strong>25 kg</strong>, Heavy Load up to <strong>50 kg</strong>. She is a shipboard security contractor kitting out for a boarding drill.</p>
+</div>
+
+<h4>1. Tier Pricing Math: Lockerline Sidearm, Base 3,000, Upgrade 1,000</h4>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Lockerline Sidearm tier pricing">
+<thead><tr><th scope="col">Tier</th><th scope="col" class="attr-col-num">Assist</th><th scope="col" class="attr-col-num">Price (Scrip)</th><th scope="col">Math</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cheap / Improvised</th><td class="attr-col-num">−10</td><td class="attr-col-num">2,000</td><td>3,000 − 1,000</td></tr>
+<tr><th scope="row">Market</th><td class="attr-col-num">+0</td><td class="attr-col-num">3,000</td><td>Base</td></tr>
+<tr><th scope="row">Line</th><td class="attr-col-num">+10</td><td class="attr-col-num">4,000</td><td>3,000 + 1,000</td></tr>
+<tr><th scope="row">Premium</th><td class="attr-col-num">+20</td><td class="attr-col-num">5,000</td><td>3,000 + 2 × 1,000</td></tr>
+<tr><th scope="row">Elite</th><td class="attr-col-num">+30</td><td class="attr-col-num">7,000</td><td>Lockerline Sidearm (Elite) row</td></tr>
+</tbody></table></div>
+<p>Rina buys a <strong>Line</strong> Lockerline for 4,000 scrip, a Market Boarder coil carbine for 12,000, and a Market Boarding Knife for 5,000.</p>
+
+<h4>2. Carried Weight</h4>
+<div class="attr-table-wrap">
+<table class="attr-table" aria-label="Rina Morales's weapons and carry weight">
+<thead><tr><th scope="col">Item</th><th scope="col" class="attr-col-num">kg</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lockerline Sidearm (weapon only)</th><td class="attr-col-num">1.1</td></tr>
+<tr><th scope="row">Sidearm Holster (<a href="clothing-armor-and-accessories.html#table-5">Clothing, Armor &amp; Accessories</a>)</th><td class="attr-col-num">0.3</td></tr>
+<tr><th scope="row">2 × Pistol Magazine, Loaded (0.25 each)</th><td class="attr-col-num">0.5</td></tr>
+<tr><th scope="row">Boarder (weapon only)</th><td class="attr-col-num">3.5</td></tr>
+<tr><th scope="row">Two-Point Weapon Sling (<a href="clothing-armor-and-accessories.html#table-5">Clothing, Armor &amp; Accessories</a>)</th><td class="attr-col-num">0.4</td></tr>
+<tr><th scope="row">2 × Carbine Magazine, Loaded (0.5 each)</th><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Boarding Knife</th><td class="attr-col-num">0.4</td></tr>
+<tr><th scope="row">Blade Sheath (<a href="clothing-armor-and-accessories.html#table-5">Clothing, Armor &amp; Accessories</a>)</th><td class="attr-col-num">0.15</td></tr>
+<tr><th scope="row"><strong>Weapons and carry total</strong></th><td class="attr-col-num"><strong>7.35</strong></td></tr>
+</tbody></table></div>
+<p>Added to the example loadout of clothing, vest, harness and packs on <a href="clothing-armor-and-accessories.html#example">Clothing, Armor &amp; Accessories</a> (Nadia Okafor's 25 kg without weapons), Rina would be well into Heavy Load; she drops the packs to stay in Normal Load, or accepts Heavy Load (−10 movement, −1 combat step).</p>
+
+<h4>3. Quick-Access Mounting</h4>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rina Morales's quick-access mounting">
+<thead><tr><th scope="col">Location</th><th scope="col">Contents</th><th scope="col">Draw cost</th></tr></thead>
+<tbody>
+<tr><th scope="row">Waist 1</th><td>Sidearm Holster with Lockerline (Small QA Item) + 1 loaded pistol magazine (Small QA Item)</td><td>0 extra phases</td></tr>
+<tr><th scope="row">Waist 2</th><td>Mag / Power-Cell Pouch (Medium Container) holding the second pistol magazine and a spare</td><td>1 phase</td></tr>
+<tr><th scope="row">Right leg</th><td>Blade Sheath with Boarding Knife (Small QA Item)</td><td>0 extra phases</td></tr>
+<tr><th scope="row">Left leg</th><td>Empty</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Chest 1 and 2</th><td>Empty</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Arms</th><td>Empty</td><td><span class="eq-na">—</span></td></tr>
+<tr><th scope="row">Outside the 8 slots</th><td>Boarder on its Two-Point Sling; 2 carbine magazines in the Shoulder Satchel</td><td>0 slung; 2 phases from the satchel</td></tr>
+</tbody></table></div>
+
+<h4>4. Assist Cap in Combat</h4>
+<div class="eq-example">
+<p>A drill opponent crosses the compartment 35 m away. For the Boarder (carbine bands end 10 / 40 m) that is Band 2, DC 55, and the Carbine form has no range modifier. Rina aims (2 phases, +10). Her Market Boarder is +0, so her Assist total is +10. If she had bought a <strong>Line</strong> Boarder (12,000 + 4,000 = 16,000), the Line tier (+10) and Aim (+10) would count together as <strong>+20</strong>, within the +30 cap. With an <strong>Elite</strong> Boarder (+30) and Aim (+10), the total would be +40, capped at <strong>+30</strong>.</p>
+<p>Rina checks the Line Lockerline in its holster, slaps the loaded magazine home, and lets the Boarder hang on its sling while she draws the pistol in one motion as the hatch cycles. She takes the extra beat to aim, and the better-made pistol steadies her shot.</p>
+</div>
+
+<p class="eq-nav-foot">See also: <a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a> — clothing, standalone armor, holsters, sheaths, slings and carry; <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a> — carried gear, kits, tools and power cells; <a href="vacc-suits.html">Vacc Suits</a> — vaccsuits and suit armor.</p>
+
+</div>
+
+</article>
+
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("eq-search");
+  var select = document.getElementById("eq-aisle");
+  var count = document.getElementById("eq-count");
+  if (!input || !select) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.eq-items"));
+  var total = document.querySelectorAll("section.eq-items tbody tr").length;
+  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function apply() {
+    var q = norm(input.value);
+    var words = q ? q.split(" ") : [];
+    var aisle = select.value;
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var inAisle = !aisle || sec.id === aisle;
+      var visible = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll("tbody tr"), function (tr) {
+        var text = norm(tr.textContent);
+        var ok = inAisle && words.every(function (w) { return text.indexOf(w) !== -1; });
+        tr.hidden = !ok;
+        if (ok) visible++;
+      });
+      sec.hidden = visible === 0;
+      shown += visible;
+    });
+    if (count) {
+      count.textContent = (q || aisle) ? ("Showing " + shown + " of " + total + " items") : (total + " items");
+    }
+  }
+  input.addEventListener("input", apply);
+  select.addEventListener("change", apply);
+  apply();
+})();
+</script>
+</body>
+</html>

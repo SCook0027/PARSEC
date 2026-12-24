@@ -41,6 +41,10 @@
         { href: "operations/close-vehicle-combat.html", label: "Close Vehicle Combat" },
         { href: "operations/ground-vehicle-operations.html", label: "Ground Vehicle Operations" },
         { href: "operations/ground-vehicle-combat.html", label: "Ground Vehicle Combat" },
+        { href: "operations/gizmos-and-gadgets.html", label: "Gizmos & Gadgets" },
+        { href: "operations/vacc-suits.html", label: "Vacc Suits" },
+        { href: "operations/clothing-armor-and-accessories.html", label: "Clothing, Armor & Accessories" },
+        { href: "operations/weapons.html", label: "Weapons" },
         { href: "operations/distant-space-combat.html", label: "Distant Space Combat" },
         { href: "operations/downtime-income.html", label: "Downtime income" }
       ]

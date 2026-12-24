@@ -87,6 +87,7 @@
   border-radius: var(--radius);
 }
 .eq-filter select {
+  max-width: 100%;
   padding: 7px 10px;
   font: inherit;
   color: var(--text);
@@ -138,7 +139,7 @@ tr[hidden], section[hidden] { display: none !important; }
   <ol>
     <li><a href="#s-classes">Suit Classes, Untrained Penalty and Movement</a></li>
     <li><a href="#s-mass">Worn Suit Mass and Carrying Capacity</a></li>
-    <li><a href="#s-armor">Armor: Built-in Suit Features Only</a></li>
+    <li><a href="#s-armor">Armor: Vacc Suit Armor vs. Standalone Personal &amp; Combat Armor</a></li>
     <li><a href="#s-stun">Stun Needle Penetration</a></li>
     <li><a href="#s-leaks">Leaks, Breaches, Patches and Limb Cuffs</a></li>
     <li><a href="#s-emp">EMP</a></li>
@@ -198,9 +199,9 @@ tr[hidden], section[hidden] { display: none !important; }
   <li>Suit masses are listed in kg for the EMP-locked case and for hauling a suit.</li>
 </ul>
 
-<h2 id="s-armor">Armor: Built-in Suit Features Only</h2>
+<h2 id="s-armor">Armor: Vacc Suit Armor vs. Standalone Personal &amp; Combat Armor</h2>
 <ul>
-  <li>Personal armor exists only as <strong>built-in suit features</strong>: the kinetic, energy and heavy kinetic armor features, and the armor built into Tactical Boarding Suits and Crimson Plate. There is <strong>no standalone civilian or unsuited personal armor</strong>, and <strong>clothing is always 0 kinetic / 0 energy</strong>. Cinch weave is a sealing aid with 0 armor.</li>
+  <li><strong>Vacc Suit armor or standalone armor, never both:</strong> Operators use <strong>either</strong> the armor built into a Vacc Suit (the kinetic, energy and heavy kinetic suit features, Tactical Boarding Suits and Crimson Plate listed here) <strong>or</strong> standalone Personal/Combat Armor worn with Clothing (see <a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a>), <strong>never both stacked on top of each other</strong>. <strong>Clothing itself remains always 0 kinetic / 0 energy.</strong> Cinch weave is a sealing aid with 0 armor.</li>
   <li><strong>Armor math:</strong> armor subtracts steps: light 1, plate 2, heavy 3. Kinetic and energy armor use separate steps: a kinetic hit uses the kinetic steps, a laser hit the energy steps. An armor feature stacks on a suit's base armor by taking the <strong>higher</strong> of the two, capped at 3. Armor steps are also subtracted from each weapon die, and no die drops below 0. Weapon class adds steps. A called shot ignores 1 armor step, and the Doorknocker ignores 1 kinetic armor step. A hit where armor drives the result below 0 glances off with no damage. Any hit that does damage after armor makes the suit leak.</li>
   <li><strong>Selective armor:</strong> the kinetic armor feature stops slugs (kinetic); the energy armor feature stops lasers.</li>
 </ul>
@@ -321,7 +322,7 @@ tr[hidden], section[hidden] { display: none !important; }
 
 <section class="eq-items" id="aisle-2">
 <h2 id="aisle-2-h">Aisle 2 · Personal &amp; Combat Armor</h2>
-<p class="eq-aisle-intro">Built-in armor packages and tactical and combat armored suits. Armor exists only as built-in suit features; there is no standalone unsuited personal armor. An armor feature stacks on a suit's base armor by taking the higher of the two, capped at 3. All Tactical Boarding Suits and Crimson Plate are powered. Armor is shown as kinetic steps / energy steps, followed by the raises a stun needle needs to penetrate.</p>
+<p class="eq-aisle-intro">Built-in armor packages and tactical and combat armored suits. Vacc Suit armor never stacks with standalone Personal/Combat Armor worn with Clothing (see <a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a>); an Operator uses either suit armor or standalone armor, never both. An armor feature stacks on a suit's base armor by taking the higher of the two, capped at 3. All Tactical Boarding Suits and Crimson Plate are powered. Armor is shown as kinetic steps / energy steps, followed by the raises a stun needle needs to penetrate.</p>
 <div class="attr-table-wrap attr-table-wrap--wide">
 <table class="attr-table attr-table--wide eq-table" aria-label="Aisle 2 · Personal &amp; Combat Armor">
 <thead><tr><th scope="col">Item</th><th scope="col">Price (Scrip)</th><th scope="col">Weight (kg)</th><th scope="col">Hardpoints</th><th scope="col">Class / Endurance</th><th scope="col">Armor (Kinetic / Energy) &amp; Stun Raises</th><th scope="col">HUD / Interface</th><th scope="col">Description</th><th scope="col">Legality</th></tr></thead>
@@ -414,7 +415,7 @@ tr[hidden], section[hidden] { display: none !important; }
 <p><strong>EMP and dead weight.</strong> A defender sets off an EMP. The Mule-4X shuts down for 1d6 rounds. Its servos lock, and the 135 kg frame is now dead weight on his back: it counts against his STR load, and with STR 60 his Heavy Load is 60 kg, so he is pinned in place until the suit restarts. The Bodyprint is an unpowered soft suit, so its mass never counted against her load, and her air reserve holds through any shutdown. She crawls to her partner, hooks a tether to his frame, and waits for the servos to come back.</p>
 </div>
 
-<p class="eq-nav-foot">See also: <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a> — carried gear, kits, electronics, drones, power, expedition, medical and extraction equipment.</p>
+<p class="eq-nav-foot">See also: <a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a> — clothing, standalone personal and combat armor, holsters, packs and carry; <a href="weapons.html">Weapons</a> — energy, projectile, heavy, launcher, archaic and melee weapons; <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a> — carried gear, kits, electronics, drones, power, expedition, medical and extraction equipment.</p>
 
 </div>
 
