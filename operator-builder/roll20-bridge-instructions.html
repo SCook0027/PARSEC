@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Roll20 Bridge Setup · PARSEC Operator Builder · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+    .cr-jump{margin-top:.2em;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:1em;font-size:13px}
+    .cr-jump .cr-jump-label{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700}
+    .cr-jump a{padding:3px 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg-card);color:var(--cyan);text-decoration:none;font-weight:600}
+    .cr-jump a:hover,.cr-jump a:focus{border-color:var(--cyan);box-shadow:var(--shadow-cyan)}
+    .cr-jump.rb-links{margin-top:.9em;margin-bottom:0}
+    .attr-page h2[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
+    .attr-page .attr-prose a{color:var(--cyan)}
+    .attr-prose h3{margin:.95em 0 .4em;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cyan)}
+
+    /* Join callout */
+    .rb-join{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 1.1em;padding:16px 18px;background:linear-gradient(135deg,#0d1b2e,#10192b);border:1px solid var(--line-strong);border-left:4px solid var(--gold);border-radius:var(--radius);box-shadow:0 0 18px rgba(212,168,75,.12)}
+    .rb-join-text{flex:1 1 20rem;min-width:0}
+    .rb-join-kicker{margin:0 0 4px;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700}
+    .rb-join h2{margin:0 0 6px;font-size:20px;letter-spacing:.06em;color:#f4fbff}
+    .rb-join p{margin:0;line-height:1.5;color:var(--text)}
+    .rb-join .rb-url{display:inline-block;margin-top:6px;padding:3px 8px;background:#070b14;border:1px solid var(--line);border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:14px;color:var(--cyan);overflow-wrap:anywhere;word-break:break-all;user-select:all}
+    .rb-btn{display:inline-block;flex:0 0 auto;padding:12px 22px;border-radius:var(--radius);background:linear-gradient(180deg,#e6bf63,var(--gold));color:#0a0f1a;font-weight:800;font-size:15px;letter-spacing:.04em;text-decoration:none;border:1px solid #f0d28a;box-shadow:0 0 14px rgba(212,168,75,.35)}
+    .rb-btn:hover,.rb-btn:focus{filter:brightness(1.08);box-shadow:0 0 20px rgba(212,168,75,.55)}
+
+    /* Steps */
+    .rb-steps{list-style:none;counter-reset:rbstep;margin:0 0 .8em;padding:0}
+    .rb-steps > li{counter-increment:rbstep;position:relative;margin:0 0 .6em;padding:9px 12px 9px 46px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);line-height:1.55;break-inside:avoid;-webkit-column-break-inside:avoid}
+    .rb-steps > li::before{content:counter(rbstep);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#06121a;background:var(--cyan);box-shadow:var(--shadow-cyan)}
+    .rb-steps > li:last-child{margin-bottom:0}
+    .rb-note{margin:0 0 .8em;padding:9px 12px;background:var(--bg-card);border:1px solid var(--line-strong);border-left:3px solid var(--gold);border-radius:var(--radius);line-height:1.55;break-inside:avoid;-webkit-column-break-inside:avoid}
+    .rb-note strong.rb-lbl{color:var(--gold)}
+    .rb-tip{border-left-color:var(--cyan)}
+    .rb-tip strong.rb-lbl{color:var(--cyan)}
+    code,kbd{font-family:Consolas,"Courier New",monospace;font-size:.92em}
+    code{padding:1px 5px;background:#070b14;border:1px solid var(--line);border-radius:4px;color:#bfefff;overflow-wrap:anywhere}
+    kbd{padding:1px 6px;background:var(--bg-raised);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;color:var(--text);white-space:nowrap}
+    .rb-badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.88em;font-weight:700;white-space:nowrap}
+    .rb-badge.on{color:#7df0a8;background:#0c2a1a;border:1px solid #2f8f55}
+    .rb-badge.off{color:#c9d3e0;background:#1a2233;border:1px solid #3a4a66}
+    .rb-trouble{width:100%}
+    .rb-trouble th[scope=row]{width:30%;white-space:normal}
+    @media (max-width:520px){
+      .rb-btn{width:100%;text-align:center}
+      .rb-trouble th[scope=row]{width:auto}
+    }
+    @media print{
+      @page{size:letter landscape;margin:.4in}
+      *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .site-header .nav-toggle{display:none}
+      .attr-prose:not(.attr-prose--single){column-count:2!important;column-gap:2em!important}
+      .attr-page h2,.attr-page h3{break-after:avoid;page-break-after:avoid}
+      .attr-table tr{break-inside:avoid}
+      .attr-table thead{display:table-header-group}
+      .attr-table-wrap{overflow:visible}
+    }
+  </style>
+</head>
+<body data-root=".." data-page="operator-builder/roll20-bridge-instructions.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>PARSEC Operator Builder</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Roll20 Bridge Setup</span>
+      </nav>
+      <h1 class="page-title">Roll20 Bridge Setup</h1>
+
+      <section class="rb-join" aria-labelledby="join-title">
+        <div class="rb-join-text">
+          <p class="rb-join-kicker">Roll20 PARSEC Game</p>
+          <h2 id="join-title">Join the Roll20 PARSEC Game</h2>
+          <p>Click the button to join, or copy this link into your browser:<br>
+            <a class="rb-url" href="https://app.roll20.net/join/22333823/EKUC4Q" target="_blank" rel="noopener">https://app.roll20.net/join/22333823/EKUC4Q</a></p>
+        </div>
+        <a class="rb-btn" href="https://app.roll20.net/join/22333823/EKUC4Q" target="_blank" rel="noopener">Join the Roll20 PARSEC Game</a>
+      </section>
+
+      <nav class="cr-jump" aria-label="Jump to a section"><span class="cr-jump-label">Jump to</span> <a href="#overview">Quick Overview</a> <a href="#player-setup">Player Setup (Firefox)</a> <a href="#fallback">Zero-Install Fallback</a> <a href="#administrator-setup">Administrator Setup</a> <a href="#troubleshooting">Troubleshooting</a></nav>
+
+      <article class="attr-page">
+        <h2 id="overview">Quick Overview</h2>
+        <div class="attr-prose">
+<p>The standalone <a href="../HTMLV2/parsec-character-sheet.html">PARSEC Operator Sheet</a> can send its rolls straight into the Roll20 PARSEC game. Click a <strong>Roll</strong> button on the sheet, and the roll is made in Roll20 chat for you. The sheet itself stays fast, and Roll20 does the rolling.</p>
+<p>Here is what happens when a roll reaches Roll20:</p>
+<ul>
+<li><strong>Roll20 asks for the DC.</strong> A small Roll20 window pops up asking for the DC, already filled in with <code>55</code>. Change it if needed and click <strong>Submit</strong>.</li>
+<li><strong>Success, Failure and MN are worked out automatically.</strong> Roll20 posts one clean PARSEC card showing whether the roll succeeded or failed, any critical result, and the exact Margin Number (MN).</li>
+<li><strong>Weapon damage is rolled for you.</strong> On a successful weapon hit, the damage dice are rolled automatically and every individual die is listed in the exact order it was rolled, on the same card.</li>
+<li><strong>Initiative updates the Turn Tracker.</strong> An Initiative roll is added to Roll20’s Turn Tracker for your selected token.</li>
+</ul>
+<p>There are two ways to connect:</p>
+<ul>
+<li><strong>Firefox with the PARSEC Roll20 Bridge</strong> — true 1-click rolling. Click <strong>Roll</strong> and the roll goes straight into Roll20 chat. See <a href="#player-setup">Player Setup</a>.</li>
+<li><strong>Any other browser, or Firefox without the bridge</strong> — click <strong>Roll</strong>, then paste into Roll20 chat. Nothing to install. See <a href="#fallback">Zero-Install Fallback</a>.</li>
+</ul>
+<p>Players never need to install or set up anything inside Roll20. The Administrator does the one-time Roll20 setup for the whole game.</p>
+        </div>
+<nav class="cr-jump rb-links" aria-label="Operator Sheet"><span class="cr-jump-label">Operator Sheet</span> <a href="../HTMLV2/parsec-character-sheet.html">Open the PARSEC Operator Sheet</a></nav>
+
+        <h2 id="player-setup">Player Setup (Firefox — 1-Click Rolling)</h2>
+        <div class="attr-prose">
+<p>You will need the <code>parsec-roll20-bridge-firefox.zip</code> file from the Administrator and the Firefox browser. Setup takes about a minute and is only needed once per Firefox session for now (see the note at the end of this section).</p>
+<ol class="rb-steps">
+<li><strong>Unzip the file.</strong> Find <code>parsec-roll20-bridge-firefox.zip</code> in your Downloads folder, right-click it and choose <strong>Extract All…</strong> (on a Mac, double-click it). This makes a folder with the same name.</li>
+<li><strong>Open Firefox’s add-on testing page.</strong> Click the address bar at the top of Firefox (where website addresses normally go), type <code>about:debugging#/runtime/this-firefox</code> and press <kbd>Enter</kbd>.</li>
+<li><strong>Load the bridge.</strong> Click <strong>Load Temporary Add-on…</strong>. A file window opens: go into the folder you unzipped in step 1 and double-click the file named <code>manifest.json</code>. The bridge turns on straight away, and a PARSEC shield icon appears in the Firefox toolbar.</li>
+<li><strong>Only if you open the Operator Sheet from your hard drive:</strong> if you open the sheet as a file saved on your computer instead of from the PARSEC website, Firefox may stop the bridge from reaching it. If the Combat Sheet does not show the green connected badge, type <code>about:addons</code> in the address bar, click <strong>PARSEC Roll20 Bridge</strong>, open its <strong>Permissions</strong> tab, and turn on <strong>Access local files on your computer</strong> if that option is shown. If you open the sheet from the PARSEC website, you can skip this step.</li>
+<li><strong>Check the connection.</strong> Open the <a href="https://app.roll20.net/join/22333823/EKUC4Q" target="_blank" rel="noopener">Roll20 PARSEC game</a> in one tab and your <a href="../HTMLV2/parsec-character-sheet.html">PARSEC Operator Sheet</a> in another. On the sheet’s <strong>2 · Combat Sheet</strong>, look for the green <span class="rb-badge on">Roll20 Bridge: Connected</span> badge. You can also click the PARSEC shield icon in the Firefox toolbar: its window shows whether a Roll20 game tab is connected, and its <strong>Send !parsec help to Roll20</strong> button sends a test message to Roll20 chat.</li>
+</ol>
+<p>Once connected, click any <strong>Roll</strong> button on the Operator Sheet. The roll goes straight into Roll20 chat and Roll20 asks for the DC. No copying or pasting needed.</p>
+<div class="rb-note"><strong class="rb-lbl">Temporary for now:</strong> add-ons loaded this way stay on until Firefox closes, so you would repeat steps 2 and 3 the next time you open Firefox. Once the Administrator has the bridge signed by Mozilla (a free, unlisted signing), players will get a single <code>.xpi</code> file: drag it into Firefox and click <strong>Add</strong> for a permanent, one-click install that survives restarts.</div>
+<div class="rb-note rb-tip"><strong class="rb-lbl">Private:</strong> the bridge only passes rolls between your Operator Sheet tab and your Roll20 tab. Nothing is sent to any outside server.</div>
+        </div>
+
+        <h2 id="fallback">Zero-Install Fallback (Any Browser)</h2>
+        <div class="attr-prose">
+<p>Chrome, Edge, Safari, or Firefox without the bridge all work with nothing to install. Without the bridge, the Combat Sheet shows the <span class="rb-badge off">Clipboard Mode (install Firefox Bridge for 1-click)</span> badge.</p>
+<ol class="rb-steps">
+<li>Click any <strong>Roll</strong> button on the Operator Sheet. The roll command is copied to your clipboard automatically.</li>
+<li>Switch to the Roll20 PARSEC game tab, click in the chat box, and paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> (Windows) or <kbd>Cmd</kbd>+<kbd>V</kbd> (Mac).</li>
+<li>Press <kbd>Enter</kbd>. Roll20 asks for the DC, then posts the result card.</li>
+</ol>
+<p>If the command did not copy, use the <strong>Copy</strong> button in the <strong>Last Roll20 Command</strong> bar on the Combat Sheet, or select the command shown there and copy it yourself.</p>
+        </div>
+
+        <h2 id="administrator-setup">Administrator One-Time Setup (Roll20 Pro)</h2>
+        <div class="attr-prose">
+<p>This is done once by the Administrator. Players never need to touch Roll20 scripts.</p>
+<ol class="rb-steps">
+<li>Open the PARSEC campaign’s details page on Roll20 and go to <strong>Settings → Mod (API) Scripts</strong>.</li>
+<li>Open <code>parsec-rolls.js</code>, select all of its text, and copy it.</li>
+<li>Paste it into the script editor (in a new script, or replacing an older copy of the PARSEC rolls script) and click <strong>Save Script</strong>.</li>
+<li>Check the API console output for the script starting without errors, then type <code>!parsec help</code> in game chat to confirm it answers.</li>
+</ol>
+<p>After that, every player in the game can use the rolls, whether they send them with the Firefox bridge or paste them in.</p>
+        </div>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <div class="attr-table-wrap">
+          <table class="attr-table rb-trouble">
+            <thead>
+              <tr><th scope="col">What you see</th><th scope="col">What to do</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">The Combat Sheet does not show <span class="rb-badge on">Roll20 Bridge: Connected</span></th><td>Make sure the Roll20 PARSEC game is open in a tab in the same Firefox window. If the bridge is not installed, or no Roll20 game tab is open, the sheet switches to clipboard mode and copies the command instead, so you can still paste it into Roll20 chat.</td></tr>
+              <tr><th scope="row">The sheet is opened from your hard drive and will not connect</th><td>Allow local-file access for the bridge: <code>about:addons</code> → <strong>PARSEC Roll20 Bridge</strong> → <strong>Permissions</strong> → <strong>Access local files on your computer</strong>.</td></tr>
+              <tr><th scope="row">The bridge disappeared after restarting Firefox</th><td>Temporary add-ons are removed when Firefox closes. Load it again with steps 2 and 3 of the Player Setup until the permanent signed install is available.</td></tr>
+              <tr><th scope="row">I had a message half-typed in Roll20 chat</th><td>Your unsent chat draft is kept. The bridge sends the roll and then puts your draft back in the chat box.</td></tr>
+              <tr><th scope="row">The DC window</th><td>The DC prompt starts at <code>55</code>. Type the DC you were given, or leave <code>55</code>, and click <strong>Submit</strong>.</td></tr>
+              <tr><th scope="row">Initiative did not appear on the Turn Tracker</th><td>Select your token on the Roll20 map before rolling Initiative, then roll again. With a token selected, the Initiative roll is added to the Turn Tracker (or updated if it is already there).</td></tr>
+              <tr><th scope="row">Roll20 says it does not know the command</th><td>The Administrator’s <code>parsec-rolls.js</code> script may not be saved in the campaign. Let the Administrator know.</td></tr>
+            </tbody>
+          </table>
+        </div>
+<nav class="cr-jump rb-links" aria-label="Related pages"><span class="cr-jump-label">Related</span> <a href="../HTMLV2/parsec-character-sheet.html">PARSEC Operator Sheet</a> <a href="the-workflow.html">The Workflow</a> <a href="../PARSEC%20Main.html">PARSEC Main</a></nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
