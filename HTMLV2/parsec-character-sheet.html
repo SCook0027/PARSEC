@@ -436,6 +436,11 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 .eq-loadouts select { flex: 0 1 220px; min-width: 130px; padding: 4px 8px; font-size: 13px; }
 .eq-loadouts .eq-lo-status { font-size: 12px; color: var(--muted); }
 .eq-loadouts .eq-lo-status.ok { color: var(--ok); }
+.eq-loadouts .eq-lo-sep { flex-basis: 100%; height: 0; }
+.eq-loadouts .eq-lo-mode { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.eq-loadouts .eq-lo-mode select { flex: 0 0 auto; min-width: 0; }
+.eq-loadouts .eq-lo-hint { font-size: 12px; color: var(--muted); }
+.cb-rule .sub.capped { color: var(--warn, #e0a030); font-weight: 600; }
 .eq-mount { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
 .eq-mount label { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 .eq-mount select { width: auto; max-width: 100%; padding: 2px 6px; font-size: 12.5px; }
@@ -601,7 +606,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 
     <div class="card" id="cb-press">
       <h2>Suit Pressurization &amp; Breaches</h2>
-      <p class="note" style="margin-top:-4px">Pressurization is tracked in minutes from the equipped Vacc Suit's tank (R-817). Each open Minor Breach bleeds 10 min per 30 s combat round (small patch vs DC 55). A Major Breach goes flat in 2 combat rounds (big breach patch vs DC 70).</p>
+      <p class="note" style="margin-top:-4px">Pressurization is tracked in minutes from the equipped Vacc Suit's tank. Each open Minor Breach bleeds 10 min per 30 s combat round (small patch vs DC 55). A Major Breach goes flat in 2 combat rounds (big breach patch vs DC 70).</p>
       <div class="cb-press-grid">
         <div class="cb-press-box">
           <span class="k">Pressurization (min)</span>
@@ -641,9 +646,9 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
       <h2>Combat Rules Readouts</h2>
       <p class="note" style="margin-top:-4px">Live values for this Operator from Current stats, equipped armor and skill ranks.</p>
       <div class="cb-rules-grid">
-        <div class="cb-rule" id="cb-rule-dodge"><span class="k">Static Ranged Dodge (R-818)</span><span class="v" id="cb-dodge-v">—</span><span class="sub" id="cb-dodge-sub"></span></div>
-        <div class="cb-rule" id="cb-rule-swaps"><span class="k">Armor Die Swaps (R-820)</span><span class="v" id="cb-swaps-v">—</span><span class="sub" id="cb-swaps-sub"></span></div>
-        <div class="cb-rule" id="cb-rule-gloved"><span class="k">Gloved Dexterity (R-822)</span><span class="v" id="cb-gloved-v">—</span><span class="sub" id="cb-gloved-sub"></span></div>
+        <div class="cb-rule" id="cb-rule-dodge"><span class="k">Static Ranged Dodge</span><span class="v" id="cb-dodge-v">—</span><span class="sub" id="cb-dodge-sub"></span></div>
+        <div class="cb-rule" id="cb-rule-swaps"><span class="k">Armor Die Swaps</span><span class="v" id="cb-swaps-v">—</span><span class="sub" id="cb-swaps-sub"></span></div>
+        <div class="cb-rule" id="cb-rule-gloved"><span class="k">Gloved Dexterity</span><span class="v" id="cb-gloved-v">—</span><span class="sub" id="cb-gloved-sub"></span></div>
       </div>
     </div>
 
@@ -688,6 +693,14 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         <select id="eq-lo-pick" aria-label="Saved loadouts"><option value="">— Saved loadouts —</option></select>
         <button type="button" class="btn small" id="btn-eq-lo-load">Load Loadout</button>
         <button type="button" class="btn small danger edit-only" id="btn-eq-lo-del">Delete</button>
+        <span class="eq-lo-sep" aria-hidden="true"></span>
+        <button type="button" class="btn small edit-only" id="btn-eq-lo-export" title="Download the current full equipment kit as a portable loadout JSON file">Export Loadout JSON</button>
+        <button type="button" class="btn small edit-only" id="btn-eq-lo-import" title="Load a portable loadout JSON file (or a full Operator JSON) onto this Operator">Import Loadout JSON</button>
+        <input type="file" id="eq-lo-file" accept=".json,application/json" hidden aria-hidden="true" tabindex="-1">
+        <label class="eq-lo-mode edit-only" for="eq-lo-mode">On load
+          <select id="eq-lo-mode" aria-label="Loadout load mode"><option value="replace" selected>Replace</option><option value="add">Add</option></select>
+        </label>
+        <span class="eq-lo-hint edit-only">Replace swaps this Operator's gear for the kit; Add keeps current gear and adds the kit. Stats, skills, name and Service Record never change.</span>
         <span class="eq-lo-status" id="eq-lo-status" role="status" aria-live="polite"></span>
       </div>
       <p class="eq-advisory" id="eq-advisory" hidden>Advisory: a Vacc Suit and standalone armor are both equipped. Standalone armor never stacks with Vacc Suit armor; the Operator and the administrator decide which applies.</p>
@@ -2923,7 +2936,10 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
           mountedRef: x.mountedRef && typeof x.mountedRef === "object" ? { section: str(x.mountedRef.section), name: str(x.mountedRef.name), nth: num(x.mountedRef.nth) || 0 } : null
         };
       });
-      out.push({ name: str(l.name).trim(), savedAt: str(l.savedAt), items: items });
+      var entry = { name: str(l.name).trim(), savedAt: str(l.savedAt), items: items };
+      var kit = savedKitFrom(l);
+      if (kit) { entry.fullKit = true; entry.equipment = kit; }
+      out.push(entry);
     });
     return out;
   }
@@ -2976,12 +2992,12 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var list = eqSavedLoadouts();
     var idx = -1;
     list.forEach(function (l, i) { if (l.name.toLowerCase() === name.toLowerCase()) idx = i; });
-    var entry = { name: name, savedAt: new Date().toISOString(), items: snap };
+    var entry = { name: name, savedAt: new Date().toISOString(), items: snap, fullKit: true, equipment: exportEquipmentGroups() };
     if (idx >= 0) list[idx] = entry; else { list.push(entry); idx = list.length - 1; }
     renderLoadoutPicker();
     sel.value = String(idx);
     nameInp.value = "";
-    loStatus("Saved loadout “" + name + "” (" + snap.length + (snap.length === 1 ? " item" : " items") + ").", true);
+    loStatus("Saved loadout “" + name + "” with the full kit (" + snap.length + (snap.length === 1 ? " item" : " items") + ").", true);
     autosave();
   }
   function loadLoadout() {
@@ -2989,6 +3005,11 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var sel = $("#eq-lo-pick");
     var l = sel.value === "" ? null : eqSavedLoadouts()[Number(sel.value)];
     if (!l) { loStatus("Choose a saved loadout to load.", false); return; }
+    if (l.fullKit && l.equipment) {
+      var kitItems = flattenEquipmentGroups(l.equipment);
+      applyKitItems(kitItems, loadoutMode(), l.name, "saved loadout");
+      return;
+    }
     eqEnsureUids(S.equipmentLoadout.items);
     var restored = 0, missing = 0;
     var pairs = [];
@@ -3028,6 +3049,152 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     $("#btn-eq-lo-load").addEventListener("click", loadLoadout);
     $("#btn-eq-lo-del").addEventListener("click", deleteLoadout);
     $("#eq-lo-name").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); saveLoadout(); } });
+    var ex = $("#btn-eq-lo-export"), im = $("#btn-eq-lo-import"), fi = $("#eq-lo-file");
+    if (ex) ex.addEventListener("click", exportLoadoutJSON);
+    if (im && fi) im.addEventListener("click", function () { if (isPlay()) return; fi.value = ""; fi.click(); });
+    if (fi) fi.addEventListener("change", function () {
+      var f = fi.files && fi.files[0];
+      if (!f) return;
+      if (isPlay()) { loStatus("Switch to Edit mode to import a loadout.", false); return; }
+      readFile(f, function (err, obj) {
+        if (err) { loStatus("Import failed: " + err.message + " The equipment was not changed.", false); return; }
+        importLoadoutObject(obj, f.name);
+      });
+    });
+  }
+
+  /* ---------- XO-29: portable loadout JSON (full item kit) ---------- */
+  var LO_SEC_ALIAS = { eqarmor: "armor", eqmods: "mods", eqranged: "ranged", eqmelee: "melee", eqwmods: "wmod", eqwmod: "wmod", eqgizmos: "gizmo", eqgizmo: "gizmo" };
+  function loSectionKey(k) {
+    var s = String(k || "");
+    if (EQ_SECTIONS.some(function (x) { return x.key === s; })) return s;
+    return LO_SEC_ALIAS[s] || "";
+  }
+  function exportEquipmentGroups() {
+    eqEnsureUids(S.equipmentLoadout.items);
+    var out = {};
+    EQ_SECTIONS.forEach(function (s) { out[s.key] = []; });
+    S.equipmentLoadout.items.forEach(function (it) {
+      var c = JSON.parse(JSON.stringify(it));
+      delete c.id; /* runtime row id; regenerated on load */
+      var k = loSectionKey(c.section) || "gizmo";
+      c.section = k;
+      out[k].push(c);
+    });
+    return out;
+  }
+  /* Accepts grouped section arrays, a flat items array, or { items: [...] }. Returns raw item objects or null. */
+  function flattenEquipmentGroups(eq) {
+    if (!eq) return null;
+    if (Array.isArray(eq)) return eq.filter(function (x) { return x && typeof x === "object"; });
+    if (typeof eq !== "object") return null;
+    if (Array.isArray(eq.items)) return eq.items.filter(function (x) { return x && typeof x === "object"; });
+    if (eq.equipmentLoadout) return flattenEquipmentGroups(eq.equipmentLoadout);
+    var out = [], found = false;
+    Object.keys(eq).forEach(function (k) {
+      var sec = loSectionKey(k);
+      if (!sec || !Array.isArray(eq[k])) return;
+      found = true;
+      eq[k].forEach(function (x) {
+        if (!x || typeof x !== "object") return;
+        var c = JSON.parse(JSON.stringify(x));
+        if (!loSectionKey(c.section)) c.section = sec;
+        out.push(c);
+      });
+    });
+    return found ? out : null;
+  }
+  function savedKitFrom(l) {
+    if (!l || typeof l !== "object") return null;
+    var items = null;
+    if (l.equipment) items = flattenEquipmentGroups(l.equipment);
+    if (!items && l.fullKit && Array.isArray(l.kit)) items = flattenEquipmentGroups(l.kit);
+    if (!items) return null;
+    var groups = {};
+    EQ_SECTIONS.forEach(function (s) { groups[s.key] = []; });
+    items.forEach(function (x) { var k = loSectionKey(x.section) || "gizmo"; groups[k].push(x); });
+    return groups;
+  }
+  /* Find a kit inside: parsec-loadout JSON, full Operator JSON, or a bare equipment object. */
+  function extractLoadoutKit(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    var name = typeof obj.name === "string" ? obj.name.trim() : "";
+    var items = null;
+    if (obj.equipment !== undefined) items = flattenEquipmentGroups(obj.equipment);
+    if (!items && obj.equipmentLoadout !== undefined) items = flattenEquipmentGroups(obj.equipmentLoadout);
+    if (!items && Array.isArray(obj)) items = flattenEquipmentGroups(obj);
+    if (!items && obj.type !== "parsec-loadout") items = flattenEquipmentGroups(obj);
+    if (!items) return null;
+    return { name: name, items: items };
+  }
+  function loadoutMode() {
+    var sel = $("#eq-lo-mode");
+    return sel && sel.value === "add" ? "add" : "replace";
+  }
+  function currentLoadoutName() {
+    var typed = String(($("#eq-lo-name") || {}).value || "").trim();
+    if (typed) return typed;
+    var sel = $("#eq-lo-pick");
+    if (sel && sel.value !== "" && eqSavedLoadouts()[Number(sel.value)]) return eqSavedLoadouts()[Number(sel.value)].name;
+    return "";
+  }
+  function applyKitItems(rawItems, mode, name, sourceLabel) {
+    var kit = normalizeLoadout(rawItems).items;
+    var label = name ? "“" + name + "”" : "(unnamed)";
+    if (mode === "add") {
+      var map = {};
+      kit.forEach(function (it) {
+        var old = it.uid;
+        it.uid = eqNewUid();
+        it.id = nextId();
+        if (old && !map[old]) map[old] = it.uid;
+      });
+      kit.forEach(function (it) {
+        if (it.section !== "wmod") { return; }
+        it.mountedOn = it.mountedOn && map[it.mountedOn] ? map[it.mountedOn] : "";
+      });
+      eqEnsureUids(S.equipmentLoadout.items);
+      S.equipmentLoadout.items = S.equipmentLoadout.items.concat(kit);
+    } else {
+      var map2 = {}, seen = {};
+      kit.forEach(function (it) {
+        var old = it.uid;
+        if (!it.uid || seen[it.uid]) it.uid = eqNewUid();
+        seen[it.uid] = true;
+        if (old && !map2[old]) map2[old] = it.uid;
+      });
+      kit.forEach(function (it) {
+        if (it.section !== "wmod") return;
+        it.mountedOn = it.mountedOn && map2[it.mountedOn] ? map2[it.mountedOn] : "";
+      });
+      S.equipmentLoadout.items = kit;
+    }
+    /* Drop mounts that do not point at an owned weapon. */
+    S.equipmentLoadout.items.forEach(function (it) {
+      if (it.section !== "wmod" || !it.mountedOn) return;
+      var tgt = eqFindUid(it.mountedOn);
+      if (!tgt || !eqIsWeapon(tgt)) it.mountedOn = "";
+    });
+    renderEquipmentLists();
+    applyMode();
+    autosave();
+    var n = kit.length;
+    loStatus((mode === "add" ? "Added " : "Replaced equipment with ") + sourceLabel + " " + label + ": " + n + (n === 1 ? " item" : " items") + (mode === "add" ? " added" : "") + ". Stats, skills, name and Service Record unchanged.", true);
+  }
+  function exportLoadoutJSON() {
+    if (isPlay()) return;
+    var name = currentLoadoutName() || "loadout";
+    var out = { type: "parsec-loadout", version: 1, name: name, savedAt: new Date().toISOString(), equipment: exportEquipmentGroups() };
+    var count = 0;
+    Object.keys(out.equipment).forEach(function (k) { count += out.equipment[k].length; });
+    downloadText("parsec-loadout-" + sanitizeName(name) + ".json", JSON.stringify(out, null, 2));
+    loStatus("Exported loadout “" + name + "” (" + count + (count === 1 ? " item" : " items") + ") as parsec-loadout-" + sanitizeName(name) + ".json.", true);
+  }
+  function importLoadoutObject(obj, filename) {
+    var kit = extractLoadoutKit(obj);
+    if (!kit) { loStatus("Import failed: " + (filename || "this file") + " is not a loadout JSON or an Operator JSON with equipment. The equipment was not changed.", false); return; }
+    var name = kit.name || String(filename || "").replace(/\.json$/i, "").replace(/^parsec-loadout-/, "");
+    applyKitItems(kit.items, loadoutMode(), name, obj && obj.type === "parsec-loadout" ? "loadout" : "equipment from");
   }
 
   /* ---------- suit pressurization & breaches (R-817 / R-662) ---------- */
@@ -3144,17 +3311,86 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var c = eqVaccClassOf(suit.name, suit.details);
     return c ? "Vacc Suit (" + c + ")" : "";
   }
+  /* ---------- suit / armor ranged dodge cap ---------- */
+  function dodgeBulkOfSuit(suit) {
+    var c = eqVaccClassOf(suit.name, suit.details);
+    var hay = String(suit.name || "") + " | " + String(suit.details || "").split(";")[0];
+    if (c === "Heavy Duty Exosuit" || c === "Tactical Boarding Suit" || c === "Crimson Plate") return "heavy";
+    if (/Rigid Dive Suit|Tactical Boarding Suit|Tactical Combat Suit|Tactical Recon Suit|Ceremonial Combat Suit|Heavy Duty Exosuit|Crimson Plate|Elite Military Plate/i.test(hay)) return "heavy";
+    return "soft";
+  }
+  function dodgeBulkOfStandalone(it) {
+    if (/Heavy Composite Plate Rig|Heavy Plate/i.test(String(it.name || ""))) return "heavy";
+    if (/Concealed/i.test(String(it.name || ""))) return "none";
+    return "soft";
+  }
+  function dodgeRankBand(rank, trained) {
+    if (!trained) return "untrained";
+    if (rank >= 4) return "4+";
+    if (rank >= 2) return "2–3";
+    return "0–1";
+  }
+  /* Returns { cap: number|null, note: string } ; cap null = no cap. */
+  function dodgeCapInfo() {
+    var eq = S.equipmentLoadout.items.filter(function (it) { return it.equipped; });
+    var suits = eqWornSuits(eq);
+    var bulk = null, skill = "", gear = "";
+    if (suits.length) {
+      /* Most restrictive worn suit decides the bulk tier. */
+      var pick = suits[0];
+      suits.forEach(function (s) { if (dodgeBulkOfSuit(s) === "heavy") pick = s; });
+      bulk = dodgeBulkOfSuit(pick);
+      var disc = eqWornSuitDiscipline(pick);
+      skill = disc;
+      gear = bulk === "heavy" ? "Heavy Suit" : "Soft Suit";
+    } else {
+      var sa = eq.filter(function (it) { return it.section === "armor" && it.standalone && it.kind !== "helmet"; });
+      if (!sa.length) return { cap: null, note: "" };
+      var order = { heavy: 3, soft: 2, none: 1 };
+      var best = sa[0];
+      sa.forEach(function (it) { if (order[dodgeBulkOfStandalone(it)] > order[dodgeBulkOfStandalone(best)]) best = it; });
+      bulk = dodgeBulkOfStandalone(best);
+      if (bulk === "none") return { cap: null, note: "" };
+      skill = "Athletics (Agility)";
+      gear = bulk === "heavy" ? "Heavy Plate" : "Medium Armor";
+    }
+    var stored = skill ? findStored(skill) : null;
+    var rank = stored ? (num(stored.ranks) || 0) : 0;
+    var trained = (skill === "Athletics (Agility)") ? true : (rank >= 1);
+    var band = dodgeRankBand(rank, trained);
+    var table = bulk === "heavy"
+      ? { untrained: 0, "0–1": 10, "2–3": 15, "4+": 20 }
+      : { untrained: 10, "0–1": 20, "2–3": 25, "4+": 30 };
+    var cap = table[band];
+    var note = cap === 0 && bulk === "heavy"
+      ? "No Dodge (untrained heavy suit)"
+      : "Cap +" + cap + " (" + gear + ", " + (trained ? "Rank " + band : "untrained") + ")";
+    return { cap: cap, note: note, bulk: bulk, trained: trained, rank: rank };
+  }
+
   function renderCombatRules() {
     if (!$("#cb-rules")) return;
     var mp = mpOfCurrent("AGI");
+    var dsub = $("#cb-dodge-sub");
+    dsub.classList.remove("capped");
     if (mp == null) {
       $("#cb-dodge-v").textContent = "—";
-      $("#cb-dodge-sub").textContent = "Set AGI on the Operator Sheet · +5 DC if Current AGI MP < 5, else +(2 × Current AGI MP) DC · 1 unspent phase";
+      dsub.textContent = "Set AGI on the Operator Sheet · +5 DC if Current AGI MP < 5, else +(2 × Current AGI MP) DC · 1 unspent phase";
     } else {
-      var bonus = mp < 5 ? 5 : 2 * mp;
+      var base = mp < 5 ? 5 : 2 * mp;
+      var info = dodgeCapInfo();
+      var bonus = info.cap == null ? base : Math.min(base, info.cap);
+      if (info.cap === 0) bonus = 0;
       var zg = Math.max(0, Math.floor(bonus / 2));
-      $("#cb-dodge-v").innerHTML = "+" + bonus + " DC <small>· unbraced zero-g +" + zg + " DC</small>";
-      $("#cb-dodge-sub").textContent = "Current AGI MP " + signed(mp) + " → " + (mp < 5 ? "+5 (Current AGI MP < 5)" : "2 × " + mp) + " · costs 1 unspent phase · Cover or Dodge, not both";
+      $("#cb-dodge-v").innerHTML = "+" + bonus + " DC <small>(+" + zg + " zero-g)</small>";
+      var capped = info.cap != null && bonus < base;
+      var txt = "Current AGI MP " + signed(mp) + " → " + (mp < 5 ? "+5 (Current AGI MP < 5)" : "2 × " + mp);
+      if (capped) txt = info.note + " · uncapped " + txt;
+      else if (info.cap != null) txt += " · " + info.note + " not limiting";
+      else if (info.note) txt += " · " + info.note;
+      txt += " · costs 1 unspent phase · Cover or Dodge, not both";
+      dsub.textContent = txt;
+      if (capped) dsub.classList.add("capped");
     }
     var eq = S.equipmentLoadout.items.filter(function (it) { return it.equipped; });
     var suits = eqWornSuits(eq);
