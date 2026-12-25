@@ -350,6 +350,12 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 .cb-rollbar .r20-lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .cb-rollbar code.r20-cmd { flex: 1 1 320px; min-width: 0; font-family: Consolas, Menlo, monospace; font-size: 12.5px; color: var(--gold); background: #08121f; border: 1px solid var(--line-strong, #2b3d52); border-radius: 4px; padding: 4px 7px; white-space: pre-wrap; word-break: break-all; user-select: all; -webkit-user-select: all; }
 .cb-rollbar .r20-copy { padding: 2px 12px; font-size: 12.5px; }
+.cb-rollbar .r20-bridge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 3px; }
+.r20-bridge-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 10px; border: 1px solid var(--line-strong, #2b3d52); color: var(--muted); background: #08121f; }
+.r20-bridge-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6b7788; }
+.r20-bridge-pill.on { color: var(--ok); border-color: var(--ok); }
+.r20-bridge-pill.on::before { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.toast.ok { border-color: var(--ok); border-left-color: var(--ok); }
 .cb-table { width: 100%; border-collapse: collapse; }
 .cb-table th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
 .cb-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 13px; }
@@ -572,7 +578,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 
   <!-- TAB 2 · COMBAT SHEET -->
   <section class="tabpanel" id="tab-2" role="tabpanel" aria-labelledby="tab-btn-2" data-print-title="Combat Sheet" hidden>
-    <div class="cb-rollbar" id="cb-rollbar" role="status" aria-live="polite" hidden></div>
+    <div class="cb-rollbar" id="cb-rollbar" role="status" aria-live="polite"><div class="r20-bridge-row"><span class="r20-bridge-pill off" id="cb-r20-bridge">Clipboard Mode (install Firefox Bridge for 1-click)</span></div><span class="cap">Roll buttons copy a ready-to-paste Roll20 command. Paste into Roll20 chat; Roll20 asks for the DC when the command runs.</span></div>
 
     <div class="card cb-strip">
       <div class="cb-strip-head">
@@ -908,6 +914,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var t = $("#toast");
     t.textContent = msg;
     t.classList.toggle("error", !!isError);
+    t.classList.remove("ok");
     t.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.hidden = true; }, isError ? 6000 : 3500);
@@ -1895,6 +1902,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
       });
       if (btn.getAttribute("aria-controls") === "tab-6") refreshJsonOut();
+      if (btn.getAttribute("aria-controls") === "tab-2") r20PingBridge();
     }
     tabBtns.forEach(function (b, i) {
       b.addEventListener("click", function () { selectTab(b); });
@@ -2789,20 +2797,97 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var mp = mpOfCurrent("AGI");
     return "!parsec init --who " + r20Who() + " --mod " + (mp == null ? 0 : r20Int(mp));
   }
-  function r20ShowCmd(cmd, what) {
+  /* ---------- Firefox PARSEC Roll20 Bridge: 1-click send into Roll20 chat, clipboard fallback ---------- */
+  var r20BridgeOn = false;
+  var r20LastCmd = null, r20LastWhat = "";
+  var r20AckWaiters = {};
+  var r20SendSeq = 0;
+  var R20_ACK_TIMEOUT = 600;
+  function r20BridgePillHtml() {
+    return "<div class='r20-bridge-row'><span class='r20-bridge-pill " + (r20BridgeOn ? "on" : "off") + "' id='cb-r20-bridge'>" +
+      (r20BridgeOn ? "Roll20 Bridge: Connected" : "Clipboard Mode (install Firefox Bridge for 1-click)") + "</span></div>";
+  }
+  function r20RenderBar() {
     var bar = $("#cb-rollbar");
     if (!bar) return;
-    bar.innerHTML = "<b>" + esc(what) + "</b><div class='r20-row'><span class='r20-lbl'>Last Roll20 Command</span>" +
-      "<code class='r20-cmd' id='cb-r20-cmd'>" + esc(cmd) + "</code>" +
-      "<button type='button' class='btn r20-copy' id='btn-r20-copy'>Copy</button></div>" +
-      "<span class='cap'>Paste into Roll20 chat. Roll20 asks for the DC when the command runs. Needs the PARSEC Rolls API script installed in the campaign.</span>";
+    var html = "";
+    if (r20LastCmd != null) {
+      html += "<b>" + esc(r20LastWhat) + "</b>" + r20BridgePillHtml() +
+        "<div class='r20-row'><span class='r20-lbl'>Last Roll20 Command</span>" +
+        "<code class='r20-cmd' id='cb-r20-cmd'>" + esc(r20LastCmd) + "</code>" +
+        "<button type='button' class='btn r20-copy' id='btn-r20-copy'>Copy</button></div>" +
+        "<span class='cap'>" + (r20BridgeOn
+          ? "Sent straight to your open Roll20 game chat by the Firefox Bridge. Roll20 asks for the DC when the command runs. Needs the PARSEC Rolls API script installed in the campaign."
+          : "Paste into Roll20 chat. Roll20 asks for the DC when the command runs. Needs the PARSEC Rolls API script installed in the campaign.") + "</span>";
+    } else {
+      html += r20BridgePillHtml() +
+        "<span class='cap'>" + (r20BridgeOn
+          ? "Roll buttons send straight to your open Roll20 game chat. Roll20 asks for the DC when the command runs."
+          : "Roll buttons copy a ready-to-paste Roll20 command. Paste into Roll20 chat; Roll20 asks for the DC when the command runs.") + "</span>";
+    }
+    bar.innerHTML = html;
     bar.hidden = false;
   }
-  function r20Copy(cmd, what) {
-    r20ShowCmd(cmd, what);
+  function r20ShowCmd(cmd, what) {
+    r20LastCmd = cmd; r20LastWhat = what;
+    r20RenderBar();
+  }
+  function r20SetBridge(on) {
+    on = !!on;
+    if (on === r20BridgeOn) return;
+    r20BridgeOn = on;
+    r20RenderBar();
+  }
+  function r20PingBridge() {
+    try { window.postMessage({ type: "PARSEC_ROLL20_PING" }, "*"); } catch (e) { /* ignore */ }
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== window) return;
+    var d = ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "PARSEC_ROLL20_BRIDGE_READY") { r20SetBridge(true); return; }
+    if (d.type === "PARSEC_ROLL20_ACK") {
+      var w = r20AckWaiters[d.id];
+      if (w) { delete r20AckWaiters[d.id]; w(d); }
+    }
+  });
+  function r20BridgeSend(cmd, who, label) {
+    return new Promise(function (resolve) {
+      var id = "r20-" + (++r20SendSeq) + "-" + Date.now();
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true; delete r20AckWaiters[id];
+        resolve({ ok: false, timeout: true });
+      }, R20_ACK_TIMEOUT);
+      r20AckWaiters[id] = function (ack) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        resolve(ack || { ok: false });
+      };
+      try { window.postMessage({ type: "PARSEC_ROLL20_SEND", id: id, command: cmd, who: who, label: label }, "*"); }
+      catch (e) { r20AckWaiters[id]({ ok: false, error: String(e && e.message || e) }); }
+    });
+  }
+  function r20Toast(msg, kind) {
+    toast(msg, kind === "error");
+    $("#toast").classList.toggle("ok", kind === "ok");
+  }
+  function r20ClipboardFallback(cmd, why) {
     copyJsonText(cmd).then(function (ok) {
-      if (ok) toast("Copied Roll20 command — paste in Roll20 chat");
-      else toast("Could not auto-copy. Use the Copy button in the Last Roll20 Command bar, or select the command and copy it.", true);
+      if (!ok) { r20Toast("Could not auto-copy. Use the Copy button in the Last Roll20 Command bar, or select the command and copy it.", "error"); return; }
+      if (why === "notab") r20Toast("No Roll20 tab open — command copied to clipboard");
+      else if (why === "bridge") r20Toast("Roll20 Bridge could not send — command copied to clipboard");
+      else r20Toast("Copied Roll20 command — paste in Roll20 chat");
+    });
+  }
+  function r20Copy(cmd, what, label) {
+    r20ShowCmd(cmd, what);
+    if (!r20BridgeOn) { r20ClipboardFallback(cmd, "copy"); return; }
+    r20BridgeSend(cmd, String(S.name || "").trim() || "Operator", label || what || "").then(function (ack) {
+      if (ack && ack.ok === true) { r20Toast("Sent to Roll20!", "ok"); return; }
+      var noTab = ack && !ack.timeout && /no open roll20/i.test(String(ack.error || ""));
+      r20ClipboardFallback(cmd, noTab ? "notab" : (ack && ack.timeout ? "copy" : "bridge"));
     });
   }
 
@@ -2911,7 +2996,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         var mp = mpOfCurrent("AGI");
         var dexMp = mpOfCurrent("DEX");
         $("#cb-init-result").innerHTML = "Initiative = 1d100 " + (mp == null ? "" : signed(mp)) + " (Current AGI MP) · tie-break AGI " + (currentOf("AGI") == null ? "—" : currentOf("AGI")) + ", DEX MP " + (dexMp == null ? "—" : signed(dexMp)) + ", DEX " + (currentOf("DEX") == null ? "—" : currentOf("DEX"));
-        r20Copy(r20InitCmd(), "Initiative — 1d100 + Current AGI MP (" + (mp == null ? "—" : signed(mp)) + ")");
+        r20Copy(r20InitCmd(), "Initiative — 1d100 + Current AGI MP (" + (mp == null ? "—" : signed(mp)) + ")", "Initiative");
         return;
       }
       if (b.hasAttribute("data-cb-roll-stat")) {
@@ -2920,20 +3005,20 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         if (sCur == null) return;
         var sMp = mpOfCurrent(skKey);
         var aName = (ATTRS.filter(function (a) { return a[0] === skKey; })[0] || [skKey, ""])[1];
-        r20Copy(r20CheckCmd(skKey + " · " + aName, sMp == null ? 0 : sMp, "Direct Stat · Current " + skKey + " " + sCur), skKey + " (Direct Stat) — 1d100 " + (sMp == null ? "—" : signed(sMp)) + " vs DC");
+        r20Copy(r20CheckCmd(skKey + " · " + aName, sMp == null ? 0 : sMp, "Direct Stat · Current " + skKey + " " + sCur), skKey + " (Direct Stat) — 1d100 " + (sMp == null ? "—" : signed(sMp)) + " vs DC", skKey + " · " + aName);
         return;
       }
       if (b.hasAttribute("data-cb-roll")) {
         var name = b.getAttribute("data-cb-roll");
         var target = Number(b.getAttribute("data-cb-target")) || 0;
-        r20Copy(r20CheckCmd(name, target, ""), name + " — 1d100 " + signed(target) + " vs DC");
+        r20Copy(r20CheckCmd(name, target, ""), name + " — 1d100 " + signed(target) + " vs DC", name);
         return;
       }
       if (b.hasAttribute("data-cb-wroll")) {
         var it = eqFind(b.getAttribute("data-cb-wroll"));
         if (!it) return;
         var w = cbWeaponNumbers(it);
-        r20Copy(r20AttackCmd(it, w), it.name + " (" + w.skill + ") — 1d100 " + signed(w.eff) + " vs DC");
+        r20Copy(r20AttackCmd(it, w), it.name + " (" + w.skill + ") — 1d100 " + signed(w.eff) + " vs DC", it.name || "Weapon");
       }
     });
   }
@@ -3537,6 +3622,9 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
       }
     } catch (e) { /* ignore */ }
     renderAll();
+    r20RenderBar();
+    r20PingBridge();
+    setTimeout(r20PingBridge, 800);
     /* Expose a small read-only view for testing and integration. */
     window.PARSEC_SHEET = {
       getState: function () { return JSON.parse(JSON.stringify(S)); },
