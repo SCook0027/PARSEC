@@ -356,6 +356,16 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 .r20-bridge-pill.on { color: var(--ok); border-color: var(--ok); }
 .r20-bridge-pill.on::before { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
 .toast.ok { border-color: var(--ok); border-left-color: var(--ok); }
+.r20-send { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.r20-send-lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.r20-send-seg { display: inline-flex; border: 1px solid var(--line-strong, #2b3d52); border-radius: 999px; overflow: hidden; background: #08121f; }
+.r20-send-seg button { border: 0; border-radius: 0; background: transparent; padding: 2px 11px; cursor: pointer; color: var(--muted); font-size: 11.5px; font-weight: 600; line-height: 1.5; }
+.r20-send-seg button + button { border-left: 1px solid var(--line-strong, #2b3d52); }
+.r20-send-seg button[data-r20-send="public"][aria-pressed="true"] { background: #123d2a; color: var(--ok); box-shadow: inset 0 -2px 0 var(--ok); }
+.r20-send-seg button[data-r20-send="whisper"][aria-pressed="true"] { background: #3b2157; color: #e3c6ff; box-shadow: inset 0 -2px 0 #b98cff; }
+.cb-rollbar.r20-whisper { border-color: #b98cff; border-left-color: #b98cff; background: #1a1230; }
+.cb-rollbar.r20-whisper .r20-send-lbl { color: #e3c6ff; }
+.r20-whisper-note { display: inline-block; font-size: 11.5px; font-weight: 700; color: #e3c6ff; }
 .cb-table { width: 100%; border-collapse: collapse; }
 .cb-table th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
 .cb-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 13px; }
@@ -578,7 +588,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
 
   <!-- TAB 2 · COMBAT SHEET -->
   <section class="tabpanel" id="tab-2" role="tabpanel" aria-labelledby="tab-btn-2" data-print-title="Combat Sheet" hidden>
-    <div class="cb-rollbar" id="cb-rollbar" role="status" aria-live="polite"><div class="r20-bridge-row"><span class="r20-bridge-pill off" id="cb-r20-bridge">Clipboard Mode (install Firefox Bridge for 1-click)</span></div><span class="cap">Roll buttons copy a ready-to-paste Roll20 command. Paste into Roll20 chat; Roll20 asks for the DC when the command runs.</span></div>
+    <div class="cb-rollbar" id="cb-rollbar" role="status" aria-live="polite"><div class="r20-bridge-row"><span class="r20-bridge-pill off" id="cb-r20-bridge">Clipboard Mode (install Firefox Bridge for 1-click)</span><span class="r20-send" id="cb-r20-send"><span class="r20-send-lbl">Send to:</span><span class="r20-send-seg" role="group" aria-label="Send rolls to Public or Whisper (Admin Only)"><button type="button" data-r20-send="public" aria-pressed="true">Public</button><button type="button" data-r20-send="whisper" aria-pressed="false">Whisper (Admin Only)</button></span></span></div><span class="cap">Roll buttons copy a ready-to-paste Roll20 command. Paste into Roll20 chat; Roll20 asks for the DC when the command runs.</span></div>
 
     <div class="card cb-strip">
       <div class="cb-strip-head">
@@ -885,6 +895,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     };
   }
   var S = blankState();
+  eqEnsureUnarmed(S.equipmentLoadout);
   var uid = 0;
   function nextId() { uid += 1; return "r" + uid + "-" + Date.now().toString(36); }
 
@@ -1541,6 +1552,8 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     n.careerSummaryText = typeof c.careerSummary === "string" ? c.careerSummary : "";
     if (c.vision) n.careerSummaryText = (n.careerSummaryText ? n.careerSummaryText + "\n\n" : "") + "Vision: " + c.vision;
 
+    eqEnsureUnarmed(n.equipmentLoadout);
+    eqEnsureUids(n.equipmentLoadout.items);
     n.source = { type: "character-builder", builderVersion: str(c.builderVersion), charId: str(c.charId), exportedAt: str(c.exportedAt), playerFacing: !!c.playerFacing };
     return n;
   }
@@ -1584,6 +1597,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     n.combat = normalizeCombat(raw.combat);
     n.suitStatus = normalizeSuitStatus(raw.suitStatus);
     n.savedLoadouts = normalizeSavedLoadouts(raw.savedLoadouts);
+    eqEnsureUnarmed(n.equipmentLoadout);
     eqEnsureUids(n.equipmentLoadout.items);
     if (raw.equipment !== undefined) n.equipment = raw.equipment; /* legacy equipment field, kept as-is */
     n.source = raw.source || null;
@@ -2001,6 +2015,45 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var t = EQ_TIERS.filter(function (x) { return x[0] === it.tier; })[0] || EQ_TIERS[1];
     return Math.max(0, it.base + t[2] * it.up);
   }
+  /* ---------- XO-39: built-in Unarmed weapon (always present so an unarmed attack can be rolled) ---------- */
+  function eqIsBuiltinUnarmed(it) {
+    if (!it || it.section !== "melee") return false;
+    if (it.builtin === "unarmed") return true;
+    return /^unarmed( strike)?$/i.test(String(it.name || "").trim());
+  }
+  function eqNewUnarmed() {
+    return {
+      id: nextId(), section: "melee", ref: null, name: "Unarmed",
+      details: "Unarmed · Damage d4 · Close / Melee · Built-in unarmed strike (d4, W +0; optional non-lethal knockout at -10; -10 non-proficiency applies if untrained)",
+      weight: 0, cost: 0, priceNote: "", equipped: true, location: "stowed",
+      kind: "unarmed", group: "Built-in", standalone: false,
+      tier: null, base: null, up: null, elite: false, custom: false,
+      combatSkill: "Melee (Unarmed)", combatStat: "", dynMod: 0,
+      mountedOn: "", uid: "", builtin: "unarmed", damageDie: "d4", weaponClass: "unarmed"
+    };
+  }
+  /* Adds the built-in Unarmed weapon if missing; never duplicates it (keeps the first, drops extras). */
+  function eqEnsureUnarmed(loadout) {
+    if (!loadout || !Array.isArray(loadout.items)) return loadout;
+    var found = null, drop = [];
+    loadout.items.forEach(function (it) {
+      if (!eqIsBuiltinUnarmed(it)) return;
+      if (!found) found = it; else drop.push(it);
+    });
+    if (drop.length) loadout.items = loadout.items.filter(function (it) { return drop.indexOf(it) < 0; });
+    if (!found) {
+      found = eqNewUnarmed();
+      loadout.items.unshift(found);
+    } else {
+      found.builtin = "unarmed";
+      if (!found.kind) found.kind = "unarmed";
+      if (!found.combatSkill) found.combatSkill = "Melee (Unarmed)";
+      if (!found.damageDie && !/\bd\s*\d+\b/i.test(String(found.details || ""))) found.damageDie = "d4";
+      if (!found.weaponClass) found.weaponClass = "unarmed";
+    }
+    return loadout;
+  }
+
   function normalizeLoadout(raw) {
     var out = { items: [] };
     var list = [];
@@ -2035,6 +2088,10 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         mountedOn: typeof x.mountedOn === "string" ? x.mountedOn : "",
         uid: typeof x.uid === "string" && x.uid ? x.uid : ""
       };
+      /* XO-39: keep explicit Damage Die / Weapon Class and the built-in Unarmed marker across save / load. */
+      if (typeof x.damageDie === "string" && x.damageDie) it.damageDie = x.damageDie;
+      if (typeof x.weaponClass === "string" && x.weaponClass) it.weaponClass = x.weaponClass;
+      if (x.builtin === "unarmed") it.builtin = "unarmed";
       out.items.push(it);
     });
     return eqMigrateLegacy(out);
@@ -2174,7 +2231,9 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
       (it.priceNote ? "<span class='eq-pricenote'>" + esc(it.priceNote) + "</span>" : "") + "</div>" +
       (it.section === "wmod" ? "<div class='eq-mount'><label>Mounted On</label><select class='ro-play' data-eq-f='mountedOn' aria-label='Mounted on weapon: " + esc(it.name) + "'>" + eqMountOptions(it) + "</select></div>" : "") +
       "<div class='eq-locsel'><label>Stored</label><select class='ro-play' data-eq-f='location' aria-label='Storage location'>" + eqLocOptions(it.location) + "</select></div>" +
-      "<button type='button' class='btn danger eq-del edit-only' data-eq-del title='Remove item' aria-label='Remove " + esc(it.name) + "'>×</button>" +
+      (eqIsBuiltinUnarmed(it)
+        ? "<span class='eq-badge eq-builtin' title='Built-in: every Operator has an Unarmed strike, so it cannot be removed'>Built-in</span>"
+        : "<button type='button' class='btn danger eq-del edit-only' data-eq-del title='Remove item' aria-label='Remove " + esc(it.name) + "'>×</button>") +
       "</div>";
   }
 
@@ -2282,6 +2341,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
         var row = b.closest(".eq-item");
         var id = row && row.getAttribute("data-eq-id");
         var gone = eqFind(id);
+        if (gone && eqIsBuiltinUnarmed(gone)) { toast("Unarmed is built in and cannot be removed."); return; }
         S.equipmentLoadout.items = S.equipmentLoadout.items.filter(function (it) { return it.id !== id; });
         if (gone && gone.uid) S.equipmentLoadout.items.forEach(function (it) { if (it.mountedOn === gone.uid) it.mountedOn = ""; });
         renderEquipmentLists(); applyMode(); autosave();
@@ -2650,7 +2710,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var host = $("#cb-weapons");
     if (!host) return;
     var eq = S.equipmentLoadout.items.filter(function (it) { return it.equipped; });
-    var weapons = eq.filter(function (it) { return (it.section === "ranged" || it.section === "melee") && it.kind !== "ammo"; });
+    var weapons = S.equipmentLoadout.items.filter(function (it) { return (it.equipped || eqIsBuiltinUnarmed(it)) && (it.section === "ranged" || it.section === "melee") && it.kind !== "ammo"; });
     var choices = cbSkillChoices();
     host.innerHTML = weapons.length ? weapons.map(function (it) {
       var w = cbWeaponNumbers(it);
@@ -2782,8 +2842,27 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
   function r20Q(s) { return '"' + r20Clean(s) + '"'; }
   function r20Int(n) { n = num(n); return n == null ? 0 : Math.round(n); }
   function r20Who() { return r20Q(String(S.name || "").trim() || "Operator"); }
+  /* Public / Whisper (Admin Only): remembered in this browser; Whisper appends --whisper 1 so the API script whispers the card to the Administrator. */
+  var R20_SEND_KEY = "parsec-character-sheet-roll20-send";
+  var r20Whisper = false;
+  try { r20Whisper = localStorage.getItem(R20_SEND_KEY) === "whisper"; } catch (e) { r20Whisper = false; }
+  function r20WhisperSuffix() { return r20Whisper ? " --whisper 1" : ""; }
+  function r20SendToggleHtml() {
+    return "<span class='r20-send' id='cb-r20-send'><span class='r20-send-lbl'>Send to:</span>" +
+      "<span class='r20-send-seg' role='group' aria-label='Send rolls to Public or Whisper (Admin Only)'>" +
+      "<button type='button' data-r20-send='public' aria-pressed='" + (!r20Whisper) + "'>Public</button>" +
+      "<button type='button' data-r20-send='whisper' aria-pressed='" + (!!r20Whisper) + "'>Whisper (Admin Only)</button></span>" +
+      (r20Whisper ? "<span class='r20-whisper-note'>Whisper mode: rolls go to the Administrator only</span>" : "") + "</span>";
+  }
+  function r20SetSend(mode) {
+    var w = mode === "whisper";
+    if (w === r20Whisper) { r20RenderBar(); return; }
+    r20Whisper = w;
+    try { localStorage.setItem(R20_SEND_KEY, w ? "whisper" : "public"); } catch (e) { /* storage unavailable */ }
+    r20RenderBar();
+  }
   function r20CheckCmd(label, mod, note) {
-    return "!parsec check --who " + r20Who() + " --label " + r20Q(label) + " --mod " + r20Int(mod) + " --dc " + R20_DC + (note ? " --note " + r20Q(note) : "");
+    return "!parsec check --who " + r20Who() + " --label " + r20Q(label) + " --mod " + r20Int(mod) + " --dc " + R20_DC + (note ? " --note " + r20Q(note) : "") + r20WhisperSuffix();
   }
   function r20AttackCmd(it, w) {
     var pr = r20WeaponProfileFor(it);
@@ -2791,11 +2870,11 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     var dmgLabel = pr.none ? "No wound damage" : pr.label + " · d" + pr.sides;
     var dmg = cbPart(it.details, "Damage");
     return "!parsec attack --who " + r20Who() + " --label " + r20Q(it.name || "Weapon") + " --mod " + r20Int(w.eff) + " --dc " + R20_DC +
-      " --die " + die + " --step " + pr.step + " --dmglabel " + r20Q(dmgLabel) + (dmg ? " --note " + r20Q("Damage: " + dmg) : "");
+      " --die " + die + " --step " + pr.step + " --dmglabel " + r20Q(dmgLabel) + (dmg ? " --note " + r20Q("Damage: " + dmg) : "") + r20WhisperSuffix();
   }
   function r20InitCmd() {
     var mp = mpOfCurrent("AGI");
-    return "!parsec init --who " + r20Who() + " --mod " + (mp == null ? 0 : r20Int(mp));
+    return "!parsec init --who " + r20Who() + " --mod " + (mp == null ? 0 : r20Int(mp)) + r20WhisperSuffix();
   }
   /* ---------- Firefox PARSEC Roll20 Bridge: 1-click send into Roll20 chat, clipboard fallback ---------- */
   var r20BridgeOn = false;
@@ -2805,7 +2884,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
   var R20_ACK_TIMEOUT = 600;
   function r20BridgePillHtml() {
     return "<div class='r20-bridge-row'><span class='r20-bridge-pill " + (r20BridgeOn ? "on" : "off") + "' id='cb-r20-bridge'>" +
-      (r20BridgeOn ? "Roll20 Bridge: Connected" : "Clipboard Mode (install Firefox Bridge for 1-click)") + "</span></div>";
+      (r20BridgeOn ? "Roll20 Bridge: Connected" : "Clipboard Mode (install Firefox Bridge for 1-click)") + "</span>" + r20SendToggleHtml() + "</div>";
   }
   function r20RenderBar() {
     var bar = $("#cb-rollbar");
@@ -2827,6 +2906,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     }
     bar.innerHTML = html;
     bar.hidden = false;
+    bar.classList.toggle("r20-whisper", !!r20Whisper);
   }
   function r20ShowCmd(cmd, what) {
     r20LastCmd = cmd; r20LastWhat = what;
@@ -2876,16 +2956,16 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
   function r20ClipboardFallback(cmd, why) {
     copyJsonText(cmd).then(function (ok) {
       if (!ok) { r20Toast("Could not auto-copy. Use the Copy button in the Last Roll20 Command bar, or select the command and copy it.", "error"); return; }
-      if (why === "notab") r20Toast("No Roll20 tab open — command copied to clipboard");
-      else if (why === "bridge") r20Toast("Roll20 Bridge could not send — command copied to clipboard");
-      else r20Toast("Copied Roll20 command — paste in Roll20 chat");
+      if (why === "notab") r20Toast(r20Whisper ? "No Roll20 tab open — whisper command copied to clipboard" : "No Roll20 tab open — command copied to clipboard");
+      else if (why === "bridge") r20Toast(r20Whisper ? "Roll20 Bridge could not send — whisper command copied to clipboard" : "Roll20 Bridge could not send — command copied to clipboard");
+      else r20Toast(r20Whisper ? "Copied Roll20 whisper command — paste in Roll20 chat" : "Copied Roll20 command — paste in Roll20 chat");
     });
   }
   function r20Copy(cmd, what, label) {
     r20ShowCmd(cmd, what);
     if (!r20BridgeOn) { r20ClipboardFallback(cmd, "copy"); return; }
     r20BridgeSend(cmd, String(S.name || "").trim() || "Operator", label || what || "").then(function (ack) {
-      if (ack && ack.ok === true) { r20Toast("Sent to Roll20!", "ok"); return; }
+      if (ack && ack.ok === true) { r20Toast(r20Whisper ? "Sent to Roll20 (Whisper)!" : "Sent to Roll20!", "ok"); return; }
       var noTab = ack && !ack.timeout && /no open roll20/i.test(String(ack.error || ""));
       r20ClipboardFallback(cmd, noTab ? "notab" : (ack && ack.timeout ? "copy" : "bridge"));
     });
@@ -2901,6 +2981,16 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
   function bindCombat() {
     if (!$("#tab-2")) return;
     var tab = $("#tab-2");
+    var rollbar = $("#cb-rollbar");
+    if (rollbar && !rollbar.getAttribute("data-r20-send-bound")) {
+      rollbar.setAttribute("data-r20-send-bound", "1");
+      rollbar.addEventListener("click", function (ev) {
+        var sb = ev.target.closest && ev.target.closest("button[data-r20-send]");
+        if (!sb) return;
+        ev.preventDefault();
+        r20SetSend(sb.getAttribute("data-r20-send"));
+      });
+    }
     tab.addEventListener("input", function (ev) {
       var t = ev.target;
       var k = t.getAttribute && t.getAttribute("data-cb-cur");
@@ -2987,7 +3077,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
       if (b.id === "btn-r20-copy") {
         var code = $("#cb-r20-cmd");
         if (code) copyJsonText(code.textContent).then(function (ok) {
-          if (ok) toast("Copied Roll20 command — paste in Roll20 chat");
+          if (ok) toast(/--whisper\b/.test(code.textContent) ? "Copied Roll20 whisper command — paste in Roll20 chat" : "Copied Roll20 command — paste in Roll20 chat");
           else toast("Could not copy. Select the command and copy it with Ctrl+C (Cmd+C on Mac).", true);
         });
         return;
@@ -3351,6 +3441,8 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
       });
       S.equipmentLoadout.items = kit;
     }
+    /* XO-39: the built-in Unarmed weapon survives a loadout replace and is never duplicated by a loadout add. */
+    eqEnsureUnarmed(S.equipmentLoadout);
     /* Drop mounts that do not point at an owned weapon. */
     S.equipmentLoadout.items.forEach(function (it) {
       if (it.section !== "wmod" || !it.mountedOn) return;
@@ -3613,6 +3705,7 @@ body.mode-play .eq-add, body.mode-play .eq-del { display: none; }
     bindCombat();
     bindLoadouts();
     bindSuitStatus();
+    eqEnsureUnarmed(S.equipmentLoadout);
     eqEnsureUids(S.equipmentLoadout.items);
     try {
       var raw = localStorage.getItem(LS_KEY);

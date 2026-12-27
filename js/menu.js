@@ -20,27 +20,13 @@
       ]
     },
     {
-      id: "detailed-reference",
-      label: "Detailed Reference",
-      items: [
-        { href: "detailed-reference/skills.html", label: "Skills" },
-        { href: "detailed-reference/careers.html", label: "Careers" },
-        { href: "detailed-reference/hcl-origins.html", label: "HCL Origins" },
-        { href: "detailed-reference/ipc-origins.html", label: "IPC Origins" },
-        { href: "detailed-reference/oea-true-human.html", label: "OEA True Human" },
-        { href: "detailed-reference/vaacci-origin.html", label: "Vaacci Origin" }
-      ]
-    },
-    {
       id: "operations",
       label: "Operations",
       items: [
         { href: "operations/introduction-to-the-rules.html", label: "Introduction to the rules" },
-        { href: "operations/skills-and-assisting.html", label: "Skills and assisting" },
-        { href: "operations/melee-combat.html", label: "Melee Combat" },
         { href: "operations/close-vehicle-combat.html", label: "Close Vehicle Combat" },
         { href: "operations/ground-vehicle-operations.html", label: "Ground Vehicle Operations" },
-        { href: "operations/ground-vehicle-combat.html", label: "Ground Vehicle Combat" },
+        { href: "operations/ground-combat.html", label: "Ground Combat" },
         { href: "operations/gizmos-and-gadgets.html", label: "Gizmos & Gadgets" },
         { href: "operations/vacc-suits.html", label: "Vacc Suits" },
         { href: "operations/clothing-armor-and-accessories.html", label: "Clothing, Armor & Accessories" },

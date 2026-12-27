@@ -7,6 +7,103 @@
   <title>Introduction to the rules · Operations · PARSEC</title>
   <link rel="icon" href="../assets/parsec-logo.jpg">
   <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the rules quick reference; built on the parsec.css tokens. */
+.eq-page h2[id], .eq-page h3[id], .eq-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.eq-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.eq-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eq-page ul, .eq-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.eq-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.eq-page li > ul { margin: 0.3em 0 0.3em; }
+.eq-page p { line-height: 1.55; }
+.eq-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.eq-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eq-toc ol { margin: 0; padding-left: 1.4em; }
+.eq-toc li { margin: 0 0 3px; }
+.eq-note {
+  margin: 0 0 0.9em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-note p { margin: 0 0 0.5em; }
+.eq-note p:last-child { margin-bottom: 0; }
+.eq-example {
+  margin: 0 0 0.9em;
+  padding: 10px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.eq-example p { margin: 0 0 0.55em; }
+.eq-example p:last-child { margin-bottom: 0; }
+.eq-formula {
+  margin: 0 0 0.9em;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 1.08em;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.ir-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.4em;
+}
+.ir-pair > .attr-table-wrap { flex: 0 1 auto; }
+.ir-pair > .ir-pair-text { flex: 1 1 20rem; min-width: 0; }
+.ir-pair > .ir-pair-text > :first-child { margin-top: 0; }
+.eq-table td.eq-desc { min-width: 14rem; }
+.eq-table th[scope="row"] { min-width: 7rem; }
+@media (max-width: 720px) { .eq-table td.eq-desc { min-width: 12rem; } }
+.ir-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.ir-links li { margin: 0; }
+.ir-links a {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+.eq-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+</style>
 </head>
 <body data-root=".." data-page="operations/introduction-to-the-rules.html">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -30,14 +127,291 @@
         <span aria-current="page">Introduction to the rules</span>
       </nav>
       <h1 class="page-title">Introduction to the rules</h1>
-      <section class="prep-panel" aria-labelledby="prep-title">
-        <p class="prep-kicker">Page in preparation</p>
-        <h2 id="prep-title">This entry is being prepared</h2>
-        <p>The PARSEC family page for <strong>Introduction to the rules</strong> will be published here. The title, menu and place in the family are already set. Until the entry is written, use the menu to reach the rest of the family.</p>
-        <figure class="prep-figure">
-          <img src="../assets/under-construction.jpg" width="1280" height="720" alt="A spherical space station under construction in orbit above a cloud-covered planet: half its hull is plated, the rest is open scaffolding, with construction craft around it.">
-        </figure>
-      </section>
+<article class="attr-page eq-page">
+<p class="eq-lead">This page is a quick reference for playing PARSEC at the table: how checks work, how Operators help each other, and the tables for attributes, Discipline, gravity, hostile environments and gear wear. It is for play, not for creating Operators. For building an Operator, see <a href="../quick-reference/attributes.html">Attributes</a>, <a href="../quick-reference/skills.html">Skills</a> and <a href="../quick-reference/careers.html">Careers</a>.</p>
+
+<nav class="eq-toc" aria-label="On this page">
+  <p class="eq-toc-title">On this page</p>
+  <ol>
+    <li><a href="#checks">How Checks Work &amp; the Difficulty Ladder</a></li>
+    <li><a href="#skills-assisting">Skills &amp; Assisting</a></li>
+    <li><a href="#mp">Attribute Modifier Points (MP) &amp; Discipline</a></li>
+    <li><a href="#gravity">Gravity Adaptation</a></li>
+    <li><a href="#hostile">Hostile Environments &amp; Suit Breaches</a></li>
+    <li><a href="#gear-wear">Gear Wear &amp; Bench Maintenance</a></li>
+    <li><a href="#more">Where to Go Next</a></li>
+  </ol>
+</nav>
+
+<h2 id="checks">How Checks Work &amp; the Difficulty Ladder</h2>
+<p class="eq-formula"><strong>Check = 1d100 + skill bonus + the attribute's MP</strong>, against a Difficulty (DC). Meet or beat the DC to succeed.</p>
+<div class="ir-pair">
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact">
+<thead><tr><th scope="col">Difficulty</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Rank gate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Routine</th><td class="attr-col-num">25</td><td>None</td></tr>
+<tr><th scope="row">Easy</th><td class="attr-col-num">40</td><td>None</td></tr>
+<tr><th scope="row">Average</th><td class="attr-col-num">55</td><td>None</td></tr>
+<tr><th scope="row">Difficult</th><td class="attr-col-num">70</td><td>Rank 2</td></tr>
+<tr><th scope="row">Very Difficult</th><td class="attr-col-num">85</td><td>Rank 4</td></tr>
+<tr><th scope="row">Formidable</th><td class="attr-col-num">100</td><td>Rank 6</td></tr>
+<tr><th scope="row">Near-Impossible</th><td class="attr-col-num">120</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ir-pair-text">
+<ul>
+  <li><strong>The Administrator sets the DC</strong> by how hard the task is.</li>
+  <li><strong>Skill bonus:</strong> each rank in a skill or Discipline adds +10.</li>
+  <li><strong>Untrained (non-proficiency):</strong> with no ranks, take the penalty set by the skill's grade: Simple −10, Average −20, Complex −30, Advanced −40, Arduous or Special −50.</li>
+  <li><strong>Unlearned Discipline:</strong> add your General skill bonus in full (+5 per rank put directly in the General skill, +2 per rank in its Disciplines) alongside the Discipline's non-proficiency penalty.</li>
+  <li><strong>Natural 01–05</strong> always fails; <strong>natural 96–00</strong> always succeeds.</li>
+  <li><strong>Taking 50:</strong> for long tasks with no time pressure, use 50 in place of the die.</li>
+</ul>
+</div>
+</div>
+
+<h3 id="margin">Margin, MN and Raises</h3>
+<p>The <strong>margin</strong> is your total minus the DC. Look it up to find the Assist bonus (AP) and the Margin Number (MN).</p>
+<div class="ir-pair">
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact">
+<thead><tr><th scope="col">Margin (either direction)</th><th scope="col" class="attr-col-num">AP (assist bonus)</th><th scope="col" class="attr-col-num">MN (crit or fumble steps)</th></tr></thead>
+<tbody>
+<tr><th scope="row">0 to 5</th><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">6 to 15</th><td class="attr-col-num">±5</td><td class="attr-col-num">±1</td></tr>
+<tr><th scope="row">16 to 25</th><td class="attr-col-num">±10</td><td class="attr-col-num">±2</td></tr>
+<tr><th scope="row">26 to 35</th><td class="attr-col-num">±15</td><td class="attr-col-num">±3</td></tr>
+<tr><th scope="row">36 to 45</th><td class="attr-col-num">±20</td><td class="attr-col-num">±4</td></tr>
+<tr><th scope="row">46 to 55</th><td class="attr-col-num">±25</td><td class="attr-col-num">±5</td></tr>
+<tr><th scope="row">56 to 65</th><td class="attr-col-num">±30</td><td class="attr-col-num">±6</td></tr>
+<tr><th scope="row">66 to 75</th><td class="attr-col-num">±40</td><td class="attr-col-num">±6</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ir-pair-text">
+<ul>
+  <li>For a negative margin, AP and MN carry a minus sign. A margin past 75 uses the last row.</li>
+  <li><strong>Crit (MN):</strong> each MN is +1 damage die on an attack, or 10% less time on a skill task.</li>
+  <li><strong>Raises:</strong> where a rule counts raises (such as stun penetration or bench maintenance), each MN of success above the minimum counts as one raise.</li>
+  <li><strong>Assist (AP):</strong> the helper's AP is a bonus or penalty to the main roller's check (see <a href="#skills-assisting">Skills &amp; Assisting</a>).</li>
+</ul>
+</div>
+</div>
+
+<h3 id="rank-gates">Rank Gates</h3>
+<ul>
+  <li>Melee maneuvers and ranged shots at <strong>DC 70 need 2 ranks</strong>, at <strong>DC 85 need 4 ranks</strong>, and at <strong>DC 100 need 6 ranks</strong> in that discipline.</li>
+  <li>Without the ranks, the maneuver or shot cannot be attempted. Attributes, gear and Assists cannot buy a novice into a master's rung.</li>
+  <li>Some maneuvers state that they have no rank gate; follow the maneuver's own rule.</li>
+</ul>
+
+<div class="eq-example">
+<p><strong>Example.</strong> A Helios Core technician has INT 80 (MP +10) and Electronics (Computers) 2 (+20). A rushed intrusion is Difficult, DC 70. She rolls 52: 52 + 20 + 10 = 82. The margin is 12, which is MN 1, so she finishes in 10% less time.</p>
+</div>
+
+<h2 id="skills-assisting">Skills &amp; Assisting</h2>
+<p>When one Operator helps another, the helper rolls first. The AP on the helper's margin (see the margin table above) is a bonus, or a penalty if the assist goes badly, to the main roller's check.</p>
+<ul>
+  <li><strong>Assist cap:</strong> total Assists on one attack or check are capped at <strong>+30</strong>. Penalties apply after the cap.</li>
+  <li><strong>Assisted job time:</strong> an assisted job takes ×0.75 of the solo time, and the AP bonus also applies. MN time cuts still apply on top.</li>
+  <li><strong>Compound action:</strong> an Operator with both skills rolls the supporting skill first, then applies that AP to their own main check.</li>
+  <li><strong>Setups:</strong> an unopposed setup maneuver (such as a Beat) gives its AP to the next attack, capped at <strong>+10</strong>.</li>
+  <li><strong>Spotters:</strong> spotter and ally Assists to a ranged shot are capped at <strong>+10</strong>, like melee setups. Aiming gives +10.</li>
+  <li><strong>Skill gear</strong> sits on top of the +30 Assist cap.</li>
+</ul>
+
+<h3 id="opposed">Opposed Checks &amp; Ties</h3>
+<ul>
+  <li>In an opposed check, both sides roll and compare margins. The larger margin wins.</li>
+  <li>The winner's margin minus the loser's margin is the <strong>net margin</strong>; MN is read on the net figure.</li>
+  <li><strong>Ties:</strong> in opposed attacks and defenses (melee, gunnery), a tie goes to the defender. A tied Feint has no effect.</li>
+</ul>
+
+<h3 id="table-a">Table A: Feints</h3>
+<p>A Feint is Persuasion (Deception) against Recon (Pattern Reading), both rolling against 55. The result is the net margin, read on Table A, and applies to the feinter's next attack only. A feint bonus counts inside the +30 Assist cap; a feint penalty applies after the cap. A failed feint telegraphs the attack, so the feinter takes the penalty on their next attack.</p>
+<div class="ir-pair">
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact">
+<thead><tr><th scope="col" class="attr-col-nowrap">Net margin</th><th scope="col" class="attr-col-num">Assist to next attack</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="attr-col-nowrap">−56 or less</th><td class="attr-col-num">−35</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−55 to −46</th><td class="attr-col-num">−30</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−45 to −36</th><td class="attr-col-num">−25</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−35 to −26</th><td class="attr-col-num">−20</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−25 to −16</th><td class="attr-col-num">−15</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−15 to −6</th><td class="attr-col-num">−10</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">−5 to +5</th><td class="attr-col-num">0</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+6 to +15</th><td class="attr-col-num">+10</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+16 to +25</th><td class="attr-col-num">+15</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+26 to +35</th><td class="attr-col-num">+20</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+36 to +45</th><td class="attr-col-num">+25</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+46 to +55</th><td class="attr-col-num">+30</td></tr>
+<tr><th scope="row" class="attr-col-nowrap">+56 or more</th><td class="attr-col-num">+35</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ir-pair-text">
+<p>Read the net margin (the feinter's margin minus the reader's margin) down the left column. A net margin from −5 to +5, including a tie, gives no bonus or penalty.</p>
+</div>
+</div>
+
+<h2 id="mp">Attribute Modifier Points (MP) &amp; Discipline</h2>
+<p>Look up an attribute score to find its <strong>Modifier Percent (MP)</strong>, the bonus or penalty added to checks that use that attribute. MN is the score's modifier count.</p>
+<div class="ir-pair">
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact">
+<thead><tr><th scope="col">Score</th><th scope="col" class="attr-col-num">MP</th><th scope="col" class="attr-col-num">MN</th></tr></thead>
+<tbody>
+<tr><th scope="row">−5 or less</th><td class="attr-col-num">−50</td><td class="attr-col-num">−7</td></tr>
+<tr><th scope="row">−4 to 5</th><td class="attr-col-num">−40</td><td class="attr-col-num">−6</td></tr>
+<tr><th scope="row">6 to 15</th><td class="attr-col-num">−30</td><td class="attr-col-num">−5</td></tr>
+<tr><th scope="row">16 to 25</th><td class="attr-col-num">−20</td><td class="attr-col-num">−4</td></tr>
+<tr><th scope="row">26 to 35</th><td class="attr-col-num">−15</td><td class="attr-col-num">−3</td></tr>
+<tr><th scope="row">36 to 45</th><td class="attr-col-num">−10</td><td class="attr-col-num">−2</td></tr>
+<tr><th scope="row">46 to 55</th><td class="attr-col-num">−5</td><td class="attr-col-num">−1</td></tr>
+<tr class="attr-row-mid"><th scope="row">56 to 65</th><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">66 to 75</th><td class="attr-col-num">+5</td><td class="attr-col-num">+1</td></tr>
+<tr><th scope="row">76 to 85</th><td class="attr-col-num">+10</td><td class="attr-col-num">+2</td></tr>
+<tr><th scope="row">86 to 95</th><td class="attr-col-num">+15</td><td class="attr-col-num">+3</td></tr>
+<tr><th scope="row">96 to 105</th><td class="attr-col-num">+20</td><td class="attr-col-num">+4</td></tr>
+<tr><th scope="row">106 to 115</th><td class="attr-col-num">+25</td><td class="attr-col-num">+5</td></tr>
+<tr><th scope="row">116 to 125</th><td class="attr-col-num">+30</td><td class="attr-col-num">+6</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ir-pair-text">
+<p>A score above 125 is read as the top row. The full table, with starting Allies and Enemies, is on <a href="../quick-reference/attributes.html">Attributes</a>.</p>
+<h3 id="discipline">Discipline (DIS)</h3>
+<div class="eq-note">
+<p><strong>Discipline (DIS)</strong> is focus, resilience and methodical execution. A highly disciplined Operator is more focused on <strong>learning and earning</strong> than a less disciplined one: DIS sets how well you manage your earnings each term and how many Background skills you pick. In roleplay, though, a highly disciplined Operator is easily <strong>frustrated by chaotic situations or plans that go out the window</strong>.</p>
+<p>DIS also resists mental strain, including the Blue, takes mental damage first, and governs <strong>Keeping Your Nerve</strong> under fire.</p>
+</div>
+</div>
+</div>
+
+<h3 id="nerve">Keeping Your Nerve</h3>
+<ul>
+  <li><strong>Triggers (acute shock only, never routine planned fights):</strong> ambush or surprise, being pinned under Suppression Fire, a sudden heavy squad casualty or hull breach, or acute terrifying shock (Administrator's call).</li>
+  <li><strong>Check:</strong> 1d100 + DIS MP vs. <strong>DC 55</strong> (<strong>DC 70</strong> if ambushed and under Suppression Fire).</li>
+  <li><strong>Failure: Rattled.</strong> −10 to attacks and complex actions (−20 on a Bad Miss of −3 MN or worse), and the Rattled Operator cannot Charge or advance into open fire.</li>
+  <li><strong>Recovery:</strong> Rattled clears when the threat ends, when the Operator spends 1 phase in cover to steady (DIS vs. DC 55), or at once when a squad leader succeeds on an active 1-phase Persuasion (Command) rally.</li>
+  <li><strong>Squad leader:</strong> allies in voice or comm range gain <strong>+5 per rank</strong> of the leader's Persuasion (Command) (max +20, inside the +30 cap) on Nerve checks.</li>
+  <li><strong>Suppression Fire:</strong> 1 phase with a burst, automatic or pulse weapon (2× ammo) covers a 4 m zone until the shooter's next phase. It forces a Nerve check, and anyone popping out of cover or crossing the zone draws an immediate −10 Snap Shot.</li>
+</ul>
+
+<h2 id="gravity">Gravity Adaptation</h2>
+<p>Gravity modifiers apply to <strong>physical checks only</strong> (STR, DEX and AGI: Melee, Athletics, Ranged and physical EVA), never to mental or social checks.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table">
+<thead><tr><th scope="col">Gravity band</th><th scope="col">Gravity</th><th scope="col" class="attr-col-num">Baseline</th><th scope="col" class="attr-col-num">Zero-G Tolerance</th><th scope="col" class="attr-col-num">High-G Tolerance</th><th scope="col" class="attr-col-num">Weakness: Gravity</th><th scope="col" class="attr-col-num">Weakness: Zero-G</th></tr></thead>
+<tbody>
+<tr><th scope="row">Zero-G (unbraced)</th><td>under 0.1 g</td><td class="attr-col-num">0 with Zero-G skills; −10 otherwise</td><td class="attr-col-num">+10</td><td class="attr-col-num">−10</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td></tr>
+<tr><th scope="row">Low-G</th><td>0.1 to under 0.6 g</td><td class="attr-col-num">0</td><td class="attr-col-num">+10</td><td class="attr-col-num">−10</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Average-G</th><td>0.6 to under 1.2 g</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">High-G</th><td>1.2 to under 2 g</td><td class="attr-col-num">−10</td><td class="attr-col-num">−10</td><td class="attr-col-num">0</td><td class="attr-col-num">−20</td><td class="attr-col-num">−10</td></tr>
+<tr><th scope="row">Super-G</th><td>2 g and over</td><td class="attr-col-num">−20</td><td class="attr-col-num">−20</td><td class="attr-col-num">−10</td><td class="attr-col-num">−30</td><td class="attr-col-num">−20</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li><strong>Zero-G skills:</strong> dedicated Zero-G skills (Melee (Zero-G), Athletics (Zero-G)) are never double-penalized.</li>
+  <li><strong>Zero-G Tolerance</strong> bonus stays inside the +30 Assist cap.</li>
+  <li><strong>Powered Suit or Powerframe:</strong> while powered, offsets High-G and Super-G penalties (and Weakness: Gravity in Average-G) by <strong>+10</strong> (1 step).</li>
+  <li><strong>Sudden gravity shift mid-fight</strong> (a ship cuts thrust or burns hard): each unbraced Operator rolls Athletics (Agility) vs. <strong>DC 55</strong> (+10 with a matching Tolerance, −10 with a matching Weakness). Failure loses 1 phase to a stumble or floating off the deck.</li>
+  <li>Above about 3 g the crew is in couches and does not move about.</li>
+</ul>
+
+<h2 id="hostile">Hostile Environments &amp; Suit Breaches</h2>
+<p>Suit air is tracked in minutes from the suit's tank endurance. Each open small puncture bleeds 10 minutes of air per combat round (stacking per puncture) until sealed with a slap patch (1 phase). A big breach empties the suit in 2 rounds; patching it is rolled vs. DC 70. Environmental damage goes straight to VIT.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table">
+<thead><tr><th scope="col">Hazard</th><th scope="col">Minor Puncture</th><th scope="col">Major Breach, 0 suit air, or unsuited</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vacuum / thin air</th><td>Air bleeds 10 min per round per open puncture until patched.</td><td>Sudden vacuum: immediate INT vs. DC 40 to exhale (a miss causes Critical lung injury). 2 phases of useful consciousness in hard vacuum (2 rounds in thin air), then collapse and 1d3 VIT per round until repressurized.</td></tr>
+<tr><th scope="row">High pressure (2–10 atm) / crushing pressure (over 10 atm)</th><td>Inward blow-in: 1d3 VIT per round; the suit equalizes in 2 rounds unless slap-patched.</td><td>Instant equalization, plus 2d6 VIT per round (High Pressure) or 4d6 VIT per round (Crushing Pressure).</td></tr>
+<tr><th scope="row">Tainted / toxic / corrosive</th><td>Positive suit pressure keeps the gas out while air remains. Corrosive air doubles the bleed to 20 min per round and adds +10 to the patch DC.</td><td>1d3 (Mild), 1d6 (Severe) or 2d6 (Lethal) VIT per round; corrosive air adds 1d6 VIT per round acid burn.</td></tr>
+<tr><th scope="row">Radiation</th><td>Does not erase suit radiation shielding.</td><td>Drops the suit's radiation shielding by 1 band and lets radioactive dust or fallout inside (+1 effective rad band until decontaminated).</td></tr>
+<tr><th scope="row">Thermal extremes</th><td>Drains the suit's thermal reserve: −10 to physical actions after 1 round (no immediate VIT loss while powered).</td><td>Major Breach or unpowered suit: 1d3 VIT per round in Severe extremes (about −50°C / +60°C) or 1d6 VIT per round in Extreme environments (below −100°C / above +120°C).</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="radiation">Radiation Shielding</h3>
+<ul>
+  <li>Intact <strong>Work Suits</strong> reduce ambient radiation by 1 band; <strong>Heavy and Powered Suits</strong> by 2 bands. Basic Ship Suits give no ambient reduction.</li>
+  <li>A Hominid with the <strong>Radiation Resistance</strong> Origin Trait reduces effective exposure by 1 additional band, stacking with suit shielding (minimum 0, no radiation damage).</li>
+  <li>Intact powered or heated suits protect normally against thermal extremes.</li>
+</ul>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact">
+<thead><tr><th scope="col">Dose</th><th scope="col">Level</th><th scope="col">Effect at onset</th></tr></thead>
+<tbody>
+<tr><th scope="row">Under 0.5 Sv</th><td>Logged</td><td>None</td></tr>
+<tr><th scope="row">0.5–2 Sv</th><td>Mild</td><td>1d6 VIT; −10 for 1 week</td></tr>
+<tr><th scope="row">2–4 Sv</th><td>Moderate</td><td>2d10 VIT; untreated, one band worse every 3 days</td></tr>
+<tr><th scope="row">4–8 Sv</th><td>Severe</td><td>4d10 VIT; untreated death in 1–2 weeks</td></tr>
+<tr><th scope="row">8–12 Sv</th><td>Lethal</td><td>VIT to 0</td></tr>
+<tr><th scope="row">Over 12 Sv</th><td>Fatal</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="gear-wear">Gear Wear &amp; Bench Maintenance</h2>
+<p>Weapons and skill-assisting gear wear down by stepping down one quality tier: <strong>+30 → +20 → +10 → +0 → −10 → Unusable</strong>. A −10 item that loses another step becomes Unusable until repaired.</p>
+<ul>
+  <li><strong>What wears gear:</strong> a Critical Failure (natural 01–05) drops the weapon 1 quality step after the fault is cleared; corrosive exposure or a direct Called Shot or blast hitting the item also drops 1 step.</li>
+  <li>Combat jams still clear in 1–2 phases, but lost quality steps cannot be fixed in the field.</li>
+</ul>
+<h3 id="suit-wear">Vacc Suit Wear (3 Condition Steps)</h3>
+<p>Every 3 field slap patches (from Minor Punctures), or each Major Breach, drops the suit 1 Condition Step.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table">
+<thead><tr><th scope="col">Step</th><th scope="col">Condition</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Patched</td><td>−10 to Vacc Suit checks; −25% max air reserve</td></tr>
+<tr><th scope="row">2</th><td>Worn</td><td>−20 to Vacc Suit checks; −1 Armor step (minimum 0); −50% max air reserve</td></tr>
+<tr><th scope="row">3</th><td>Unserviceable</td><td>The suit cannot hold pressure until bench-repaired</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="bench">Bench Maintenance</h3>
+<p>Bench maintenance needs tools, spare parts or materials, and a secure bench or bay. It takes 1 hour per lost step; success restores 1 step, plus 1 per raise.</p>
+<ul>
+  <li><strong>Degraded, Patched or Worn (still functional):</strong> maintained with the <strong>exact Use skill</strong> (for example, Ranged Combat (Energy) for energy weapons, or Vacc Suit (Tactical Boarding) for Tactical Boarding Suits) vs. <strong>DC 55</strong> (<strong>DC 70</strong> for +20/+30 Elite steps).</li>
+  <li><strong>Fully broken (Unusable or Unserviceable):</strong> needs a <strong>specialized repair skill</strong>, the matching Mechanic or Engineering Discipline (such as Mechanic (Weapons) or Mechanic (Environmental)), vs. <strong>DC 70</strong> to bring it back into working order.</li>
+  <li><strong>Parts cost:</strong> 5% of the item's base price per lost step, from ship stores or bought in port (+20/+30 steps use 5% of the Elite price). A carried Repair Parts Kit can be used instead: cross off 1 step from the kit per tier restored. Molecular Edge re-coating still requires a shop.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide eq-table">
+<thead><tr><th scope="col">Repair Parts Kit</th><th scope="col">Services</th><th scope="col" class="attr-col-num">Steps per kit</th><th scope="col" class="attr-col-num">Price (scrip)</th><th scope="col" class="attr-col-num">Weight (kg)</th><th scope="col">Availability</th></tr></thead>
+<tbody>
+<tr><th scope="row">Melee Weapon Repair Parts</th><td>Blades, blunt weapons, chains, archaic ranged</td><td class="attr-col-num">3</td><td class="attr-col-num">150</td><td class="attr-col-num">0.5</td><td>Open</td></tr>
+<tr><th scope="row">Projectile Weapon Repair Parts</th><td>Pistols, SMGs, carbines, rifles, shotguns</td><td class="attr-col-num">3</td><td class="attr-col-num">500</td><td class="attr-col-num">1.0</td><td>Open</td></tr>
+<tr><th scope="row">Energy Weapon Repair Parts</th><td>Laser, microwave and plasma pistols, carbines and rifles</td><td class="attr-col-num">3</td><td class="attr-col-num">1,500</td><td class="attr-col-num">1.0</td><td>Licensed</td></tr>
+<tr><th scope="row">Heavy &amp; Launcher Repair Parts</th><td>Heavy weapons, heavy coilguns, launchers</td><td class="attr-col-num">1</td><td class="attr-col-num">2,500</td><td class="attr-col-num">2.5</td><td>Restricted</td></tr>
+<tr><th scope="row">Vacc Suit Repair Parts (Standard)</th><td>Basic Ship Suits, Standard Work Suits, Standalone Armor</td><td class="attr-col-num">3</td><td class="attr-col-num">1,500</td><td class="attr-col-num">1.5</td><td>Open</td></tr>
+<tr><th scope="row">Vacc Suit Repair Parts (Heavy / Powered)</th><td>Heavy-Duty Exosuits, Tactical Boarding &amp; Combat Suits, Powerframes</td><td class="attr-col-num">1</td><td class="attr-col-num">6,000</td><td class="attr-col-num">3.0</td><td>Licensed</td></tr>
+<tr><th scope="row">Electronics &amp; General Gear Repair Parts</th><td>Scanners, comms, drones, toolkits, skill-assisting gear</td><td class="attr-col-num">3</td><td class="attr-col-num">600</td><td class="attr-col-num">0.8</td><td>Open</td></tr>
+<tr><th scope="row">Elite Precision Parts Pack</th><td>Any +20 or +30 Elite weapon, suit or rig</td><td class="attr-col-num">1</td><td class="attr-col-num">3,500</td><td class="attr-col-num">0.5</td><td>Restricted</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="more">Where to Go Next</h2>
+<ul class="ir-links">
+  <li><a href="ground-combat.html">Ground Combat</a></li>
+  <li><a href="ground-combat.html#close-combat">Close Combat</a></li>
+  <li><a href="ground-vehicle-operations.html">Ground Vehicle Operations</a></li>
+  <li><a href="weapons.html">Weapons</a></li>
+  <li><a href="vacc-suits.html">Vacc Suits</a></li>
+  <li><a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a></li>
+  <li><a href="clothing-armor-and-accessories.html">Clothing, Armor &amp; Accessories</a></li>
+  <li><a href="../quick-reference/attributes.html">Attributes</a></li>
+  <li><a href="../quick-reference/skills.html">Skills</a></li>
+</ul>
+<p class="eq-nav-foot">Ground Combat covers fighting on foot, in vacc suits, in mag-boots and in vehicles. Equipment pages list the gear, prices and suit stats used with these tables.</p>
+</article>
     </div>
   </main>
   <footer class="site-footer">

@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1a">
+  <title>Ground Combat · Operations · PARSEC</title>
+  <link rel="icon" href="../assets/parsec-logo.jpg">
+  <link rel="stylesheet" href="../css/parsec.css">
+  <style>
+/* Page-local styles for the ground vehicle pages; built on the parsec.css tokens. */
+.gv-page h2[id], .gv-page h3[id], .gv-page section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+.gv-lead { margin: 0 0 1em; line-height: 1.55; max-width: 90ch; }
+.gv-page h4 {
+  margin: 0.95em 0 0.4em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.gv-page ul, .gv-page ol { margin: 0 0 0.8em; padding-left: 1.3em; }
+.gv-page li { margin: 0 0 0.35em; line-height: 1.5; }
+.gv-page li > ul { margin: 0.3em 0 0.3em; }
+.gv-page p { line-height: 1.55; }
+.gv-toc {
+  margin: 0 0 1.2em;
+  padding: 10px 16px 10px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--cyan-dim);
+  border-radius: var(--radius);
+  max-width: 34rem;
+}
+.gv-toc-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gv-toc ol { margin: 0; padding-left: 1.4em; }
+.gv-toc li { margin: 0 0 3px; }
+.gv-formula {
+  margin: 0 0 0.8em;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 1.08em;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.gv-example {
+  margin: 0 0 0.8em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.gv-example p { margin: 0 0 0.5em; }
+.gv-example p:last-child { margin-bottom: 0; }
+.gv-example ul { margin: 0 0 0.5em; padding-left: 1.2em; }
+.gv-example li { margin: 0 0 0.3em; }
+.veh-card {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.veh-card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 0.04em; color: var(--cyan); }
+.veh-sub { margin: 0 0 6px; color: var(--muted); }
+.veh-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 14px; align-items: start; }
+.veh-grid .attr-table-wrap { margin: 0; }
+.veh-grid table { width: 100%; }
+.veh-ops { margin: 0; }
+.veh-ops dt { font-weight: 700; color: var(--cyan); margin-top: 6px; }
+.veh-ops dd { margin: 0 0 4px; line-height: 1.45; }
+tr.derived th, tr.derived td { font-weight: 700; }
+tr.derived th { color: var(--gold); }
+.gv-nav-foot { margin-top: 1.4em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+@media (max-width: 720px) { .veh-grid { grid-template-columns: 1fr; } }
+
+/* Ground Combat quick-reference hub */
+.gc-hub {
+  margin: 0 0 1.4em;
+  padding: 14px 16px 6px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+}
+.gc-hub h2 { margin-top: 0; }
+.gc-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0 0 1em;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+}
+.gc-jump a {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gc-jump a:hover, .gc-jump a:focus { border-color: var(--cyan); }
+.gc-hub h3 { margin: 1em 0 0.4em; }
+.gc-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.gc-grid2 .attr-table-wrap { margin: 0 0 0.8em; }
+.gc-box {
+  margin: 0 0 0.8em;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+.gc-box p { margin: 0 0 0.4em; }
+.gc-box p:last-child { margin-bottom: 0; }
+.gc-cat th { color: var(--cyan); background: var(--bg-card); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+.gc-links { margin: 0.2em 0 0.8em; font-size: 0.95em; }
+@media (max-width: 900px) { .gc-grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-root=".." data-page="operations/ground-combat.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../PARSEC%20Main.html">
+      <img class="brand-logo" src="../assets/parsec-logo.jpg" alt="PARSEC" width="40" height="40">
+      <span class="brand-name">PARSEC</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="PARSEC family"></nav>
+  </header>
+  <main id="content">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../PARSEC%20Main.html">PARSEC</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span>Operations</span>
+        <span class="sep" aria-hidden="true">›</span>
+        <span aria-current="page">Ground Combat</span>
+      </nav>
+      <h1 class="page-title">Ground Combat</h1>
+<article class="attr-page gv-page">
+
+<p class="gv-lead">Ground Combat covers every fight on the ground or aboard ship: Operators on foot or in mag-boots, in Vacc Suits, in Zero-G, in close and melee combat, and in ground vehicles. A single fight can mix all of them, so the page opens with a quick-reference hub of phase actions, attack tables and modifiers, then gives the detailed rules. Personal combat uses the <strong>30-second round of 5 six-second phases</strong>. Vehicle-on-vehicle combat uses the <strong>1-minute round of 5 twelve-second phases</strong> on a 100 m hex grid (<a href="#vehicle-combat">Ground Vehicle Combat</a>). Vehicle classification, stat blocks, Handling checks and Flee &amp; Pursue are covered in <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a>.</p>
+
+<!-- ===================== QUICK-REFERENCE HUB ===================== -->
+<section class="gc-hub" id="quick-reference" aria-labelledby="qr-title">
+<h2 id="qr-title">Quick-Reference Hub</h2>
+
+<nav class="gc-jump" aria-label="Quick jump to sections">
+  <a href="#action-budget">Action Budget &amp; Initiative</a>
+  <a href="#movement">Movement</a>
+  <a href="#ranged-combat">Ranged Combat</a>
+  <a href="#close-combat">Close &amp; Melee Combat</a>
+  <a href="#defense-armor">Defense, Armor &amp; Wounds</a>
+  <a href="#zero-g-eva">Zero-G &amp; EVA</a>
+  <a href="#suit-breaches">Suit Breaches &amp; Exposure</a>
+  <a href="#morale-suppression">Suppression, Nerve &amp; Command</a>
+  <a href="#gear-wear">Gear Wear &amp; Maintenance</a>
+  <a href="#vehicle-combat">Ground Vehicle Combat</a>
+</nav>
+
+<h3 id="qr-actions">Master Phase Action Options</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Master phase action options">
+<thead><tr><th scope="col">Action</th><th scope="col" class="attr-col-num">Phases</th><th scope="col">Summary</th><th scope="col">Detail</th></tr></thead>
+<tbody>
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Movement &amp; Positioning</th></tr>
+<tr><th scope="row">Move</th><td class="attr-col-num">1</td><td>Gain speed steps and cover the distance of the step you end the phase at (Walk 10 m, Jog 20 m, Run 30 m, Sprint 45 m).</td><td><a href="#movement">Movement</a></td></tr>
+<tr><th scope="row">Push off, jump, stop, re-attach mag-boots or bounce</th><td class="attr-col-num">1</td><td>Low-G and Zero-G maneuvers; releasing mag-boots to glide is free.</td><td><a href="#movement">Movement</a></td></tr>
+<tr><th scope="row">Take cover / leave cover</th><td class="attr-col-num">with movement</td><td>Partial cover +10, heavy cover +20 to the shooter's DC; a target in cover cannot also dodge.</td><td><a href="#qr-attack">Cover</a></td></tr>
+<tr><th scope="row">Disengage</th><td class="attr-col-num">1</td><td>Leave melee reach safely, no roll. Leaving without it lets one engaged foe strike at once.</td><td><a href="#close-disengage">Disengage</a></td></tr>
+<tr><th scope="row">Charge</th><td class="attr-col-num">2</td><td>Run at least 10 m into melee; +20 Assist to the attack.</td><td><a href="#close-charge">Charge</a></td></tr>
+
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Ranged Combat</th></tr>
+<tr><th scope="row">Snap Shot</th><td class="attr-col-num">1</td><td>Quick shot at the range band DC, no Aim bonus.</td><td><a href="#ranged-shots">Shots</a></td></tr>
+<tr><th scope="row">Aimed Shot</th><td class="attr-col-num">2</td><td>+10 to hit (inside the +30 Assist cap).</td><td><a href="#ranged-shots">Shots</a></td></tr>
+<tr><th scope="row">Called Shot</th><td class="attr-col-num">2</td><td>+15 DC; ignores 1 armor step (drops A − 1 dice).</td><td><a href="#ranged-shots">Shots</a></td></tr>
+<tr><th scope="row">Off-Hand Attack</th><td class="attr-col-num">same phase</td><td>Second weapon in the same phase at −20; needs 2 ranks; counts toward the 3-attack cap.</td><td><a href="#ranged-shots">Shots</a></td></tr>
+<tr><th scope="row">Suppression Fire</th><td class="attr-col-num">1</td><td>Burst/auto/pulse weapon, 2× ammo, 1 attack roll; covers a 4 m zone until your next phase; forces a Nerve check and a −10 Snap Shot on anyone popping out or crossing.</td><td><a href="#ranged-suppression">Suppression Fire</a></td></tr>
+<tr><th scope="row">Reload</th><td class="attr-col-num">2 (Heavy/Launcher 4)</td><td>Pressurized gloves add time; Vacc Suit Rank 2–3 removes 1 phase, Rank 4+ reloads at bare-hand speed.</td><td><a href="#ranged-reload">Reloads</a></td></tr>
+<tr><th scope="row">Clear a Jam / Weapon Fault</th><td class="attr-col-num">1 (2 gloved)</td><td>Phase cost only, no roll; gloved drops to 1 phase at Vacc Suit Rank 2+; archaic weapons 2 phases.</td><td><a href="#ranged-faults">Bad Miss &amp; Faults</a></td></tr>
+<tr><th scope="row">Ranged Feint</th><td class="attr-col-num">1</td><td>Persuasion (Deception) vs. Recon (Pattern Reading), both vs. 55; bands the next shot.</td><td><a href="#close-feint">Feints</a></td></tr>
+
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Close / Melee Combat</th></tr>
+<tr><th scope="row">Melee Attack</th><td class="attr-col-num">1</td><td>Plain attack at DC 55, opposed by the defender's Parry or Dodge vs. 55.</td><td><a href="#close-attack">Attack &amp; Defense</a></td></tr>
+<tr><th scope="row">Melee maneuver (by rung)</th><td class="attr-col-num">1 / 2 / 3 / 5</td><td>DC 25–55: 1 phase; DC 70: 2; DC 85: 3; DC 100: full round (5). Rank gates 2 / 4 / 6.</td><td><a href="#close-ladders">Maneuver Ladders</a></td></tr>
+<tr><th scope="row">Setup (Guard, Feint, Beat)</th><td class="attr-col-num">1</td><td>Unopposed vs. its rung; margin gives an Assist (max +10) to your next attack. Feint is opposed.</td><td><a href="#close-feint">Setups &amp; Feints</a></td></tr>
+<tr><th scope="row">Shove</th><td class="attr-col-num">1</td><td>Net MN 1+ pushes 2 m and costs the target a speed step; net MN 3+ also unlocks mag-boots.</td><td><a href="#close-charge">Shove</a></td></tr>
+<tr><th scope="row">Size-Scaled Disarm</th><td class="attr-col-num">1</td><td>No rank gate. DC 55 Large/two-handed, DC 70 Medium/one-handed, DC 85 Small/compact; drops 2 m away; net MN 3+ catches it.</td><td><a href="#close-disarm">Disarm</a></td></tr>
+<tr><th scope="row">Hold / Grapple</th><td class="attr-col-num">by rung</td><td>No damage; held fighter strikes back Unarmed only at −20; escape once per round.</td><td><a href="#close-holds">Holds</a></td></tr>
+<tr><th scope="row">Escape a Hold</th><td class="attr-col-num">1</td><td>Once per round; opposed Unarmed (AGI) vs. the holder's discipline, both vs. 55.</td><td><a href="#close-holds">Holds</a></td></tr>
+<tr><th scope="row">Stun Contact Lay</th><td class="attr-col-num">1</td><td>Stun baton laid across a limb or torso; suit-piercing needles need raises against armored suits.</td><td><a href="#close-stun">Stun Batons</a></td></tr>
+<tr><th scope="row">Zero-G Hurl</th><td class="attr-col-num">2 (1 from Hook-on)</td><td>Melee (Zero-G) vs. DC 70 (DC 55 from Hook-on); target drifts 2 m × net MN per phase in Uncontrolled Spin (−20).</td><td><a href="#zero-g-hurl">Zero-G Hurl</a></td></tr>
+
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Zero-G &amp; EVA</th></tr>
+<tr><th scope="row">Release mag-boots to glide</th><td class="attr-col-num">0 (free)</td><td>Switch to Athletics (Zero-G) and carry your speed.</td><td><a href="#movement">Movement</a></td></tr>
+<tr><th scope="row">Maneuvering pack thrust</th><td class="attr-col-num">1 (or full round per step)</td><td>Worn Vacc Suit check: DC 40 rushed routine, 55 hard braking or flip, 70 hazardous, 85 extreme.</td><td><a href="#zero-g-eva">Zero-G &amp; EVA</a></td></tr>
+<tr><th scope="row">Recover from a Hurl or Spin</th><td class="attr-col-num">1</td><td>With thrusters: Vacc Suit vs. DC 55 (70 on a hard spin). Without: grab a surface, reel in a tether, or be caught by an ally.</td><td><a href="#zero-g-hurl">Zero-G Hurl</a></td></tr>
+<tr><th scope="row">Hook-on</th><td class="attr-col-num">1</td><td>Catch a limb, harness or pack; both fighters lock into one drift.</td><td><a href="#close-holds">Holds</a></td></tr>
+
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Defense, Timing &amp; Reactions</th></tr>
+<tr><th scope="row">Ranged Dodge</th><td class="attr-col-num">1 unspent phase or banked reaction</td><td>No roll: +5 to the shooter's DC if Current AGI MP &lt; 5, else 2 × Current AGI MP; halved in unbraced Zero-G; capped by suit bulk.</td><td><a href="#qr-attack">Ranged Dodge</a></td></tr>
+<tr><th scope="row">Melee Parry or Dodge</th><td class="attr-col-num">1 unspent phase or banked reaction</td><td>Opposed vs. 55; tie to the defender.</td><td><a href="#close-attack">Attack &amp; Defense</a></td></tr>
+<tr><th scope="row">Parry &amp; Riposte</th><td class="attr-col-num">reaction</td><td>Parry vs. 70; on a win, counter in the same motion.</td><td><a href="#close-attack">Attack &amp; Defense</a></td></tr>
+<tr><th scope="row">Bank a Reaction</th><td class="attr-col-num">1</td><td>Store a dodge or parry in advance; it carries across the round boundary until used.</td><td><a href="#action-budget">Timing</a></td></tr>
+<tr><th scope="row">Delay</th><td class="attr-col-num">0</td><td>Act later in the initiative order; you can move lower but never back up during the round.</td><td><a href="#action-budget">Timing</a></td></tr>
+<tr><th scope="row">Held Action</th><td class="attr-col-num">1 (2 for Aimed +10)</td><td>Declare an observable trigger and a 1-phase action; interrupts just before the trigger resolves; lasts until your next phase and can be renewed; broken by a Dodge or Parry.</td><td><a href="#held-actions">Held Actions</a></td></tr>
+
+<tr class="gc-cat"><th scope="rowgroup" colspan="4">Gear, Medical &amp; Support</th></tr>
+<tr><th scope="row">Slap Patch</th><td class="attr-col-num">1</td><td>Seals a Minor Puncture, no roll (+10 DC in corrosive atmospheres).</td><td><a href="#suit-breaches">Suit Breaches</a></td></tr>
+<tr><th scope="row">Patch a Major Breach</th><td class="attr-col-num">—</td><td>Patch vs. DC 70; a Major Breach empties the suit in 2 rounds.</td><td><a href="#suit-breaches">Suit Breaches</a></td></tr>
+<tr><th scope="row">Quick Hold (First Aid)</th><td class="attr-col-num">1</td><td>Medic (First Aid) vs. band +20; holds a Serious, Critical or Dying patient for 5 phases +1 per MN (max 10).</td><td><a href="#wounds">Wounds &amp; First Aid</a></td></tr>
+<tr><th scope="row">Revive a Stunned Ally</th><td class="attr-col-num">1</td><td>Adjacent ally: Medic (First Aid) vs. 55.</td><td><a href="#close-stun">Stun</a></td></tr>
+<tr><th scope="row">Steady Yourself</th><td class="attr-col-num">1</td><td>In cover: DIS MP vs. DC 55 to clear Rattled.</td><td><a href="#morale-suppression">Nerve</a></td></tr>
+<tr><th scope="row">Rally (Command)</th><td class="attr-col-num">1</td><td>Persuasion (Command) vs. 55 (or opposed by an enemy leader); clears Rattled from allies in voice/comm range.</td><td><a href="#morale-suppression">Command</a></td></tr>
+<tr><th scope="row">Retrieve a dropped weapon</th><td class="attr-col-num">1</td><td>Pick up a dropped weapon (a disarmed weapon lands 2 m away).</td><td><a href="#close-disarm">Disarm</a></td></tr>
+</tbody></table></div>
+<p class="gc-links">Every Operator has 5 phases a round, and no Operator makes more than <strong>3 attack rolls</strong> in a round (a burst or laser pulse counts as 1 roll).</p>
+
+<h3 id="qr-attack">Quick Attack &amp; Defense Reference</h3>
+<div class="gc-grid2">
+<div>
+<h4>Range Bands</h4>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact" aria-label="Range band DCs">
+<thead><tr><th scope="col">Range Band</th><th scope="col" class="attr-col-num">DC</th><th scope="col">Rank Gate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Band 1 (closest)</th><td class="attr-col-num">40</td><td>none</td></tr>
+<tr><th scope="row">Band 2</th><td class="attr-col-num">55</td><td>none</td></tr>
+<tr><th scope="row">Band 3</th><td class="attr-col-num">70</td><td>2 ranks</td></tr>
+<tr><th scope="row">Band 4</th><td class="attr-col-num">85</td><td>4 ranks</td></tr>
+<tr><th scope="row">Band 5 (longest)</th><td class="attr-col-num">100</td><td>6 ranks</td></tr>
+</tbody></table></div>
+<p class="gc-links">Band distances are set per weapon. Form factor: Pistol +10 at Band 1, −10 at Bands 4–5; Carbine 0; Rifle −10 at Band 1, +10 at Bands 4–5.</p>
+<h4>Cover</h4>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact" aria-label="Cover">
+<thead><tr><th scope="col">Cover</th><th scope="col" class="attr-col-num">Added to shooter's DC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Partial cover</th><td class="attr-col-num">+10</td></tr>
+<tr><th scope="row">Heavy cover (incl. a halted or slow vehicle hull)</th><td class="attr-col-num">+20</td></tr>
+</tbody></table></div>
+<p class="gc-links">Cover or Dodge: a target uses one or the other, never both.</p>
+</div>
+<div>
+<h4>Ranged Dodge (1 phase, no roll)</h4>
+<div class="gc-box">
+<p><strong>+5</strong> to the shooter's DC if Current AGI MP &lt; 5; otherwise <strong>2 × Current AGI MP</strong>.</p>
+<p><strong>Unbraced Zero-G:</strong> half the Dodge bonus, rounded down (minimum 0).</p>
+</div>
+<h4>Suit / Armor Bulk Caps on Ranged Dodge</h4>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Ranged Dodge bulk caps">
+<thead><tr><th scope="col">Worn gear</th><th scope="col" class="attr-col-num">Untrained</th><th scope="col" class="attr-col-num">Rank 0–1</th><th scope="col" class="attr-col-num">Rank 2–3</th><th scope="col" class="attr-col-num">Rank 4+</th></tr></thead>
+<tbody>
+<tr><th scope="row">Clothing / concealed vest</th><td class="attr-col-num" colspan="4">No cap</td></tr>
+<tr><th scope="row">Soft Suits &amp; Medium Standalone Armor (Basic Ship Suit, Standard Work Suit, Patrol Kinetic Vest, Ablative Energy Jacket, Balanced Tactical Armor)</th><td class="attr-col-num">+10</td><td class="attr-col-num">+20</td><td class="attr-col-num">+25</td><td class="attr-col-num">+30</td></tr>
+<tr><th scope="row">Heavy / Powered Suits &amp; Heavy Plate Rig (Heavy Duty Exosuit, Tactical Boarding Suit, Crimson Plate, Rigid Dive Suits, Heavy Composite Plate Rig)</th><td class="attr-col-num">+0 (cannot Dodge)</td><td class="attr-col-num">+10</td><td class="attr-col-num">+15</td><td class="attr-col-num">+20</td></tr>
+</tbody></table></div>
+<p class="gc-links">Rank is the worn suit class's Vacc Suit Discipline (Athletics (Agility) for standalone armor). The +5 floor applies whenever the cap is +5 or more.</p>
+</div>
+</div>
+
+<h3 id="qr-mods">Situational Modifiers</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Situational modifiers">
+<thead><tr><th scope="col">Situation</th><th scope="col">Modifier</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Light obscuration (dim light, thin smoke/dust, glare)</th><td>−10 to hit</td><td rowspan="3">Attack-side penalty, never armor. Thermal/IR goggles or a Suit HUD with active sensors reduce visual obscuration by 1 step (+10) and ignore plain darkness (dense thermal/chaff smoke still −10).</td></tr>
+<tr><th scope="row">Heavy obscuration (thick smoke, pitch darkness, dense mist/steam)</th><td>−20 to hit</td></tr>
+<tr><th scope="row">Blind fire (no visual or sensor lock)</th><td>−30 to hit</td></tr>
+<tr><th scope="row">Moderate ship maneuvers / rough deck</th><td>−10 to physical &amp; ranged attacks</td><td>0 if braced or mag-locked.</td></tr>
+<tr><th scope="row">Violent combat maneuvers / hull impacts</th><td>−20 to physical &amp; ranged attacks</td><td>−10 if braced or mag-locked; sudden thrust cuts also call for the gravity-shift footing check.</td></tr>
+<tr><th scope="row">Gravity adaptation</th><td>±10 per gravity band step</td><td>Physical checks only. Low-G and Average-G 0; High-G −10; Super-G −20; unbraced Zero-G −10 except 0 with Zero-G skills. A powered Powered Suit or Powerframe offsets High-G/Super-G by +10.</td></tr>
+<tr><th scope="row">Tight corridor (≤ 2 m wide)</th><td>−10 to attack and parry</td><td>Long swinging melee weapons only, unless thrusting. Short blades, clubs and Unarmed: no penalty.</td></tr>
+<tr><th scope="row">Serious wound / injury</th><td>−10</td><td>W 4, or STR or AGI at 0.</td></tr>
+<tr><th scope="row">Critical wound / injury</th><td>−20, Walk max</td><td>W 5, or STR and AGI both at 0.</td></tr>
+<tr><th scope="row">Uncontrolled Spin (Zero-G)</th><td>−20 to attacks, defenses and fine tasks</td><td>No melee Dodge; Ranged Dodge halved.</td></tr>
+<tr><th scope="row">Rattled</th><td>−10 (−20 after failing a Nerve check by −3 MN or worse)</td><td>Cannot Charge or advance into open fire.</td></tr>
+<tr><th scope="row">Untrained in worn suit class</th><td>−10 to −50</td><td>Basic Ship Suit −10, Standard Work Suit −20, Heavy Duty Exosuit −30, Tactical Boarding Suit −40, Crimson Plate −50, on Melee and Ranged rolls.</td></tr>
+<tr><th scope="row">Off-hand attack</th><td>−20</td><td>Needs 2 ranks.</td></tr>
+<tr><th scope="row">Held in a grapple</th><td>Unarmed strikes only, −20</td><td>Escape once per round.</td></tr>
+<tr><th scope="row">Overextended (melee Bad Miss)</th><td>−10 to next defense</td><td>Or lose 1 phase regaining footing.</td></tr>
+</tbody></table></div>
+
+<h3 id="qr-armor">Armor, Damage &amp; Mishaps at a Glance</h3>
+<div class="gc-grid2">
+<div class="gc-box">
+<p><strong>Roll-Order Armor DR</strong></p>
+<p>1. Attacker rolls <strong>N = MN + weapon class step</strong> damage dice in sequence (Pistol +0, Carbine/Rifle +1, Heavy +2; a bare MN 0 Pistol hit rolls 1 die).</p>
+<p>2. Defender takes the <strong>first N − A dice</strong> in roll order; the other A dice are the ignored pool (A = matching Kinetic or Energy armor steps, −1 for a Called Shot, Doorknocker or Molecular Edge).</p>
+<p>3. <strong>Die swaps:</strong> up to <strong>floor(worn Vacc Suit rank ÷ 2)</strong> taken dice may be swapped for lower ignored dice (or floor(Athletics (Agility) rank ÷ 2) in standalone armor). Untrained in the suit: 0 swaps.</p>
+<p>4. Sum the taken dice straight to VIT. <strong>N ≤ A:</strong> glance-off, 0 damage, no suit leak. Any hit doing 1+ damage punctures a suit.</p>
+<p>5. <strong>W = N − A</strong> sets wound band penalties: W 0–3 Minor, W 4 Serious (−10), W 5 Critical (−20, Walk max), W 6+ Dying.</p>
+</div>
+<div class="gc-box">
+<p><strong>Bad Miss (−3 MN or worse, missing by 26+)</strong></p>
+<p>Ranged: lose 1 phase recovering stance and sight picture.</p>
+<p>Melee: Overextended, −10 to next defense or lose 1 phase (unbraced Zero-G: spin, 1 phase to stabilize).</p>
+<p><strong>Critical Failure (natural 01–05)</strong></p>
+<p>Ranged: Weapon Fault. Projectile/Heavy/Launcher jams; Laser vents its steam mag; Microwave/EMP capacitor lock; Archaic snaps string or fouls pan. The weapon also drops 1 quality step.</p>
+<p>Melee: Fumble. Weapon dropped or tangled (1 phase to recover; drifts in Zero-G unless tethered); Unarmed: stumble, lose 1 phase and −20 to next defense.</p>
+<p>Wild shot: only when firing into melee or past a shipboard hazard, the Administrator may redirect a Bad Miss onto the hazard or an adjacent ally at −20.</p>
+</div>
+</div>
+</section>
+
+<div class="attr-prose attr-prose--single">
+
+<!-- ===================== ACTION BUDGET ===================== -->
+<h2 id="action-budget">§1 Action Budget, Initiative &amp; Timing</h2>
+<h3 id="ab-time">1.1 Rounds and phases</h3>
+<ul>
+<li>A personal combat round is <strong>30 seconds</strong>: <strong>5 phases of 6 seconds</strong>. Every Operator has <strong>5 phases</strong> a round.</li>
+<li>Vehicle-on-vehicle combat uses a 1-minute round of 5 twelve-second phases (<a href="#v1">V1</a>). If a vehicle fight also has Operators on foot, the Administrator runs everyone on the 1-minute vehicle round.</li>
+<li>Not every action takes one phase. Complex actions can take more than a full round.</li>
+<li>Combat is fast action. Deliberative tasks measured in minutes or hours belong to Skilled Operations.</li>
+</ul>
+<h3 id="ab-init">1.2 Initiative</h3>
+<ul>
+<li><strong>Initiative = 1d100 + AGI MP</strong>, rolled at the start of <strong>every round</strong>.</li>
+<li><strong>Interleaved by phase:</strong> in each phase every combatant acts in initiative order, then the next phase begins.</li>
+<li><strong>Ties:</strong> higher raw AGI, then higher DEX MP, then higher raw DEX. If still tied, the actions are simultaneous.</li>
+<li><strong>Delay:</strong> an Operator may delay to act after someone lower in the order. An Operator who rolled 95 can act after one who rolled 55, and then acts on 54 in every phase of that round. You can always move lower in the initiative order, but never back up during that round.</li>
+<li><strong>Joining mid-round:</strong> a character who joins mid-round comes in on their rolled initiative at the phase in progress. Ideally they rolled with everyone else and spent earlier phases getting there (reaching and cycling an airlock, for example).</li>
+</ul>
+<h3 id="ab-attacks">1.3 Attack cap and reactions</h3>
+<ul>
+<li>No Operator makes more than <strong>3 attack rolls a round</strong>, counting off-hand attacks, Suppression Fire, Held Actions on the round they fire, and parting strikes against a foe who leaves melee without Disengaging. A burst, and a laser pulse burst, is 1 roll.</li>
+<li>A reaction (a Dodge or Parry) costs <strong>1 of your unspent phases</strong> from this round, or a banked reaction. With none left, you cannot react. Phases you do not spend are lost at the end of the round.</li>
+<li><strong>Banked Reactions:</strong> spend 1 phase to bank a reaction such as a dodge in advance. A banked reaction carries across the round boundary until it is used.</li>
+<li>An incapacitated Operator (for example, stunned) has no reactions while incapacitated.</li>
+</ul>
+<h3 id="ab-multi">1.4 Multi-phase actions</h3>
+<ul>
+<li>To start an action of more than one phase, declare that you are initiating it, and declare each continuing phase. The phases must be contiguous.</li>
+<li>The action is prepared on its starting phase and executed on its completing phase, which may fall in the next round after initiative is re-rolled.</li>
+<li>A multi-phase action can end at any phase, willfully (you see a better target) or by circumstances (the target moved out of range, or you were stunned). You then take a different action.</li>
+</ul>
+<h3 id="held-actions">1.5 Held Actions</h3>
+<ul>
+<li>On your turn in a phase, spend <strong>1 phase</strong> to declare one <strong>observable trigger</strong> (clear and specific, approved by the Administrator) and one <strong>1-phase action</strong> with its target or zone, such as a Snap Shot, a melee strike, a grenade throw or a console switch. Only <strong>1 Held Action</strong> can be active at a time.</li>
+<li><strong>Interrupt:</strong> the Held Action resolves <strong>right before</strong> the triggering action. The interrupted target may still spend an unspent phase or banked reaction to Dodge or Parry if eligible. Simultaneous triggers resolve in current-round initiative order.</li>
+<li><strong>Duration:</strong> it stays live until your turn in the next phase (from Phase 5 to your turn in Phase 1 of the next round). If the trigger has not happened, you may spend that phase to renew the hold, or drop it and act normally.</li>
+<li><strong>Modifiers:</strong> a 1-phase Held Shot fires as a Snap Shot (+0). Holding an Aimed Shot (+10) takes <strong>2 contiguous phases</strong> (Aim, then Hold).</li>
+<li><strong>Broken:</strong> taking a Dodge or Parry while holding breaks the Held Action. Incapacitation cancels it.</li>
+<li>A Held Action counts toward the 3 attack rolls a round on the round it fires. Delay (moving later in the order, with no trigger) and Banked Reactions (defensive reactions carried across rounds) remain separate options.</li>
+</ul>
+
+<!-- ===================== MOVEMENT ===================== -->
+<h2 id="movement">§2 Movement &amp; Positioning</h2>
+<h3 id="mv-bands">2.1 Gravity bands</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gravity bands">
+<thead><tr><th scope="col">Band</th><th scope="col">Gravity</th><th scope="col">Examples</th><th scope="col">Athletics Discipline</th></tr></thead>
+<tbody>
+<tr><th scope="row">None (Zero-G)</th><td>under 0.1 g</td><td>Free fall, engines cut, tiny asteroids</td><td>Athletics (Zero-G)</td></tr>
+<tr><th scope="row">Low</th><td>0.1 to under 0.6 g</td><td>Moons, Mars, a light cruise burn</td><td>Athletics (Agility)</td></tr>
+<tr><th scope="row">Average</th><td>0.6 to under 1.2 g</td><td>Earth-like, a hard burn</td><td>Athletics (Strength)</td></tr>
+<tr><th scope="row">High</th><td>1.2 to under 2 g</td><td>High-G worlds</td><td>Athletics (Strength)</td></tr>
+<tr><th scope="row">Super</th><td>2 g and over</td><td>Above about 3 g the crew is in couches</td><td>Athletics (Strength)</td></tr>
+</tbody></table></div>
+<ul>
+<li>In locked mag-boots on a steel deck, use Athletics (Agility) in the None and Low bands.</li>
+<li>The Administrator names the band. A planned gravity change is announced one phase ahead; a sudden one is announced when it happens.</li>
+</ul>
+<h3 id="mv-speed">2.2 Speed steps</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Speed steps">
+<thead><tr><th scope="col">Step</th><th scope="col" class="attr-col-num">Distance per phase</th><th scope="col">Rank gate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stopped</th><td class="attr-col-num">0</td><td>—</td></tr>
+<tr><th scope="row">Walk</th><td class="attr-col-num">10 m (33 ft)</td><td>none</td></tr>
+<tr><th scope="row">Jog</th><td class="attr-col-num">20 m (66 ft)</td><td>none</td></tr>
+<tr><th scope="row">Run</th><td class="attr-col-num">30 m (98 ft)</td><td>1 rank</td></tr>
+<tr><th scope="row">Sprint</th><td class="attr-col-num">45 m (148 ft)</td><td>2 ranks</td></tr>
+<tr><th scope="row">Surge (open space, Longreach pack only)</th><td class="attr-col-num">65 m (213 ft)</td><td>step roll 85</td></tr>
+<tr><th scope="row">Overdrive (open space, Longreach pack only)</th><td class="attr-col-num">90 m (295 ft)</td><td>step roll 100</td></tr>
+</tbody></table></div>
+<ul>
+<li>Your speed step carries from phase to phase and round to round. Distance per phase is the step you end the phase at.</li>
+<li>Spend a phase moving to gain steps; spend no phase moving and you lose steps, except in free fall, where you keep gliding.</li>
+<li><strong>Gain / loss per phase, top speed:</strong> None, floating: push off, gain 2, no slowdown in vacuum. None or Low in locked mag-boots: gain 1, lose 2, top Jog. Low: gain 2, lose 1. Average: gain 2, lose 2. High: gain 1, lose 2, top Run. Super: gain 1, lose 3, top Walk.</li>
+<li>A turn of more than 90° costs 1 step. At Run or Sprint, a turn of more than 90° or passing a hatch needs the step roll; a missed Sprint turn in a corridor is a wall hit at Sprint speed. Ladders cap at Walk.</li>
+<li><strong>Suits:</strong> Basic Ship Suit or Standard Work Suit: no change. Heavy Duty Exosuit, Tactical Boarding Suit or Crimson Plate: top step one lower, and none can Sprint in High gravity.</li>
+<li><strong>Heavy Load</strong> (carried gear over STR ÷ 2 kg, up to STR kg): −10 to Athletics/AGI/DEX movement and −1 combat step.</li>
+</ul>
+<h3 id="mv-rolls">2.3 Movement rolls, impacts and falls</h3>
+<ul>
+<li>Step roll targets: Walk 25, Jog 40, Run 55, Sprint 70. A gravity change adds 15 for each band crossed beyond the first. Stopped and braced: no roll.</li>
+<li>Roll when gravity changes while you move unbraced; when you stop without footing; when you land after a leap or glide; or on a sharp turn or hatch at Run or Sprint.</li>
+<li>Miss: lose 1 step and control (tumble in low or no gravity). Miss by 3 MN or more, or natural 01–05: hit something at your current speed and end Stopped.</li>
+<li><strong>Sudden gravity shift mid-fight</strong> (a ship cuts thrust or burns hard): each unbraced Operator rolls Athletics (Agility) vs. <strong>DC 55</strong> (+10 with a matching Tolerance, −10 with a matching Weakness); failure loses 1 phase.</li>
+<li><strong>Impacts:</strong> Walk or Jog: stagger. Run: Minor. Sprint: Serious. Surge: Critical. Overdrive: Dying. Absorb with the band's Athletics vs. 55: success lowers it one band; MN 2+ no harm.</li>
+<li><strong>Falls:</strong> effective drop = meters fallen × local g. Under 2 m: none. 2–5 m: Minor. 5–10 m: Serious. 10–20 m: Critical. Over 20 m: Dying.</li>
+</ul>
+<h3 id="mv-grav">2.4 Gravity Adaptation Modifiers</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gravity adaptation modifiers">
+<thead><tr><th scope="col">Operator</th><th scope="col" class="attr-col-num">Zero-G</th><th scope="col" class="attr-col-num">Low-G</th><th scope="col" class="attr-col-num">Average-G</th><th scope="col" class="attr-col-num">High-G</th><th scope="col" class="attr-col-num">Super-G</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baseline</th><td class="attr-col-num">0 with Zero-G skills; −10 other physical checks</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td><td class="attr-col-num">−20</td></tr>
+<tr><th scope="row">Zero-G Tolerance</th><td class="attr-col-num">+10</td><td class="attr-col-num">+10</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td><td class="attr-col-num">−20</td></tr>
+<tr><th scope="row">High-G Tolerance</th><td class="attr-col-num">−10</td><td class="attr-col-num">−10</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td></tr>
+<tr><th scope="row">Weakness: Gravity</th><td class="attr-col-num">as baseline</td><td class="attr-col-num">as baseline</td><td class="attr-col-num">−10</td><td class="attr-col-num">−20</td><td class="attr-col-num">−30</td></tr>
+<tr><th scope="row">Weakness: Zero-G</th><td class="attr-col-num">−10 more than baseline</td><td class="attr-col-num">as baseline</td><td class="attr-col-num">0</td><td class="attr-col-num">−10</td><td class="attr-col-num">−20</td></tr>
+</tbody></table></div>
+<ul>
+<li>Applies to physical checks (STR, DEX, AGI: Melee, Athletics, Ranged, physical EVA), never mental or social checks, and never double-penalizes Melee (Zero-G) or Athletics (Zero-G).</li>
+<li>While powered, a Powered Suit or Powerframe offsets High-G / Super-G penalties (and Weakness: Gravity in Average-G) by +10.</li>
+</ul>
+<h3 id="mv-deck">2.5 Actively Maneuvering Ship / Unstable Deck</h3>
+<ul>
+<li><strong>Moderate</strong> ship maneuvers or rough deck (evasive burns, rolling deck, slick or debris footing): <strong>−10</strong> to physical and ranged attacks; <strong>0</strong> if braced or mag-locked.</li>
+<li><strong>Violent</strong> combat maneuvers or hull impacts (high-G jinks, shockwaves): <strong>−20</strong>; <strong>−10</strong> if braced or mag-locked. Sharp thrust cuts or reversals also call for the sudden-shift footing check (2.3).</li>
+</ul>
+
+<!-- ===================== RANGED ===================== -->
+<h2 id="ranged-combat">§3 Ranged Combat</h2>
+<h3 id="ranged-shots">3.1 Shots</h3>
+<ul>
+<li>Roll <strong>1d100 + Ranged skill + stat MP</strong> against the <strong>range band DC</strong> (40 / 55 / 70 / 85 / 100), adjusted by cover, the target's Ranged Dodge, visibility and other modifiers. A natural 01–05 always fails; 96–00 always succeeds.</li>
+<li><strong>Snap Shot:</strong> 1 phase.</li>
+<li><strong>Aimed Shot:</strong> 2 phases, <strong>+10</strong>. Aiming and the weapon's tier count together under the +30 Assist cap.</li>
+<li><strong>Called Shot:</strong> 2 phases, <strong>+15 DC</strong>; ignores 1 armor step (the defender drops A − 1 dice).</li>
+<li><strong>Off-Hand Attack:</strong> an attack with a second weapon in the same phase at <strong>−20</strong>, needing 2 ranks; it counts toward the 3 attack rolls a round.</li>
+<li><strong>Long shots need ranks:</strong> DC 70 needs 2 ranks, DC 85 needs 4, DC 100 needs 6.</li>
+<li><strong>Form factor:</strong> Pistol +10 at Band 1 and −10 at Bands 4–5; Carbine 0; Rifle −10 at Band 1 and +10 at Bands 4–5.</li>
+<li><strong>Assists:</strong> spotter and ally Assists are capped at +10. A won ranged Feint gives a banded bonus to the next shot; the shooter takes the better of the feint bonus and the weapon-tier Assist.</li>
+<li><strong>Smart sights:</strong> a smart sight's HUD aim needs a suit HUD and interface and no EMP shutdown; otherwise it is a plain sight with no bonus.</li>
+</ul>
+<h3 id="ranged-defense">3.2 Cover and Ranged Dodge</h3>
+<ul>
+<li><strong>Cover</strong> adds <strong>+10</strong> (partial) or <strong>+20</strong> (heavy) to the shooter's DC.</li>
+<li><strong>Ranged Dodge</strong> is a reaction costing 1 unspent phase or banked reaction, with no roll: it raises the shooter's DC by <strong>+5</strong> if Current AGI MP &lt; 5, otherwise by <strong>2 × Current AGI MP</strong>. In unbraced Zero-G the bonus is halved, rounded down (minimum 0).</li>
+<li>A target in cover cannot also dodge: it is one or the other.</li>
+<li>The Dodge bonus is capped by suit bulk (<a href="#qr-attack">bulk cap table</a>).</li>
+</ul>
+<h3 id="ranged-visibility">3.3 Visibility, Smoke &amp; Darkness</h3>
+<ul>
+<li>Obscurants are an attack-side penalty to hit, never armor steps.</li>
+<li><strong>Light obscuration</strong> (dim light, thin smoke or dust, glare): <strong>−10</strong>.</li>
+<li><strong>Heavy obscuration</strong> (thick smoke, pitch darkness, dense mist or steam): <strong>−20</strong>.</li>
+<li><strong>Blind fire</strong> (no visual or sensor lock): <strong>−30</strong>.</li>
+<li><strong>Thermal/IR goggles or a Suit HUD with active sensors</strong> reduce visual obscuration by 1 step (+10) and ignore plain darkness; dense thermal or chaff smoke still imposes −10.</li>
+</ul>
+<h3 id="ranged-suppression">3.4 Suppression Fire</h3>
+<ul>
+<li><strong>Cost:</strong> 1 phase. Requires a burst, automatic or pulse-capable weapon, expends <strong>2× normal ammo/mag use</strong>, and counts as 1 attack roll.</li>
+<li><strong>Effect:</strong> covers a <strong>4 m zone</strong>, corridor or cover line until the shooter's turn in the next phase.</li>
+<li>Targets in the zone must make a <strong>Nerve (DIS) check</strong> (<a href="#morale-suppression">§8</a>).</li>
+<li>Anyone popping out of cover to fire, or moving across the zone, triggers an immediate <strong>Snap Shot at −10</strong> from the suppressor.</li>
+</ul>
+<h3 id="ranged-reload">3.5 Reloads &amp; Gloved Dexterity</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Reload phase costs">
+<thead><tr><th scope="col">Reload</th><th scope="col" class="attr-col-num">Bare hands (phases)</th><th scope="col" class="attr-col-num">Pressurized gloves (phases)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard reload (magazine swap)</th><td class="attr-col-num">2</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Launcher or Heavy reload</th><td class="attr-col-num">4</td><td class="attr-col-num">per weapon</td></tr>
+<tr><th scope="row">Steam mag swap (laser)</th><td class="attr-col-num">2</td><td class="attr-col-num">3</td></tr>
+<tr><th scope="row">Laser backpack cell swap</th><td class="attr-col-num">4</td><td class="attr-col-num">5</td></tr>
+<tr><th scope="row">Heavy laser cell and heat pack</th><td class="attr-col-num">7</td><td class="attr-col-num">10</td></tr>
+<tr><th scope="row">Bow</th><td class="attr-col-num" colspan="2">Nocking is part of the shot; no separate reload</td></tr>
+</tbody></table></div>
+<ul>
+<li>Black powder, windlass crossbow and other archaic reloads use their weapon entry's times, rounded up to whole phases.</li>
+<li><strong>Gloved Dexterity</strong> (worn suit class's Vacc Suit Discipline): <strong>Rank 0–1</strong> full gloved reload time; <strong>Rank 2–3</strong> −1 phase off the gloved reload (minimum the bare-hand time); <strong>Rank 4+</strong> bare-hand reload speed.</li>
+<li>A reload longer than 5 phases is a multi-phase action and can cross a round boundary.</li>
+</ul>
+<h3 id="ranged-faults">3.6 Bad Miss, Weapon Faults &amp; Jam Clearing</h3>
+<ul>
+<li><strong>Bad Miss</strong> (−3 MN or worse, not a natural 01–05): lose 1 phase recovering stance and sight picture. No jam.</li>
+<li><strong>Critical Failure</strong> (natural 01–05): <strong>Weapon Fault</strong>. Projectile, Heavy and Launcher weapons jam; a Laser vents its current steam mag (swap it); Microwave/EMP trips a capacitor lock; Archaic snaps its string or fouls its pan. After clearing, the weapon drops 1 quality step (<a href="#gear-wear">§9</a>).</li>
+<li><strong>Clearing a fault</strong> costs phases only, no roll: 1 phase bare-handed; 2 phases in pressurized gloves, dropping to 1 phase at worn Vacc Suit Rank 2+. Lasers swap the vented steam mag. Archaic weapons take 2 phases.</li>
+<li><strong>Wild shot:</strong> only when firing into melee or past a shipboard hazard (viewport, conduit, fuel line) may the Administrator redirect a Bad Miss onto the hazard or an adjacent ally at −20. Otherwise the shot wastes ammo and costs 1 phase.</li>
+</ul>
+
+<!-- ===================== CLOSE COMBAT ===================== -->
+<h2 id="close-combat">§4 Close &amp; Melee Combat</h2>
+<h3 id="close-disciplines">4.1 The Five Melee Disciplines</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Melee disciplines">
+<thead><tr><th scope="col">Discipline</th><th scope="col">Stat</th><th scope="col">Covers</th></tr></thead>
+<tbody>
+<tr><th scope="row">Melee (Blade)</th><td>DEX</td><td>Cutting and thrusting weapons, blade control, defense against armed or unarmed opponents.</td></tr>
+<tr><th scope="row">Melee (Blunt)</th><td>STR</td><td>Clubs, hammers, stun batons and improvised blunt objects.</td></tr>
+<tr><th scope="row">Melee (Chain)</th><td>AGI</td><td>Chains and flexible weapons: momentum, range and recovery.</td></tr>
+<tr><th scope="row">Melee (Unarmed)</th><td>By maneuver: strikes DEX; grapples and throws STR; escapes and slipping holds AGI; parry AGI</td><td>Strikes, grapples, locks and defensive movement. Every Operator can make an unarmed attack; untrained use applies the non-proficiency penalty.</td></tr>
+<tr><th scope="row">Melee (Zero-G)</th><td>AGI</td><td>Every melee attack, grapple and parry in unbraced free fall, whatever the weapon. A fighter who is braced (mag-boots locked, handhold, toe loops) or under 0.1 g or more uses the weapon's discipline.</td></tr>
+</tbody></table></div>
+
+<h3 id="close-attack">4.2 Attack, Parry, Dodge &amp; Riposte</h3>
+<ul>
+<li><strong>Opposed roll:</strong> the attacker rolls against the maneuver's DC (55 for a plain attack); the defender rolls a defense against 55. The larger margin wins; a <strong>tie goes to the defender</strong>. The net margin sets the MN. If the defender fails, the attacker's own margin counts. An attacker's natural 96–00 always lands.</li>
+<li><strong>Parry:</strong> roll the discipline for what is in hand (Unarmed if empty-handed; Zero-G in unbraced free fall) vs. 55.</li>
+<li><strong>Dodge:</strong> Athletics (Agility) vs. 55. A dodge needs room and footing, so it is unavailable in unbraced free fall or Uncontrolled Spin.</li>
+<li><strong>Parry &amp; Riposte:</strong> roll vs. 70 instead; on a win, counter in the same motion.</li>
+<li>Each defense is a reaction costing 1 unspent phase or banked reaction.</li>
+<li><strong>Assists:</strong> total Assists to a melee roll are capped at +30 (weapon tier, setups, allies). The defender's weapon tier Assists their parry. A homebrew weapon's −10 applies after the cap.</li>
+</ul>
+
+<h3 id="close-dice">4.3 Melee Weapon Dice</h3>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact" aria-label="Melee weapon dice">
+<thead><tr><th scope="col">Weapon</th><th scope="col" class="attr-col-num">Damage die</th><th scope="col" class="attr-col-num">Class step</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unarmed strike</th><td class="attr-col-num">d4</td><td class="attr-col-num">+0</td></tr>
+<tr><th scope="row">Light melee</th><td class="attr-col-num">d6</td><td class="attr-col-num">+0</td></tr>
+<tr><th scope="row">Heavy or two-handed melee (incl. Forge Blade, Spanner)</th><td class="attr-col-num">d8</td><td class="attr-col-num">+1</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Unarmed:</strong> the attacker may declare a <strong>non-lethal / knockout</strong> strike at <strong>−10</strong> to hit; a target reduced to 0 VIT by a non-lethal strike falls unconscious rather than bleeding out.</li>
+<li>Melee damage uses the same roll-order Armor DR as ranged damage (<a href="#defense-armor">§5</a>).</li>
+</ul>
+
+<h3 id="close-ladders">4.4 Maneuver Ladders</h3>
+<p>Each discipline has its own maneuvers on a DC ladder: setups and defenses at 25 and 40, the plain attack at 55, and advanced maneuvers above. <strong>Phase cost by rung:</strong> DC 25, 40 and 55 cost 1 phase; DC 70 costs 2; DC 85 costs 3; DC 100 takes the full round of 5. <strong>Rank gates:</strong> DC 70 needs 2 ranks, DC 85 needs 4, DC 100 needs 6 (Size-Scaled Disarm is the exception: no rank gate).</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Melee maneuver ladders">
+<thead><tr><th scope="col" class="attr-col-num">DC</th><th scope="col">Blade</th><th scope="col">Blunt</th><th scope="col">Chain</th><th scope="col">Unarmed</th><th scope="col">Zero-G</th></tr></thead>
+<tbody>
+<tr><th scope="row">25</th><td>Guard</td><td>Hold off</td><td>Recover</td><td>Cover</td><td>Anchor</td></tr>
+<tr><th scope="row">40</th><td>Feint</td><td>Beat</td><td>Spin guard</td><td>Feint</td><td>Kill spin</td></tr>
+<tr><th scope="row">55</th><td>Thrust or cut</td><td>Swing; Contact lay (stun baton)</td><td>Lash</td><td>Strike; Clinch (hold); Escape</td><td>Momentum strike; Hook-on (hold); Zero-G Hurl from Hook-on</td></tr>
+<tr><th scope="row">70</th><td>Parry and riposte; Bind (hold)</td><td>Limb strike; Hook and trip</td><td>Entangle (hold); Weapon snag (hold)</td><td>Hip throw</td><td>Spin transfer; Zero-G Hurl</td></tr>
+<tr><th scope="row">85</th><td>Seam cut</td><td>Lever lock (hold)</td><td>Line snag; Takedown pull (thrust or gravity only)</td><td>Joint lock (hold)</td><td>Rebound; Lifeline seize</td></tr>
+<tr><th scope="row">100</th><td>Stop thrust</td><td>Guard breaker</td><td>Two-point wrap (hold)</td><td>Reversal</td><td>Cast-off</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Disarm</strong> is available on every ladder at the size-scaled DC, flat 1 phase (<a href="#close-disarm">4.7</a>).</li>
+<li><strong>Seam cut</strong> (Blade 85): against an armored suit, a blade gets through only with Seam cut landing at net MN 1+. A blade that lands at net MN 1+ holes a soft suit.</li>
+<li>In unbraced free fall, Seam cut, Contact lay and Disarm may be rolled with Melee (Zero-G) at their normal DC.</li>
+<li>Cast-off and Lifeline seize can kill a suited person outside the hull; the Administrator decides when they are a fight and when they are an attempted killing. A tethered target cannot be cast clear.</li>
+</ul>
+
+<h3 id="close-feint">4.5 Setups &amp; Feints</h3>
+<ul>
+<li>A setup maneuver (Guard, Beat, Cover and the like) rolls unopposed against its rung; its margin gives an Assist to your next attack, capped at +10.</li>
+<li><strong>Feint</strong> (DC 40, on every ladder; also usable ranged): Persuasion (Deception) against the target's Recon (Pattern Reading), both vs. 55. The result is the net margin, read on the Feint bands; it applies to the next attack only. A tie has no effect.</li>
+<li><strong>Feint bands (net margin → effect):</strong> −56 or less −35; −55 to −46 −30; −45 to −36 −25; −35 to −26 −20; −25 to −16 −15; −15 to −6 −10; −5 to +5 0; +6 to +15 +10; +16 to +25 +15; +26 to +35 +20; +36 to +45 +25; +46 to +55 +30; +56 or more +35.</li>
+<li>A feint bonus counts inside the +30 cap; a penalty applies after the cap. A failed feint telegraphs the attack, so the feinter takes the penalty on their next attack.</li>
+</ul>
+
+<h3 id="close-charge">4.6 Charge &amp; Shove</h3>
+<ul>
+<li><strong>Charge:</strong> 2 phases, a <strong>+20 Assist</strong> to the attack, and at least a 10 m run. A Rattled Operator cannot Charge.</li>
+<li><strong>Shove:</strong> net MN 1+ pushes the target <strong>2 m</strong> and costs the target a speed step; net MN 3+ also unlocks mag-boots.</li>
+</ul>
+
+<h3 id="close-disarm">4.7 Size-Scaled Disarm</h3>
+<ul>
+<li><strong>Resolution:</strong> opposed melee roll on any of the five Melee ladders (Zero-G in unbraced free fall) against the target weapon's size DC; the defender Parries or Dodges vs. 55 (tie to defender). Needs net MN 1+; deals no damage.</li>
+<li><strong>Flat 1 phase, no rank gate.</strong> The weapon's size sets the difficulty.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Size-scaled Disarm DC">
+<thead><tr><th scope="col" class="attr-col-num">DC</th><th scope="col">Target weapon</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">55</th><td>Large / two-handed</td><td>Rifles, shotguns, carbines, heavy weapons, launchers, Hatchbreaker, Courtier, Cargo Chain, Spanner</td></tr>
+<tr><th scope="row">70</th><td>Medium / one-handed</td><td>Pistols, SMGs, stun batons (Peacekeeper, Warden), clubs</td></tr>
+<tr><th scope="row">85</th><td>Small / compact</td><td>Knives (Deck Knife, Suitcutter, Boarding Knife), Stinger, holdout pistols</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Outcome:</strong> the disarmed weapon drops <strong>2 m</strong> away (1 phase to pick up). In Zero-G an untethered weapon drifts away. On net <strong>MN 3+</strong>, the attacker may catch or take an untethered weapon directly.</li>
+<li>A weapon on a <strong>mag-grip or tether</strong> cannot be disarmed.</li>
+<li><strong>Melee only:</strong> there is no ranged disarm; shooting a weapon is an Administrator call, such as a Called Shot to damage or jam it.</li>
+</ul>
+
+<h3 id="close-disengage">4.8 Disengage &amp; Flanking</h3>
+<ul>
+<li><strong>Disengage:</strong> leaving melee reach safely costs <strong>1 phase</strong>, no roll.</li>
+<li>Moving out of melee reach <strong>without</strong> Disengaging lets <strong>one engaged foe</strong> make an immediate melee strike against you. It costs that foe 1 unspent phase or banked reaction and counts toward their 3 attacks a round.</li>
+<li><strong>Flanking:</strong> multiple attackers gain no flat flanking bonus. Outnumbering works through <strong>reaction-phase drain</strong>: each extra attacker forces the defender to spend another unspent phase or banked reaction to Parry or Dodge, and the defender is undefended once out of phases.</li>
+</ul>
+
+<h3 id="close-corridors">4.9 Tight Corridors</h3>
+<p>Long swinging melee weapons (Courtier, Cargo Chain, Hatchbreaker and similar heavy or long weapons) take <strong>−10 to attack and parry</strong> in corridors <strong>2 m wide or less</strong>, unless thrusting. Short blades, clubs and Unarmed strikes take no corridor penalty.</p>
+
+<h3 id="close-modules">4.10 Melee Weapon Modules</h3>
+<ul>
+<li><strong>Vibro Edge:</strong> +1 weapon class step against unarmored targets and soft suits; no bonus against armor or plate.</li>
+<li><strong>Molecular Edge:</strong> ignores 1 armor step (drops A − 1 dice), stacking with a Called Shot to A − 2. On a melee Fumble (01–05) the coating chips and the bonus is lost until re-coated at a shop.</li>
+</ul>
+
+<h3 id="close-holds">4.11 Holds, Grappling &amp; Escapes</h3>
+<ul>
+<li>The holds are Bind, Clinch, Entangle, Weapon snag, Two-point wrap, Joint lock, Hook-on and Lever lock. A winning hold does no damage and holds the target.</li>
+<li>A held fighter can only strike back <strong>Unarmed at −20</strong>. A bound weapon arm cannot parry.</li>
+<li><strong>Escape:</strong> once a round, the held fighter rolls Unarmed (AGI) against the holder's discipline, both vs. 55; tie to the holder. The hold's rung penalizes the escape: −10 at DC 70, −20 at DC 85, −30 at DC 100.</li>
+<li>In free fall, a hold (Hook-on) locks both fighters into one drift.</li>
+</ul>
+
+<h3 id="close-stun">4.12 Stun Batons vs. Vacc Suits</h3>
+<ul>
+<li>The stun baton uses Melee (Blunt). Stun batons (Peacekeeper, Warden, Stinger) and melee weapons fitted with a Stun Module carry suit-piercing stun needles.</li>
+<li><strong>Raises to penetrate:</strong> Basic Ship Suit 0; Standard Work Suit 1; armored suits 1 raise per armor step. Kinetic armor adds +1, Heavy kinetic +2, Bodyprint +1; Crimson Plate needs 6 raises in total. A stun hit without enough raises has no effect as a stun; swung as an ordinary club, the baton is a normal Blunt attack with club damage.</li>
+<li><strong>Duration:</strong> 2 rounds for a hit plus 2 rounds per leftover raise (raises used to penetrate do not add duration). It starts from the phase it lands and runs full rounds of 5 phases. A natural 96–00 always penetrates, and if it had multiple raises the resulting duration is doubled once. A stunned target can be stunned again; the new duration adds to the rounds remaining.</li>
+<li>An incapacitated target has no reactions.</li>
+<li>Stun or sleep needles that penetrate a suit cause a Minor Puncture.</li>
+<li><strong>Revival:</strong> an adjacent ally spends 1 phase and rolls Medic (First Aid) vs. 55 to bring a stunned or sleeping target out early.</li>
+</ul>
+
+<h3 id="close-fumble">4.13 Melee Bad Miss &amp; Fumble</h3>
+<ul>
+<li><strong>Bad Miss (−3 MN or worse):</strong> Overextended, −10 to your next defense or lose 1 phase regaining footing; in unbraced Zero-G you enter a spin costing 1 phase to stabilize.</li>
+<li><strong>Fumble (natural 01–05):</strong> weapon dropped or tangled, 1 phase to recover (in Zero-G it drifts unless tethered). Unarmed: stumble, lose 1 phase and −20 to next defense. A Molecular Edge chips on a Fumble.</li>
+</ul>
+
+<!-- ===================== DEFENSE, ARMOR, WOUNDS ===================== -->
+<h2 id="defense-armor">§5 Defense, Armor &amp; Wounds</h2>
+<h3 id="armor-dr">5.1 Roll-Order Armor DR &amp; Die Swaps</h3>
+<ol>
+<li>The attacker rolls <strong>N = MN + weapon class step</strong> damage dice <strong>in sequence</strong>. Class step: Pistol +0, Carbine/Rifle +1, Heavy +2; Unarmed and light melee +0, heavy or two-handed melee +1. A bare MN 0 Pistol hit rolls 1 die against an unarmored target, and does 0 damage against any armor of 1 or more.</li>
+<li>Die size: Pistol d6, Carbine d8, Rifle d8, Heavy d10; Unarmed d4, light melee d6, heavy melee d8.</li>
+<li>The defender's armor <strong>A</strong> is the matching Kinetic or Energy armor steps of the suit or standalone armor. A Called Shot, the Doorknocker, or a Molecular Edge lowers A by 1 each.</li>
+<li>The defender takes the <strong>first N − A dice in roll order</strong>; the remaining A dice form the ignored pool.</li>
+<li><strong>Die swaps ("Armor Angling"):</strong> a defender wearing a Vacc Suit may swap up to <strong>floor(worn Vacc Suit Discipline rank ÷ 2)</strong> taken dice for lower dice from the ignored pool (Rank 0–1: 0 swaps, Rank 2–3: 1, Rank 4–5: 2, Rank 6+: 3), capped by the smaller of N − A and A. In standalone Personal/Combat Armor over clothing, use floor(Athletics (Agility) rank ÷ 2). Untrained in the worn suit class: 0 swaps. Swaps cost no phases.</li>
+<li>The taken dice are summed <strong>straight to VIT</strong>. If <strong>N ≤ A</strong>, every die is ignored: <strong>0 damage, a glance-off, and no suit leak</strong>.</li>
+<li>Any hit that deals 1 or more damage after armor punctures a suit (<a href="#suit-breaches">§7</a>).</li>
+</ol>
+<ul>
+<li><strong>Armor values:</strong> Kinetic and Energy armor are separate steps per suit. An armor feature stacks on a suit's base armor by taking the higher of the two, capped at 3. Standalone armor never stacks with Vacc Suit armor. Clothing is always 0.</li>
+<li>A burst is 1 roll and does not add dice.</li>
+</ul>
+<h3 id="wounds">5.2 Wound Bands, Injury &amp; Bleeding</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Wound bands">
+<thead><tr><th scope="col">W = N − A</th><th scope="col">Band</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">0–3</th><td>Minor</td><td>No penalty</td></tr>
+<tr><th scope="row">4</th><td>Serious</td><td>−10 to rolls</td></tr>
+<tr><th scope="row">5</th><td>Critical</td><td>−20 to rolls; Walk max</td></tr>
+<tr><th scope="row">6+</th><td>Dying</td><td>Down</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Injury from stats:</strong> STR or AGI at 0 is a Serious injury (−10); STR and AGI both at 0 is Critical (−20, Walk max); <strong>VIT 0 is Dying</strong>, whatever the band. VIT is recomputed live as damage lands.</li>
+<li><strong>Bleeding:</strong> a Dying or bleeding Operator loses <strong>1–3 VIT each round</strong> until the bleeding is stopped or VIT reaches <strong>−20</strong>, where there is no returning. The player rolls the 1–3 on the first phase of each round the character is debilitated. VIT from 0 to −19 is Dying.</li>
+<li>One tenth of the damage received becomes a lasting Old Injury (1 point per 10 damage per stat) that needs rehabilitation: 1–3 points restored per month.</li>
+<li>On going Critical, a d6 location roll decides the limb or organ at risk (arms 1–2, legs 3–4, organ 5, eye or ear 6); it is saved by medbay surgery within 6 hours. A limb, organ, eye or ear destroyed outright is lost regardless of a medlocker.</li>
+</ul>
+<h3 id="first-aid">5.3 Field First Aid &amp; Stun Revival</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Field medical actions">
+<thead><tr><th scope="col">Action</th><th scope="col" class="attr-col-num">Phases</th><th scope="col">Check</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Slap patch on a leak</th><td class="attr-col-num">1</td><td>none</td><td>Seals a Minor Puncture.</td></tr>
+<tr><th scope="row">Quick Hold</th><td class="attr-col-num">1</td><td>Medic (First Aid), INT, vs. band +20</td><td>Serious, Critical or Dying patient is held for 5 phases +1 per MN (max 10); bleeding stops for that time; not stable, can be moved. Needs a Crewpack or better. Bad miss: drops a band, or a Dying patient loses 3 phases.</td></tr>
+<tr><th scope="row">Stabilize</th><td class="attr-col-num">10 (2 rounds)</td><td>Medic (First Aid), INT, vs. band</td><td>Full stabilize, best done in cover.</td></tr>
+<tr><th scope="row">Revive a stunned or sleeping ally</th><td class="attr-col-num">1</td><td>Medic (First Aid) vs. 55</td><td>Adjacent ally brings the target out early.</td></tr>
+</tbody></table></div>
+<ul>
+<li>First Aid in vacuum works only through the suit, at +10 DC and double time; anything needing the body needs pressure.</li>
+<li>Recovery: rest restores 1 / 2 / 3 / 4 points a day (rest, field kit or medlocker, medbay, hospital), VIT first.</li>
+</ul>
+
+<!-- ===================== ZERO-G ===================== -->
+<h2 id="zero-g-eva">§6 Zero-G &amp; EVA Combat</h2>
+<h3 id="zg-basics">6.1 Fighting without footing</h3>
+<ul>
+<li>In unbraced free fall, every melee attack, grapple and parry uses <strong>Melee (Zero-G)</strong>. Braced fighters (mag-boots locked to steel, handhold, toe loops) or those under 0.1 g or more use the weapon discipline.</li>
+<li>Melee Dodge needs footing, so it is unavailable unbraced. <strong>Ranged Dodge</strong> is halved in unbraced Zero-G.</li>
+<li><strong>Uncontrolled Spin:</strong> −20 to attacks, defenses and fine tasks; no melee Dodge.</li>
+<li>Unbraced Zero-G gives 0 modifier on Zero-G skills and −10 on other physical checks (<a href="#mv-grav">Gravity Adaptation</a>).</li>
+<li>Heavy weapon bracing in Zero-G depends on how the weapon propels its projectile; see the weapon's entry.</li>
+<li>There are no sound cues in vacuum; suited fighters talk only by helmet or solid contact.</li>
+</ul>
+<h3 id="zg-packs">6.2 Maneuvering Packs &amp; Mag-Boots</h3>
+<ul>
+<li>Maneuvering packs (Spindle, Longreach, Strider-X) use the worn Vacc Suit Discipline: routine thrust or docking approach automatic (DC 40 if rushed); hard braking, rapid flip or corridor Sprint turn under fire DC 55; hazardous thrusting (debris, hull-skimming, Longreach past Sprint, catching a drifting teammate) DC 70; extreme emergency DC 85 (DC 100 near-impossible).</li>
+<li>Failure: overshoot, spin or tumble (1 phase to stabilize), or wall/hull impact.</li>
+<li>A cold-gas pack spends a full round to gain or lose 1 step. Only a Longreach pack in open space reaches Surge and Overdrive.</li>
+<li>Mag-boots hold only on ferromagnetic surfaces. Releasing them to glide is free; re-attaching at Walk or Jog takes 1 phase and ends Stopped.</li>
+</ul>
+<h3 id="zero-g-hurl">6.3 Zero-G Hurl</h3>
+<ul>
+<li><strong>Resolution:</strong> opposed Melee (Zero-G) roll vs. the Hurl DC; the defender Parries (or Dodges if braced with footing) vs. 55, tie to defender. Needs net MN 1+. No direct strike damage; impact damage only if hurled into a bulkhead or obstacle.</li>
+<li><strong>Cost:</strong> <strong>DC 70 / 2 phases</strong> (Rank 2), or <strong>DC 55 / 1 phase</strong> if already holding the target with Hook-on.</li>
+<li>A braced attacker stays put; an unbraced attacker drifts the opposite way at half speed.</li>
+<li><strong>Effect:</strong> the target loses all surface contact and enters <strong>Uncontrolled Spin (−20)</strong>, drifting <strong>2 m × net MN per phase</strong> in a straight line. Hitting a bulkhead or obstacle is a banded collision (Athletics (Agility) vs. 55 to absorb).</li>
+<li><strong>Recovery with maneuvering thrusters:</strong> 1 phase, worn Vacc Suit vs. DC 55 (DC 70 on a net MN 3+ hard spin) to kill spin and arrest drift.</li>
+<li><strong>Recovery without thrusters:</strong> cannot stop mid-space; drift into and grab a bulkhead or handhold (Athletics (Agility) vs. 55 at −20 for spin), reel in a safety tether, or be caught by an ally.</li>
+<li><strong>Mag-boots</strong> resist a Hurl until net <strong>MN 3+</strong>, which unlocks the boots and launches the target. A <strong>tethered</strong> target cannot be cast adrift: they snap to a stop at tether length, still spinning until stabilized or hauled in.</li>
+</ul>
+
+<!-- ===================== SUIT BREACHES ===================== -->
+<h2 id="suit-breaches">§7 Suit Breaches &amp; Hostile Environment Exposure</h2>
+<h3 id="sb-leaks">7.1 Minor Punctures &amp; Major Breaches</h3>
+<ul>
+<li>Suit air is tracked in <strong>minutes</strong> from the suit's tank endurance, extended by extra tanks or the Endurance Feature.</li>
+<li><strong>Minor Puncture</strong> (any hit doing 1+ damage after armor, or a penetrating stun or sleep needle): each open puncture bleeds <strong>10 minutes of pressurization per combat round</strong>, stacking per open puncture, until sealed. A <strong>slap patch seals it in 1 phase</strong>.</li>
+<li><strong>Major Breach:</strong> the suit empties in <strong>2 rounds</strong>; patching it is a check vs. <strong>DC 70</strong>.</li>
+<li>Every 3 field slap patches, or each Major Breach, drops the suit 1 Condition Step (<a href="#gear-wear">§9</a>).</li>
+</ul>
+<h3 id="sb-exposure">7.2 Hostile Environment Exposure Table</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Hostile environment exposure">
+<thead><tr><th scope="col">Environment</th><th scope="col">Minor Puncture</th><th scope="col">Major Breach, or suit air at 0 / unsuited</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vacuum / Thin Air</th><td>Bleeds 10 min of air per round per open puncture; positive pressure holds until air runs out.</td><td>Sudden vacuum: INT vs. DC 40 to exhale (miss = Critical lung injury). <strong>2 phases</strong> of useful consciousness in hard vacuum (<strong>2 rounds</strong> in thin/low-O₂ air), then collapse and <strong>1d3 VIT per round</strong> until repressurized or −20 VIT.</td></tr>
+<tr><th scope="row">High / Crushing Pressure (&gt; 1 atm outside)</th><td>Inward blow-in: <strong>1d3 VIT/round</strong>; the suit equalizes in 2 rounds unless slap patched.</td><td>Instant equalization plus <strong>2d6 VIT/round</strong> in High Pressure (2–10 atm) or <strong>4d6 VIT/round</strong> in Crushing Pressure (&gt; 10 atm).</td></tr>
+<tr><th scope="row">Tainted / Toxic / Corrosive</th><td>Positive pressure keeps gas out while air lasts (10 min/round bleed). Corrosive: bleed doubles to <strong>20 min/round</strong> and patch DC +10.</td><td>Tainted/toxic: <strong>1d3</strong> (Mild) / <strong>1d6</strong> (Severe) / <strong>2d6</strong> (Lethal) VIT/round. Corrosive adds <strong>1d6 VIT/round</strong> acid burn. Corrosive exposure also drops exposed gear 1 quality step.</td></tr>
+<tr><th scope="row">Radiation</th><td>Keeps the suit's radiation shielding.</td><td>Major Breach: suit shielding −1 band, and radioactive dust/fallout gets inside (+1 effective rad band until decontaminated).</td></tr>
+<tr><th scope="row">Thermal Extremes</th><td>Drains thermal reserve; <strong>−10 to physical actions</strong> after 1 round in extreme cold or heat (no VIT loss while powered).</td><td>Major Breach or unpowered suit: <strong>1d3 VIT/round</strong> in Severe extremes (about −50°C / +60°C) or <strong>1d6 VIT/round</strong> in Extreme environments (below −100°C / above +120°C).</td></tr>
+</tbody></table></div>
+<h4>Radiation shielding and dose</h4>
+<ul>
+<li>Intact <strong>Work Suits</strong> reduce ambient radiation by 1 band; <strong>Heavy / Powered Suits</strong> by 2 bands; Basic Ship Suits give no reduction. Radiation damage goes straight to VIT.</li>
+<li>A Hominid with the <strong>Radiation Resistance</strong> Origin Trait reduces effective exposure by 1 additional band (minimum 0).</li>
+<li><strong>Dose at onset:</strong> under 0.5 Sv none; 0.5–2 Sv 1d6 VIT and −10 for 1 week; 2–4 Sv 2d10 VIT; 4–8 Sv 4d10 VIT; 8–12 Sv VIT to 0; over 12 Sv fatal.</li>
+<li><strong>EMP:</strong> a suit hit by EMP shuts down and restarts after 1d6 rounds; heating, comms and servos are out and powered suits lock. In vacuum the suit's air reserve holds during the shutdown. Hardened gear ignores EMP.</li>
+</ul>
+
+<!-- ===================== MORALE ===================== -->
+<h2 id="morale-suppression">§8 Suppression, Nerve (DIS) &amp; Squad Command</h2>
+<h3 id="nerve">8.1 Keeping Your Nerve</h3>
+<ul>
+<li><strong>Triggers (acute shock only, never routine planned fights where the Operators hold the advantage):</strong> ambush or surprise, being pinned under Suppression Fire, a sudden heavy squad casualty or hull breach, or acute terrifying shock (Administrator call).</li>
+<li><strong>Check:</strong> <strong>1d100 + DIS MP vs. DC 55</strong> (<strong>DC 70</strong> if ambushed <em>and</em> under Suppression Fire), plus the squad leader's passive Command bonus.</li>
+<li><strong>Failure — Rattled:</strong> <strong>−10</strong> to attacks and complex actions (<strong>−20</strong> if the check failed by −3 MN or worse). A Rattled Operator cannot Charge or advance into open fire.</li>
+<li><strong>Recovery:</strong> the Rattled condition clears when the threat or suppression ends; when the Operator spends <strong>1 phase in cover</strong> to steady themselves (1d100 + DIS MP vs. DC 55); or immediately when a squad leader succeeds on an active 1-phase Persuasion (Command) rally.</li>
+</ul>
+<h3 id="command">8.2 Squad Leader's Command</h3>
+<ul>
+<li><strong>Passive Command:</strong> allies within voice or comm range of a designated squad leader gain <strong>+5 per rank of the leader's Persuasion (Command)</strong>, capped at <strong>+20</strong> (inside the +30 Assist cap), on all Nerve checks.</li>
+<li><strong>Active Rally:</strong> 1 phase, Persuasion (Command) vs. DC 55, or opposed by an enemy leader's Persuasion (Command). A successful rally affects the whole side within earshot or on comms and immediately clears Rattled.</li>
+</ul>
+
+<!-- ===================== GEAR WEAR ===================== -->
+<h2 id="gear-wear">§9 Gear Wear &amp; Maintenance</h2>
+<h3 id="gw-ladder">9.1 Weapon &amp; Gear Quality Steps</h3>
+<p class="gv-formula"><strong>+30 → +20 → +10 → +0 → −10 → Unusable</strong></p>
+<ul>
+<li>Weapons and skill-assisting gear degrade by stepping down 1 quality tier. A −10 item that loses another step becomes Unusable until repaired.</li>
+<li><strong>Triggers:</strong> a Critical Failure (01–05) drops the weapon 1 step after the fault is cleared; corrosive exposure drops 1 step; a direct Called Shot or blast hitting the item drops 1 step. A Molecular Edge chips on 01–05.</li>
+<li>Combat jams still clear in 1–2 phases, but lost quality steps cannot be fixed in the field.</li>
+</ul>
+<h3 id="gw-suits">9.2 Vacc Suit Wear (3 Condition Steps)</h3>
+<p>Every 3 field slap patches (from Minor Punctures), or each Major Breach, drops the suit 1 Condition Step:</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Vacc Suit condition steps">
+<thead><tr><th scope="col">Step</th><th scope="col">Condition</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Patched</td><td>−10 to Vacc Suit checks; −25% max air reserve</td></tr>
+<tr><th scope="row">2</th><td>Worn</td><td>−20 to Vacc Suit checks; −1 armor step (minimum 0); −50% max air reserve</td></tr>
+<tr><th scope="row">3</th><td>Unserviceable</td><td>Suit cannot hold pressure until bench-repaired</td></tr>
+</tbody></table></div>
+<h3 id="gw-maint">9.3 Bench Maintenance &amp; Repair</h3>
+<ul>
+<li>Maintenance needs tools, spare parts or materials, and a secure bench or bay: <strong>1 hour per lost step</strong>. Success restores 1 step + 1 per raise.</li>
+<li><strong>Still functional</strong> (degraded, Patched or Worn): maintained with the <strong>exact Use skill</strong> (Ranged (Energy) for energy weapons, Vacc Suit (Tactical Boarding) for Tactical Boarding Suits) vs. <strong>DC 55</strong> (<strong>DC 70</strong> for +20/+30 Elite steps).</li>
+<li><strong>Fully broken</strong> (Unusable or Unserviceable): requires a specialized repair skill, the matching Mechanic or Engineering Discipline (such as Mechanic (Weapons) or Mechanic (Environmental)), vs. <strong>DC 70</strong>.</li>
+<li><strong>Parts:</strong> 5% of the item's base price per lost step, from ship stores or bought in port (+20/+30 steps use 5% of the Elite price). A carried Repair Parts Kit instead supplies 1 step per restored tier.</li>
+</ul>
+<h3 id="gw-kits">9.4 Repair Parts Kits</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Repair Parts Kits">
+<thead><tr><th scope="col">Kit</th><th scope="col">Services</th><th scope="col" class="attr-col-num">Steps per Kit</th><th scope="col" class="attr-col-num">Price (Scrip)</th><th scope="col" class="attr-col-num">Weight (kg)</th><th scope="col">Availability</th></tr></thead>
+<tbody>
+<tr><th scope="row">Melee Weapon Repair Parts</th><td>Blades, blunt weapons, chains, archaic ranged</td><td class="attr-col-num">3</td><td class="attr-col-num">150</td><td class="attr-col-num">0.5</td><td>Open</td></tr>
+<tr><th scope="row">Projectile Weapon Repair Parts</th><td>Pistols, SMGs, carbines, rifles, shotguns</td><td class="attr-col-num">3</td><td class="attr-col-num">500</td><td class="attr-col-num">1.0</td><td>Open</td></tr>
+<tr><th scope="row">Energy Weapon Repair Parts</th><td>Laser, microwave and plasma pistols, carbines and rifles</td><td class="attr-col-num">3</td><td class="attr-col-num">1,500</td><td class="attr-col-num">1.0</td><td>Licensed</td></tr>
+<tr><th scope="row">Heavy &amp; Launcher Repair Parts</th><td>Heavy weapons, heavy coilguns, launchers</td><td class="attr-col-num">1</td><td class="attr-col-num">2,500</td><td class="attr-col-num">2.5</td><td>Restricted</td></tr>
+<tr><th scope="row">Vacc Suit Repair Parts (Standard)</th><td>Basic Ship Suits, Standard Work Suits, Standalone Armor</td><td class="attr-col-num">3</td><td class="attr-col-num">1,500</td><td class="attr-col-num">1.5</td><td>Open</td></tr>
+<tr><th scope="row">Vacc Suit Repair Parts (Heavy / Powered)</th><td>Heavy-Duty Exosuits, Tactical Boarding &amp; Combat Suits, Powerframes</td><td class="attr-col-num">1</td><td class="attr-col-num">6,000</td><td class="attr-col-num">3.0</td><td>Licensed</td></tr>
+<tr><th scope="row">Electronics &amp; General Gear Repair Parts</th><td>Scanners, comms, drones, toolkits, skill-assisting gear</td><td class="attr-col-num">3</td><td class="attr-col-num">600</td><td class="attr-col-num">0.8</td><td>Open</td></tr>
+<tr><th scope="row">Elite Precision Parts Pack</th><td>Any +20 or +30 Elite weapon, suit or rig</td><td class="attr-col-num">1</td><td class="attr-col-num">3,500</td><td class="attr-col-num">0.5</td><td>Restricted</td></tr>
+</tbody></table></div>
+<p>Repair Parts Kits are listed in <a href="gizmos-and-gadgets.html">Gizmos &amp; Gadgets</a>, with cross-references in <a href="weapons.html">Weapons</a> and <a href="vacc-suits.html">Vacc Suits</a>. The Slap Patch Pack stays with the Vacc Suit gear. Re-coating a Molecular Edge still requires a shop.</p>
+
+<!-- ===================== VEHICLE COMBAT ===================== -->
+<h2 id="vehicle-combat">§10 Ground Vehicle Combat</h2>
+<p>Ground combat can involve Operators on foot, in Vacc Suits or mag-boots, and vehicles at the same time. Ground Vehicle Combat is played at two scales, and the Administrator moves between them as the fight changes.</p>
+<h3 id="veh-scales">10.1 Two Scales: Vehicle-on-Vehicle and Combined Arms</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Ground combat scales">
+<thead><tr><th scope="col">Scale</th><th scope="col">When it applies</th><th scope="col">How it plays</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Vehicle-on-Vehicle</strong> (100 m hexes)</th><td>High-speed engagements between vehicles, pursuits, and attacks by fast air or space craft.</td><td>1-minute round of 5 twelve-second phases on the 100 m hex grid with altitude levels (V1–V2). Fast pursuers attack with <strong>Strafing Passes</strong> (V2.7). Vehicle weapons, armor DR, crew stations, darts, ramming and maneuvers follow V2–V5.</td></tr>
+<tr><th scope="row"><strong>Combined Arms / Close-In</strong> (meters)</th><td>Vehicles moving slowly or halted among Operators on foot, boarding actions, and fights in hangars, depots or streets.</td><td>Personal 30-second round (or the 1-minute vehicle round if the Administrator runs everyone together). A slow or halted vehicle is a <strong>mobile firing hardpoint</strong> or <strong>heavy cover</strong> for the Operators around it.</td></tr>
+</tbody></table></div>
+<h4>Combined Arms / Close-In rules</h4>
+<ul>
+<li><strong>Mobile firing hardpoint:</strong> a vehicle moving slowly (Stopped or Slow) or halted lets embarked Operators fire from its hatches, bed, cupola or hardpoints. The vehicle's own gunner fires mounted weapons from the crew station as usual (V3).</li>
+<li><strong>Heavy cover:</strong> Operators on foot fighting alongside a vehicle can use its hull as <strong>heavy cover (+20</strong> to the shooter's DC). As with any cover, an Operator in cover cannot also dodge.</li>
+<li><strong>Moving platforms:</strong> firing from a vehicle that is maneuvering hard or bouncing over rough ground is an unstable deck: −10 for moderate movement, −20 for violent movement, unless the shooter is braced (see <a href="#mv-deck">2.5</a>).</li>
+<li><strong>Operators against vehicles:</strong> personal weapons resolve hits on a vehicle with the vehicle damage rules (V5). Rifles do little against armored hulls; anti-armor warheads ignore 4 Armor DR (V5.5).</li>
+<li><strong>Scale change:</strong> when vehicles close to fighting distance of Operators on foot, the Administrator switches from 100 m hexes to meters; when vehicles break off and speed away, play returns to the 100 m hex grid.</li>
+<li><strong>Suppression and Nerve</strong> apply to Operators on foot and to exposed crew alike (<a href="#morale-suppression">§8</a>).</li>
+</ul>
+<p>The vehicle-on-vehicle rules follow, carried over from the Ground Vehicle Combat page. Their sections are numbered V1–V6.</p>
+
+<!-- ===================== V1 ===================== -->
+<h2 id="v1">V1 Vehicle Combat Time: The 1-Minute Round of 5 Phases</h2>
+<p>When ground vehicle operations involve combat, a round is <strong>1 minute = 5 phases of 12 seconds</strong>. Vehicles move in initiative order in each of the 5 phases, as in personal combat. Personal foot combat keeps its 30-second round of 5 six-second phases, so one vehicle combat round equals two personal combat rounds. If a vehicle fight also has Operators on foot, the Administrator runs everyone on the 1-minute vehicle round.</p>
+<ul>
+<li><strong>Outside combat</strong> (travel, survey, routine driving) there are no combat rounds; time is kept in minutes and hours as usual.</li>
+<li><strong>Flee &amp; Pursue</strong> (<a href="ground-vehicle-operations.html#s4">Ground Vehicle Operations §4</a>) also uses 1-minute pursuit rounds.</li>
+<li><strong>Bands per round:</strong> the Accel (0→Max) and Braking (Max→0) rates on a vehicle's mobility block (<a href="ground-vehicle-operations.html#s2">Ground Vehicle Operations §2.3</a>) are counted in bands per round and are used as listed.</li>
+<li><strong>Distance:</strong> 1 km/h for 1 minute (60 s) = 16.67 m = 0.167 hex of 100 m, so <strong>hexes per round = round(speed in km/h ÷ 6)</strong>.</li>
+</ul>
+
+<!-- ===================== V2 ===================== -->
+<h2 id="v2">V2 Hex Grid, Altitude &amp; 5-Phase Movement</h2>
+<p>Vehicle combat is played on a hex grid that includes altitude, so a ground vehicle pursued by an air or space craft can be tracked in three dimensions.</p>
+
+<h3 id="v2-1">2.1 Hex and altitude scale</h3>
+<ul>
+<li><strong>Horizontal hex: 100 m</strong>, flat-top (flat edge on top), so one facing points straight ahead and the six facings are 60° apart. Ground vehicles at Max move about 4 to 12 hexes a 1-minute round (lander 4, rover 7, tank 10, APC 12; V2.3).</li>
+<li><strong>Altitude levels: each 100 m high</strong>, the same as one hex, so vertical and horizontal distances count in the same units.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Altitude levels">
+<thead><tr><th scope="col">Level</th><th scope="col">Height above ground</th><th scope="col">Typical use</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>ground</td><td>rovers, APCs, tanks, landed craft, hoppers on wheels</td></tr>
+<tr><th scope="row">1</th><td>up to 100 m</td><td>hover and skimmer craft, a hopper just after launch, nap-of-ground flight</td></tr>
+<tr><th scope="row">2</th><td>100–200 m</td><td>low strafing runs, canyon-top flight</td></tr>
+<tr><th scope="row">3</th><td>200–300 m</td><td>gunship attack runs</td></tr>
+<tr><th scope="row">4</th><td>300–400 m</td><td>approach and overwatch</td></tr>
+<tr><th scope="row">5</th><td>400–500 m</td><td>top of the tactical board</td></tr>
+<tr><th scope="row">Above 5</th><td>over 500 m</td><td>off the tactical board: tracked with the chase bands until it dives in</td></tr>
+</tbody></table></div>
+<ul>
+<li>Terrain height is counted in the same levels: a canyon wall or crater rim can be 1, 2 or more levels high.</li>
+<li>Each airborne token carries an <strong>altitude badge</strong> (0 to 5), and each vehicle token shows its facing.</li>
+</ul>
+
+<h3 id="v2-2">2.2 3D range</h3>
+<p>Count horizontal hexes <strong>H</strong> and level difference <strong>V</strong>, then:</p>
+<p class="gv-formula"><strong>Range = max(H, V) + floor(min(H, V) ÷ 2)</strong></p>
+<div class="attr-table-wrap">
+<table class="attr-table attr-table--compact" aria-label="3D range lookup">
+<thead><tr><th scope="col" class="attr-col-num">H (hexes)</th><th scope="col" class="attr-col-num">V (levels)</th><th scope="col" class="attr-col-num">True distance</th><th scope="col" class="attr-col-num">Range (formula)</th><th scope="col" class="attr-col-num">H + V</th><th scope="col" class="attr-col-num">max(H, V)</th></tr></thead>
+<tbody>
+<tr><td class="attr-col-num">3</td><td class="attr-col-num">1</td><td class="attr-col-num">3.16</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">4</td><td class="attr-col-num">3</td></tr>
+<tr><td class="attr-col-num">4</td><td class="attr-col-num">3</td><td class="attr-col-num">5.00</td><td class="attr-col-num"><strong>5</strong></td><td class="attr-col-num">7</td><td class="attr-col-num">4</td></tr>
+<tr><td class="attr-col-num">2</td><td class="attr-col-num">2</td><td class="attr-col-num">2.83</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">4</td><td class="attr-col-num">2</td></tr>
+<tr><td class="attr-col-num">6</td><td class="attr-col-num">2</td><td class="attr-col-num">6.32</td><td class="attr-col-num"><strong>7</strong></td><td class="attr-col-num">8</td><td class="attr-col-num">6</td></tr>
+<tr><td class="attr-col-num">1</td><td class="attr-col-num">4</td><td class="attr-col-num">4.12</td><td class="attr-col-num"><strong>4</strong></td><td class="attr-col-num">5</td><td class="attr-col-num">4</td></tr>
+<tr><td class="attr-col-num">5</td><td class="attr-col-num">3</td><td class="attr-col-num">5.83</td><td class="attr-col-num"><strong>6</strong></td><td class="attr-col-num">8</td><td class="attr-col-num">5</td></tr>
+<tr><td class="attr-col-num">0</td><td class="attr-col-num">3</td><td class="attr-col-num">3.00</td><td class="attr-col-num"><strong>3</strong></td><td class="attr-col-num">3</td><td class="attr-col-num">3</td></tr>
+</tbody></table></div>
+<ul>
+<li>Ranged shots use five range bands at DC 40, 55, 70, 85 and 100, with rank gates at DC 70, 85 and 100.</li>
+<li>Vehicle-mounted gunnery in space uses the km range bands; on a tactical board of a few km every such shot is inside the shortest band, so altitude changes DC only for weapons whose band distances are shorter.</li>
+</ul>
+
+<h3 id="v2-3">2.3 Speed Bands on the hex grid</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Speed Bands on the hex grid">
+<thead><tr><th scope="col">Speed Band</th><th scope="col" class="attr-col-num">Hexes per 1-minute round (per phase), rover Vmax 40 km/h</th><th scope="col" class="attr-col-num">Hexes per 1-minute round (per phase), APC Vmax 70 km/h</th><th scope="col">Legal maneuver codes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stopped</th><td class="attr-col-num">0 (0)</td><td class="attr-col-num">0 (0)</td><td>S0 turns in place (tracked vehicles may pivot up to 120°: 4S0, 5S0); wheeled vehicles turn in place only at Slow or less</td></tr>
+<tr><th scope="row">Slow</th><td class="attr-col-num">2 (1 in 2 of the 5 phases)</td><td class="attr-col-num">4 (1 in 4 of the 5 phases)</td><td>distance 1, 0, −1; turns up to 120°; reverse allowed</td></tr>
+<tr><th scope="row">Cruise</th><td class="attr-col-num">4 (1 in 4 of the 5 phases)</td><td class="attr-col-num">8 (1 or 2 per phase)</td><td>distance 1 to 2 per moving phase; ending turn up to 60°; 120° only with a Handling check</td></tr>
+<tr><th scope="row">Max</th><td class="attr-col-num">7 (1 or 2 per phase)</td><td class="attr-col-num">12 (2 or 3 per phase)</td><td>distance up to 3 per moving phase; straight paths; ending turn up to 60° only after the straight run</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Hexes per round</strong> = round(band speed in km/h ÷ 6), because 1 km/h for 1 minute (60 s) is 16.67 m and a hex is 100 m (V1). Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax.</li>
+<li><strong>Other sample vehicles at Max:</strong> tank 60 km/h = 1,000 m/min = 10 hexes (2 per phase); ballistic lander on the surface 25 km/h = 417 m/min = 4 hexes (1 in 4 of the 5 phases); Mercury Rolling City 4 km/h = 67 m/min = 0.67 hex, so 1 hex every 1½ minutes (moving terrain). See the <a href="ground-vehicle-operations.html#s6">sample stat blocks</a>.</li>
+<li><strong>Momentum:</strong> the Speed Band carries from phase to phase and round to round. A vehicle changes band by at most its 0→Max rate to speed up, or its Max→0 rate to slow down, spread over the round.</li>
+<li><strong>Straight hexes before a 60° turn:</strong> Slow 0, Cruise 1, Max 2 (Earth-normal tier; V2.8 adjusts for gravity).</li>
+</ul>
+
+<h3 id="v2-4">2.4 Spreading movement across the 5 phases of the 1-minute round</h3>
+<ul>
+<li>The round's hexes are divided as evenly as possible over the 5 phases. In the 1-minute round, a rover at Cruise (4 hexes) moves 1 hex in 4 of the 5 phases; a rover at Max (7 hexes) moves 1 or 2 hexes per phase (1, 1, 2, 1, 2); an APC at Max (12 hexes) moves 2 or 3 hexes in each phase (2, 2, 3, 2, 3); a tank at Max (10 hexes) moves 2 hexes in each phase.</li>
+<li>In each phase, every vehicle moves in initiative order. A fast pursuer and a slow rover share the map without either jumping past the other between phases.</li>
+<li>Each moving phase, the driver picks one maneuver code (V2.5).</li>
+</ul>
+
+<h3 id="v2-5">2.5 The 27-code maneuver menu</h3>
+<p>Each code has three parts, for example <strong>2L2</strong>:</p>
+<ul>
+<li><strong>First digit = ending facing</strong>, counted from the starting facing: <strong>1</strong> = straight ahead (no turn), <strong>2</strong> = 60° left, <strong>3</strong> = 60° right, <strong>4</strong> = 120° left, <strong>5</strong> = 120° right.</li>
+<li><strong>Letter = path type:</strong> <strong>S</strong> = straight along the facing line (ahead, or astern for −1); <strong>L</strong> = the path shifts to the left; <strong>R</strong> = the path shifts to the right.</li>
+<li><strong>Last number = hexes moved:</strong> 3, 2, 1, 0 (turn in place) or −1 (back one hex).</li>
+</ul>
+<p>The code separates the <strong>path</strong> from the <strong>ending facing</strong>: a vehicle can move straight ahead and still end turned 60° (2S3, 3S3). No maneuver ends more than 120° from the starting facing.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="The 27 maneuver codes">
+<thead><tr><th scope="col">Codes</th><th scope="col">Path (hexes moved)</th><th scope="col">Ending facing</th></tr></thead>
+<tbody>
+<tr><th scope="row">2S3 / 1S3 / 3S3</th><td>straight ahead 3</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2S2 / 1S2 / 3S2</th><td>straight ahead 2</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2S1 / 1S1 / 3S1</th><td>straight ahead 1</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">4S0 / 2S0 / 1S0 / 3S0 / 5S0</th><td>none (turn in place)</td><td>120° left / 60° left / ahead / 60° right / 120° right</td></tr>
+<tr><th scope="row">2S-1 / 1S-1 / 3S-1</th><td>straight astern 1</td><td>60° left / ahead / 60° right</td></tr>
+<tr><th scope="row">2L1 / 3L1</th><td>1 hex to the forward-left</td><td>60° left / 120° left</td></tr>
+<tr><th scope="row">2R1 / 3R1</th><td>1 hex to the forward-right</td><td>60° right / 120° right</td></tr>
+<tr><th scope="row">2L2 / 4L2</th><td>bent path: 1 hex ahead, then 1 hex forward-left</td><td>60° left / 120° left</td></tr>
+<tr><th scope="row">2R2 / 4R2</th><td>bent path: 1 hex ahead, then 1 hex forward-right</td><td>60° right / 120° right</td></tr>
+<tr><th scope="row">3L2</th><td>straight diagonal: 2 hexes along the forward-left line</td><td>60° left</td></tr>
+<tr><th scope="row">3R2</th><td>straight diagonal: 2 hexes along the forward-right line</td><td>60° right</td></tr>
+</tbody></table></div>
+<p>Which codes are legal at each Speed Band is set in V2.3.</p>
+
+<h3 id="v2-6">2.6 Climb, dive and hybrid hoppers</h3>
+<p>A climb or dive is a third path type beside S, L and R: a maneuver may trade hexes of forward movement for levels. Add <strong>U</strong> (up) or <strong>D</strong> (down) and the number of levels, for example <strong>1S2U1</strong> = ahead 2 hexes, climb 1 level, end facing ahead.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Altitude changes">
+<thead><tr><th scope="col">Altitude change</th><th scope="col">Cost</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Climb 1 level</th><td>1 hex of this phase's movement</td><td>thrust or lift must beat local gravity</td></tr>
+<tr><th scope="row">Dive 1 level</th><td>no movement cost; may add 1 hex of movement (gravity assist)</td><td>steep dives (2+ levels in one phase) need a Handling check</td></tr>
+<tr><th scope="row">Level flight</th><td>normal</td><td>—</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Winged craft in air</strong> (Pilot (Atmospheric)) must stay at Slow or faster to stay up. Dropping to Stopped in the air is a stall: it loses levels and rolls on the mishap ladder.</li>
+<li><strong>Thrust-borne craft</strong> (hoppers, Small Craft on thrusters; Pilot (Small Craft)) can hover and do not stall, but every climb and hover costs thrust. A thrust failure sends them onto a ballistic arc.</li>
+<li><strong>Hover and skimmer craft</strong> (Drive (Hover)) stay at Level 1 and cannot climb higher.</li>
+<li><strong>Thin air:</strong> on Mars winged craft need more speed or wing area; on airless Mercury, pursuit from above is by thrust craft only.</li>
+<li><strong>Hybrid hoppers:</strong> on the surface the hopper uses the ground menu and Drive. Launch lifts it from Level 0 to Level 1 or higher and switches it to Pilot (Small Craft) (Pilot (Atmospheric) when flying in air on lift). In flight it keeps its horizontal hexes per phase and changes level along its arc, steering only within its thrust. Landing is one roll with the skill of the regime it lands from; once rolling, it is back on Drive (<a href="ground-vehicle-operations.html#s1">Ground Vehicle Operations §1.3</a>).</li>
+</ul>
+
+<h3 id="v2-7">2.7 Strafing Passes for fast air and space pursuers</h3>
+<p>A craft faster than about <strong>150 km/h</strong> (more than 25 hexes a 1-minute round) does not crawl across the map hex by hex. It makes a <strong>Strafing Pass</strong>:</p>
+<ol>
+<li>It enters from a board edge at a chosen level, on a straight line.</li>
+<li>It crosses the board in one or two phases along its line; the Administrator marks the line rather than stepping every hex.</li>
+<li>It may fire once during the pass, at the 3D range at the moment it fires.</li>
+<li>It leaves the board and needs at least 1 full round to turn around and come back, unless it slows to about 150 km/h or less and stays on the map as a normal token.</li>
+</ol>
+<p>For scale, a gunship at 400 km/h covers 67 hexes a 1-minute round and a Small Craft at 900 km/h covers 150. Passes keep fast craft dangerous without 60-hex bookkeeping and give ground vehicles a reason to use terrain between passes.</p>
+
+<h3 id="v2-8">2.8 Gravity tiers (ground combat above 0.3 G)</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Gravity tiers">
+<thead><tr><th scope="col">Ground tier</th><th scope="col">Gravity</th><th scope="col">Examples</th><th scope="col">Braking (Max→0)</th><th scope="col">Straight hexes before a 60° turn</th><th scope="col">Handling DC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Low-traction ground</th><td>above 0.3 to under 0.6 G</td><td>Mars 0.38, Mercury 0.38</td><td>−1 band/round from the listed rate (never below 1 band per round)</td><td>+1</td><td>+0 on Mars and worlds with an atmosphere; +10 on major moons</td></tr>
+<tr><th scope="row">Earth-normal</th><td>0.6 to under 1.2 G</td><td>Earth-like worlds</td><td>as listed</td><td>as listed</td><td>+0</td></tr>
+<tr><th scope="row">High-G</th><td>1.2 G and over</td><td>high-G worlds</td><td>+1 band/round</td><td>−1 (minimum 0)</td><td>+0, but Accel drops 1 band/round if the vehicle's 0→Max is 2 or more</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Climb and dive:</strong> in low-traction ground gravity a dive gains its bonus hex more easily, and a thrust craft climbs 1 level for the normal 1 hex. In high-G, climbing 1 level costs 2 hexes of movement for thrust craft.</li>
+<li><strong>Below 0.3 G:</strong> on Luna (0.16 G), Ceres (0.03 G) and small moons, wheel traction breaks down and fast surface driving turns into bouncing and ballistic hops. Those scenes use the hybrid hopper rules (V2.6) instead of the ground menu.</li>
+<li>For scale: at 0.38 G a vehicle needs roughly 2.6 times the braking distance it needs on Earth.</li>
+</ul>
+
+<h3 id="v2-9">2.9 Facing, firing arcs, cover and crashes</h3>
+<ul>
+<li>Each hardpoint mount is <strong>fixed forward</strong>, <strong>limited arc</strong> (front or one side) or <strong>turret</strong> (all around). A fixed forward mount fires only at targets in the forward 120°; a dive lets an aircraft bring a fixed forward gun onto a ground target below.</li>
+<li>Ground vehicles firing up at a craft use the 3D range. A mount that cannot elevate far enough cannot fire at a target more than 2 levels above it unless it is a turret or an anti-air mount.</li>
+<li>A terrain feature blocks line of sight if its level is higher than the line between shooter and target. A Level 2 canyon wall hides a rover on the floor from a gunship at Level 2 or lower on the far side, but not from one at Level 3 or higher.</li>
+<li>Ground vehicles break pursuit by getting under rims, into canyons, tunnels or under overhangs, which also blocks scanners (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5</a>).</li>
+<li>Crashes in air or on the ground use the mishap ladder (<a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3.4</a>).</li>
+</ul>
+
+<h3 id="v2-10">2.10 Maneuver &amp; surface-contact thrusters</h3>
+<p>Some ground vehicles carry <strong>maneuver thrusters</strong>: small thrusters that push the vehicle sideways, forward or backward, or <strong>downforce thrusters</strong> that press it down onto its wheels or tracks. A vehicle's write-up says whether it has them and how many minutes of reaction mass it carries.</p>
+<ul>
+<li><strong>Earth-normal and High-G worlds (0.6 G and up):</strong> thrusters are a nice-to-have. They sharpen one corner, help a jump, or add an emergency stop, but wheels and tracks grip well enough without them.</li>
+<li><strong>Low-traction ground (above 0.3 to under 0.6 G, such as Mars 0.38 G):</strong> thrusters are a strong advantage. They restore the grip the ground cannot give (V2.8).</li>
+<li><strong>Below 0.3 G (Luna, Ceres, small moons and asteroids):</strong> thrusters are <strong>vital</strong>. Without them, wheel traction breaks down and fast driving becomes ballistic hops (V2.8). Downforce thrusters keep the wheels or tracks in contact with the surface, give real braking where the brakes cannot bite, and stop a hard bump, crest or ramp from throwing the vehicle off the surface and, on a small body, out toward escape.</li>
+</ul>
+<p><strong>How they work.</strong> Thrusters bolster the vehicle's <strong>AGI</strong> (handling, cornering and braking control). How well they work, and how fast they burn reaction mass, depends on the vehicle's <strong>Mass</strong> (carried by the VIT frame) and its <strong>Drive Output (STR)</strong>: a 90 t mining prospector needs far heavier thruster output, and burns far more reaction mass, than a 4.5 t rover.</p>
+<ul>
+<li><strong>Firing:</strong> the driver fires the thrusters as part of driving; it is not a separate station action. Thrusters work only while they have reaction mass.</li>
+<li><strong>Rating by mass:</strong> thrusters are fitted to the vehicle's mass. A vehicle carrying a heavy load (more than a quarter over its normal mass) treats its thrusters as one step weaker for that trip.</li>
+</ul>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Maneuver and surface-contact thruster effects">
+<thead><tr><th scope="col">Use</th><th scope="col">Low-traction ground (above 0.3 to under 0.6 G)</th><th scope="col">Below 0.3 G</th><th scope="col">Earth-normal / High-G</th></tr></thead>
+<tbody>
+<tr><th scope="row">Downforce: stay planted</th><td>cancels the low-traction penalties: braking back to the listed Max→0 rate, and straight hexes before a 60° turn back to the listed number</td><td>lets the vehicle use the ground menu instead of ballistic hops while the thrusters fire</td><td>no change needed</td></tr>
+<tr><th scope="row">Handling</th><td><strong>+10</strong> to Handling checks while firing (the vehicle's effective AGI)</td><td><strong>+10</strong> to Handling checks, and cancels the low-g Handling modifier (+10 to +20, <a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3.1</a>)</td><td><strong>+5</strong> to one Handling check</td></tr>
+<tr><th scope="row">Tighter turns</th><td>allows one tighter turn or one step more turn than the Speed Band allows, with a Handling check at +10</td><td>as low-traction ground</td><td>allows one tighter turn with a Handling check at +5</td></tr>
+<tr><th scope="row">Vector arrest (braking burst)</th><td>shed <strong>1 extra Speed Band</strong> this round beyond the braking rate</td><td>shed 1 extra Speed Band, or kill a bounce and settle back onto the surface</td><td>shed 1 extra Speed Band this round</td></tr>
+<tr><th scope="row">Crest, bump or ramp at Cruise or Max</th><td>no lift-off check while downforce is firing</td><td>no lift-off; without thrusters, a crest at Cruise or Max sends the vehicle into a ballistic hop, and a miss on the mishap ladder can send it drifting off the surface</td><td>no change</td></tr>
+</tbody></table></div>
+<p><strong>Reaction mass.</strong> Thrusters burn reaction mass, so they are not free.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Thruster reaction mass by Scale">
+<thead><tr><th scope="col">Scale</th><th scope="col" class="attr-col-num">Typical reaction mass carried</th><th scope="col">Burn</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personal</th><td class="attr-col-num">4 minutes</td><td rowspan="5">Downforce or maneuvering for a whole round burns <strong>1 minute</strong>. A vector arrest burst burns <strong>1 extra minute</strong>. A vehicle whose STR is more than twice its VIT (a very powerful drive for its frame) burns 1 extra minute per round of use.</td></tr>
+<tr><th scope="row">Light</th><td class="attr-col-num">6 minutes</td></tr>
+<tr><th scope="row">Medium</th><td class="attr-col-num">6 minutes</td></tr>
+<tr><th scope="row">Heavy</th><td class="attr-col-num">8 minutes</td></tr>
+<tr><th scope="row">Super-Heavy</th><td class="attr-col-num">10 minutes</td></tr>
+</tbody></table></div>
+<ul>
+<li>Reaction mass is refilled at a base or tender; it is not recovered in the field.</li>
+<li>An engineer can reroute power to the thrusters (V3.3) so that a round of thruster use burns no reaction mass.</li>
+<li>Thrusters are exposed fittings and can be components (V5.4). A damaged thruster gives no bonus.</li>
+</ul>
+
+<!-- ===================== V3 ===================== -->
+<h2 id="v3">V3 Crew Stations &amp; Multi-Crew Actions</h2>
+<p>A larger vehicle has more than one seat, and every Operator aboard should have something to do. Each seat that can reach a <strong>system interface</strong> (a driving station, gunnery console, sensor mast controls, dart control, engine or power panel) is a <strong>crew station</strong>. How many stations a vehicle has, and which systems each one reaches, is part of that vehicle's own write-up. A 90 t mining prospector with a crew of 4 and four interfaces gives all 4 Operators an action every round. A single-seat buggy has one station, and its driver does everything.</p>
+
+<h3 id="v3-1">3.1 Actions in the 1-minute round</h3>
+<ul>
+<li><strong>One station action per Operator per round.</strong> Each Operator at a station takes one station action in each 1-minute round. The action is declared for a phase and resolves in that phase, in initiative order.</li>
+<li><strong>Movement is the driver's.</strong> Choosing maneuver codes and Speed Band changes across the 5 phases (V2.4) is the driver's station action; the driver does not spend extra actions to keep driving.</li>
+<li><strong>Long actions:</strong> an action that takes 2 phases (a Called Shot, V5.4; a manual dart release, V4.2) uses that Operator's one station action for the round.</li>
+<li><strong>Changing stations</strong> costs an Operator's station action for that round.</li>
+<li><strong>Doubling up:</strong> an Operator can work a second station in the same round only at <strong>−20</strong> on both actions. This keeps a big crew useful without letting one Operator run the whole vehicle.</li>
+<li><strong>Uncrewed stations</strong> do nothing. A gun without a gunner does not fire; a dart without an operator flies only a mission it was already given (V4.3).</li>
+</ul>
+
+<h3 id="v3-2">3.2 The crew stations</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Crew stations and their actions">
+<thead><tr><th scope="col">Station</th><th scope="col">Skill</th><th scope="col">Station actions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Driver / Pilot</th><td>Drive (the discipline of the ground gear) or Pilot</td><td>Change Speed Band; pick a maneuver code each moving phase (V2.5); climb or dive (V2.6); Handling checks (V2.8, <a href="ground-vehicle-operations.html#s3">Ground Vehicle Operations §3</a>); evasive driving; ramming; fire maneuver or downforce thrusters (V2.10).</td></tr>
+<tr><th scope="row">Gunner</th><td>Gunnery (the weapon's discipline); Point Defense</td><td>Fire a hardpoint weapon (V5.1); make a Called Shot on a component (+15 DC, 2 phases, V5.4); fire a point-defense mount against incoming darts (V4.3).</td></tr>
+<tr><th scope="row">Scanners &amp; ECW</th><td>Electronics (Comms &amp; Sensors)</td><td>Passive or active tracking; hold or break a sensor lock (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5</a>); jam or spoof enemy sensors and dart links; Assist the driver in dust or darkness; <strong>designate</strong> a target for a gunner or dart.</td></tr>
+<tr><th scope="row">Dart / Drone Operator</th><td>Gunnery (Dart Guidance) to launch and for fire-and-forget; Pilot (or Drive) at −10 remote to fly live, the −10 removed by a drone rig</td><td>Launch, guide and retask darts as recon eyes, spoofers, jammers or guided missiles; give a fire-and-forget dart its mission; fly a manually released dart from a handheld controller (V4).</td></tr>
+<tr><th scope="row">Engine &amp; Power (Engineering)</th><td>Mechanic (Machinery) for the drive; Mechanic (Power Systems) for the power plant</td><td><strong>Overdrive</strong> the drive, <strong>reroute power</strong> to another system, or make combat repairs (V3.3).</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Target designation:</strong> a Scanners &amp; ECW Operator who holds a lock on a target may spend the station action to designate it. The designation gives one gunner or fire-and-forget dart an Assist by the sensor Operator's MN (the attack's one Assist), and lets a dart be launched at a target the gunner cannot see (V4.5).</li>
+</ul>
+
+<h3 id="v3-3">3.3 Engineering: Overdrive, power rerouting and combat repairs</h3>
+<p>An engineer at the drive or power interface can push the vehicle past its nominal design for a short time, at a risk.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Engineering actions">
+<thead><tr><th scope="col">Action</th><th scope="col">Check</th><th scope="col">Success</th><th scope="col">Failure</th></tr></thead>
+<tbody>
+<tr><th scope="row">Overdrive</th><td>Mechanic (Machinery), INT MP, vs <strong>DC 55</strong> + 10 if the drive is already damaged (STR below its starting value, V5.2)</td><td>For this round the drive runs hot: the vehicle may climb <strong>1 extra Speed Band</strong> beyond its Accel rate, or adds <strong>+2 hexes</strong> to this round's movement at its current band.</td><td><strong>Heat spike:</strong> no bonus, and next round the vehicle's Accel drops by 1 band/round. Miss by 3+ MN or natural 01–05: <strong>drive strain</strong>, the vehicle loses 10 STR until repaired.</td></tr>
+<tr><th scope="row">Reroute power</th><td>Mechanic (Power Systems), INT MP, vs <strong>DC 55</strong></td><td>For this round one chosen system (a weapon, sensors/EW, maneuver thrusters or shields, if fitted) gains <strong>+10</strong> to its checks; thrusters instead burn no reaction mass that round (V2.10).</td><td><strong>Power dip:</strong> the chosen system is −10 this round. Miss by 3+ MN or natural 01–05: a breaker trips and the chosen system is offline for the next round.</td></tr>
+<tr><th scope="row">Combat repair</th><td>Mechanic (Machinery) or Mechanic (Power Systems), INT MP, vs <strong>DC 70</strong></td><td>Clears one drive strain, or restores 10 STR lost to strain. It does not restore VIT or battle damage in combat.</td><td>No repair. Miss by 3+ MN: the fault gets worse and the vehicle loses another 10 STR.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Limits:</strong> a vehicle can be under only <strong>one</strong> Overdrive or reroute at a time, however many engineers it has. After an Overdrive (successful or not) the drive must <strong>cool for 1 round</strong> before it can be overdriven again.</li>
+<li><strong>Damaged drive:</strong> Overdrive on a drive that has lost STR is +10 DC, so pushing a damaged engine is a real gamble.</li>
+</ul>
+<div class="gv-example">
+<p><strong>Example.</strong> The mechanic of a 90 t mining prospector overdrives: Mechanic (Machinery) +25, INT MP 0, rolls 44: 69 vs 55, margin 14, MN 1. The prospector climbs 1 extra Speed Band this round. If the roll had been 22: 47, short by 8, MN −1, the heat spike costs 1 band/round of Accel next round. A roll of 08: 33, short by 22, MN −2, is still only a heat spike; a miss of 3+ MN would cost 10 STR.</p>
+</div>
+
+<!-- ===================== V4 ===================== -->
+<h2 id="v4">V4 Darts: Force Multipliers &amp; Range-Busters</h2>
+<p>A <strong>dart</strong> is a small launcher-fired or hand-released craft that carries a payload: sensors, a relay, a decoy, a jammer or a warhead. In ground vehicle combat, darts are <strong>vehicle force multipliers</strong>. A vehicle that launches darts sees farther, hides better and strikes farther than its own hull can, and darts are a <strong>range-busting</strong> tool: they reach targets beyond the vehicle's line of sight, behind ridges, around canyon bends and inside jamming.</p>
+
+<h3 id="v4-1">4.1 Four dart roles</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Dart roles">
+<thead><tr><th scope="col">Role</th><th scope="col">What it does</th><th scope="col">Resolution</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Extra eyes</strong> (recon / relay)</th><td>Scouts ahead of the vehicle, looks over a ridge or around a canyon bend, spots hidden targets, and relays line of sight and targeting telemetry back to the crew.</td><td>The dart operator (or the Scanners &amp; ECW Operator reading the relay) rolls Electronics (Comms &amp; Sensors), INT MP, against the §5.2 detection DC in <a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations</a>, ignoring terrain masking between the vehicle and the target. A relayed target can be designated (V3.2).</td></tr>
+<tr><th scope="row"><strong>Spoofing</strong> (decoy)</th><td>Broadcasts false returns or a decoy signature to pull enemy sensors, locks or incoming guided darts off the real vehicle.</td><td>Opposed Electronics (Comms &amp; Sensors): the dart operator against the enemy sensor operator (or the incoming dart's Dart Guidance or Pilot). If the dart wins, the enemy lock or guided dart shifts to the decoy; each MN of the win is one round the enemy spends on the false target.</td></tr>
+<tr><th scope="row"><strong>Jamming</strong></th><td>Loiters near an enemy or between vehicles and degrades enemy sensor locks, comms or remote dart links.</td><td>As active jamming (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5.3</a>): opposed Electronics (Comms &amp; Sensors), INT MP; each MN adds +10 DC to enemy tracking, comms and remote dart links. The jamming dart, not the vehicle, gives away its bearing.</td></tr>
+<tr><th scope="row"><strong>Guided missile</strong> (weapon dart)</th><td>Strikes a target, including one beyond direct line of sight: a <strong>blind shot</strong> into a jammed sector, or a <strong>corner-pursuing shot</strong> launched before a target ducks around a bend or ridge (V4.5).</td><td>Fire-and-forget or live control (V4.3), then damage as a hit on a vehicle (V5.1) with the dart's warhead.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A dart keeps one role at a time. Retasking a dart (for example from recon to jamming) is a station action by its operator, if the dart carries the payload for the new role.</li>
+<li>Darts are small and hard to hit, but a point-defense mount or a lucky shot can destroy one. A dart is destroyed when it takes any hit that beats its light casing; treat it as a soft target with no Armor DR.</li>
+</ul>
+
+<h3 id="v4-2">4.2 Launching darts</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Dart launch methods">
+<thead><tr><th scope="col"></th><th scope="col">Hardpoint &amp; launcher rack</th><th scope="col">Manual release &amp; handheld controller</th></tr></thead>
+<tbody>
+<tr><th scope="row">Needs</th><td>a dart launcher on a vehicle hardpoint, with a rack of darts</td><td>no hardpoint or rack: an Operator releases the dart by hand, for example from the open bed of a mining skiff or a cargo hatch, and tasks it with a handheld controller</td></tr>
+<tr><th scope="row">Who</th><td>the Dart / Drone Operator at the station, from inside the crew compartment</td><td>any Operator holding the controller; the Operator who releases it may be exposed outside the hull</td></tr>
+<tr><th scope="row">Launch</th><td>1 phase; Gunnery (Dart Guidance) vs <strong>DC 55</strong>. A failed launch still fires, but gives the dart a negative Assist by the margin. Natural 01–05: hang-fire, the dart stays in the tube.</td><td>2 phases to release and link; Gunnery (Dart Guidance) vs <strong>DC 55</strong>, or the live-control skill (V4.3) if flown live from the start</td></tr>
+<tr><th scope="row">Advantages</th><td>salvo launch (more than one dart in one action, if the rack holds them), rapid reload from the rack, and integrated sensor handoff from the vehicle's scanners</td><td>works on any vehicle, even one with no launcher; cheap; the dart can be a survey or utility dart pressed into service</td></tr>
+<tr><th scope="row">Trade-offs</th><td>uses a hardpoint; the launcher is a component that can be damaged</td><td>slower launch; the releasing Operator may be exposed to fire; the handheld link reaches less far than a vehicle mast, so a dart flown live loses its link sooner and falls back to its mission; few spare darts can be carried by hand</td></tr>
+</tbody></table></div>
+
+<h3 id="v4-3">4.3 Controlling darts: fire-and-forget or live</h3>
+<ul>
+<li><strong>Fire-and-forget:</strong> the dart flies the mission it was given. A weapon dart attacks at its <strong>Mission Rating</strong> (the rating coded into it before launch). The launch roll's margin gives that attack an Assist by MN; this is the attack's one Assist. No Operator is tied up after launch.</li>
+<li><strong>Live control:</strong> the operator flies the dart in real time with Pilot (or Drive, for a ground drone) at <strong>−10</strong> for remote control; a drone rig removes the −10. An Operator with Gunnery (Dart Guidance) may Assist a live run. Live control lets the operator change the dart's target or path as the fight changes, but it uses the operator's attention: a live-flown dart is that operator's station action each round it is flown.</li>
+<li><strong>Lost link:</strong> if jamming, terrain or range cuts the link, a live dart falls back to its last mission or returns to the vehicle, as its programming says.</li>
+<li><strong>Point defense:</strong> a defender's point-defense gunner rolls Point Defense against the range DC. The dart's side rolls Dart Guidance (fire-and-forget) or Pilot (live). The larger margin wins; a <strong>tie goes to the defender</strong> and the dart is killed. Against a salvo, a point-defense win kills one dart plus one more per MN of the winning margin; the survivors attack as normal.</li>
+</ul>
+
+<h3 id="v4-4">4.4 Handheld controllers</h3>
+<ul>
+<li>A handheld controller is a portable drone rig: it removes the −10 remote penalty for live control while the dart is in link range.</li>
+<li>Its link range is shorter than a vehicle mast's. Past that range, or behind heavy terrain, the dart falls back to its mission (fire-and-forget at its Mission Rating) or returns.</li>
+<li>An Operator using a handheld controller can still be the driver only at the doubling-up penalty (V3.1).</li>
+</ul>
+
+<h3 id="v4-5">4.5 Blind shots and corner-pursuing shots</h3>
+<ul>
+<li><strong>Blind shot:</strong> when a target jams the vehicle's sensor lock, a weapon dart can still be launched into the jammed sector. It homes on the jammer's own emissions or follows the target's last-known vector. The dart attacks at its Mission Rating (or the live operator's roll) at <strong>−10</strong>, because it has no lock. If the target is the jammer, the jammer's emissions guide the dart and there is no −10.</li>
+<li><strong>Corner-pursuing shot:</strong> a weapon dart launched while the target is in sight, or while a relay dart or the sensors hold its vector, keeps following that vector after the target ducks around a canyon bend, ridge or crater rim. Line of sight from the launcher is not needed after launch. When the dart rounds the cover it tries to re-acquire: fire-and-forget uses its Mission Rating, live control uses the operator's roll, against the target's detection DC (raised by terrain masking). On a success the dart attacks; on a failure it overshoots and is lost.</li>
+<li><strong>Relayed targeting:</strong> a recon dart that can see the target (V4.1) lets a gunner or weapon dart attack it without line of sight from the vehicle, at −10 unless the Scanners &amp; ECW Operator designates it (V3.2).</li>
+</ul>
+<div class="gv-example">
+<p><strong>Example.</strong> A gunship drops behind a Level 2 ridge. The rover's dart operator releases a weapon dart by hand from the cargo hatch (2 phases) and launches it on the gunship's last vector: Gunnery (Dart Guidance) +20, rolls 52: 72 vs 55, margin 17, MN 1, an Assist of +5. The dart is fire-and-forget with Mission Rating 60: it rounds the ridge and re-acquires against DC 55, rolling 48: 48 + 60 + 5 = 113, success. It attacks at 60 + 5 = 65 against the gunship's defense.</p>
+</div>
+
+<!-- ===================== V5 ===================== -->
+<h2 id="v5">V5 Armor DR, Frame Damage, Cascades &amp; Component Pools</h2>
+<p>This section covers how a hit on a vehicle is resolved: armor, the frame, damage cascades and component pools. Vehicle Armor DR is listed by location on each vehicle's stat block (<a href="ground-vehicle-operations.html#s6">Ground Vehicle Operations §6</a>).</p>
+
+<h3 id="v5-1">5.1 How a hit on a vehicle is resolved</h3>
+<ol>
+<li>Roll the attack against the range band DC. A Called Shot adds +15 DC and costs 2 phases.</li>
+<li><strong>W = MN + weapon class steps − Armor DR</strong> of the location hit. Pistol W+0, Carbine W+0, Rifle W+1, Heavy W+2.</li>
+<li>If W is below 0, the hit <strong>glances off with no damage</strong>.</li>
+<li>Otherwise roll dice by band: W 0–3 → 1 die, W 4 → 2, W 5 → 3, W 6 or more → 4.</li>
+<li>Subtract the Armor DR from <strong>each die</strong>, floor 0. A Called Shot ignores 1 DR on W and on each die.</li>
+<li>The damage goes to the location's pool (V5.4); hull damage goes to vehicle VIT (V5.2).</li>
+</ol>
+<p>A burst is 1 roll, so a burst does not add dice against armor.</p>
+
+<h3 id="v5-2">5.2 Frame-first damage order and damage cascades</h3>
+<p>Physical damage hits VIT (Frame) first, then cascades into STR and AGI. Electronic stress goes to DIS first, then to INT or CHR (<a href="ground-vehicle-operations.html#s5">Ground Vehicle Operations §5.3</a>).</p>
+<ul>
+<li>Rolled damage goes to VIT first. Once VIT is 0, further damage goes to STR or AGI, picked by a d6 (1–3 STR, 4–6 AGI).</li>
+<li><strong>Frame damage slows the vehicle:</strong> as damage cascades into STR, Drive Output falls, the STR-to-Mass ratio drops, and the vehicle slows, accelerates poorly, and stalls when STR reaches 0.</li>
+<li><strong>Vehicle states:</strong> VIT at half or less = <strong>Damaged</strong> (−10 to Drive/Pilot); VIT 0 = <strong>Disabled</strong>; STR 0 = <strong>Immobilized</strong>; AGI 0 = <strong>Uncontrollable</strong>; STR and AGI both 0 = <strong>Wrecked</strong>.</li>
+</ul>
+
+<h3 id="v5-3">5.3 Vehicle Armor DR</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Vehicle Armor DR">
+<thead><tr><th scope="col">Vehicle</th><th scope="col">Scale</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Running gear DR</th><th scope="col" class="attr-col-num">Exposed soft parts DR</th></tr></thead>
+<tbody>
+<tr><th scope="row">Motorcycle, quad</th><td>Personal</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Open rover, buggy (Strider type)</th><td>Personal</td><td class="attr-col-num">1–2</td><td class="attr-col-num">1</td><td class="attr-col-num">0</td></tr>
+<tr><th scope="row">Pressurized rover (Long Hauler type)</th><td>Light</td><td class="attr-col-num">3</td><td class="attr-col-num">2</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Ballistic lander</th><td>Medium</td><td class="attr-col-num">4</td><td class="attr-col-num">3</td><td class="attr-col-num">1</td></tr>
+<tr><th scope="row">Colonial Security APC</th><td>Medium</td><td class="attr-col-num">6</td><td class="attr-col-num">5</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Main Battle Tank</th><td>Heavy</td><td class="attr-col-num">10</td><td class="attr-col-num">8</td><td class="attr-col-num">2</td></tr>
+<tr><th scope="row">Mercury rolling twilight city</th><td>Super-Heavy</td><td class="attr-col-num">12</td><td class="attr-col-num">10</td><td class="attr-col-num">2</td></tr>
+</tbody></table></div>
+<ul>
+<li>Vehicle DR is not capped at 3 like suit armor.</li>
+<li>Kinetic and energy DR use the same value on vehicles.</li>
+</ul>
+
+<h3 id="v5-4">5.4 Component (“limb”) pools and Called Shots</h3>
+<p>Hard parts have a pool of round(VIT / 4) and soft parts a pool of round(VIT / 10). Components are hit by a Called Shot and tracked separately from VIT.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Component pools">
+<thead><tr><th scope="col">Component type</th><th scope="col">Examples</th><th scope="col">DR</th><th scope="col">Pool</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hard structural</th><td>tracks, wheels, legs, hull plates, engine block, turret ring</td><td>the location's Armor DR; inherits the vehicle's uncapped VIT</td><td><strong>round(VIT / 4)</strong></td></tr>
+<tr><th scope="row">Exposed soft</th><td>optics, radar masts, comm dishes, sensor pods, EW emitters, external fuel or coolant lines</td><td>soft-part DR (V5.3)</td><td><strong>round(VIT / 10)</strong></td></tr>
+<tr><th scope="row">Hull</th><td>the vehicle body</td><td>hull DR</td><td>vehicle VIT</td></tr>
+</tbody></table></div>
+<ul>
+<li>A component is hit only by a <strong>Called Shot</strong> (2 phases, +15 DC, ignores 1 DR). An ordinary hit strikes the hull.</li>
+<li>Component damage is taken from the component's own pool and does not also reduce vehicle VIT. At 0 the component is destroyed: a destroyed track or wheel immobilizes or slows the vehicle; a destroyed optic or mast blinds that sensor.</li>
+</ul>
+
+<h3 id="v5-5">5.5 Anti-Armor weapons</h3>
+<p>A weapon with a dedicated Anti-Armor warhead (for example the Thunderhead gyrojet rocket tube, Corvane Defense, or a vehicle-mounted gun) <strong>ignores 4 Armor DR</strong> on W and on each die. This leaves rifles useless against tanks while anti-armor weapons still hurt APCs and tracks. Vehicle-mounted guns may also roll more dice, as their weapon entry states.</p>
+
+<h3 id="v5-6">5.6 Hominid vs. vehicle rifle scaling</h3>
+<p>It takes more rifle shots to disable a vehicle than a hominid. Rifle (d8, W+1), ordinary hits on the hull; each cell is the average number of hits that land needed to bring VIT to 0.</p>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rifle hits to disable">
+<thead><tr><th scope="col">Target</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">Hull DR</th><th scope="col" class="attr-col-num">Rifle MN 1</th><th scope="col" class="attr-col-num">Rifle MN 3</th><th scope="col" class="attr-col-num">Rifle MN 5</th><th scope="col" class="attr-col-num">Rifle MN 6</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unarmored hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">0</td><td class="attr-col-num">13.3</td><td class="attr-col-num">6.7</td><td class="attr-col-num">5.3</td><td class="attr-col-num">5.3</td></tr>
+<tr><th scope="row">Tactical-suited hominid</th><td class="attr-col-num">60</td><td class="attr-col-num">2</td><td class="attr-col-num">22.9</td><td class="attr-col-num">22.9</td><td class="attr-col-num">11.4</td><td class="attr-col-num">7.6</td></tr>
+<tr><th scope="row">Pressurized rover (Long Hauler type)</th><td class="attr-col-num">120</td><td class="attr-col-num">3</td><td class="attr-col-num">∞ (bounces)</td><td class="attr-col-num">64.0</td><td class="attr-col-num">64.0</td><td class="attr-col-num">32.0</td></tr>
+<tr><th scope="row">Colonial Security APC</th><td class="attr-col-num">200</td><td class="attr-col-num">6</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">533.3</td><td class="attr-col-num">533.3</td></tr>
+<tr><th scope="row">Main Battle Tank</th><td class="attr-col-num">320</td><td class="attr-col-num">10</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td><td class="attr-col-num">∞</td></tr>
+</tbody></table></div>
+<ul>
+<li>At MN 3 the pressurized rover needs 64 rifle hits, against 22.9 for a suited hominid (about 2.8×) and 6.7 for an unarmored one (about 9.6×); at MN 1 rover hull hits bounce.</li>
+<li>Open rovers and quads (Personal scale, DR 0–1) can stay closer to a suited hominid, because they are unpressurized open frames.</li>
+</ul>
+
+<h3 id="v5-7">5.7 How STR and AGI damage slows and unsteadies a vehicle</h3>
+<p>Once damage cascades past VIT into STR and AGI (V5.2), the loss shows up in the vehicle's speed, acceleration and handling.</p>
+<ul>
+<li><strong>STR is horsepower.</strong> Drive Output scales with current STR. <strong>Current Vmax = listed Vmax × current STR ÷ starting STR</strong>, rounded to the nearest km/h. Hexes per round are then worked out from the current Vmax and Speed Band as usual (V2.3).</li>
+<li><strong>STR loss and acceleration:</strong> for each full <strong>25%</strong> of starting STR lost, Accel (0→Max) drops by 1 band/round, to a minimum of 1 until STR reaches 0.</li>
+<li><strong>STR 0:</strong> Immobilized.</li>
+<li><strong>AGI is maneuverability.</strong> Handling checks take the <strong>change in the vehicle's AGI MP</strong>: if AGI damage drops the vehicle's AGI MP from 0 to −10, the driver takes −10 on Handling checks.</li>
+<li><strong>AGI at half its starting value or less:</strong> the vehicle can no longer make 120° turns, and needs 1 extra straight hex before a 60° turn.</li>
+<li><strong>AGI 0:</strong> Uncontrollable.</li>
+<li><strong>Drive strain</strong> from a failed Overdrive (V3.3) counts as STR loss for these effects.</li>
+</ul>
+<div class="gv-example">
+<p><strong>Example.</strong> A rover starts at STR 160, Vmax 40 km/h, AGI 65 (MP 0). After cascade damage it is at STR 120 and AGI 20. STR 120 ÷ 160 = 0.75, so Vmax = 30 km/h; Max = round(30 ÷ 6) = 5 hexes a round. It has lost 40 of 160 STR, a full 25%, so Accel drops by 1 band/round. AGI 20 has MP −20, so Handling checks take −20; 20 is less than half of 65, so it also loses 120° turns and needs 1 extra straight hex before a 60° turn.</p>
+</div>
+
+<!-- ===================== V6 ===================== -->
+<h2 id="v6">V6 Worked Play Example: Mars Canyon Pursuit &amp; Combat, 5 Rounds (0.38 G)</h2>
+<div class="gv-example">
+<p><strong>Scene.</strong> Mars, 0.38 G (Low-traction ground tier, V2.8), thin air. Survey driver <strong>Ysolde Brakka</strong> drives the pressurized Long Hauler rover (STR 160, AGI 65, VIT 120, Vmax 40 km/h, 0→Max 2 bands/round, Max→0 2 bands/round; <a href="ground-vehicle-operations.html#v1">Ground Vehicle Operations §6</a>) north along a canyon floor. <strong>Ondine Sarrow</strong> works the rover's sensors and darts, and <strong>the mechanic</strong> rides at the engine and power panel. The rover carries downforce thrusters with 6 minutes of reaction mass, and two survey darts with a handheld controller, but no dart launcher. A rival claim crew's atmospheric gunship (Vmax 400 km/h, slowed to 72 km/h to follow the canyon) dives in behind them to strafe. The gunship's rockets are Heavy class (W+2) anti-armor warheads (ignore 4 Armor DR, V5.5) with d10 damage dice, and its gunner has +25 to hit. Hexes are 100 m, levels 100 m. The canyon walls are Level 2.</p>
+<p><strong>Crew skills.</strong> Ysolde: Drive (4-Wheel) +30 from ranks and gear, DEX MP 0. Ondine: Electronics (Comms &amp; Sensors) +20, Gunnery (Dart Guidance) +20, INT MP 0. The mechanic: Mechanic (Machinery) +25, INT MP 0.</p>
+<p><strong>Bands to hexes (1-minute round, V1).</strong> Rover: Slow 2, Cruise 4, Max 7 hexes per round (40 ÷ 6 = 6.67 → 7). At Cruise the rover moves 1 hex in 4 of the 5 phases (phases 2–5). Gunship slowed to 72 km/h: 72 ÷ 6 = 12 hexes per round, 2 or 3 hexes per phase (2, 2, 3, 2, 3).</p>
+<p><strong>Round 1 start.</strong> Rover at Cruise (4 hexes this round), Level 0, facing north, at hex R0. The canyon runs north from R0 for 2 hexes, then bends 60° right. The gunship enters from the south edge, Level 3, 9 hexes due south of R0, flying north. The round is 1 minute with 5 phases of 12 seconds.</p>
+</div>
+
+<h3 id="v6-1">Round 1: The first pass</h3>
+<div class="gv-example">
+<p><em>The canyon walls slide past the Long Hauler's windows, red dust pluming behind its wheels. Ondine leans over the sensor mast display. "Something's coming up behind us. Fast."</em></p>
+</div>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Round 1 phase by phase">
+<thead><tr><th scope="col">Phase (12 s)</th><th scope="col">Rover (Level 0)</th><th scope="col">Gunship</th><th scope="col" class="attr-col-num">Gap H / V</th><th scope="col" class="attr-col-num">3D range</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td>at R0, Cruise, facing north</td><td>9 hexes south of R0, Level 3</td><td class="attr-col-num">9 / 3</td><td class="attr-col-num">max 9 + floor(3 ÷ 2) = <strong>10</strong></td></tr>
+<tr><th scope="row">1</th><td>holds (Cruise moves in phases 2–5); Ondine's scanner beat, below</td><td>moves 2 hexes north (to 7 south of R0), dives to Level 2 (D1)</td><td class="attr-col-num">7 / 2</td><td class="attr-col-num">7 + 1 = <strong>8</strong></td></tr>
+<tr><th scope="row">2</th><td><strong>1S1</strong>: 1 hex north, to R1</td><td>moves 2 hexes north (to 5 south of R0)</td><td class="attr-col-num">6 / 2</td><td class="attr-col-num">6 + 1 = <strong>7</strong></td></tr>
+<tr><th scope="row">3</th><td><strong>3S1</strong>: 1 hex north to R2, the bend, ends facing 60° right (Handling check below)</td><td>moves 3 hexes north (to 2 south of R0), dives to Level 1 (D1)</td><td class="attr-col-num">4 / 1</td><td class="attr-col-num">4 + 0 = <strong>4</strong></td></tr>
+<tr><th scope="row">4</th><td><strong>1S1</strong> along the new heading: 1 hex forward-right, behind the bend</td><td>moves 2 hexes north, reaches R0, Level 1, and fires</td><td class="attr-col-num">3 / 1</td><td class="attr-col-num">3 + 0 = <strong>3</strong></td></tr>
+<tr><th scope="row">5</th><td><strong>1S1</strong>: 1 hex further along the new heading, deeper behind the bend</td><td>moves 3 hexes north (3 hexes past R0), climbs to Level 3 (U2) and leaves the north edge</td><td class="attr-col-num">—</td><td class="attr-col-num">—</td></tr>
+</tbody></table></div>
+<div class="gv-example">
+<p><strong>Scanner and EW beat, Phase 1 (Ondine, Scanners &amp; ECW).</strong> Ondine runs the rover's mast passive, listening for the gunship's approach. The Administrator sets the detection DC at 40 for a fast, loud atmospheric craft. Ondine rolls Electronics (Comms &amp; Sensors) +20 with INT MP 0: 38 + 20 = 58, margin 18, MN 2, so the crew knows the gunship is diving in before it fires. The gunship then switches on active jamming; the jamming announces its bearing to the rover's passive mast, and the rover's driver-assist, already off-road in a canyon, stays out of it.</p>
+<p><strong>Handling check, Phase 3 (Ysolde, Driver).</strong> Ysolde turns 60° right at Cruise after 1 straight hex. Cruise needs 1 straight hex before a 60° turn, and low-traction ground adds 1, so 2 are needed. Turning after 1 is a tight turn. The thrusters are still cold; Ysolde trusts her hands.</p>
+<ul>
+<li>Target: terrain DC 55 (loose dust, Average) + Mars low-g +0 + Cruise +10 = <strong>DC 65</strong>.</li>
+<li>Ysolde: Drive (4-Wheel) +30 from ranks and gear, DEX MP 0. She rolls 41: 41 + 30 = <strong>71</strong>, beats 65 by 6, MN 1. The <strong>3S1</strong> turn succeeds and the rover follows the bend.</li>
+<li>If she had rolled 30: 30 + 30 = 60, short of 65 by 5, <strong>MN 0</strong>. The roll still misses the DC, but by less than 1 MN, so it falls short of the mishap ladder's first step (a miss by 1–2 MN: drift, skid or lose a band). The rover does not make the turn cleanly, and the Administrator decides whether it scrapes through the bend or slides wide. A miss by 3+ MN would be a rollover.</li>
+</ul>
+<p><strong>Engineering, Phase 2 (the mechanic).</strong> The mechanic brings the downforce thrusters online and checks the drive: no roll needed, the thrusters are ready for Round 2.</p>
+<p><strong>Shot, Phase 4.</strong> The gunship fires from Level 1 at H = 3, V = 1: range 3 hexes (true distance √(300² + 100²) = 316 m). But the rover has turned behind the bend, and the Level 2 canyon wall stands between a Level 1 gunship and the rover, so there is no line of sight and the shot is lost. If the rover had slid straight on past the bend, it would still be in the open, in the gunship's line.</p>
+<p><strong>After the pass.</strong> The gunship needs at least 1 round to come around for another pass.</p>
+<p><strong>Braking note.</strong> If the rover had to stop at the bend from Cruise on Mars, its Max→0 of 2 bands/round drops by 1 on low-traction ground to 1 band/round, so Cruise → Slow → Stopped takes 2 rounds instead of 1 (Earth-normal: 1 round). That is why turning into the bend beats stopping in it.</p>
+<p><strong>End of Round 1.</strong> No hits. Rover: VIT 120 / STR 160 / AGI 65, Vmax 40 km/h, thruster reaction mass 6 minutes.</p>
+</div>
+
+<h3 id="v6-2">Round 2: Eyes over the wall, and the first hit</h3>
+<div class="gv-example">
+<p><em>"It'll come back around," Ysolde says. Ondine is already pulling a survey dart from its case. The mechanic cracks the cargo hatch a hand's width, shoves the dart out into the thin air, and slams it shut. Ondine thumbs the handheld controller, and the little dart climbs over the canyon wall.</em></p>
+<p><strong>Dart / Drone Operator, Phases 1–2 (Ondine, with the mechanic releasing).</strong> Manual release from the cargo hatch takes 2 phases (V4.2). Ondine tasks the dart as <strong>extra eyes</strong> and flies it live over the Level 2 wall. With the handheld controller the −10 remote penalty is removed (V4.4). The Administrator sets DC 40 to hold the dart steady in the thin wind: Ondine rolls 55 + 20 = 75, margin 35, MN 3. The dart looks back down the canyon and relays the gunship's approach: the crew sees it turn in from the south 2 phases before it arrives.</p>
+<p><strong>Engineering, Phase 3 (the mechanic): Overdrive.</strong> <em>"Give me more," Ysolde calls.</em> Mechanic (Machinery) +25, INT MP 0, vs DC 55. The mechanic rolls 46: 46 + 25 = 71, margin 16, MN 2. The rover adds <strong>+2 hexes</strong> this round (V3.3). At Cruise (4 hexes) that makes <strong>6 hexes</strong>, spread over the phases as 1, 1, 1, 1, 2. The drive must cool for 1 round, so it cannot be overdriven in Round 3.</p>
+<p><strong>Driver, Phase 3.</strong> Ysolde fires the downforce thrusters through a rough stretch of broken slabs. Downforce cancels the low-traction penalties and gives +10 on Handling (V2.10). It burns 1 minute of reaction mass: 6 → <strong>5 minutes</strong>. The stretch needs no roll because the thrusters hold the wheels down.</p>
+<p><strong>Gunship attack, Phase 4.</strong> Warned by the dart, Ysolde has the rover tucked close to the canyon wall, but the gunship comes in high, at Level 3, and looks down over the Level 2 wall. Its gunner rolls 52 + 25 = 77 vs DC 40, margin 37, <strong>MN 4</strong>.</p>
+<ul>
+<li><strong>W</strong> = MN 4 + Heavy W+2 − hull DR 3 + 4 (anti-armor ignores 4 DR) = <strong>7</strong> → 4 dice.</li>
+<li>Each die subtracts the effective DR, 3 − 4 = 0. Dice: 6, 5, 8, 4 = <strong>23</strong>.</li>
+<li>Hull damage goes to VIT: 120 − 23 = <strong>97</strong>.</li>
+</ul>
+<p><em>The rocket bursts against the rear hull. The rover lurches, warning lights bloom across the dash, and a pressure alarm chirps once before the seals catch.</em></p>
+<p><strong>End of Round 2.</strong> VIT 97 / STR 160 / AGI 65. Vmax 40 km/h; Max 7, Cruise 4 hexes. Thruster reaction mass 5 minutes.</p>
+</div>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Rover tracker end of Round 2">
+<thead><tr><th scope="col">End of round</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">STR</th><th scope="col" class="attr-col-num">AGI</th><th scope="col" class="attr-col-num">Vmax</th><th scope="col" class="attr-col-num">Max / Cruise hexes</th><th scope="col">Handling modifier</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>+0</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">97</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>+0</td></tr>
+</tbody></table></div>
+
+<h3 id="v6-3">Round 3: The rover is Damaged</h3>
+<div class="gv-example">
+<p><em>The gunship climbs away again, but the dart's relay shows it banking hard to the north. It is not leaving. Smoke curls from the rover's rear panels, and the mechanic is already under the console with a hand light.</em></p>
+<p><strong>Scanners &amp; ECW, Phase 1 (Ondine).</strong> Ondine tries to jam the gunship's targeting: opposed Electronics (Comms &amp; Sensors), INT MP 0. Ondine rolls 61 + 20 = 81. The gunship's sensor operator (+20) rolls 42 + 20 = 62. Opposed margin 19, MN 2: the jamming adds +20 DC to the gunship's tracking and targeting.</p>
+<p><strong>Driver, Round 3 (Ysolde).</strong> Ysolde keeps the rover at Cruise and holds the downforce thrusters on over the broken floor: 1 more minute of reaction mass, 5 → <strong>4 minutes</strong>. With the canyon bending, the crew heads for a side ravine.</p>
+<p><strong>Gunship attack, Phase 3.</strong> The gunship dives back in. Its gunner rolls 58 + 25 − 20 (jamming) = 63 vs DC 40, margin 23, <strong>MN 2</strong>.</p>
+<ul>
+<li><strong>W</strong> = 2 + 2 − 3 + 4 = <strong>5</strong> → 3 dice.</li>
+<li>Dice: 7, 9, 6 = <strong>22</strong> (effective DR 0). VIT 97 − 22 = <strong>75</strong>.</li>
+</ul>
+<p><strong>Gunship attack, Phase 5.</strong> A second rocket follows before the gunship pulls up. The gunner rolls 66 + 25 − 20 = 71 vs DC 40, margin 31, <strong>MN 3</strong>.</p>
+<ul>
+<li><strong>W</strong> = 3 + 2 − 3 + 4 = <strong>6</strong> → 4 dice.</li>
+<li>Dice: 5, 3, 8, 6 = <strong>22</strong>. VIT 75 − 22 = <strong>53</strong>.</li>
+<li>VIT 53 is less than half of 120 (60), so the rover is <strong>Damaged</strong>: −10 to Drive/Pilot (V5.2).</li>
+</ul>
+<p><em>The second blast punches through into the engine bay. Something in the drive train shrieks, and the rover's hum drops half a tone.</em></p>
+<p><strong>End of Round 3.</strong> VIT 53 / STR 160 / AGI 65. Vmax 40 km/h. Damaged: Ysolde's Drive is +30 − 10 = +20. Thruster reaction mass 4 minutes.</p>
+</div>
+
+<h3 id="v6-4">Round 4: A dart around the corner, and the frame gives way</h3>
+<div class="gv-example">
+<p><em>"Side ravine, two hundred meters," Ondine says. "If we can get in there, it can't follow." Behind them the gunship drops low, sliding behind a spur of rock to line up its next shot.</em></p>
+<p><strong>Dart / Drone Operator, Phases 1–2 (Ondine): corner-pursuing shot.</strong> The mechanic releases the second survey dart from the cargo hatch, this one with a small breaching charge fitted: a weapon dart by improvisation. Ondine launches it on the gunship's last vector before it slips behind the spur (V4.5). Launch: Gunnery (Dart Guidance) +20 vs DC 55. Ondine rolls 47 + 20 = 67, margin 12, MN 1, an Assist of +5. The dart is fire-and-forget with Mission Rating 60.</p>
+<ul>
+<li>The dart rounds the spur and re-acquires the gunship against DC 55: it rolls 44 + 60 + 5 = 109, success.</li>
+<li>Attack: 60 + 5 = 65 vs the gunship's defense of 58, margin 7, MN 1. The small charge hits the gunship's rocket pod.</li>
+</ul>
+<p><em>The dart whips around the spur and bursts against the gunship's flank. It is not a killing blow, but the gunship's next rocket goes wide.</em></p>
+<p><strong>Engineering, Phase 3 (the mechanic).</strong> The drive has cooled. The mechanic overdrives again to reach the ravine: Mechanic (Machinery) +25 vs DC 55. Rolls 39 + 25 = 64, margin 9, MN 1. The rover adds +2 hexes this round.</p>
+<p><strong>Gunship attack, Phase 4.</strong> The damaged pod spoils the gunship's aim: its gunner is −10. Rolls 49 + 25 − 10 = 64 vs DC 40, margin 24, <strong>MN 2</strong>.</p>
+<ul>
+<li><strong>W</strong> = 2 + 2 − 3 + 4 = <strong>5</strong> → 3 dice.</li>
+<li>Dice: 9, 7, 8 = <strong>24</strong>. VIT 53 − 24 = <strong>29</strong>.</li>
+</ul>
+<p><strong>Gunship attack, Phase 5.</strong> The pod recovers for one last shot. Rolls 71 + 25 = 96 vs DC 40, margin 56, <strong>MN 6</strong>.</p>
+<ul>
+<li><strong>W</strong> = 6 + 2 − 3 + 4 = <strong>9</strong> → 4 dice.</li>
+<li>Dice: 10, 8, 9, 7 = <strong>34</strong>. VIT 29 − 34 = 0, with <strong>5</strong> damage left over.</li>
+<li>VIT is 0, so the rover is <strong>Disabled</strong>, and the leftover 5 cascades: d6 = 2 (1–3 STR), so <strong>STR 160 − 5 = 155</strong>.</li>
+</ul>
+<p><em>The frame groans as the last rocket caves in the rear hull. The drive coughs, catches, and keeps turning, but the rover feels heavier now, slower to answer.</em></p>
+<p><strong>STR loss.</strong> Vmax = 40 × 155 ÷ 160 = 38.75 → <strong>39 km/h</strong>. Max = round(39 ÷ 6) = round(6.5) = <strong>7</strong> hexes (6.5 rounds up to 7). Cruise ≈ ⅔ × 39 = 26 km/h, round(26 ÷ 6) = round(4.33) = <strong>4</strong> hexes. STR lost: 5 of 160 = 3%, less than 25%, so Accel stays 2 bands/round.</p>
+<p><strong>End of Round 4.</strong> VIT 0 (Disabled) / STR 155 / AGI 65. Vmax 39 km/h; Max 7, Cruise 4 hexes. Thruster reaction mass 4 minutes.</p>
+</div>
+
+<h3 id="v6-5">Round 5: Horsepower and handling bleed away</h3>
+<div class="gv-example">
+<p><em>The side ravine opens on the right, a dark slot in the canyon wall. Ysolde aims for it. The gunship, trailing smoke from its pod, lines up one more run.</em></p>
+<p><strong>Gunship attack, Phase 2.</strong> Rolls 62 + 25 = 87 vs DC 40, margin 47, <strong>MN 5</strong>.</p>
+<ul>
+<li><strong>W</strong> = 5 + 2 − 3 + 4 = <strong>8</strong> → 4 dice.</li>
+<li>Dice: 6, 9, 5, 8 = <strong>28</strong>. VIT is already 0, so all 28 cascade: d6 = 5 (4–6 AGI), <strong>AGI 65 − 28 = 37</strong>.</li>
+<li>AGI 37 is MP −10 (36–45), so Handling checks take <strong>−10</strong>. AGI 37 is more than half of 65 (32.5), so no turn limits yet.</li>
+</ul>
+<p><strong>Gunship attack, Phase 3.</strong> Rolls 55 + 25 = 80 vs DC 40, margin 40, <strong>MN 4</strong>.</p>
+<ul>
+<li><strong>W</strong> = 4 + 2 − 3 + 4 = <strong>7</strong> → 4 dice.</li>
+<li>Dice: 9, 10, 6, 8 = <strong>33</strong>, cascading: d6 = 3 (STR), <strong>STR 155 − 33 = 122</strong>.</li>
+<li>Vmax = 40 × 122 ÷ 160 = 30.5 → <strong>31 km/h</strong>. Max = round(31 ÷ 6) = round(5.17) = <strong>5</strong> hexes. Cruise ≈ ⅔ × 31 = 20.67 km/h, round(20.67 ÷ 6) = round(3.44) = <strong>3</strong> hexes.</li>
+<li>STR lost: 38 of 160 = 23.75%, less than 25%, so Accel stays 2 bands/round.</li>
+</ul>
+<p><strong>Gunship attack, Phase 4.</strong> Rolls 45 + 25 = 70 vs DC 40, margin 30, <strong>MN 3</strong>.</p>
+<ul>
+<li><strong>W</strong> = 3 + 2 − 3 + 4 = <strong>6</strong> → 4 dice.</li>
+<li>Dice: 7, 4, 9, 5 = <strong>25</strong>, cascading: d6 = 6 (AGI), <strong>AGI 37 − 25 = 12</strong>.</li>
+<li>AGI 12 is MP −30 (6–15), so Handling checks take <strong>−30</strong>. AGI 12 is less than half of 65, so the rover can no longer make 120° turns and needs 1 extra straight hex before a 60° turn.</li>
+</ul>
+<p><em>The steering shudders in Ysolde's gloves. The rover answers late, swinging wide, and the drive's note is a tired growl.</em></p>
+<p><strong>Driver, Phase 5 (Ysolde): the ravine turn.</strong> Ysolde turns 60° right into the ravine at Cruise. Cruise needs 1 straight hex before a 60° turn, low-traction ground adds 1, and AGI below half adds 1, so 3 are needed. Ysolde fires the downforce thrusters, which cancel the low-traction +1 and give +10 (V2.10), but she has only 1 straight hex, so it is still a tight turn. Reaction mass 4 → <strong>3 minutes</strong>.</p>
+<ul>
+<li>Target: loose dust 55 + Mars +0 + Cruise +10 = <strong>DC 65</strong>.</li>
+<li>Ysolde: Drive +30 − 10 (Damaged) − 30 (AGI MP loss) + 10 (thrusters) = +0. She rolls 72: 72 + 0 = <strong>72</strong>, beats 65 by 7, MN 1. The rover swings into the ravine.</li>
+<li>Without the thrusters, the same roll of 72 would give 72 − 10 = 62, short of 65 by 3: the thrusters make the difference.</li>
+</ul>
+<p><em>The downforce thrusters hiss, pressing the wheels into the dust, and the battered rover slides into the ravine just as the gunship roars overhead. The Level 2 walls close over them. The gunship cannot follow into the slot, and its rockets cannot find them.</em></p>
+<p><strong>End of Round 5.</strong> VIT 0 (Disabled) / STR 122 / AGI 12. Vmax 31 km/h; Max 5, Cruise 3 hexes. Handling −10 (Damaged) − 30 (AGI) = −40, before thrusters. Thruster reaction mass 3 minutes. The rover is hidden in the ravine, but it will need repairs before it drives anywhere fast.</p>
+</div>
+
+<h3 id="v6-6">Round-by-round tracker</h3>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Five-round rover tracker">
+<thead><tr><th scope="col">End of round</th><th scope="col" class="attr-col-num">VIT</th><th scope="col" class="attr-col-num">STR</th><th scope="col" class="attr-col-num">AGI</th><th scope="col" class="attr-col-num">Vmax</th><th scope="col" class="attr-col-num">Max / Cruise hexes</th><th scope="col">State and Handling</th><th scope="col" class="attr-col-num">Thruster reaction mass</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>undamaged, +0</td><td class="attr-col-num">6 min</td></tr>
+<tr><th scope="row">1</th><td class="attr-col-num">120</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>undamaged, +0</td><td class="attr-col-num">6 min</td></tr>
+<tr><th scope="row">2</th><td class="attr-col-num">97</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td>damaged hull, +0</td><td class="attr-col-num">5 min</td></tr>
+<tr><th scope="row">3</th><td class="attr-col-num">53</td><td class="attr-col-num">160</td><td class="attr-col-num">65</td><td class="attr-col-num">40 km/h</td><td class="attr-col-num">7 / 4</td><td><strong>Damaged</strong> (VIT at half or less), −10</td><td class="attr-col-num">4 min</td></tr>
+<tr><th scope="row">4</th><td class="attr-col-num">0</td><td class="attr-col-num">155</td><td class="attr-col-num">65</td><td class="attr-col-num">39 km/h</td><td class="attr-col-num">7 / 4</td><td><strong>Disabled</strong>, −10</td><td class="attr-col-num">4 min</td></tr>
+<tr><th scope="row">5</th><td class="attr-col-num">0</td><td class="attr-col-num">122</td><td class="attr-col-num">12</td><td class="attr-col-num">31 km/h</td><td class="attr-col-num">5 / 3</td><td>Disabled; AGI below half: −40 Handling, no 120° turns, +1 straight hex before a 60° turn</td><td class="attr-col-num">3 min</td></tr>
+</tbody></table></div>
+<div class="gv-example">
+<p><strong>Result.</strong> Five 1-minute rounds. Three crew stations each had work: Ysolde drove and fired the thrusters, Ondine scanned, jammed and flew darts, and the mechanic released darts and overdrove the engine. The recon dart gave warning, the weapon dart spoiled the gunship's aim, and the downforce thrusters kept the rover planted in 0.38 G and saved the last turn. The hits ate through VIT first; once the frame was gone, damage cascaded into STR and AGI, and the rover lost horsepower (Vmax 40 → 31 km/h, Max 7 → 5 hexes) and maneuverability (AGI 65 → 12, −30 Handling, no 120° turns).</p>
+</div>
+
+
+</div>
+
+<p class="gv-nav-foot">See also: <a href="ground-vehicle-operations.html">Ground Vehicle Operations</a> — classification, vehicle stat blocks, Handling checks, <a href="ground-vehicle-operations.html#s4">Flee &amp; Pursue</a>, sensors and electronic warfare — and <a href="weapons.html">Weapons</a>, <a href="vacc-suits.html">Vacc Suits</a>.</p>
+</article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>PARSEC · RivenWord RPG</span>
+      <a href="../PARSEC%20Main.html">Return to PARSEC Main</a>
+    </div>
+  </footer>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
