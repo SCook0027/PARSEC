@@ -245,6 +245,7 @@ section.eq-items .eq-table { min-width: 1180px; }
 <ul>
   <li>A bow has no separate reload: nocking is part of the snap shot (1 phase) or aimed shot (2 phases). The sling's whirl is likewise part of the throw.</li>
   <li>A reload over 5 phases is a multi-phase action and can cross a round boundary.</li>
+  <li><strong>Gloved reload training:</strong> in a pressurized suit, Ranks 0–1 in the worn Vacc Suit discipline take the full gloved reload time; Ranks 2–3 halve the extra gloved phases (rounded up); Rank 4+ reloads at bare-handed speed.</li>
 </ul>
 
 <h4>Carry and Quick-Access Draw Timing</h4>
@@ -267,14 +268,17 @@ section.eq-items .eq-table { min-width: 1180px; }
 
 <h2 id="s-physics">Special Physics and Damage Notes</h2>
 <ul>
-  <li><strong>Lasers, steam mags and pulse bursts:</strong> heat is tracked by the steam mag: Glint 6 shots, Laser Carbine 9, Brazier 12, Furnace 20. A burst of laser pulses is one burst roll, and each pulse uses 1 steam-mag shot. A steam mag vents a visible plume. Lasers have essentially zero recoil.</li>
+  <li><strong>Ammunition and fire modes:</strong> a <strong>single shot</strong> uses <strong>1 round</strong>; a <strong>burst</strong> uses <strong>3 rounds</strong> and gives <strong>+10</strong> to the attack roll (1 phase, 1 attack roll); an <strong>automatic burst</strong> uses <strong>10 rounds</strong> (or a full magazine if fewer remain). <strong>Suppression Fire</strong> requires an automatic burst of 10 rounds or a full magazine, whichever comes first.</li>
+  <li><strong>Lasers, steam mags and bursts:</strong> heat is tracked by the steam mag: Glint 6 shots, Laser Carbine 9, Brazier 12, Furnace 20. Lasers follow the same <strong>1 / 3 / 10</strong> scale using steam-mag shots (1 shot single, 3 shots for a +10 burst, 10 shots for an automatic burst or Suppression Fire, emptying a Glint's 6-shot mag). A steam mag vents a visible plume. Lasers have essentially zero recoil.</li>
   <li><strong>Vacuum:</strong> only Band 5 of a laser stretches, to its vacuum maximum. Microwave and EMP Band 5 do not stretch. Coil rifle and heavy coilgun slugs also fly farther without drag.</li>
   <li><strong>Handheld EMP:</strong> EMP uses Ranged Combat (Energy); EMP Pistol bands end 2/5/8/10 m. A suit hit by EMP shuts down and restarts after 1d6 rounds; heating, comms and servos go out and powered suits lock; air reserve holds; hardened gear ignores EMP. See <a href="vacc-suits.html#s-emp">Vacc Suits</a>.</li>
   <li><strong>Microwave:</strong> pain and flinch, superficial burns on unsuited skin after seconds; not a deep-wound weapon. A sealed vacc suit's metallized layers strongly block it; judge microwaves against energy armor steps.</li>
   <li><strong>Dazzler:</strong> blinds eyes and sensors temporarily; filtered visors defeat it.</li>
-  <li><strong>Doorknocker:</strong> the Doorknocker (breaching coilgun) ignores 1 kinetic armor step, on W and on each die. It does not change energy steps and applies to no other weapon.</li>
-  <li><strong>Armor:</strong> armor subtracts its steps from W and from each die; no die drops below 0; armor is capped at 3. Kinetic and energy steps are separate. A called shot ignores 1 step.</li>
+  <li><strong>Doorknocker:</strong> the Doorknocker (breaching coilgun) ignores 1 kinetic armor step (the defender drops A − 1 dice). It does not change energy steps and applies to no other weapon.</li>
+  <li><strong>Armor:</strong> roll <strong>N = MN + weapon class step</strong> dice. With armor rating <strong>A</strong> (kinetic and energy steps are separate, capped at 3), the hit takes the first <strong>N − A</strong> dice in roll order; a trained defender may swap up to <strong>floor(worn Vacc Suit Discipline / 2)</strong> — or <strong>floor(Athletics (Agility) / 2)</strong> in standalone armor — of those taken dice with lower ignored dice from the roll. If <strong>N ≤ A</strong>, the hit glances off with 0 damage and no suit leak. Wound band penalties track <strong>W = N − A</strong>. A Called Shot ignores 1 armor step (defender drops A − 1 dice).</li>
   <li><strong>Melee armor and suits:</strong> kinetic plate stops blades except at joints, hoses and seals. Any cut to a soft suit is a leak hazard, separate from wound damage. Stun batons, the Stinger and stun modules cannot stun through any sealed suit or insulated gloves; against a suited target a baton hits like a light club and the Stinger like a weak lash. The vibro edge cuts soft suits, foam and composites but not armor or steel. "Molecular edge" is a diamond/ceramic coating: very sharp, chips on hard targets.</li>
+  <li><strong>Unarmed strikes:</strong> bare-handed Unarmed strikes deal <strong>d4 (W +0)</strong> VIT damage, with an optional non-lethal/subdual toggle.</li>
+  <li><strong>Gear wear and maintenance:</strong> weapons step down on the quality ladder (<strong>+30 → +20 → +10 → +0 → −10 → Unusable</strong>) on a Critical Failure (01–05, after clearing the fault), corrosive exposure, or a direct hit to the weapon (Molecular Edge still chips on 01–05 and needs a shop re-coat). Bench maintenance takes 1 hour per lost step with tools and parts: exact Use skill vs. DC 55 (DC 70 for +20/+30 Elite steps) while still functional, or matching Mechanic/Engineering vs. DC 70 when Unusable. Repair Parts Kits are listed in <a href="gizmos-and-gadgets.html#aisle-1-h">Gizmos &amp; Gadgets, Aisle 1</a> (or pay 5% of base price in port).</li>
   <li><strong>Recoil in free fall:</strong> an unbraced shooter drifts; bracing (magboots on steel, handhold, tether, suit weapon mount) stops drift. Heavy weapons need bracing in zero-g.</li>
 </ul>
 

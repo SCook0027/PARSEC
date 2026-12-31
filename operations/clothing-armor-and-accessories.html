@@ -144,7 +144,8 @@ tr[hidden], section[hidden] { display: none !important; }
     <li><a href="#s-packs">Backpacks and Vacc Suit Clearance</a></li>
     <li><a href="#s-timing">Combat Access Phase Costs</a></li>
     <li><a href="#table-1">Table 1 · Clothing (9 items)</a></li>
-    <li><a href="#table-2">Table 2 · Standalone Personal &amp; Combat Armor (6 items)</a></li>
+    <li><a href="#table-2">Table 2 · Standalone Personal &amp; Combat Armor (7 items, including the Shield)</a></li>
+    <li><a href="#shields">Shields</a></li>
     <li><a href="#table-3">Table 3 · Harnesses &amp; Belts (4 items)</a></li>
     <li><a href="#table-4">Table 4 · Backpacks (3 items)</a></li>
     <li><a href="#table-5">Table 5 · Quick-Access Holsters, Sheaths &amp; Containers (8 items)</a></li>
@@ -160,6 +161,7 @@ tr[hidden], section[hidden] { display: none !important; }
       <option value="">All</option>
       <option value="table-1">Table 1 · Clothing</option>
       <option value="table-2">Table 2 · Standalone Personal &amp; Combat Armor</option>
+      <option value="shields">Shields</option>
       <option value="table-3">Table 3 · Harnesses &amp; Belts</option>
       <option value="table-4">Table 4 · Backpacks</option>
       <option value="table-5">Table 5 · Quick-Access Holsters, Sheaths &amp; Containers</option>
@@ -189,7 +191,7 @@ tr[hidden], section[hidden] { display: none !important; }
 <h2 id="s-armor">Standalone Personal and Combat Armor</h2>
 <ul>
   <li><strong>What it is:</strong> non-vacc armor worn with or over Clothing: concealed soft armor, kinetic vests, ablative/energy jackets, tactical and heavy plate rigs, and the combat helmet. It <strong>never stacks with Vacc Suit armor</strong>.</li>
-  <li><strong>Armor math:</strong> armor subtracts its steps from W and from each weapon die, and no die drops below 0. Kinetic and energy steps are separate. Armor is capped at 3 steps. A called shot ignores 1 armor step. A hit where armor drives W below 0 glances off with no damage. Suit leak rules do not apply because no suit is worn.</li>
+  <li><strong>Armor math:</strong> roll <strong>N = MN + weapon class step</strong> weapon dice. With armor rating <strong>A</strong> (kinetic and energy steps are separate, capped at 3), the hit takes the first <strong>N − A</strong> dice in roll order; a trained wearer may swap up to <strong>floor(Athletics (Agility) / 2)</strong> of those taken dice with lower ignored dice from the roll. If <strong>N ≤ A</strong>, the hit glances off with 0 damage. Wound band penalties track <strong>W = N − A</strong>. A Called Shot ignores 1 armor step (defender drops A − 1 dice). Suit leak rules do not apply because no suit is worn.</li>
   <li><strong>Unpowered and carried:</strong> every standalone armor item is unpowered, so its full mass counts toward STR Carrying Capacity: Normal Load <strong>STR ÷ 2 kg</strong>, Heavy Load up to <strong>STR kg</strong> (−10 to Athletics, AGI/DEX movement and −1 combat step), Max Lift/Drag <strong>STR × 2 kg</strong>. In other gravity, limits scale by 1 g ÷ local g, and the 1 g limits still cap stopping, turning and hauling in low-g and zero-g. See <a href="gizmos-and-gadgets.html#carry">Gizmos &amp; Gadgets</a> for the carrying capacity rules.</li>
   <li><strong>Armor hardpoints:</strong> vests and rigs list their own hardpoints (0–2). These are mounting points on the armor, separate from the 1–2 hardpoints that belts and harnesses give clothing.</li>
   <li><strong>Legality:</strong> armor is Licensed by default. Legal standards are not uniform across Sol.</li>
@@ -207,6 +209,8 @@ tr[hidden], section[hidden] { display: none !important; }
 <p>There is no suit class base, because there is no suit.</p>
 <p><strong>Combat Helmet &amp; Visor:</strong> a standalone item (head only, 1/1, 1.8 kg, 3,000 scrip) that can be worn with any armor. <strong>Without a helmet, body armor steps do not apply to a called head shot.</strong> With the helmet, the head uses the helmet's 1/1, and a called shot still ignores 1 step.</p>
 <p><strong>Heavy Composite Plate Rig movement:</strong> while the wearer is in Normal Load, top movement is <strong>−1 step</strong> and the wearer <strong>cannot Sprint in High gravity</strong>, matching heavy suits. Under Heavy Load, the Heavy Load penalty governs and the two penalties do not stack. Lighter armor has no movement effect beyond load. In zero-g and low-g, plate inertia makes spins slower to stop.</p>
+<p><strong>Ranged Dodge bulk caps:</strong> Clothing and the Concealed Soft Vest leave Ranged Dodge uncapped. Medium standalone armor caps Ranged Dodge at <strong>+20</strong>; the Heavy Composite Plate Rig caps it at <strong>+10</strong>. Training in <strong>Athletics (Agility)</strong> lifts either cap by <strong>+5</strong> at Ranks 2–3 and <strong>+10</strong> at Rank 4+.</p>
+<p><strong>Maintenance and repair:</strong> damaged standalone armor is maintained at a secure bench (1 hour per lost step) using <strong>Vacc Suit Repair Parts (Standard)</strong> (<a href="gizmos-and-gadgets.html#aisle-1-h">Gizmos &amp; Gadgets, Aisle 1</a>) or 5% of base price in port.</p>
 
 <h2 id="s-carry">Field Carry and the 8 Quick-Access Locations</h2>
 <h4>The 8 Quick-Access Locations</h4>
@@ -317,9 +321,65 @@ tr[hidden], section[hidden] { display: none !important; }
 <tr><th scope="row">Ablative Energy Jacket</th><td>0/1</td><td class="eq-nowrap">0</td><td class="eq-nowrap">1</td><td class="eq-nowrap">4</td><td class="eq-nowrap">12,000</td><td>Licensed</td><td class="eq-desc">Mirror and ablative skin over a light carrier; poor against slugs; built-in Chest/Waist mounting</td></tr>
 <tr><th scope="row">Balanced Tactical Armor</th><td>2/1</td><td class="eq-nowrap">1</td><td class="eq-nowrap">2</td><td class="eq-nowrap">10</td><td class="eq-nowrap">30,000</td><td>Licensed</td><td class="eq-desc">Ceramic plate carrier with ablative outer layer and groin/shoulder panels; built-in Chest/Waist mounting</td></tr>
 <tr><th scope="row">Heavy Composite Plate Rig</th><td>3/1</td><td class="eq-nowrap">2</td><td class="eq-nowrap">2</td><td class="eq-nowrap">18</td><td class="eq-nowrap">45,000</td><td>Licensed, serialized</td><td class="eq-desc">Full unpowered plate: front/back/side plates, pauldrons, groin and thigh guards; −1 top movement step and no Sprint in High gravity while in Normal Load</td></tr>
+<tr><th scope="row">Shield</th><td>2/2 (frontal hits on the shield only)</td><td><span class="eq-na">—</span></td><td class="eq-nowrap">0</td><td class="eq-nowrap">12</td><td class="eq-nowrap">20,000</td><td>Licensed</td><td class="eq-desc">Curved composite boarding shield, 1.1 m × 0.6 m × 3 cm, passive. Forearm strap and grip (either arm), laser-filtering viewport, sling, folding bipod brace, magnet clamps (steel decks only). Carried cover, not worn armor. Carried = partial cover (+10) frontal; planted = heavy cover (+20) frontal. One hand occupied while carried; top movement Walk. Counts 12 kg toward STR load. No vacuum, radiation or EMP-hardening value. No Elite version. See <a href="#shields">Shields</a></td></tr>
 <tr><th scope="row">Combat Helmet &amp; Visor</th><td>1/1 (head only)</td><td><span class="eq-na">—</span></td><td class="eq-nowrap">0</td><td class="eq-nowrap">1.8</td><td class="eq-nowrap">3,000</td><td>Licensed</td><td class="eq-desc">Composite shell and ballistic visor; protects the head on called head shots</td></tr>
 </tbody></table></div>
 <p class="eq-see">Armor built into vacc suits is listed on <a href="vacc-suits.html#aisle-2">Vacc Suits, Aisle 2</a>.</p>
+</section>
+
+<section class="eq-items" id="shields">
+<h2 id="shields-h">Shields</h2>
+<p>The <strong>Shield</strong> is a curved boarding shield carried on one arm or planted on its folding brace. Its face stops slugs, fragments and blades and turns aside lasers that strike it. It protects only the direction it faces, and it is heavy and awkward to handle. It is <strong>carried cover, not worn armor</strong>, so it can be used with either a Vacc Suit or standalone armor.</p>
+<h4>Protection</h4>
+<ul>
+  <li>The Shield has <strong>2 kinetic / 2 energy</strong> armor steps. These apply only to a <strong>frontal</strong> attack that <strong>strikes the shield</strong>.</li>
+  <li><strong>Shield first, then worn armor:</strong> on a frontal hit that strikes the shield, the Shield's steps apply first, and the defender's worn armor (Vacc Suit armor or standalone armor) then applies to what gets through. This is the one exception to the rule that armor never stacks, because the Shield is carried, not worn.</li>
+  <li>In dice terms, the Shield removes its steps from the damage dice first, and the worn armor then removes its steps from the dice that remain, using the normal roll-order armor rules and die swaps for the armor worn.</li>
+  <li>A hit that goes around the shield (from the flank, rear, above or below), or a called shot to an exposed part (head, legs, weapon arm), meets only the worn armor and gets no shield cover. A called shot does not otherwise reduce the shield's steps.</li>
+</ul>
+<h4>Cover: carried and planted</h4>
+<div class="attr-table-wrap attr-table-wrap--wide">
+<table class="attr-table attr-table--wide" aria-label="Shield cover">
+<thead><tr><th scope="col">Mode</th><th scope="col">Frontal cover</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row"><strong>Carried</strong> (strapped on the arm)</th><td>Partial cover, <strong>+10</strong> to the shooter's DC</td><td>One hand occupied. Top movement Walk.</td></tr>
+<tr><th scope="row"><strong>Planted</strong> (bipod brace down, or magnet clamps on a steel deck)</th><td>Heavy cover, <strong>+20</strong> to the shooter's DC</td><td>Both hands free. The shield stays where it was planted.</td></tr>
+<tr><th scope="row"><strong>Slung</strong> (on the back or side)</th><td>None</td><td>Does not limit movement.</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Shield cover works like any other cover: <strong>cover and Ranged Dodge are one or the other, never both</strong>. An Operator behind the shield may give up its cover for that shot and use Ranged Dodge instead.</li>
+  <li>Shield cover does not combine with other cover. If the Operator is also behind a wall or crate, use the better cover value, not both.</li>
+  <li>A second Operator close behind the carrier, or anyone directly behind a planted shield, gets the shield's cover against frontal fire but not its armor steps.</li>
+  <li>Shield cover gives no help against Suppression Fire.</li>
+</ul>
+<h4>Melee</h4>
+<ul>
+  <li>A frontal melee <strong>Parry</strong> with a carried Shield gets <strong>+10</strong>. A Shield Parry cannot riposte.</li>
+  <li>If a frontal melee attack still lands on the shield, the Shield-first rule above applies to its damage.</li>
+  <li>An Operator behind a planted shield does not get the Parry bonus unless they pick the shield up.</li>
+</ul>
+<h4>Cumbersome</h4>
+<ul>
+  <li><strong>Load:</strong> all <strong>12 kg</strong> counts toward STR load, even when the carrier wears a Vacc Suit.</li>
+  <li><strong>One hand occupied:</strong> while the shield is carried, the Operator can use only one-handed weapons. Reloading a weapon, opening a hatch, climbing a ladder or giving medical aid means releasing, slinging or planting the shield.</li>
+  <li><strong>Movement:</strong> while the shield is carried ready, top movement is <strong>Walk (6 m per phase)</strong>. A slung shield does not limit movement but gives no cover.</li>
+  <li><strong>Dodge:</strong> while the shield is carried ready, Ranged Dodge uses the <strong>Heavy/Powered cap</strong> (+0 if untrained in the worn suit or armor, +10 at trained Rank 0–1, +15 at Rank 2–3, +20 at Rank 4+). Behind a <strong>planted</strong> shield, the normal cap for the armor worn applies.</li>
+  <li><strong>Handling time:</strong> ready the shield from the sling, sling it, plant it, or pick up a planted shield: <strong>1 phase</strong> each. Dropping the shield is free, but it stays where it fell (in zero-g it drifts unless tethered).</li>
+  <li><strong>Tight spaces:</strong> in a corridor <strong>2 m wide or less</strong>, and when passing through a hatch, the carrier takes <strong>−10</strong> to melee attacks and Parries.</li>
+  <li><strong>Narrow vision:</strong> <strong>−10</strong> to sight-based Perception checks while the shield is carried ready.</li>
+  <li><strong>Zero-g:</strong> an unbraced, unanchored carrier in zero-g whose shield is struck by a hit takes the impact through the shield. If the hit is <strong>net MN 2 or better</strong>, the carrier enters <strong>Uncontrolled Spin (−20)</strong> and recovers as after a zero-g hurl. Mag-boots or a firm hold prevent this unless the hit is net MN 3 or better. Gravity modifiers apply as normal.</li>
+</ul>
+<h4>What defeats the Shield</h4>
+<ul>
+  <li><strong>Heavy penetrators:</strong> a <strong>Doorknocker</strong> and a <strong>Rattlebrace</strong> both ignore the Shield completely, cover and armor. <strong>Ship weapons</strong> ignore it too.</li>
+  <li><strong>Wear:</strong> kinetic and laser hits are counted separately. Every <strong>3 kinetic hits</strong> on the shield that are reduced to 0 damage cost it <strong>1 kinetic step</strong>, and every <strong>3 laser hits</strong> on the shield that are reduced to 0 damage cost it <strong>1 energy step</strong>; a heavy laser hit counts as 2. Repair is bench work, 1 hour per step, with <strong>Vacc Suit Repair Parts (Standard)</strong> (<a href="gizmos-and-gadgets.html#aisle-1-h">Gizmos &amp; Gadgets, Aisle 1</a>).</li>
+  <li><strong>Not protected:</strong> the Shield gives no vacuum or radiation protection, and it is not EMP hardening.</li>
+</ul>
+<h4>Example: Holding a Hatch</h4>
+<div class="eq-example">
+<p>A boarding party pushes into a ship corridor. The lead Operator brings a slung Shield up on the arm (1 phase). A boarder down the corridor fires a rifle and hits; the shot strikes the carried shield, which gives partial cover (+10 to the boarder's DC) against frontal fire. The rifle hit is MN 2, so it rolls <strong>4 dice</strong>. The Operator wears a Patrol Kinetic Vest (2 kinetic) and is trained. The Shield removes the 2 highest dice, and the vest removes the other 2, so the hit <strong>glances off with 0 damage</strong>. Had the same rifle hit come from the flank, only the vest would apply.</p>
+<p>At the next hatch the Operator spends 1 phase planting the shield on its brace. It now gives heavy cover (+20), both hands are free, and the Ranged Dodge cap returns to that of the vest. A boarder charges with a blade; the Operator picks the shield up (1 phase) and Parries with it at +10, with no riposte. Later a Doorknocker shot comes through the doorway: the shield gives no help against it, and only the vest counts.</p>
+</div>
 </section>
 
 <section class="eq-items" id="table-3">
@@ -464,7 +524,7 @@ tr[hidden], section[hidden] { display: none !important; }
 
 <h4>3. Armor Math</h4>
 <ul>
-  <li>A kinetic hit on Nadia meets her Patrol Kinetic Vest: <strong>2 steps</strong> are subtracted from W and from each weapon die, and no die drops below 0. Example: a hit of W 3 with dice 4 and 2 becomes W 1 with dice 2 and 0, for 3 damage.</li>
+  <li>A kinetic hit on Nadia meets her Patrol Kinetic Vest (<strong>2 kinetic steps</strong>): roll <strong>N = MN + weapon class step</strong> dice and take the first <strong>N − 2</strong> dice in roll order (Nadia may swap up to <strong>floor(Athletics (Agility) / 2)</strong> taken dice with lower ignored dice); any hit with <strong>N ≤ 2</strong> glances off with 0 damage.</li>
   <li>An energy hit meets <strong>0</strong> energy steps, so it takes full effect.</li>
   <li>A called head shot: she wears no helmet, so the vest's 2 steps do not apply.</li>
   <li>Stun needle: her vest adds +1 raise.</li>

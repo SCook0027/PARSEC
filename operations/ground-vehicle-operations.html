@@ -111,7 +111,7 @@ tr.derived th { color: var(--gold); }
       <h1 class="page-title">Ground Vehicle Operations</h1>
 <article class="attr-page gv-page">
 
-<p class="gv-lead">Ground Vehicle Operations covers driving, handling, pursuing, tracking and running vehicles on the surface of a world. Most travel is driver-assist; you roll when the drive becomes risky. Outside combat, time is kept in minutes and hours as usual. When vehicle operations turn into a pursuit, time is kept in <strong>1-minute pursuit rounds</strong>. Combat on the hex grid, movement, crew stations, darts, armor and damage are covered in <a href="ground-combat.html">Ground Combat</a>.</p>
+<p class="gv-lead">Ground Vehicle Operations covers driving, handling, pursuing, tracking and running vehicles on the surface of a world. Most travel is driver-assist; you roll when the drive becomes risky. Outside combat, time is kept in minutes and hours as usual. When vehicle operations turn into a pursuit, time is kept in <strong>30-second pursuit rounds</strong>. Combat on the hex grid, movement, crew stations, darts, armor and damage are covered in <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a>.</p>
 
 <nav class="gv-toc" aria-label="On this page">
   <p class="gv-toc-title">On this page</p>
@@ -201,7 +201,7 @@ tr.derived th { color: var(--gold); }
 
 <!-- ===================== §2 ===================== -->
 <h2 id="s2">§2 Vehicle Stat Block &amp; Extended Modifier Table</h2>
-<p>A vehicle stat block lists its three axes (§1), its 9 characteristics, its hardpoints, its mobility block, its Armor DR by location and its component pools. All checks stay on PARSEC's d100 scale and the Stat Modifier Table. Only STR and VIT are uncapped. See <a href="ground-combat.html#v5">Ground Combat §5</a> for how damage to these stats and pools is resolved.</p>
+<p>A vehicle stat block lists its three axes (§1), its 9 characteristics, its hardpoints, its mobility block, its Armor DR by location and its component pools. All checks stay on PARSEC's d100 scale and the Stat Modifier Table. Only STR and VIT are uncapped. See <a href="ground-vehicle-combat.html#s5">Ground Vehicle Combat §5</a> for how damage to these stats and pools is resolved.</p>
 
 <h3>2.1 The 9 vehicle characteristics</h3>
 <div class="attr-table-wrap attr-table-wrap--wide">
@@ -221,7 +221,7 @@ tr.derived th { color: var(--gold); }
 <ul>
 <li>Vehicle stats are set by design, not rolled.</li>
 <li><strong>VIT is a distinct Frame stat</strong>, designed to carry the components and hardpoints built for the vehicle. It is not derived from STR and AGI. Build class is a word-only frame-quality label.</li>
-<li><strong>STR is Drive Output.</strong> A large, heavy vehicle needs a much higher STR to move. Damage that cascades into STR lowers Drive Output, so the vehicle slows (<a href="ground-combat.html#v5-2">Ground Combat §5.2</a>).</li>
+<li><strong>STR is Drive Output.</strong> A large, heavy vehicle needs a much higher STR to move. Damage that cascades into STR lowers Drive Output, so the vehicle slows (<a href="ground-vehicle-combat.html#s5-2">Ground Vehicle Combat §5.2</a>).</li>
 <li><strong>Frame baseline by Scale:</strong> Personal VIT 40–90 (open buggies, quads); heavier Scales follow the §6 examples.</li>
 <li>Database packs: Basic +5, Extended +10, Military / Survey archive +15. A half rounds up (58.5 → 59).</li>
 </ul>
@@ -281,11 +281,11 @@ tr.derived th { color: var(--gold); }
 <tr><th scope="row">Max</th><td>at or near Vmax</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>Low gravity:</strong> lower traction means braking and cornering take longer, so a vehicle's Max→0 may be slower than its 0→Max (see the gravity tiers in <a href="ground-combat.html#v2-8">Ground Combat §2.8</a>).</li>
+<li><strong>Low gravity:</strong> lower traction means braking and cornering take longer, so a vehicle's Max→0 may be slower than its 0→Max (see the gravity tiers in <a href="ground-vehicle-combat.html#s2-8">Ground Vehicle Combat §2.8</a>).</li>
 <li><strong>Over-braking:</strong> braking or turning harder than the safe rate forces a Handling check (§3.2).</li>
-<li><strong>Damage:</strong> frame damage that cascades into STR lowers Drive Output, so Accel falls and Vmax may fall with it (<a href="ground-combat.html#v5-2">Ground Combat §5.2</a>).</li>
+<li><strong>Damage:</strong> frame damage that cascades into STR lowers Drive Output, so Accel falls and Vmax may fall with it (<a href="ground-vehicle-combat.html#s5-2">Ground Vehicle Combat §5.2</a>).</li>
 <li><strong>G-limits:</strong> acceleration and vector changes are bounded by how many G the crew or the hardware can endure.</li>
-<li><strong>Maneuver &amp; surface-contact thrusters:</strong> some vehicles add thrusters that push the vehicle sideways or press it down onto its wheels or tracks. On Earth-like and high-G worlds they are an optional extra; on low-gravity moons and asteroids, especially below 0.3 G, downforce thrusters are vital to keep the wheels or tracks on the surface, to brake, and to stop a crest or bump from sending the vehicle drifting off. They bolster the vehicle's AGI, and their output and reaction-mass burn grow with Mass (VIT) and Drive Output (STR). See <a href="ground-combat.html#v2-10">Ground Combat §2.10</a>.</li>
+<li><strong>Maneuver &amp; surface-contact thrusters:</strong> some vehicles add thrusters that push the vehicle sideways or press it down onto its wheels or tracks. On Earth-like and high-G worlds they are an optional extra; on low-gravity moons and asteroids, especially below 0.3 G, downforce thrusters are vital to keep the wheels or tracks on the surface, to brake, and to stop a crest or bump from sending the vehicle drifting off. They bolster the vehicle's AGI, and their output and reaction-mass burn grow with Mass (VIT) and Drive Output (STR). See <a href="ground-vehicle-combat.html#s2-10">Ground Vehicle Combat §2.10</a>.</li>
 </ul>
 
 <h3>2.4 Vehicle hardpoints</h3>
@@ -301,12 +301,12 @@ tr.derived th { color: var(--gold); }
 <tr><th scope="row">Super-Heavy / Mobile Habitat</th><td class="attr-col-num">12+</td><td>+1 at +25% of base price</td></tr>
 </tbody></table></div>
 <ul>
-<li>Hardpoints are mount points, not damage pools; a mounted fitting can be a component (<a href="ground-combat.html#v5-4">Ground Combat §5.4</a>).</li>
-<li><strong>Dart launchers:</strong> a dart launcher rack can be fitted to a hardpoint. A vehicle without one can still use darts: an Operator can release a dart by hand, for example from the open bed of a mining skiff, and task it with a handheld controller (<a href="ground-combat.html#v4-2">Ground Combat §4.2</a>).</li>
+<li>Hardpoints are mount points, not damage pools; a mounted fitting can be a component (<a href="ground-vehicle-combat.html#s5-4">Ground Vehicle Combat §5.4</a>).</li>
+<li><strong>Dart launchers:</strong> a dart launcher rack can be fitted to a hardpoint. A vehicle without one can still use darts: an Operator can release a dart by hand, for example from the open bed of a mining skiff, and task it with a handheld controller (<a href="ground-vehicle-combat.html#s4-2">Ground Vehicle Combat §4.2</a>).</li>
 </ul>
 
 <h3 id="s2-5">2.5 Crew and system interfaces</h3>
-<p>A larger vehicle has more than one seat, and every Operator aboard should have something to do. Each seat that reaches a <strong>system interface</strong> (driving, gunnery, sensors and ECW, dart control, engine and power) is a crew station. How many interfaces a vehicle has is part of that vehicle's own write-up; a 90 t mining prospector with a crew of 4 can have all 4 Operators taking actions each round. In a pursuit, crew other than the driver can Assist the driver, work the scanners, jam or spoof, launch darts, or push the engine and power systems. The crew stations and their combat actions are in <a href="ground-combat.html#v3">Ground Combat §3</a>.</p>
+<p>A larger vehicle has more than one seat, and every Operator aboard should have something to do. Each seat that reaches a <strong>system interface</strong> (driving, gunnery, sensors and ECW, dart control, engine and power) is a crew station. How many interfaces a vehicle has is part of that vehicle's own write-up; a 90 t mining prospector with a crew of 4 can have all 4 Operators taking actions each round. In a pursuit, crew other than the driver can Assist the driver, work the scanners, jam or spoof, launch darts, or push the engine and power systems. The crew stations and their combat actions are in <a href="ground-vehicle-combat.html#s3">Ground Vehicle Combat §3</a>.</p>
 
 <!-- ===================== §3 ===================== -->
 <h2 id="s3">§3 Handling Checks, Terrain, Driver-Assist &amp; Mishaps</h2>
@@ -359,7 +359,7 @@ tr.derived th { color: var(--gold); }
 
 <!-- ===================== §4 ===================== -->
 <h2 id="s4">§4 Flee &amp; Pursue</h2>
-<p>Flee &amp; Pursue is the procedure for one vehicle trying to run down another. It builds on the chase rules: opposed Drive rolls, compared by MN, move the gap between the bands <strong>contact, close, near, far, lost</strong>. Each pursuit round is <strong>1 minute</strong>, the same length as the vehicle combat round (<a href="ground-combat.html#v1">Ground Combat §1</a>).</p>
+<p>Flee &amp; Pursue is the procedure for one vehicle trying to run down another. It builds on the chase rules: opposed Drive rolls, compared by MN, move the gap between the bands <strong>contact, close, near, far, lost</strong>. Each pursuit round is <strong>30 seconds</strong>, the same length as the vehicle combat round (<a href="ground-vehicle-combat.html#s1">Ground Vehicle Combat §1</a>).</p>
 
 <h3>4.1 When to use Flee &amp; Pursue</h3>
 <ul>
@@ -384,7 +384,7 @@ tr.derived th { color: var(--gold); }
 <li>The pursuer is the vehicle trying to close; the fleeing vehicle (the “quarry”) is the one trying to open the gap. If roles reverse, swap the labels; nothing else changes.</li>
 </ul>
 
-<h3 id="s4-3">4.3 Resolving each pursuit round (1 minute)</h3>
+<h3 id="s4-3">4.3 Resolving each pursuit round (30 seconds)</h3>
 <ol>
 <li><strong>Declare.</strong> Both drivers secretly choose a Speed Band (<strong>Stopped / Slow / Cruise / Max</strong>), limited by how many bands their 0→Max or Max→0 rate lets them change in one round, and a route tactic:
   <ul>
@@ -422,27 +422,27 @@ tr.derived th { color: var(--gold); }
 <h3>4.5 Breaking away vs. closing to combat</h3>
 <ul>
 <li><strong>Escape:</strong> the quarry reaches <strong>Lost</strong> and breaks the scanner lock (§4.4), or forces the pursuer to stall or crash on the mishap ladder.</li>
-<li><strong>Interception:</strong> when the pursuer closes to <strong>Close</strong> or <strong>Contact</strong>, enters weapon range, or springs an ambush, drop straight onto the 100 m hex grid. Carry over each vehicle's current Speed Band, the relative distance (band to hexes, §4.2), facing and relative position, and altitude level for any air or space craft. Then run the <strong>5-phase, 1-minute combat round</strong> (<a href="ground-combat.html#v1">Ground Combat</a>).</li>
-<li><strong>Back to pursuit:</strong> if the vehicles separate beyond the board, or one leaves the board unseen, return to the Chase Range Bands; a target that leaves the board unseen is “lost” until re-acquired (§5). A pursuer above Level 5 comes onto the board when it dives in (<a href="ground-combat.html#v2-1">Ground Combat §2.1</a>).</li>
+<li><strong>Interception:</strong> when the pursuer closes to <strong>Close</strong> or <strong>Contact</strong>, enters weapon range, or springs an ambush, drop straight onto the 100 m hex grid. Carry over each vehicle's current Speed Band, the relative distance (band to hexes, §4.2), facing and relative position, and altitude level for any air or space craft. Then run the <strong>5-phase, 30-second combat round</strong> (<a href="ground-vehicle-combat.html#s1">Ground Vehicle Combat</a>).</li>
+<li><strong>Back to pursuit:</strong> if the vehicles separate beyond the board, or one leaves the board unseen, return to the Chase Range Bands; a target that leaves the board unseen is “lost” until re-acquired (§5). A pursuer above Level 5 comes onto the board when it dives in (<a href="ground-vehicle-combat.html#s2-1">Ground Vehicle Combat §2.1</a>).</li>
 </ul>
 
 <h3>4.6 Worked Flee &amp; Pursue example: Long Hauler rover vs. Colonial Security APC</h3>
 <div class="gv-example">
 <p><strong>Scene.</strong> Mars, 0.38 G (low-g +0), open packed regolith beside a field of broken regolith. Survey driver <strong>Ysolde Brakka</strong> drives the pressurized Long Hauler rover (Light, Vmax 40 km/h, §6), with <strong>Ondine Sarrow</strong> on sensors. A Colonial Security APC (Medium, Vmax 70 km/h, §6) is chasing from the Rear. Both drivers have Drive +30 from ranks and gear, DEX MP 0. <strong>Start: Near</strong>, both at Max.</p>
-<p><strong>Pursuit Round 1 (1 minute), flat-out on packed regolith.</strong> Both declare Max and Flat-out. Target = packed regolith 40 + Mars +0 + Max +20 = <strong>DC 60</strong>. The APC is 70 − 40 = 30 km/h faster: +10 Vmax Speed Advantage on Open ground.</p>
+<p><strong>Pursuit Round 1 (30 seconds), flat-out on packed regolith.</strong> Both declare Max and Flat-out. Target = packed regolith 40 + Mars +0 + Max +20 = <strong>DC 60</strong>. The APC is 70 − 40 = 30 km/h faster: +10 Vmax Speed Advantage on Open ground.</p>
 <ul>
 <li>Ysolde rolls 48: 48 + 30 = 78, margin 18, <strong>MN 2</strong>.</li>
 <li>The APC driver rolls 55: 55 + 30 + 10 = 95, margin 35, <strong>MN 3</strong>.</li>
 <li>Shift = 3 − 2 = <strong>+1</strong>: Near → <strong>Close</strong>. The APC is now in weapon range.</li>
 </ul>
-<p><strong>Pursuit Round 2 (1 minute), the rover cuts into broken regolith.</strong> Ysolde declares Max and Cut through rough terrain; the APC follows. Both now cross loose dust / broken regolith: target = 55 + 0 + 20 = <strong>DC 75</strong>. The Speed Advantage drops to +0 on Rough ground, and the Light rover gets the +10 rough-ground edge.</p>
+<p><strong>Pursuit Round 2 (30 seconds), the rover cuts into broken regolith.</strong> Ysolde declares Max and Cut through rough terrain; the APC follows. Both now cross loose dust / broken regolith: target = 55 + 0 + 20 = <strong>DC 75</strong>. The Speed Advantage drops to +0 on Rough ground, and the Light rover gets the +10 rough-ground edge.</p>
 <ul>
 <li>Ysolde rolls 51: 51 + 30 + 10 = 91, margin 16, <strong>MN 2</strong>.</li>
 <li>The APC driver rolls 38: 38 + 30 = 68, margin −7, <strong>MN −1</strong> (missed by 7, which is 1 MN: on the mishap ladder a miss by 1–2 MN loses a band or stalls, already counted in its MN −1 here).</li>
 <li>Shift = −1 − 2 = <strong>−3</strong>: Close → Near → Far → <strong>Lost</strong>.</li>
 </ul>
 <p><strong>Scanner beat, end of Round 2.</strong> Ondine jams the APC's sensors: Electronics (Comms &amp; Sensors) +20, INT MP 0. She rolls 36: 56. The APC's sensor operator (+25) rolls 44: 69. Opposed margin −13, MN −1: the jam fails, and switching on active jamming gives the rover's bearing away anyway (§5.3). But the rover is Lost behind broken ground, so the APC must re-acquire. Passive, the dark rover behind broken ground is DC 70 + 10 terrain masking = 80; the APC's operator rolls 52: 77, short by 3, <strong>no lock</strong>. The APC could ping active for +15 (DC 65, which 77 would beat), but the Administrator rules the APC crew keeps its active set off. <strong>Lost + lock broken = the rover escapes.</strong></p>
-<p><strong>Alternate Round 2: closing to combat.</strong> If instead Ysolde rolled 35 (35 + 30 + 10 = 75, margin 0, MN 0) and the APC driver rolled 60 (60 + 30 = 90, margin 15, MN 1), the shift = 1 − 0 = <strong>+1</strong>: Close → <strong>Contact</strong>. The pursuit drops onto the 100 m hex grid at Contact (0–1 hex apart), APC at Rear, both at Max (rover 7 hexes a round, APC 12), and continues in 5-phase, 1-minute combat rounds (<a href="ground-combat.html">Ground Combat</a>).</p>
+<p><strong>Alternate Round 2: closing to combat.</strong> If instead Ysolde rolled 35 (35 + 30 + 10 = 75, margin 0, MN 0) and the APC driver rolled 60 (60 + 30 = 90, margin 15, MN 1), the shift = 1 − 0 = <strong>+1</strong>: Close → <strong>Contact</strong>. The pursuit drops onto the 100 m hex grid at Contact (0–1 hex apart), APC at Rear, both at Max (rover 3 hexes a round, APC 6), and continues in 5-phase, 30-second combat rounds (<a href="ground-vehicle-combat.html">Ground Vehicle Combat</a>).</p>
 </div>
 
 <!-- ===================== §5 ===================== -->
@@ -452,7 +452,7 @@ tr.derived th { color: var(--gold); }
 <h3>5.1 Skill and hardware</h3>
 <ul>
 <li><strong>Skill:</strong> Electronics (Comms &amp; Sensors), Average, −20 untrained. Electronic warfare belongs to the same skill. Live sweeps and tracking are rolled with INT MP; prepared sensor setups use EDU MP.</li>
-<li><strong>Hardware:</strong> the vehicle's built-in sensor pod, or a scanner mast on a hardpoint. Masts, optics and sensor pods are exposed soft components (<a href="ground-combat.html#v5-4">Ground Combat §5.4</a>), so knocking one out blinds that sensor.</li>
+<li><strong>Hardware:</strong> the vehicle's built-in sensor pod, or a scanner mast on a hardpoint. Masts, optics and sensor pods are exposed soft components (<a href="ground-vehicle-combat.html#s5-4">Ground Vehicle Combat §5.4</a>), so knocking one out blinds that sensor.</li>
 <li><strong>Vehicle INT:</strong> a survey or industrial vehicle running several parallel sensor and guidance computers can have a higher INT than a simple bike, within the Treaty of Charon Regulations.</li>
 </ul>
 
@@ -465,7 +465,7 @@ tr.derived th { color: var(--gold); }
 <tr><th scope="row">Active</th><td>lidar, ground radar, or sonar underwater</td><td>lock bonus +10 to +15, with exact range and vector; broadcasts the pinger's position to passive receivers</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>Terrain and horizon masking</strong> raise detection DCs; ridges, craters, canyon walls, tunnels and overhangs block scanners (<a href="ground-combat.html#v2-9">Ground Combat §2.9</a>).</li>
+<li><strong>Terrain and horizon masking</strong> raise detection DCs; ridges, craters, canyon walls, tunnels and overhangs block scanners (<a href="ground-vehicle-combat.html#s2-9">Ground Vehicle Combat §2.9</a>).</li>
 <li><strong>Assist in chases:</strong> a sensor operator can Assist the driver in dust or darkness, or re-acquire a target that broke line of sight into “lost”.</li>
 </ul>
 
@@ -482,12 +482,12 @@ tr.derived th { color: var(--gold); }
 <li><strong>Cyber states:</strong> DIS 0 = systems degraded (−10 to the vehicle's computer assists); INT 0 = computing lost (driver-assist and databases offline; EDU bonuses lost); CHR 0 = controls and displays unusable (−20 to Drive/Pilot).</li>
 <li>A controller under electronic attack counts as hacked, so driver-assist drops out and a human drives by hand.</li>
 <li>Hardened military vehicles ignore EMP; civilian vehicles may buy hardening at +40%.</li>
-<li><strong>Darts as extra eyes, decoys and jammers:</strong> a dart can scout ahead, look over a ridge or around a bend and relay what it sees; broadcast a decoy signature to pull a pursuer's lock away; or loiter as a jammer, so the jamming gives away the dart's bearing rather than the vehicle's. In a pursuit, a recon dart can help re-acquire a quarry that broke line of sight, and a decoy or jamming dart can help a quarry break a scanner lock at Lost (§4.4). See <a href="ground-combat.html#v4">Ground Combat §4</a>.</li>
+<li><strong>Darts as extra eyes, decoys and jammers:</strong> a dart can scout ahead, look over a ridge or around a bend and relay what it sees; broadcast a decoy signature to pull a pursuer's lock away; or loiter as a jammer, so the jamming gives away the dart's bearing rather than the vehicle's. In a pursuit, a recon dart can help re-acquire a quarry that broke line of sight, and a decoy or jamming dart can help a quarry break a scanner lock at Lost (§4.4). See <a href="ground-vehicle-combat.html#s4">Ground Vehicle Combat §4</a>.</li>
 </ul>
 
 <!-- ===================== §6 ===================== -->
 <h2 id="s6">§6 Sample Ground &amp; Pursuit Vehicle Stat Blocks</h2>
-<p>Five sample vehicles, from a Light pressurized rover to a Super-Heavy mobile habitat. MP and MC come from the Extended Stat Modifier Table (§2.2). STR is Drive Output; VIT is the distinct structural Frame stat. Hexes per round are for the 1-minute combat round: round(band speed in km/h ÷ 6), with Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax (<a href="ground-combat.html#v2-3">Ground Combat §2.3</a>). Armor DR and component pools are explained in <a href="ground-combat.html#v5">Ground Combat §5</a>.</p>
+<p>Five sample vehicles, from a Light pressurized rover to a Super-Heavy mobile habitat. MP and MC come from the Extended Stat Modifier Table (§2.2). STR is Drive Output; VIT is the distinct structural Frame stat. Hexes per round are for the 30-second combat round: round(band speed in km/h ÷ 12), minimum 1 hex per round if the vehicle is moving (0 if Stopped), with Slow ≈ ⅓ Vmax and Cruise ≈ ⅔ Vmax (<a href="ground-vehicle-combat.html#s2-3">Ground Vehicle Combat §2.3</a>). Armor DR and component pools are explained in <a href="ground-vehicle-combat.html#s5">Ground Vehicle Combat §5</a>.</p>
 
 <section class="veh-card" id="v1">
 <h3>Pressurized Long Hauler Rover — Light · Commercial · Drive (4-Wheel)</h3>
@@ -512,7 +512,7 @@ tr.derived th { color: var(--gold); }
 <dt>Frame &amp; database</dt><dd>VIT 120, set to carry about 4.5 t, its components and 4 hardpoints. EDU: (55 + 50 + 60) / 3 = 55; + 5 = 60.</dd>
 <dt>Hardpoints</dt><dd><strong>4</strong> (Light)</dd>
 <dt>Mobility</dt><dd>Vmax 40 km/h; Accel 0→Max 2 bands/round; Braking Max→0 2 bands/round (slower braking on low-gravity ground)</dd>
-<dt>Hexes per 1-minute round</dt><dd>Slow 2 · Cruise 4 · Max 7 (Max: 1 or 2 hexes per phase)</dd>
+<dt>Hexes per 30-second round</dt><dd>Slow 1 · Cruise 2 · Max 3 (Slow: 1 in 1 of the 5 phases; Cruise: 1 in 2; Max: 1 in 3)</dd>
 <dt>Armor DR</dt><dd>hull 3 · wheels 2 · soft parts 1</dd>
 <dt>Component pools</dt><dd>hard round(120 / 4) = <strong>30</strong> · soft round(120 / 10) = <strong>12</strong></dd>
 </dl>
@@ -542,7 +542,7 @@ tr.derived th { color: var(--gold); }
 <dt>Frame &amp; database</dt><dd>VIT 200, distinct Frame stat. EDU: (70 + 80 + 65) / 3 = 71.67 → 72; + 10 = 82.</dd>
 <dt>Hardpoints</dt><dd><strong>6</strong> (Medium)</dd>
 <dt>Mobility</dt><dd>Vmax 70 km/h; Accel 0→Max 2 bands/round; Braking Max→0 2 bands/round</dd>
-<dt>Hexes per 1-minute round</dt><dd>Slow 4 · Cruise 8 · Max 12 (Max: 2 or 3 hexes per phase)</dd>
+<dt>Hexes per 30-second round</dt><dd>Slow 2 · Cruise 4 · Max 6 (Slow: 1 in 2 of the 5 phases; Cruise: 1 in 4; Max: 1 or 2 per phase)</dd>
 <dt>Armor DR</dt><dd>hull 6 · tracks 5 · soft parts 2</dd>
 <dt>Component pools</dt><dd>hard round(200 / 4) = <strong>50</strong> · soft round(200 / 10) = <strong>20</strong></dd>
 </dl>
@@ -572,7 +572,7 @@ tr.derived th { color: var(--gold); }
 <dt>Frame &amp; database</dt><dd>VIT 320, a heavy frame that carries about 60 t of hull and armor plus 8 hardpoints. EDU: (75 + 85 + 80) / 3 = 80; + 15 = 95.</dd>
 <dt>Hardpoints</dt><dd><strong>8</strong> (Heavy)</dd>
 <dt>Mobility</dt><dd>Vmax 60 km/h; Accel 0→Max 1 band/round; Braking Max→0 2 bands/round; heavy-vehicle momentum makes hard braking and turns risky</dd>
-<dt>Hexes per 1-minute round</dt><dd>Slow 3 · Cruise 7 · Max 10 (Max: 2 hexes per phase)</dd>
+<dt>Hexes per 30-second round</dt><dd>Slow 2 · Cruise 3 · Max 5 (Slow: 1 in 2 of the 5 phases; Cruise: 1 in 3; Max: 1 per phase)</dd>
 <dt>Armor DR</dt><dd>hull 10 · tracks 8 · optics mast 2</dd>
 <dt>Component pools</dt><dd>hard (track) round(320 / 4) = <strong>80</strong> · soft (optics) round(320 / 10) = <strong>32</strong></dd>
 </dl>
@@ -602,7 +602,7 @@ tr.derived th { color: var(--gold); }
 <dt>Frame &amp; database</dt><dd>VIT 160. On a hybrid, STR is the Drive Output on the surface and the thrust output off it. EDU: (80 + 75 + 60) / 3 = 71.67 → 72; + 10 = 82.</dd>
 <dt>Hardpoints</dt><dd><strong>6</strong> (Medium)</dd>
 <dt>Mobility</dt><dd>surface Vmax 25 km/h; surface Accel 0→Max 1 band/round; surface Braking Max→0 1 band/round. Off the surface it is flown on thrust (Pilot (Small Craft), §1.3), where Vmax reads as Δv and deceleration as retro-thrust</dd>
-<dt>Hexes per 1-minute round (surface)</dt><dd>Slow 1 · Cruise 3 · Max 4 (Max: 1 in 4 of the 5 phases)</dd>
+<dt>Hexes per 30-second round (surface)</dt><dd>Slow 1 · Cruise 1 · Max 2 (Slow: 1 in 1 of the 5 phases; Cruise: 1 in 1; Max: 1 in 2)</dd>
 <dt>Armor DR</dt><dd>hull 4 · legs 3 · soft parts 1</dd>
 <dt>Component pools</dt><dd>hard round(160 / 4) = <strong>40</strong> · soft round(160 / 10) = <strong>16</strong></dd>
 </dl>
@@ -632,7 +632,7 @@ tr.derived th { color: var(--gold); }
 <dt>Frame &amp; database</dt><dd>VIT 1,500: a city-sized frame carrying its own mass, decks and hardpoints. EDU: (95 + 85 + 90) / 3 = 90; + 15 = 105. Huge STR but a very low STR-to-Mass ratio, so it only crawls.</dd>
 <dt>Hardpoints</dt><dd><strong>12+</strong> (Super-Heavy, modular bays or decks)</dd>
 <dt>Mobility</dt><dd>Vmax about 4 km/h, the pace of Mercury's twilight line; Accel 0→Max 1 band per several rounds; Braking Max→0 1 band per several rounds</dd>
-<dt>Hexes per 1-minute round</dt><dd>about 0.7 at Vmax (1 hex every 1½ minutes): effectively moving terrain</dd>
+<dt>Hexes per 30-second round</dt><dd>about 0.3 at Vmax (1 hex every 1½ minutes): effectively moving terrain</dd>
 <dt>Armor DR</dt><dd>hull 12 · treads 10 · soft parts 2</dd>
 <dt>Component pools</dt><dd>hard round(1,500 / 4) = <strong>375</strong> · soft round(1,500 / 10) = <strong>150</strong></dd>
 </dl>
@@ -654,7 +654,7 @@ tr.derived th { color: var(--gold); }
 
 </div>
 
-<p class="gv-nav-foot">See also: <a href="ground-combat.html">Ground Combat</a> — the 1-minute combat round, hex grid and altitude, movement and maneuvers, crew stations, maneuver thrusters, darts, armor and damage.</p>
+<p class="gv-nav-foot">See also: <a href="ground-vehicle-combat.html">Ground Vehicle Combat</a> — the 30-second combat round, hex grid and altitude, movement and maneuvers, crew stations, maneuver thrusters, darts, armor and damage.</p>
 
 </article>
     </div>
